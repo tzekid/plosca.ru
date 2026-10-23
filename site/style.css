@@ -333,7 +333,10 @@ img {
   color: var(--color-ink-muted);
   text-transform: uppercase;
   text-decoration-line: none;
-  outline-style: none;
+}
+.nav ul li a[aria-current="page"] {
+  border-color: var(--color-brand-border);
+  color: var(--color-brand);
 }
 .nav ul li a:hover, .nav ul li a:focus-visible {
   border-color: var(--color-brand-border);

@@ -4,6 +4,15 @@
     const mobile = window.matchMedia("(max-width: 864px)");
     const background = [document.querySelector("main"), document.querySelector(".logo"), document.querySelector(".theme-toggle")];
     const links = Array.from(navigation.querySelectorAll("a"));
+    const currentLink = navigation.querySelector('[aria-current="page"]');
+    let keyboardInput = false;
+
+    document.addEventListener("pointerdown", () => { keyboardInput = false; }, true);
+
+    const clearMenuFocus = () => {
+        const focused = document.activeElement;
+        if (focused === toggle || navigation.contains(focused)) focused.blur();
+    };
 
     const sync = () => {
         const open = mobile.matches && toggle.checked;
@@ -14,15 +23,21 @@
     const close = () => {
         toggle.checked = false;
         sync();
+        clearMenuFocus();
     };
 
     toggle.addEventListener("change", () => {
         sync();
-        if (toggle.checked) links[0].focus({ preventScroll: true });
-        else toggle.focus({ preventScroll: true });
+        if (keyboardInput) {
+            const target = toggle.checked ? currentLink || links[0] : toggle;
+            target.focus({ preventScroll: true });
+        } else {
+            clearMenuFocus();
+        }
     });
 
     document.addEventListener("keydown", (event) => {
+        keyboardInput = true;
         if (!mobile.matches || !toggle.checked) return;
         if (event.key === "Escape") {
             event.preventDefault();
@@ -44,6 +59,9 @@
     // Reset before Safari saves a page and after it restores form controls.
     window.addEventListener("pagehide", close);
     window.addEventListener("pageshow", close);
-    mobile.addEventListener("change", close);
+    mobile.addEventListener("change", () => {
+        if (toggle.checked) close();
+        else sync();
+    });
     sync();
 })();

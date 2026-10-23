@@ -92,6 +92,7 @@ const { webkit, devices } = require('playwright');
                 assert.deepEqual(await page.evaluate(() => window.navigationArtifacts), [], 'no overlapping or faded menu frames');
                 assert.deepEqual(await page.evaluate(() => window.loadingArtifacts), [], 'no startup transitions from browser defaults');
                 assert.equal(await page.locator('main').evaluate(element => element.inert), false, 'content must be usable after closing');
+                assert.equal(await page.locator('#nav').evaluate(element => element === document.activeElement || element.matches(':focus-visible')), false, 'touch closing must not leave the menu toggle focused');
                 assert.equal(await page.evaluate(() => {
                     const rect = document.querySelector('h1').getBoundingClientRect();
                     return Math.abs(rect.width - window.initialHeading.width) < 0.1 && Math.abs(rect.height - window.initialHeading.height) < 0.1;
@@ -100,6 +101,9 @@ const { webkit, devices } = require('playwright');
             const open = async () => {
                 await page.locator('.nav-btn').tap();
                 await page.locator('#primary-navigation').waitFor({ state: 'visible' });
+                assert.equal(await page.locator('#primary-navigation').evaluate(element => element.contains(document.activeElement)), false, 'touch opening must not force focus onto a menu link');
+                const expected = new URL(page.url()).pathname === '/' ? ['/'] : new URL(page.url()).pathname === '/about' ? ['/about'] : [];
+                assert.deepEqual(await page.locator('#primary-navigation [aria-current="page"]').evaluateAll(elements => elements.map(element => element.getAttribute('href'))), expected, 'current-page marker must reflect the page, not the first link');
             };
             await page.goto(baseURL + '/');
             await assertClosed();
@@ -167,6 +171,10 @@ const { webkit, devices } = require('playwright');
         assert.equal(await page.locator('#nav').isChecked(), true);
         assert.equal(await page.locator('main').evaluate(element => element.inert), true);
         assert.equal(await page.locator('#nav').getAttribute('aria-expanded'), 'true');
+        assert.equal(await page.evaluate(() => document.activeElement.getAttribute('href')), '/about', 'keyboard opening should focus the current page');
+        assert.equal(await page.evaluate(() => getComputedStyle(document.activeElement).outlineStyle), 'solid', 'keyboard links retain a visible focus outline');
+        await page.keyboard.press('Shift+Tab');
+        assert.equal(await page.evaluate(() => document.activeElement.getAttribute('href')), '/');
         await page.keyboard.press('Shift+Tab');
         assert.equal(await page.locator('#nav').evaluate(element => element === document.activeElement), true);
         await page.keyboard.press('Shift+Tab');
