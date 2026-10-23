@@ -1,5 +1,6 @@
 // Run with Playwright installed: node tests/navigation.cjs
 // Set PLOSCA_BASE_URL to exercise a deployed site instead of the local files.
+// Set PLOSCA_SLOW_ASSETS=1 to delay styles/scripts/fonts during the journeys.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const http = require('node:http');
@@ -35,17 +36,37 @@ const { webkit, devices } = require('playwright');
             const context = await browser.newContext(options);
             // Keep test journeys out of production analytics.
             await context.route('https://analytico.plosca.ru/**', route => route.abort());
+            if (process.env.PLOSCA_SLOW_ASSETS) {
+                await context.route(/\.(css|js|woff2)$/, async route => {
+                    await new Promise(resolve => setTimeout(resolve, route.request().url().endsWith('.woff2') ? 900 : 200));
+                    await route.continue();
+                });
+            }
             return context;
         };
         for (const colorScheme of ['light', 'dark']) {
-            const context = await createContext({ ...devices['iPhone 13 Pro Max'], colorScheme });
+            const context = await createContext({ ...devices['iPhone 13 Pro Max'], viewport: { width: 402, height: 746 }, colorScheme });
             // Record actual painted-frame state, including the frames between taps.
             await context.addInitScript(() => {
                 window.navigationArtifacts = [];
+                window.loadingArtifacts = [];
+                let interacted = false;
+                addEventListener('pointerdown', () => { interacted = true; }, { once: true });
+                addEventListener('keydown', () => { interacted = true; }, { once: true });
                 window.historyRestores = [];
                 window.documentToken = Math.random();
                 addEventListener('pageshow', event => window.historyRestores.push(event.persisted));
                 const sample = () => {
+                    if (!interacted) {
+                        for (const animation of document.getAnimations()) {
+                            window.loadingArtifacts.push(`${animation.effect.target.tagName}: ${animation.transitionProperty}`);
+                        }
+                        const heading = document.querySelector('h1');
+                        if (heading && !window.initialHeading) {
+                            const rect = heading.getBoundingClientRect();
+                            window.initialHeading = { width: rect.width, height: rect.height };
+                        }
+                    }
                     const toggle = document.getElementById('nav');
                     const menu = document.getElementById('primary-navigation');
                     if (toggle && menu) {
@@ -64,9 +85,17 @@ const { webkit, devices } = require('playwright');
             const errors = [];
             page.on('pageerror', error => errors.push(error.message));
             const assertClosed = async () => {
+                await page.evaluate(() => document.fonts.ready);
+                await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
                 assert.equal(await page.locator('#nav').isChecked(), false, 'menu must reset after navigation');
                 assert.equal(await page.locator('#primary-navigation').isVisible(), false, 'closed menu must not paint');
                 assert.deepEqual(await page.evaluate(() => window.navigationArtifacts), [], 'no overlapping or faded menu frames');
+                assert.deepEqual(await page.evaluate(() => window.loadingArtifacts), [], 'no startup transitions from browser defaults');
+                assert.equal(await page.locator('main').evaluate(element => element.inert), false, 'content must be usable after closing');
+                assert.equal(await page.evaluate(() => {
+                    const rect = document.querySelector('h1').getBoundingClientRect();
+                    return Math.abs(rect.width - window.initialHeading.width) < 0.1 && Math.abs(rect.height - window.initialHeading.height) < 0.1;
+                }), true, 'late fonts must not shift the heading');
             };
             const open = async () => {
                 await page.locator('.nav-btn').tap();
@@ -116,6 +145,7 @@ const { webkit, devices } = require('playwright');
             const theme = await page.locator('html').getAttribute('data-theme');
             await page.goto(baseURL + '/about');
             assert.equal(await page.locator('html').getAttribute('data-theme'), theme);
+            await assertClosed();
             assert.deepEqual(errors, [], 'no browser script errors');
             console.log(`PASS mobile ${colorScheme}: toggles, page links, back/forward, reload, history reset ${JSON.stringify(restored)}, five documents, theme persistence`);
             await context.close();
@@ -130,7 +160,49 @@ const { webkit, devices } = require('playwright');
         assert.equal(await page.locator('#primary-navigation').isVisible(), true);
         await page.setViewportSize({ width: 390, height: 844 });
         assert.equal(await page.locator('#primary-navigation').isVisible(), false);
+
+        // A modal-sized menu must not scroll or focus the covered page.
+        await page.locator('#nav').focus();
+        await page.keyboard.press('Space');
+        assert.equal(await page.locator('#nav').isChecked(), true);
+        assert.equal(await page.locator('main').evaluate(element => element.inert), true);
+        assert.equal(await page.locator('#nav').getAttribute('aria-expanded'), 'true');
+        await page.keyboard.press('Shift+Tab');
+        assert.equal(await page.locator('#nav').evaluate(element => element === document.activeElement), true);
+        await page.keyboard.press('Shift+Tab');
+        assert.equal(await page.evaluate(() => document.activeElement.getAttribute('href')), '/resume.pdf');
+        await page.keyboard.press('Tab');
+        assert.equal(await page.locator('#nav').evaluate(element => element === document.activeElement), true);
+        const scrollBefore = await page.evaluate(() => scrollY);
+        await page.mouse.wheel(0, 600);
+        await page.waitForTimeout(200);
+        assert.equal(await page.evaluate(() => scrollY), scrollBefore, 'page must not scroll behind the open menu');
+        await page.keyboard.press('Escape');
+        assert.equal(await page.locator('#nav').isChecked(), false);
+        assert.equal(await page.locator('main').evaluate(element => element.inert), false);
+        assert.equal(await page.locator('#nav').evaluate(element => element === document.activeElement), true);
+
+        // An open menu must release the page when the desktop layout returns.
+        await page.keyboard.press('Space');
+        await page.setViewportSize({ width: 1440, height: 1000 });
+        await page.waitForFunction(() => !document.querySelector('main').inert);
+        assert.equal(await page.locator('#nav').isChecked(), false);
+        for (const width of [320, 402, 768, 865, 1440]) {
+            await page.setViewportSize({ width, height: 844 });
+            for (const pathname of ['/', '/about', '/hello_world', '/prose', '/archive', '/archive/2000405390f6a649.html']) {
+                await page.goto(baseURL + pathname);
+                assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${pathname} must not scroll sideways at ${width}px`);
+            }
+        }
         await desktop.close();
+
+        const reduced = await createContext({ viewport: { width: 402, height: 746 }, reducedMotion: 'reduce' });
+        const reducedPage = await reduced.newPage();
+        await reducedPage.goto(baseURL + '/about');
+        await reducedPage.locator('.theme-toggle').click();
+        await reducedPage.locator('.nav-btn').click();
+        assert.equal(await reducedPage.evaluate(() => document.getAnimations().length), 0, 'reduced motion must cover theme and menu controls');
+        await reduced.close();
         const noScript = await createContext({ ...devices['iPhone 13 Pro Max'], javaScriptEnabled: false });
         const staticPage = await noScript.newPage();
         await staticPage.goto(baseURL + '/');
@@ -140,7 +212,7 @@ const { webkit, devices } = require('playwright');
         await staticPage.waitForURL('**/about');
         assert.equal(await staticPage.locator('#primary-navigation').isVisible(), false);
         await noScript.close();
-        console.log('PASS desktop navigation, resize, and mobile navigation without JavaScript');
+        console.log('PASS desktop navigation, keyboard menu, background scroll lock, resize, narrow layouts, reduced motion, and mobile navigation without JavaScript');
     } finally {
         if (browser) await browser.close();
         if (server) await new Promise(resolve => server.close(resolve));

@@ -84,6 +84,13 @@
     });
 
     syncButtons(effectiveTheme());
+
+    // Enable transitions only after the initial styles have been painted.
+    window.requestAnimationFrame(function () {
+      window.requestAnimationFrame(function () {
+        root.setAttribute("data-interactive", "");
+      });
+    });
   }
 
   if ("BroadcastChannel" in window) {
