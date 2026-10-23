@@ -168,6 +168,7 @@ const { webkit, devices } = require('playwright');
         // A modal-sized menu must not scroll or focus the covered page.
         await page.locator('#nav').focus();
         await page.keyboard.press('Space');
+        await page.waitForFunction(() => document.querySelector('main').inert, null, { timeout: 5000 });
         assert.equal(await page.locator('#nav').isChecked(), true);
         assert.equal(await page.locator('main').evaluate(element => element.inert), true);
         assert.equal(await page.locator('#nav').getAttribute('aria-expanded'), 'true');

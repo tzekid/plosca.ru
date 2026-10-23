@@ -58,10 +58,14 @@
 
     // Reset before Safari saves a page and after it restores form controls.
     window.addEventListener("pagehide", close);
-    window.addEventListener("pageshow", close);
-    mobile.addEventListener("change", () => {
-        if (toggle.checked) close();
+    window.addEventListener("pageshow", (event) => {
+        const returning = event.persisted || performance.getEntriesByType("navigation").some(entry => entry.type === "back_forward");
+        if (returning) close();
         else sync();
+    });
+    mobile.addEventListener("change", () => {
+        if (!mobile.matches) toggle.checked = false;
+        sync();
     });
     sync();
 })();

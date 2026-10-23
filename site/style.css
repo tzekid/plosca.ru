@@ -222,10 +222,7 @@ a {
   transition-timing-function: var(--default-transition-timing-function);
   transition-duration: 200ms;
 }
-a:hover {
-  color: var(--color-brand-hover);
-  text-decoration-line: underline;
-}
+
 a:focus-visible, #nav:focus-visible + .nav-btn {
   outline-style: solid;
   outline-width: 2px;
@@ -287,7 +284,7 @@ img {
   transition-timing-function: var(--default-transition-timing-function);
   transition-duration: 200ms;
 }
-.theme-toggle:hover, .theme-toggle:focus-visible {
+.theme-toggle:focus-visible {
   border-color: var(--color-brand-border);
   background-color: var(--color-toggle-bg-hover);
   color: var(--color-brand-hover);
@@ -338,7 +335,7 @@ img {
   border-color: var(--color-brand-border);
   color: var(--color-brand);
 }
-.nav ul li a:hover, .nav ul li a:focus-visible {
+.nav ul li a:focus-visible {
   border-color: var(--color-brand-border);
   color: var(--color-brand-hover);
   text-decoration-line: none;
@@ -554,17 +551,11 @@ article h3 {
   transition-timing-function: var(--default-transition-timing-function);
   transition-duration: 160ms;
 }
-article h2:hover .heading-anchor,
-article h3:hover .heading-anchor,
 .heading-anchor:focus-visible {
   opacity: 0.72;
   text-decoration: none;
 }
-.heading-anchor:hover {
-  color: var(--color-brand-hover);
-  opacity: 1;
-  text-decoration: none;
-}
+
 hr {
   display: block;
   width: min(100%, 44rem);
@@ -730,10 +721,7 @@ div.sourceCode.can-scroll-right::after {
   color: var(--color-brand-dark);
   cursor: pointer;
 }
-.code-copy:hover {
-  background: var(--color-toggle-bg-hover);
-  color: var(--color-brand-hover);
-}
+
 .code-copy:focus-visible {
   outline: 2px solid var(--color-brand);
   outline-offset: -3px;
@@ -782,9 +770,7 @@ pre.sourceCode::-webkit-scrollbar-thumb {
   border-radius: 999px;
   background-color: var(--color-code-scrollbar);
 }
-pre.sourceCode::-webkit-scrollbar-thumb:hover {
-  background-color: var(--color-brand-border);
-}
+
 code.sourceCode {
   display: block;
   background-color: transparent;
@@ -945,7 +931,6 @@ article a[href$=".pdf"]:not(.btn-primary):not(.btn-secondary):not(.btn-outline):
   font-size: 1.1rem;
   line-height: 1;
 }
-.link-preview__close:hover,
 .link-preview__close:focus-visible {
   border-color: var(--color-brand-border);
   color: var(--color-brand-hover);
@@ -981,7 +966,6 @@ article a[href$=".pdf"]:not(.btn-primary):not(.btn-secondary):not(.btn-outline):
   text-decoration-thickness: 1px;
   text-underline-offset: 0.12em;
 }
-.link-preview__content a:hover,
 .link-preview__content a:focus-visible {
   color: var(--color-brand-hover);
 }
@@ -1033,9 +1017,7 @@ article a[href$=".pdf"]:not(.btn-primary):not(.btn-secondary):not(.btn-outline):
 .link-preview__meta a {
   color: var(--color-brand);
 }
-.link-preview__meta a:hover {
-  color: var(--color-brand-hover);
-}
+
 .link-preview__body::-webkit-scrollbar {
   width: 0.65rem;
 }
@@ -1101,7 +1083,7 @@ article a[href$=".pdf"]:not(.btn-primary):not(.btn-secondary):not(.btn-outline):
   text-decoration-line: none;
   overflow-wrap: anywhere;
 }
-#TOC a:hover, #TOC a:focus-visible {
+#TOC a:focus-visible {
   color: var(--color-brand-hover);
   text-decoration-line: underline;
   text-decoration-color: var(--color-brand-border);
@@ -1129,9 +1111,7 @@ article a[href$=".pdf"]:not(.btn-primary):not(.btn-secondary):not(.btn-outline):
   color: var(--color-brand);
   opacity: 50%;
 }
-#TOC ul li:hover::before {
-  opacity: 0.7;
-}
+
 .header-cta {
   text-align: left;
 }
@@ -1161,11 +1141,7 @@ article a[href$=".pdf"]:not(.btn-primary):not(.btn-secondary):not(.btn-outline):
   padding-bottom: 9px;
   font-size: 0.8em;
 }
-.header-cta a:hover, .btn-primary:hover {
-  background-color: var(--color-brand-hover);
-  color: var(--color-white);
-  text-decoration-line: none;
-}
+
 .btn-secondary {
   border: 1px solid var(--color-brand-border);
   background-color: var(--color-brand-wash);
@@ -1176,11 +1152,7 @@ article a[href$=".pdf"]:not(.btn-primary):not(.btn-secondary):not(.btn-outline):
   background-color: var(--color-panel-soft);
   color: var(--color-brand);
 }
-.btn-secondary:hover, .btn-outline:hover {
-  background-color: var(--color-brand-wash-strong);
-  color: var(--color-brand-dark);
-  text-decoration-line: none;
-}
+
 .about-section {
   background-color: var(--color-paper);
   padding-block: calc(var(--spacing) * 8);
@@ -1240,10 +1212,7 @@ article a[href$=".pdf"]:not(.btn-primary):not(.btn-secondary):not(.btn-outline):
 .fact-badges .fact {
   border-radius: 14px;
 }
-.fact-badges .fact:hover, .pill-list li:hover {
-  border-color: var(--color-fact-hover-border);
-  background-color: var(--color-brand-wash-strong);
-}
+
 .pill-list {
   display: flex;
   list-style-type: none;
@@ -1406,7 +1375,6 @@ article a[href$=".pdf"]:not(.btn-primary):not(.btn-secondary):not(.btn-outline):
   color: var(--color-ink);
   transition: color 160ms ease-out;
 }
-.timeline-summary:hover .timeline-title,
 .timeline-summary:focus-visible .timeline-title {
   color: var(--color-brand-dark);
 }
@@ -1638,10 +1606,7 @@ article a[href$=".pdf"]:not(.btn-primary):not(.btn-secondary):not(.btn-outline):
   font-size: 28px;
   color: var(--color-brand);
 }
-.up-btn:hover {
-  color: var(--color-brand-hover);
-  text-decoration-line: none;
-}
+
 .error-box {
   gap: calc(var(--spacing) * 4);
 }
@@ -1944,4 +1909,82 @@ article a[href$=".pdf"]:not(.btn-primary):not(.btn-secondary):not(.btn-outline):
 }
 .no-top-margin {
   margin-top: 0;
+}
+
+/* iOS retains :hover after a tap; hover effects belong to hover-capable inputs. */
+@media (hover: hover) {
+  a:hover {
+    color: var(--color-brand-hover);
+    text-decoration-line: underline;
+  }
+  .theme-toggle:hover {
+    border-color: var(--color-brand-border);
+    background-color: var(--color-toggle-bg-hover);
+    color: var(--color-brand-hover);
+  }
+  .nav ul li a:hover {
+    border-color: var(--color-brand-border);
+    color: var(--color-brand-hover);
+    text-decoration-line: none;
+  }
+  article h2:hover .heading-anchor,
+  article h3:hover .heading-anchor {
+    opacity: 0.72;
+    text-decoration: none;
+  }
+  .heading-anchor:hover {
+    color: var(--color-brand-hover);
+    opacity: 1;
+    text-decoration: none;
+  }
+  .code-copy:hover {
+    background: var(--color-toggle-bg-hover);
+    color: var(--color-brand-hover);
+  }
+  pre.sourceCode::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-brand-border);
+  }
+  .link-preview__close:hover {
+    border-color: var(--color-brand-border);
+    color: var(--color-brand-hover);
+  }
+  .link-preview__content a:hover {
+    color: var(--color-brand-hover);
+  }
+  .link-preview__meta a:hover {
+    color: var(--color-brand-hover);
+  }
+  #TOC a:hover {
+    color: var(--color-brand-hover);
+    text-decoration-line: underline;
+    text-decoration-color: var(--color-brand-border);
+    text-underline-offset: 4px;
+  }
+  #TOC ul li:hover::before {
+    opacity: 0.7;
+  }
+  .header-cta a:hover,
+  .btn-primary:hover {
+    background-color: var(--color-brand-hover);
+    color: var(--color-white);
+    text-decoration-line: none;
+  }
+  .btn-secondary:hover,
+  .btn-outline:hover {
+    background-color: var(--color-brand-wash-strong);
+    color: var(--color-brand-dark);
+    text-decoration-line: none;
+  }
+  .fact-badges .fact:hover,
+  .pill-list li:hover {
+    border-color: var(--color-fact-hover-border);
+    background-color: var(--color-brand-wash-strong);
+  }
+  .timeline-summary:hover .timeline-title {
+    color: var(--color-brand-dark);
+  }
+  .up-btn:hover {
+    color: var(--color-brand-hover);
+    text-decoration-line: none;
+  }
 }

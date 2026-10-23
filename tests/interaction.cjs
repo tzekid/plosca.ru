@@ -1,0 +1,108 @@
+// PLOSCA_BASE_URL=https://plosca.ru node tests/interaction.cjs
+// Set PLOSCA_STYLESHEET to review a candidate stylesheet before deployment.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const { webkit, devices } = require('playwright');
+const baseURL = process.env.PLOSCA_BASE_URL;
+assert.ok(baseURL, 'Set PLOSCA_BASE_URL to the site under test');
+
+(async () => {
+    const browser = await webkit.launch();
+    try {
+        const createContext = async (options, navigationDelay = 0) => {
+            const context = await browser.newContext({ ...options, reducedMotion: 'reduce' });
+            await context.route('https://analytico.plosca.ru/**', route => route.abort());
+            if (process.env.PLOSCA_STYLESHEET) await context.route(`${baseURL}/style.css`, route => route.fulfill({
+                status: 200, contentType: 'text/css', body: fs.readFileSync(process.env.PLOSCA_STYLESHEET),
+            }));
+            if (navigationDelay || process.env.PLOSCA_NAV_SCRIPT) await context.route(`${baseURL}/nav.js`, async route => {
+                if (navigationDelay) await new Promise(resolve => setTimeout(resolve, navigationDelay));
+                if (process.env.PLOSCA_NAV_SCRIPT) await route.fulfill({ status: 200, contentType: 'text/javascript', body: fs.readFileSync(process.env.PLOSCA_NAV_SCRIPT) });
+                else await route.continue();
+            });
+            return context;
+        };
+        const styles = async locator => locator.evaluate(element => {
+            const style = getComputedStyle(element);
+            return { color: style.color, background: style.backgroundColor, border: style.borderTopColor, opacity: style.opacity, decoration: style.textDecorationLine };
+        });
+        for (const colorScheme of ['light', 'dark']) {
+            const context = await createContext({ ...devices['iPhone 13 Pro Max'], viewport: { width: 402, height: 746 }, colorScheme });
+            const page = await context.newPage();
+            const errors = [];
+            page.on('pageerror', error => errors.push(error.message));
+            await page.goto(baseURL + '/about');
+            const neutralTap = () => page.locator('h1').tap();
+            const checkReleased = async (target, measured, label) => {
+                await target.tap();
+                const touched = await styles(measured);
+                await neutralTap();
+                assert.deepEqual(touched, await styles(measured), `${label} must not retain a different hover appearance after a tap`);
+            };
+            await checkReleased(page.locator('.theme-toggle'), page.locator('.theme-toggle'), 'theme toggle');
+            await checkReleased(page.locator('.fact').first(), page.locator('.fact').first(), 'fact badge');
+            const summary = page.locator('.timeline-summary').first();
+            await checkReleased(summary, summary.locator('.timeline-title'), 'folded experience title');
+            await checkReleased(summary, summary.locator('.timeline-title'), 'expanded experience title');
+
+            // A keyboard action followed by a tap must not leave a keyboard ring.
+            await page.locator('#nav').focus();
+            await page.keyboard.press('Space');
+            assert.equal(await page.evaluate(() => document.activeElement.getAttribute('href')), '/about');
+            await page.keyboard.press('Escape');
+            assert.equal(await page.locator('#nav').evaluate(element => element.matches(':focus-visible')), true, 'Escape must keep keyboard focus visible');
+            await page.locator('.theme-toggle').tap();
+            assert.equal(await page.locator('#nav').evaluate(element => element.matches(':focus-visible')), false, 'switching back to touch must clear the menu keyboard ring');
+            await page.locator('.nav-btn').tap();
+            assert.equal(await page.locator('#primary-navigation').evaluate(element => element.contains(document.activeElement)), false);
+            assert.equal(await page.locator('[aria-current="page"]').getAttribute('href'), '/about');
+            await page.locator('.nav-btn').tap();
+            assert.equal(await page.locator('#nav').evaluate(element => element === document.activeElement || element.matches(':focus-visible')), false);
+
+            await page.goto(baseURL + '/hello_world');
+            const heading = page.locator('article h2:has(.heading-anchor)').first();
+            await checkReleased(heading, heading.locator('.heading-anchor'), 'heading permalink');
+            await page.goto(baseURL + '/about.html');
+            assert.equal(await page.locator('[aria-current="page"]').getAttribute('href'), '/about', 'document aliases retain the correct current page');
+            assert.deepEqual(errors, []);
+            console.log(`PASS touch ${colorScheme}: neutral states after taps, keyboard/touch switching, menu state, heading permalinks, page aliases`);
+            await context.close();
+        }
+        const context = await createContext({ viewport: { width: 1440, height: 1000 } });
+        const page = await context.newPage();
+        await page.goto(baseURL + '/about');
+        const theme = page.locator('.theme-toggle');
+        const normal = await styles(theme);
+        await theme.hover();
+        assert.notDeepEqual(await styles(theme), normal, 'mouse hover feedback must remain available');
+        await page.mouse.move(0, 0);
+        assert.deepEqual(await styles(theme), normal, 'mouse hover must release');
+        await page.locator('.logo a').focus();
+        await page.keyboard.press('Tab');
+        await theme.focus();
+        assert.equal(await theme.evaluate(element => element === document.activeElement && element.matches(':focus-visible')), true, 'keyboard focus must remain visible on controls');
+        await page.goto(baseURL + '/hello_world');
+        const previewLink = page.locator('a[data-previewable]').first();
+        await previewLink.hover();
+        await page.locator('#link-preview').waitFor({ state: 'visible' });
+        await page.keyboard.press('Escape');
+        assert.equal(await page.locator('#link-preview').isVisible(), false);
+        await context.close();
+        console.log('PASS desktop mouse hover, keyboard focus, and link previews');
+        const delayed = await createContext({ ...devices['iPhone 13 Pro Max'] }, 1600);
+        const earlyPage = await delayed.newPage();
+        await earlyPage.goto(baseURL + '/about', { waitUntil: 'commit' });
+        await earlyPage.locator('.nav-btn').tap();
+        assert.equal(await earlyPage.locator('#nav').isChecked(), true);
+        await earlyPage.waitForLoadState();
+        assert.equal(await earlyPage.locator('#nav').isChecked(), true, 'finishing a slow initial load must not close a menu the visitor just opened');
+        assert.equal(await earlyPage.locator('main').evaluate(element => element.inert), true);
+        await earlyPage.locator('.nav-btn').tap();
+        assert.equal(await earlyPage.locator('#nav').isChecked(), false);
+        assert.equal(await earlyPage.locator('#nav').evaluate(element => element.matches(':focus-visible')), false);
+        await delayed.close();
+        console.log('PASS menu opened before delayed navigation script finishes');
+    } finally {
+        await browser.close();
+    }
+})().catch(error => { console.error(error); process.exitCode = 1; });
