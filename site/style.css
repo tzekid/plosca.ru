@@ -1684,17 +1684,13 @@ article a[href$=".pdf"]:not(.btn-primary):not(.btn-secondary):not(.btn-outline):
     clip-path: inset(50%);
   }
   .nav-wrapper {
+    /* Keep closed menus out of Safari's navigation snapshots. */
+    display: none;
     position: fixed;
     inset: 0;
     margin-left: 0;
     background-color: var(--color-mobile-nav-bg);
-    opacity: 0%;
-    transition-property: opacity, visibility;
-    transition-timing-function: var(--default-transition-timing-function);
-    transition-duration: 200ms;
     z-index: 9990;
-    visibility: hidden;
-    pointer-events: none;
   }
   .nav-wrapper ul {
     position: absolute;
@@ -1716,20 +1712,9 @@ article a[href$=".pdf"]:not(.btn-primary):not(.btn-secondary):not(.btn-outline):
     line-height: var(--text-lg--line-height);
     font-weight: var(--font-weight-semibold);
     letter-spacing: 1.2px;
-    opacity: 0%;
-    transition-property: color, border-color, opacity, transform;
+    transition-property: color, border-color;
     transition-timing-function: var(--default-transition-timing-function);
     transition-duration: 200ms;
-    transform: translateX(-20px);
-  }
-  .nav-wrapper ul li:nth-child(1) a {
-    transition-delay: 0.2s;
-  }
-  .nav-wrapper ul li:nth-child(2) a {
-    transition-delay: 0.3s;
-  }
-  .nav-wrapper ul li:nth-child(3) a {
-    transition-delay: 0.4s;
   }
   .nav-btn {
     position: absolute;
@@ -1781,13 +1766,7 @@ article a[href$=".pdf"]:not(.btn-primary):not(.btn-secondary):not(.btn-outline):
     transform: translateY(-6px) rotate(90deg);
   }
   #nav:checked ~ .nav-wrapper {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-  }
-  #nav:checked ~ .nav-wrapper ul li a {
-    opacity: 1;
-    transform: translateX(0);
+    display: block;
   }
   .home-box h1 {
     font-size: clamp(3.35rem, 14vw, 4.35rem);
