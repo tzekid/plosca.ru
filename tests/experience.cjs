@@ -1,0 +1,108 @@
+// PLOSCA_BASE_URL=https://plosca.ru node tests/experience.cjs
+// PLOSCA_SITE_DIR can supply a candidate site before publication.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { webkit } = require('playwright');
+const baseURL = process.env.PLOSCA_BASE_URL;
+assert.ok(baseURL, 'Set PLOSCA_BASE_URL to the site under test');
+
+(async () => {
+    const browser = await webkit.launch();
+    try {
+        const contextFor = async options => {
+            const context = await browser.newContext(options);
+            await context.route('https://analytico.plosca.ru/**', route => route.abort());
+            if (process.env.PLOSCA_SITE_DIR) {
+                for (const [url, file, type] of [['/about', 'about.html', 'text/html'], ['/style.css', 'style.css', 'text/css'], ['/experience.js', 'experience.js', 'text/javascript']]) {
+                    await context.route(baseURL + url, async route => {
+                        const body = fs.readFileSync(path.join(process.env.PLOSCA_SITE_DIR, file));
+                        if (type === 'text/html') await route.fulfill({ response: await route.fetch(), body });
+                        else await route.fulfill({ status: 200, contentType: type, body });
+                    });
+                }
+            }
+            return context;
+        };
+        for (const [width, colorScheme, reducedMotion] of [[375, 'light', 'no-preference'], [402, 'dark', 'no-preference'], [768, 'light', 'no-preference'], [1440, 'dark', 'no-preference'], [402, 'light', 'reduce']]) {
+            const context = await contextFor({ viewport: { width, height: 746 }, colorScheme, reducedMotion, isMobile: width <= 700, hasTouch: width <= 700 });
+            await context.addInitScript(() => {
+                document.addEventListener('click', event => {
+                    const summary = event.target.closest('.timeline-summary');
+                    if (!summary || summary.parentElement.open) return;
+                    const trace = { start: summary.getBoundingClientRect().top, frames: [], time: performance.now() };
+                    window.experienceTrace = trace;
+                    const sample = () => {
+                        trace.frames.push(summary.getBoundingClientRect().top);
+                        if (performance.now() - trace.time < 800) requestAnimationFrame(sample);
+                    };
+                    requestAnimationFrame(sample);
+                }, true);
+            });
+            const page = await context.newPage();
+            const errors = [];
+            page.on('pageerror', error => errors.push(error.message));
+            await page.goto(baseURL + '/about');
+            assert.equal(await page.locator('.timeline-item[open]').count(), 0, 'every period must start folded');
+            const entries = page.locator('.timeline-item');
+            const count = await entries.count();
+            const settled = async index => {
+                await page.waitForFunction(index => {
+                    const period = document.querySelectorAll('.timeline-item')[index];
+                    const summary = period.querySelector('summary');
+                    const top = summary.getBoundingClientRect().top + scrollY;
+                    const margin = parseFloat(getComputedStyle(summary).scrollMarginTop);
+                    const maximum = document.scrollingElement.scrollHeight - innerHeight;
+                    const expected = Math.min(Math.max(0, top - margin), maximum);
+                    return period.open && Math.abs(scrollY - expected) <= 2;
+                }, index, { timeout: 4000 });
+                await page.waitForTimeout(100);
+                assert.equal(await page.locator('.timeline-item[open]').count(), 1);
+                const rect = await entries.nth(index).locator('summary').boundingBox();
+                assert.ok(rect.y >= -2 && rect.y + rect.height <= 748, 'selected period header must remain fully visible');
+            };
+            for (const index of [0, 1, 2, 3, 4, 0]) {
+                const summary = entries.nth(index).locator('summary');
+                // Simulate reading the open content and choosing the next row below it.
+                await summary.evaluate(element => scrollTo(0, element.getBoundingClientRect().top + scrollY - innerHeight + element.offsetHeight + 32));
+                if (width <= 700) await summary.tap();
+                else await summary.click();
+                await settled(index);
+                const trace = await page.evaluate(() => window.experienceTrace);
+                assert.ok(trace.frames.length > 1, 'record the actual scroll frames');
+                if (reducedMotion !== 'reduce') {
+                    assert.ok(Math.abs(trace.frames[0] - trace.start) < 120, 'switching periods must preserve the tapped header before scrolling');
+                    const jumps = trace.frames.slice(1).map((top, i) => Math.abs(top - trace.frames[i]));
+                    assert.ok(Math.max(...jumps) < 120, 'scrolling must not contain a large single-frame jump');
+                }
+            }
+            // Quick keyboard changes must leave the latest period selected.
+            await entries.nth(1).locator('summary').focus();
+            await page.keyboard.press('Space');
+            await entries.nth(2).locator('summary').focus();
+            await page.keyboard.press('Space');
+            await settled(2);
+            assert.equal(await entries.nth(2).locator('summary').evaluate(element => element === document.activeElement), true);
+            await entries.nth(2).locator('summary').click();
+            assert.equal(await page.locator('.timeline-item[open]').count(), 0, 'the selected period can be folded again');
+            await entries.first().locator('summary').click();
+            await settled(0);
+            await page.reload();
+            assert.equal(await page.locator('.timeline-item[open]').count(), 0, 'reload starts folded');
+            assert.deepEqual(errors, []);
+            console.log(`PASS ${width}px ${colorScheme} ${reducedMotion}: folded defaults, sequential and rapid switching, stable scroll frames, keyboard, reload`);
+            await context.close();
+        }
+        const noScript = await contextFor({ viewport: { width: 402, height: 746 }, javaScriptEnabled: false });
+        const page = await noScript.newPage();
+        await page.goto(baseURL + '/about');
+        assert.equal(await page.locator('.timeline-item[open]').count(), 0);
+        await page.locator('.timeline-summary').nth(0).click();
+        await page.locator('.timeline-summary').nth(1).click();
+        assert.equal(await page.locator('.timeline-item[open]').count(), 1, 'native disclosures still work without scripts');
+        await noScript.close();
+        console.log('PASS native accordion without JavaScript');
+    } finally {
+        await browser.close();
+    }
+})().catch(error => { console.error(error); process.exitCode = 1; });

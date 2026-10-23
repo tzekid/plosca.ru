@@ -1276,6 +1276,7 @@ article a[href$=".pdf"]:not(.btn-primary):not(.btn-secondary):not(.btn-outline):
   --timeline-content-start: calc(var(--timeline-left-gutter) + var(--timeline-meta-column) + var(--timeline-node-column));
   --timeline-axis: calc(var(--timeline-left-gutter) + var(--timeline-meta-column) + var(--timeline-node-column) / 2);
   position: relative;
+  overflow-anchor: none;
 }
 .timeline-item {
   position: relative;
@@ -1306,6 +1307,7 @@ article a[href$=".pdf"]:not(.btn-primary):not(.btn-secondary):not(.btn-outline):
 }
 .timeline-summary {
   display: grid;
+  scroll-margin-top: 1.5rem;
   min-height: 6.5rem;
   cursor: pointer;
   font-weight: var(--font-weight-semibold);
@@ -1422,13 +1424,6 @@ article a[href$=".pdf"]:not(.btn-primary):not(.btn-secondary):not(.btn-outline):
 .timeline-panel {
   position: relative;
   display: grid;
-  visibility: hidden;
-  opacity: 0;
-  grid-template-rows: 0fr;
-  transition:
-      grid-template-rows 260ms cubic-bezier(0.2, 0.8, 0.2, 1),
-      opacity 160ms ease-out,
-      visibility 0s linear 260ms;
 }
 .timeline-item:not(:last-child) > .timeline-panel::before {
   position: absolute;
@@ -1441,15 +1436,6 @@ article a[href$=".pdf"]:not(.btn-primary):not(.btn-secondary):not(.btn-outline):
   opacity: 0.4;
   content: "";
   pointer-events: none;
-}
-.timeline-item[open] > .timeline-panel {
-  visibility: visible;
-  opacity: 1;
-  grid-template-rows: 1fr;
-  transition:
-      grid-template-rows 260ms cubic-bezier(0.2, 0.8, 0.2, 1),
-      opacity 180ms ease-out 45ms,
-      visibility 0s linear;
 }
 .timeline-panel-inner {
   min-height: 0;
