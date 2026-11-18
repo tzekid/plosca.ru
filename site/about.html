@@ -470,8 +470,8 @@
                                 class="btn-secondary"
                                  data-previewable data-preview-src="/previews/37527e48396d210f.html">GitHub</a
                             >
-                            <a href="/resume.pdf" class="btn-outline"
-                                 data-previewable data-preview-src="/previews/81cabc3bf46ab648.html">Resume PDF</a
+                            <a href="/resume.pdf" class="btn-outline" id="resume-trigger"
+                                 data-previewable data-preview-src="#resume-preview">Preview résumé</a
                             >
                         </div>
                     </div>
@@ -485,6 +485,45 @@
         </main>
 
     <script defer src="https://analytico.plosca.ru/t/full-rum.1b92fe97d8a9.js" data-site="f180dfe3-2081-4cd5-b4b2-1999d5fae1b3" data-page-type="about" data-content-id="about" data-release="plosca-2026-10-12"></script>
+<template id="resume-preview">
+  <aside id="link-preview" class="link-preview resume-preview" aria-label="Résumé preview" data-preview-href="/resume.pdf">
+    <header class="resume-bar">
+      <div class="resume-heading"><strong>Résumé</strong> <small>PDF · 2 pages</small></div>
+      <button type="button" class="resume-close" aria-label="Close preview">×</button>
+    </header>
+    <div class="resume-sheets">
+      <button type="button" class="resume-sheet" data-page="1" data-image="/resume-pages/page-1.jpg">
+        <img src="/resume-pages/thumb-1.jpg" width="448" height="634" alt="">
+        <small>Page 1</small><span>Career highlights</span>
+      </button>
+      <button type="button" class="resume-sheet" data-page="2" data-image="/resume-pages/page-2.jpg">
+        <img src="/resume-pages/thumb-2.jpg" width="448" height="634" alt="">
+        <small>Page 2</small><span>Projects &amp; skills</span>
+      </button>
+    </div>
+    <footer class="resume-bar resume-actions">
+      <a href="/resume.pdf" target="_blank" rel="noopener">Open PDF <span aria-hidden="true">↗</span></a>
+      <button type="button" class="resume-expand" data-page="1">Expand preview</button>
+    </footer>
+  </aside>
+</template>
+<dialog id="resume-reader" class="resume-preview" aria-label="Résumé preview">
+  <div class="resume-paper" role="region" aria-label="Document page" tabindex="0" hidden><img alt=""></div>
+  <footer class="resume-bar resume-tools" hidden>
+    <div class="resume-pager" role="group" aria-label="Page navigation">
+      <button type="button" data-step="-1" aria-label="Previous page">‹</button>
+      <output aria-live="polite" aria-atomic="true"></output>
+      <button type="button" data-step="1" aria-label="Next page">›</button>
+    </div>
+    <div class="resume-view-tools">
+      <label class="resume-size"><select aria-label="Page size">
+        <option value="width">Fit width</option><option value="page">Fit page</option>
+        <option value="large">Zoom 150%</option><option value="larger">Zoom 200%</option>
+      </select></label>
+      <button type="button" class="resume-both">Both pages</button>
+    </div>
+  </footer>
+</dialog>
 <aside id="link-preview" class="link-preview" role="status" hidden></aside>
 </body>
 </html>

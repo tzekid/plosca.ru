@@ -65,3 +65,7 @@ This selects the saved release without deleting either release. Caddy follows
 `current` on each request, so content deployments do not need a reload. Reload
 Caddy only after changing its configuration. Script/documentation changes alone
 do not require republishing unchanged site content.
+
+When replacing `site/resume.pdf`, run `./scripts/render-resume.sh` (Poppler)
+and commit the PDF and the four images in `site/resume-pages/` together.
+The page captions live in `site/about.html`.
