@@ -4,10 +4,10 @@
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="author" content="Ilie Ploscaru" />
-        <title>Experience | Mircea-Ilie Ploscaru</title>
+        <title>About</title>
         <meta
             name="description"
-            content="Software engineering in Frankfurt. Selected work in insurance broker systems, industrial automation and financial reporting."
+            content="About Ilie Ploscaru — background, interests in psychology and technology, and site purpose."
         />
 
         <link
@@ -73,8 +73,8 @@
         <main>
         <article class="about-page">
             <header id="title-block-header" data-analytics-section="hero">
-                <h1 class="title">Mircea-Ilie Ploscaru</h1>
-                <p class="author">Senior full-stack engineer in Frankfurt</p>
+                <h1 class="title">Ilie Ploscaru</h1>
+                <p class="author">Full‑Stack Developer &amp; Data Engineer</p>
 
                 <p class="header-cta">
                     <a href="/resume.pdf" download> Download Resume (PDF) </a>
@@ -82,13 +82,62 @@
             </header>
 
             <section class="about-section" id="at-a-glance" data-analytics-section="overview">
-                <header class="about-section-head"><h2>What I work on</h2></header>
-                <p>At committance AG, I build software that insurance brokers use to invite customers
-                    and follow their referrals through to a consultation or purchase. I work on both sides
-                    of the portal, from the data we import to what a broker sees after signing in.</p>
-                <p>On an earlier assignment I was the sole engineer on an air-cargo project.
-                    I worked with service technicians to turn their manual checks into rules,
-                    then built the software to run those checks on container sensor files.</p>
+                <header class="about-section-head">
+                    <h2>At a Glance</h2>
+                </header>
+                <div class="fact-badges">
+                    <span class="fact">Focus: Data Platforms &amp; BI</span>
+                    <span class="fact"
+                        >Strengths: Automation &amp; Observability</span
+                    >
+                    <span class="fact">Location: Frankfurt</span>
+                    <span class="fact"
+                        >Languages: EN / DE / RO / FR (basic)</span
+                    >
+                </div>
+                <ul class="pill-list">
+                    <li>Data Eng</li>
+                    <li>BI</li>
+                    <li>Full‑Stack</li>
+                    <li>ML</li>
+                    <li>CI/CD</li>
+                    <li class="pill-neutral">Observability</li>
+                </ul>
+            </section>
+
+            <section class="about-section" data-analytics-section="expertise">
+                <header class="about-section-head">
+                    <h2>Core Competencies</h2>
+                </header>
+                <div class="competency-columns">
+                    <div class="competency-col">
+                        <h3>Data &amp; Analytics</h3>
+                        <ul>
+                            <li>Modeling &amp; lineage clarity</li>
+                            <li>ETL / ELT orchestration</li>
+                            <li>Data quality &amp; validation</li>
+                            <li>Metric design / BI enablement</li>
+                        </ul>
+                    </div>
+                    <div class="competency-col">
+                        <h3>Engineering</h3>
+                        <ul>
+                            <li>Service / API design</li>
+                            <li>Performance tuning</li>
+                            <li>Observability &amp; tracing</li>
+                            <li>Automation &amp; CI/CD</li>
+                        </ul>
+                    </div>
+                    <div class="competency-col">
+                        <h3>Applied ML</h3>
+                        <ul>
+                            <li>Feature prep &amp; pipelines</li>
+                            <li>Experiment loops</li>
+                            <li>Model integration</li>
+                            <li>Impact measurement</li>
+                        </ul>
+                    </div>
+                </div>
             </section>
 
             <section class="about-section" id="experience" data-analytics-section="experience">
@@ -99,14 +148,15 @@
                     <details class="timeline-item" name="experience">
                         <summary class="timeline-summary">
                             <span class="timeline-meta">
-                                <span class="timeline-dates">Oct 2025–present</span>
+                                <span class="timeline-dates">2025–present</span>
                                 <span class="timeline-company"
                                     >committance AG</span
                                 >
                             </span>
                             <span class="timeline-node" aria-hidden="true"></span>
                             <span class="timeline-title"
-                                >IT Consultant</span
+                                >Full‑Stack Engineer / Data &amp; Cloud
+                                Consultant</span
                             >
                             <span
                                 class="timeline-chevron"
@@ -117,35 +167,53 @@
                             <div class="timeline-panel-inner">
                                 <div class="timeline-projects">
                                     <section class="timeline-project">
+                                        <h3>Measurement-system configurator</h3>
+                                        <p>
+                                            A Go application for a configuration
+                                            process with a lot of variants,
+                                            dependencies and rules. I work on
+                                            the domain logic, REST APIs and
+                                            SQLite layer, and automate the
+                                            recurring bits wherever it makes
+                                            sense.
+                                        </p>
+                                        <p class="timeline-project-stack">
+                                            Go · SQLite · REST
+                                        </p>
+                                    </section>
+                                    <section class="timeline-project">
+                                        <h3>
+                                            Sensor validation &amp; battery tests
+                                        </h3>
+                                        <p>
+                                            A cloud MVP that turns raw IoT data
+                                            into validated results and
+                                            recommendations for the next battery
+                                            tests. I took it from workshops and
+                                            POCs to Azure / Databricks pipelines,
+                                            versioned rules and the logging and
+                                            tracing needed to tell how a result
+                                            came to be.
+                                        </p>
+                                        <p class="timeline-project-stack">
+                                            Azure · Databricks · Python · Go
+                                        </p>
+                                    </section>
+                                    <section class="timeline-project">
                                         <h3>Insurance broker platform</h3>
                                         <p>
-                                            Since July 2026 I’ve worked on registration, sign-in and referrals for a
-                                            multi-tenant insurance platform. I built partner imports that match incoming
-                                            records to broker accounts and flag duplicates. I worked with product and design
-                                            on the portal, supported partner rollouts and helped two new engineers through
-                                            their first weeks in the codebase.
+                                            A multi-tenant platform for broker
+                                            registration and partner-data
+                                            imports. I work across the Next.js /
+                                            NestJS flow, Cognito / OIDC, MongoDB
+                                            and the AWS import pipeline,
+                                            including the position-dependent
+                                            legacy CSV format and the checks
+                                            that make retries safe.
                                         </p>
-                                        <p class="timeline-project-stack">TypeScript · NestJS · Next.js · MongoDB · AWS</p>
-                                    </section>
-                                    <section class="timeline-project">
-                                        <h3>Air-cargo sensor automation</h3>
-                                        <p>
-                                            Service technicians check temperature-controlled containers and decide which
-                                            batteries need testing. As the sole engineer on the MVP, I built the Go service
-                                            that ingested sensor files, the Python processing in Databricks and the alerts for
-                                            failed runs. I also presented a mobile mockup so technicians could review how they
-                                            would see a result.
+                                        <p class="timeline-project-stack">
+                                            Next.js · NestJS · MongoDB · AWS
                                         </p>
-                                        <p class="timeline-project-stack">Go · Python · Azure · Databricks</p>
-                                    </section>
-                                    <section class="timeline-project">
-                                        <h3>Railway measurement systems</h3>
-                                        <p>
-                                            I extended a Go application for configuring railway measurement equipment. I
-                                            implemented compatibility checks for hardware and software, supplied defaults and
-                                            let users duplicate recurring configurations.
-                                        </p>
-                                        <p class="timeline-project-stack">Go · SQLite · REST</p>
                                     </section>
                                 </div>
                             </div>
@@ -173,15 +241,20 @@
                         <div class="timeline-panel">
                             <div class="timeline-panel-inner">
                                 <p class="timeline-intro">
-                                    A colleague in Business Development and I started the BI department.
-                                    I built the data platform and tools used by finance and operations.
+                                    I co-founded the BI function with a colleague
+                                    and then built a fairly wide assortment of
+                                    things around it. These are the projects I
+                                    would actually tell you about.
                                 </p>
                                 <div class="timeline-projects">
                                     <section class="timeline-project">
                                         <h3>BI platform</h3>
                                         <p>
-                                            I started with PostgreSQL, Python and cron on one server. As more teams needed
-                                            reporting, I moved their data pipelines and dashboards onto Azure.
+                                            The first version was PostgreSQL,
+                                            Python and cron on one VM. It grew
+                                            into the Azure data platform behind
+                                            our reporting, scraping, ETL and
+                                            dashboards.
                                         </p>
                                         <p class="timeline-project-stack">
                                             Azure · Python · PostgreSQL · Prefect
@@ -190,9 +263,14 @@
                                     <section class="timeline-project">
                                         <h3>Company data API</h3>
                                         <p>
-                                            Finance, Controlling and Treasury wanted company data in Excel. I built and
-                                            maintained a FastAPI service for more than two years, with role-based access,
-                                            caching and streaming for larger results.
+                                            A FastAPI service used from Excel by
+                                            Finance, Controlling and Treasury. I
+                                            designed and maintained it for more
+                                            than two years: auth, rate limits,
+                                            caching, background work, streaming,
+                                            monitoring and all the other
+                                            unglamorous things that keep an
+                                            internal API useful.
                                         </p>
                                         <p class="timeline-project-stack">
                                             FastAPI · OpenAPI · RBAC · Excel
@@ -201,9 +279,11 @@
                                     <section class="timeline-project">
                                         <h3>Mining analytics</h3>
                                         <p>
-                                            I built a pipeline for minute-by-minute mining data. It read from BigQuery, stored
-                                            the raw data in Azure Blob Storage and made it available for reporting in
-                                            Snowflake and Power BI.
+                                            Minute-level mining data came from
+                                            BigQuery, landed cheaply in Azure
+                                            Blob Storage and stayed queryable in
+                                            Snowflake. Python ETL and Power BI
+                                            did the rest.
                                         </p>
                                         <p class="timeline-project-stack">
                                             BigQuery · Azure · Snowflake · Power BI
@@ -212,8 +292,12 @@
                                     <section class="timeline-project">
                                         <h3>Bitcoin sales</h3>
                                         <p>
-                                            I wrote a rules-based Bitcoin sales script and a Teams bot that let colleagues
-                                            look up balances and trades.
+                                            A rule-based Coinbase Prime selling
+                                            script and a Teams bot for balances
+                                            and trades. The bot eventually lost
+                                            a fight with webhook deprecation;
+                                            the selling script kept doing its
+                                            job.
                                         </p>
                                         <p class="timeline-project-stack">
                                             Python · Coinbase Prime · Teams
@@ -222,9 +306,14 @@
                                     <section class="timeline-project">
                                         <h3>Ethereum → Bitcoin</h3>
                                         <p>
-                                            I modelled how the move to proof of stake would affect Ethereum mining revenue.
-                                            The analysis informed decisions about mining capacity and when to sell GPU
-                                            hardware.
+                                            I read through the Ethereum source,
+                                            modelled the move to proof of stake
+                                            and turned it into a business
+                                            decision: move from ETH to BTC
+                                            mining while the hardware could
+                                            still be sold well. The timing put
+                                            the GPU sales 20–30% above later
+                                            market prices.
                                         </p>
                                         <p class="timeline-project-stack">
                                             Python · Time series · PostgreSQL
@@ -233,9 +322,13 @@
                                     <section class="timeline-project">
                                         <h3>SWIFT statement converter</h3>
                                         <p>
-                                            Finance needed to read bank statements that its existing software could not
-                                            import. I built a parser and a SvelteKit interface, with a working prototype in
-                                            hours and an MVP in two days.
+                                            The expensive in-house software
+                                            could not read some bank statements,
+                                            so I wrote a parser and a small
+                                            SvelteKit upload / download UI. POC
+                                            in a few hours, MVP in two days; it
+                                            stayed as the thing Finance used
+                                            when the expensive thing failed.
                                         </p>
                                         <p class="timeline-project-stack">
                                             Python · SvelteKit · Excel
@@ -244,9 +337,12 @@
                                     <section class="timeline-project">
                                         <h3>Ask the database</h3>
                                         <p>
-                                            I prototyped a way for operations staff to query a database in everyday language.
-                                            The prototype used a mirrored database and returned the results as text, CSV or
-                                            Excel.
+                                            Telegram in, SQL out: GPT and n8n
+                                            translated questions into queries
+                                            against a mirrored database and
+                                            returned text, CSV or Excel. A
+                                            deliberately bounded POC for PMO and
+                                            Operations.
                                         </p>
                                         <p class="timeline-project-stack">
                                             n8n · PostgreSQL · Telegram · GPT
@@ -255,8 +351,12 @@
                                     <section class="timeline-project">
                                         <h3>HPC + CRM data</h3>
                                         <p>
-                                            I connected network inventory, compute metrics and CRM records so the sales team
-                                            could compare customer accounts with actual use of computing capacity.
+                                            Connected Nautobot, GCP metrics,
+                                            HubSpot, on-prem HPC, Azure and
+                                            Databricks. The point was not
+                                            collecting cloud names; it was
+                                            linking sales data to what the
+                                            machines were actually doing.
                                         </p>
                                         <p class="timeline-project-stack">
                                             Databricks · GCP · HubSpot · Grafana
@@ -275,7 +375,7 @@
                             </span>
                             <span class="timeline-node" aria-hidden="true"></span>
                             <span class="timeline-title"
-                                >Independent projects</span
+                                >Independent Product Work</span
                             >
                             <span
                                 class="timeline-chevron"
@@ -288,29 +388,40 @@
                                     <section class="timeline-project">
                                         <h3>turso.zig</h3>
                                         <p>
-                                            I wrote Zig bindings for Turso’s C API. The library includes examples and makes it
-                                            explicit which code owns each database handle and result.
+                                            I wanted to use Turso from Zig, so I
+                                            wrote the binding. It exposes the C
+                                            API when you need it and adds a safer
+                                            API for normal use; exact upstream
+                                            pins, runnable examples and ownership
+                                            rules included.
                                         </p>
                                         <p class="timeline-project-stack">
                                             Zig · Turso · C ABI
                                         </p>
                                     </section>
                                     <section class="timeline-project">
-                                        <h3><a href="https://github.com/tzekid/analytico">Analytico</a></h3>
+                                        <h3>Analytico</h3>
                                         <p>
-                                            I built a self-hosted analytics service to see which pages people use and where
-                                            requests slow down. One Zig executable serves the reports and stores the data in
-                                            SQLite.
+                                            A small, self-hosted analytics
+                                            engine for sites like this one. One
+                                            Zig process, embedded Turso + DuckDB,
+                                            useful HTML from the server, no
+                                            ClickHouse cluster or admin SPA
+                                            hiding behind the word “simple”.
                                         </p>
                                         <p class="timeline-project-stack">
-                                            Zig · SQLite
+                                            Zig · Turso · DuckDB · HTMX
                                         </p>
                                     </section>
                                     <section class="timeline-project">
                                         <h3>Cloudio</h3>
                                         <p>
-                                            I built a tool to manage DNS, routes, containers and deployments on my own VPS. It
-                                            keeps an audit history and supports rollbacks.
+                                            The control plane I wanted for my
+                                            own VPS: routes, DNS, services,
+                                            containers, deploys, rollback and
+                                            audit history in one server-rendered
+                                            Zig application. It targets one
+                                            operator and one host on purpose.
                                         </p>
                                         <p class="timeline-project-stack">
                                             Zig · SQLite · Caddy · Cloudflare
@@ -319,8 +430,12 @@
                                     <section class="timeline-project">
                                         <h3>Sparkdate</h3>
                                         <p>
-                                            I built the registration, payment and organizer workflows for speed-dating events
-                                            in Frankfurt.
+                                            An event-commerce and operations
+                                            system for in-person speed dating.
+                                            Server-rendered Zig, embedded Turso,
+                                            native links and forms; JavaScript
+                                            only for the few things the browser
+                                            or Stripe genuinely has to do.
                                         </p>
                                         <p class="timeline-project-stack">
                                             Zig · Turso · Stripe · HTML
@@ -329,8 +444,13 @@
                                     <section class="timeline-project">
                                         <h3>web.zig</h3>
                                         <p>
-                                            I extracted the HTTP routing, response and asset-handling code I kept reusing in
-                                            my Zig web applications.
+                                            Small Zig libraries for the boring
+                                            web primitives I kept rewriting:
+                                            requests, responses, routing, HTML,
+                                            assets, caching and security headers.
+                                            Applications keep their own state and
+                                            choices; the library does not try to
+                                            become a framework.
                                         </p>
                                         <p class="timeline-project-stack">
                                             Zig · HTTP · Server-rendered HTML
@@ -339,8 +459,12 @@
                                     <section class="timeline-project">
                                         <h3>Cross-platform media sharing</h3>
                                         <p>
-                                            I built a mobile sharing flow and a web app that saves media from a link. A
-                                            FastAPI backend handles the download and conversion.
+                                            A small FastAPI / React PWA around
+                                            yt-dlp and ffmpeg, built because
+                                            getting a clip from a link into a
+                                            chat took too long. The full path
+                                            went from roughly 20–30 seconds to
+                                            7–10.
                                         </p>
                                         <p class="timeline-project-stack">
                                             FastAPI · React · yt-dlp · ffmpeg
@@ -374,9 +498,15 @@
                                     <section class="timeline-project">
                                         <h3>Varroa detection</h3>
                                         <p>
-                                            I built a computer-vision system to count Varroa mites. It combined images from
-                                            four cameras and ran the model on a Raspberry Pi with a TPU. I checked the results
-                                            with the researchers.
+                                            Four synchronized cameras, image
+                                            stitching and a TensorFlow / Keras
+                                            model running on a Raspberry Pi +
+                                            TPU. It turned a one-to-two minute
+                                            measurement into 12–18 seconds
+                                            without trading away accuracy; I
+                                            also supervised the labelling work
+                                            and checked the results with the
+                                            researchers.
                                         </p>
                                         <p class="timeline-project-stack">
                                             Python · TensorFlow · Raspberry Pi · TPU
@@ -397,7 +527,7 @@
                             </span>
                             <span class="timeline-node" aria-hidden="true"></span>
                             <span class="timeline-title"
-                                >Earlier engineering work</span
+                                >Earlier Engineering Work</span
                             >
                             <span
                                 class="timeline-chevron"
@@ -410,8 +540,10 @@
                                     <section class="timeline-project">
                                         <h3>Splunk CI/CD · Consist</h3>
                                         <p>
-                                            I built a Jenkins pipeline to test and deploy Splunk configurations and connected
-                                            Splunk dashboards to VMware vSphere.
+                                            A Jenkins pipeline for Splunk
+                                            projects across AWS and VMware, with
+                                            fresh-instance tests, documentation
+                                            and rollout to a three-person team.
                                         </p>
                                         <p class="timeline-project-stack">
                                             Jenkins · Splunk · AWS · VMware
@@ -420,8 +552,12 @@
                                     <section class="timeline-project">
                                         <h3>Airport-gate vision · Cloudflight</h3>
                                         <p>
-                                            I worked on object detection at airport gates and built parts of the Flask and
-                                            MySQL application for viewing results.
+                                            TensorFlow / Keras people and object
+                                            detection on TPU hardware, plus the
+                                            Flask / MySQL / jQuery dashboard
+                                            around it. I worked across the model,
+                                            backend, frontend and data—the
+                                            full-stack habit started early.
                                         </p>
                                         <p class="timeline-project-stack">
                                             TensorFlow · Flask · MySQL · TPU
@@ -430,9 +566,12 @@
                                     <section class="timeline-project">
                                         <h3>Recruiting &amp; skills · SINETCON</h3>
                                         <p>
-                                            I built an internal tool for matching staff skills to projects. I also provided
-                                            third-level IT support in financial services and led a small hardware rollout
-                                            team.
+                                            An internal Laravel / PostgreSQL /
+                                            jQuery tool for recruiting, skills
+                                            and project matching, fed by
+                                            LinkedIn / Xing profile data. Built
+                                            while also doing third-level support
+                                            and leading a small hardware rollout.
                                         </p>
                                         <p class="timeline-project-stack">
                                             Laravel · PostgreSQL · jQuery
@@ -450,10 +589,11 @@
                 </header>
                 <div class="connect-grid">
                     <div>
-                        <div class="fact-badges">
-                            <span class="fact">Frankfurt am Main</span>
-                            <span class="fact">German, English and Romanian</span>
-                        </div>
+                        <p class="no-top-margin">
+                            Based in Frankfurt. Open to high‑impact product /
+                            platform / data infrastructure roles (remote /
+                            hybrid).
+                        </p>
                         <div class="cta-row">
                             <a
                                 href="mailto:mircea@plosca.ru"
