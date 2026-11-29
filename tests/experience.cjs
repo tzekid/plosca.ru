@@ -3,7 +3,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { webkit } = require('playwright');
+const { chromium, webkit } = require('playwright');
 const baseURL = process.env.PLOSCA_BASE_URL;
 assert.ok(baseURL, 'Set PLOSCA_BASE_URL to the site under test');
 
@@ -108,6 +108,44 @@ assert.ok(baseURL, 'Set PLOSCA_BASE_URL to the site under test');
         assert.equal(await page.locator('.timeline-item[open]').count(), 1, 'native disclosures still work without scripts');
         await noScript.close();
         console.log('PASS native accordion without JavaScript');
+
+        // Print output must expand every period regardless of accordion state and restore on-screen selections.
+        const printContext = await contextFor({ viewport: { width: 1280, height: 900 } });
+        const printPage = await printContext.newPage();
+        await printPage.goto(baseURL + '/about');
+        await printPage.locator('.timeline-summary').nth(1).click();
+        assert.deepEqual(await printPage.locator('.timeline-item').evaluateAll(els => els.map(e => e.open)), [false, true, false, false]);
+        await printPage.emulateMedia({ media: 'print' });
+        await printPage.waitForTimeout(50);
+        assert.equal(await printPage.locator('.timeline-item[open]').count(), 4, 'print media must expand all experience periods');
+        assert.equal(await printPage.locator('#insurance-broker-platform').isVisible(), true, 'broker work must be visible in print');
+        assert.equal(await printPage.locator('#battery-tests').isVisible(), true, 'air-cargo production work must be visible in print');
+        await printPage.emulateMedia({ media: 'screen' });
+        await printPage.waitForTimeout(50);
+        assert.deepEqual(await printPage.locator('.timeline-item').evaluateAll(els => els.map(e => e.open)), [false, true, false, false], 'exiting print must restore reader selection');
+        assert.deepEqual(await printPage.locator('.timeline-item').evaluateAll(els => els.map(e => e.getAttribute('name'))), ['experience', 'experience', 'experience', 'experience']);
+        await printContext.close();
+
+        const chrome = await chromium.launch({ channel: 'chrome' });
+        try {
+            const pdfCtx = await chrome.newContext({ viewport: { width: 1440, height: 900 } });
+            await pdfCtx.route('https://analytico.plosca.ru/**', route => route.abort());
+            const pdfPage = await pdfCtx.newPage();
+            await pdfPage.goto(baseURL + '/about', { waitUntil: 'networkidle' });
+            assert.equal(await pdfPage.locator('.timeline-item[open]').count(), 0);
+            const countPages = buf => (buf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length;
+            const foldedPdf = await pdfPage.pdf({ format: 'A4' });
+            assert.equal(await pdfPage.locator('.timeline-item[open]').count(), 0, 'fresh folded state must be restored after PDF print');
+            await pdfPage.locator('#experience-display').click();
+            assert.equal(await pdfPage.locator('.timeline-item[open]').count(), 4);
+            const expandedPdf = await pdfPage.pdf({ format: 'A4' });
+            assert.equal(countPages(foldedPdf), countPages(expandedPdf), 'fresh print PDF must match expanded PDF page count');
+            assert.ok(countPages(foldedPdf) >= 5, 'printed About must include expanded employment detail');
+            await pdfCtx.close();
+        } finally {
+            await chrome.close();
+        }
+        console.log('PASS print expands all periods (emulated print + Chrome PDF) and preserves on-screen selections');
     } finally {
         await browser.close();
     }

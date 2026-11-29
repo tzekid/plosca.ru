@@ -3,13 +3,30 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta name="author" content="Ilie Ploscaru" />
-        <title>About | Ilie Ploscaru</title>
+        <meta name="author" content="Mircea Ilie Ploscaru" />
+        <title>About | Mircea Ilie Ploscaru</title>
         <link rel="canonical" href="https://plosca.ru/about" />
         <meta
             name="description"
-            content="Ilie Ploscaru · Senior Full-Stack Engineer &amp; Data Engineer · Frankfurt"
+            content="Mircea Ilie Ploscaru · Senior Full-Stack Engineer &amp; Data Engineer · Frankfurt"
         />
+
+        <meta property="og:type" content="profile" />
+        <meta property="og:site_name" content="Mircea Ilie Ploscaru" />
+        <meta property="og:title" content="About | Mircea Ilie Ploscaru" />
+        <meta
+            property="og:description"
+            content="Mircea Ilie Ploscaru · Senior Full-Stack Engineer &amp; Data Engineer · Frankfurt"
+        />
+        <meta property="og:url" content="https://plosca.ru/about" />
+        <meta property="og:image" content="https://plosca.ru/og-card.png" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="About | Mircea Ilie Ploscaru" />
+        <meta
+            name="twitter:description"
+            content="Mircea Ilie Ploscaru · Senior Full-Stack Engineer &amp; Data Engineer · Frankfurt"
+        />
+        <meta name="twitter:image" content="https://plosca.ru/og-card.png" />
 
         <link
             rel="apple-touch-icon"
@@ -69,14 +86,14 @@
                         <li><a href="/">Home</a></li>
                         <li><a href="/projects">Projects</a></li>
                         <li><a href="/about" aria-current="page">About</a></li>
-                        <li><a href="/resume.pdf">Resume</a></li>
+                        <li><a href="/resume.pdf">Résumé</a></li>
                     </ul>
                 </div>
         </nav>
         <main id="main-content" tabindex="-1">
         <article class="about-page">
             <header id="title-block-header" data-analytics-section="hero">
-                <h1 class="title">Ilie Ploscaru</h1>
+                <h1 class="title">Mircea Ilie Ploscaru</h1>
                 <p class="author">Senior Full-Stack Engineer &amp; Data Engineer</p>
 
                 <nav class="about-index" aria-label="On this page">
@@ -87,7 +104,7 @@
                 </nav>
                 <div class="resume-entry">
                     <a class="btn-primary" href="/resume.pdf" data-previewable data-preview-src="#resume-preview">Preview résumé</a>
-                    <a href="/resume.pdf" download>Download PDF</a>
+                    <a href="/resume.pdf" download="Mircea-Ilie-Ploscaru-Resume.pdf">Download PDF</a>
                 </div>
             </header>
 
@@ -108,7 +125,7 @@
                             <span class="timeline-node" aria-hidden="true"></span>
                             <span class="timeline-title"
                                 >Senior Full‑Stack Engineer / Data &amp; Cloud
-                                Consultant<span class="period-projects">Insurance broker portal · Air-cargo battery test planning</span></span
+                                Consultant<span class="period-projects">Insurance broker portal · Air-cargo container sensor validation</span></span
                             >
                             <span
                                 class="timeline-chevron"
@@ -122,12 +139,12 @@
                                         <span class="project-context">committance AG · July 2026–present<span class="context-role">Senior Full-Stack Engineer</span></span>
                                         <h3>Insurance broker portal<a class="project-permalink" href="#insurance-broker-platform" aria-label="Link to Insurance broker portal">#</a></h3>
                                         <p>
-                                            I took ownership of broker registration from invitation to sign-in,
-                                            across the Next.js interface, NestJS services and authentication with Cognito
-                                            and OIDC. The AWS imports I built match partner records to MongoDB accounts
-                                            and catch duplicates when a file arrives twice. I also connected customer
-                                            referrals to consultation and purchase services, onboarded two engineers
-                                            and supported partner launches.
+                                            I own broker registration from invitation to sign-in, using
+                                            Next.js, NestJS and Cognito with OIDC. I connected customer
+                                            referrals to consultation and purchase services, and built
+                                            AWS imports that match partner records to MongoDB accounts
+                                            and flag duplicates when a file arrives twice. I also
+                                            onboarded two engineers and supported partner launches.
                                         </p>
                                         <p class="timeline-project-stack">
                                             Next.js · NestJS · MongoDB · AWS
@@ -137,14 +154,16 @@
                                     <section class="timeline-project" id="battery-tests" tabindex="-1">
                                         <span class="project-context">committance AG · 2025–2026<span class="context-role">Data Engineer</span></span>
                                         <h3>
-                                            Air-cargo battery test planning
-                                        <a class="project-permalink" href="#battery-tests" aria-label="Link to Air-cargo battery test planning">#</a></h3>
+                                            Air-cargo container sensor validation
+                                        <a class="project-permalink" href="#battery-tests" aria-label="Link to Air-cargo container sensor validation">#</a></h3>
                                         <p>
-                                            As the sole engineer on the first version, I wrote a Go importer for
-                                            air-cargo container sensor files and translated the technicians’ checks
-                                            into Python rules on Azure Databricks. The platform is used daily in
-                                            production to recommend battery runtime tests. Imports can be rerun
-                                            safely, and versioned rules and logs explain each recommendation.
+                                            I was the sole engineer on the first version. I wrote a Go
+                                            importer that can safely reprocess air-cargo container sensor
+                                            files and translated technicians’ checks into versioned
+                                            Python rules on Azure Databricks. The rules recommend which
+                                            batteries need a runtime test, and the logs show which rule
+                                            produced each recommendation. Technicians use it daily in
+                                            production.
                                         </p>
                                         <p class="timeline-project-stack">
                                             Azure · Databricks · Python · Go
@@ -196,10 +215,10 @@
                                         <span class="project-context">Northern Data AG · 2021–2025<span class="context-role">Full‑Stack Developer / BI Analyst / Data Engineer</span></span>
                                         <h3>Business intelligence platform<a class="project-permalink" href="#bi-platform" aria-label="Link to Business intelligence platform">#</a></h3>
                                         <p>
-                                            A colleague from Business Development and I started the BI team.
-                                            Our first setup was PostgreSQL, Python and cron on one VM.
-                                            I built out the data platform on Azure, using Prefect to schedule the
-                                            pipelines that collected data from APIs and fed operational dashboards.
+                                            A colleague from Business Development and I started the BI team
+                                            with PostgreSQL, Python and cron on one server. I built data
+                                            pipelines on Azure and scheduled them with Prefect to collect
+                                            API data and feed operational dashboards.
                                         </p>
                                         <p class="timeline-project-stack">
                                             Azure · Python · PostgreSQL · Prefect
@@ -210,14 +229,11 @@
                                         <span class="project-context">Northern Data AG · 2021–2025<span class="context-role">Full‑Stack Developer / BI Analyst / Data Engineer</span></span>
                                         <h3>Company data API<a class="project-permalink" href="#company-data-api" aria-label="Link to Company data API">#</a></h3>
                                         <p>
-                                            A FastAPI service used from Excel by
-                                            Finance, Controlling and Treasury. I
-                                            designed and maintained it for more
-                                            than two years: auth, rate limits,
-                                            caching, background work, streaming,
-                                            monitoring and all the other
-                                            unglamorous things that keep an
-                                            internal API useful.
+                                            For over two years I designed and maintained the FastAPI
+                                            service that Finance, Controlling and Treasury used to pull
+                                            company data into Excel: auth, rate limits, caching,
+                                            background work, streaming, monitoring and all the other
+                                            unglamorous things that keep an internal API useful.
                                         </p>
                                         <p class="timeline-project-stack">
                                             FastAPI · OpenAPI · RBAC · Excel
@@ -318,7 +334,6 @@
                             </div>
                         </div>
                     </details>
-
 
                     <details class="timeline-item" name="experience">
                         <summary class="timeline-summary">
@@ -433,59 +448,69 @@
                 </div>
             </section>
             <section class="about-section" id="independent-work" data-analytics-section="projects">
-                <header class="about-section-head dated-section"><h2>Independent Product Work</h2><span>2025–present</span></header>
+                <header class="about-section-head dated-section"><h2>Independent Product Work</h2><span>2025–present · <a href="/projects">All projects</a></span></header>
                 <div class="independent-projects">
-                    <section class="timeline-project">
-                        <h3><a href="/projects/turso-zig">turso.zig</a></h3>
-                        <p>
-                            I wanted to use Turso from Zig, so I
-                            wrote the binding. It exposes the C
-                            API when you need it and adds a safer
-                            API for normal use; exact upstream
-                            pins, <a href="https://github.com/tzekid/turso.zig/tree/master/examples">runnable examples</a> and ownership
-                            rules included.
-                        </p>
-                        <p class="timeline-project-stack">
-                            Zig · Turso · C ABI
-                        </p>
-                    </section>
                     <section class="timeline-project">
                         <h3><a href="/projects/analytico">Analytico</a></h3>
                         <p>
-                            A small, self-hosted analytics
-                            engine for sites like this one. One
-                            Zig process, embedded SQLite,
-                            <a href="https://github.com/tzekid/analytico/blob/f451b8b5e3a0d5c76376bdfc356175b1517fb85c/docs/TOUR.md">useful HTML from the server</a>, no
-                            ClickHouse cluster or admin SPA
-                            hiding behind the word “simple”.
+                            Self-hosted web analytics running on this site: one Zig process,
+                            embedded SQLite, three server-enforced privacy modes and
+                            <a href="https://github.com/tzekid/analytico">dated benchmarks</a>.
                         </p>
                         <p class="timeline-project-stack">
-                            Zig · SQLite
+                            Zig · SQLite · Server-rendered HTML
+                        </p>
+                    </section>
+                    <section class="timeline-project">
+                        <h3><a href="/projects/typer">typer</a></h3>
+                        <p>
+                            Monkeytype’s rules rebuilt in Odin: one 1.3 MB server binary, a
+                            46 KB Brotli WebAssembly typing island and server-replayed
+                            leaderboards, live at <a href="https://typer.plosca.ru">typer.plosca.ru</a>.
+                        </p>
+                        <p class="timeline-project-stack">
+                            Odin · WebAssembly · SQLite
+                        </p>
+                    </section>
+                    <section class="timeline-project">
+                        <h3><a href="/projects/xvid">xvid</a></h3>
+                        <p>
+                            Save original X and Instagram photos and videos without recompression.
+                            One Zig resolver powers both <a href="https://xvid.plosca.ru/">xvid.plosca.ru</a>
+                            and a native SwiftUI iPhone app and Share Extension running on-device.
+                        </p>
+                        <p class="timeline-project-stack">
+                            Zig · SwiftUI · iOS Share Extension
                         </p>
                     </section>
                     <section class="timeline-project">
                         <h3><a href="/projects/cloudio">Cloudio</a></h3>
                         <p>
-                            The control plane I wanted for my
-                            own VPS: routes, DNS, services,
-                            containers, deploys, rollback and
-                            <a href="https://github.com/tzekid/cloudio/blob/abe125dc2819bc84a6f9df617a3fe5cd43717323/docs/architecture.md">audit history</a> in one server-rendered
-                            Zig application. It targets one
-                            operator and one host on purpose.
+                            Single-VPS control plane for routes, DNS, containers and audit
+                            history. Previews Caddy fragment changes, verifies reloads and
+                            restores automatically on failure.
                         </p>
                         <p class="timeline-project-stack">
                             Zig · SQLite · Caddy · Cloudflare
                         </p>
                     </section>
                     <section class="timeline-project">
+                        <h3><a href="/projects/turso-zig">turso.zig</a></h3>
+                        <p>
+                            Unofficial Zig binding for Turso’s SDK Kit C ABI with checked row
+                            lifetimes, <a href="https://github.com/tzekid/turso.zig/tree/master/examples">runnable examples</a>
+                            and raw C declarations under <code>turso.raw.c</code>.
+                        </p>
+                        <p class="timeline-project-stack">
+                            Zig · Turso · C ABI
+                        </p>
+                    </section>
+                    <section class="timeline-project">
                         <h3><a href="/projects/sparkdate">SparkDate</a></h3>
                         <p>
-                            An event-commerce and operations
-                            system for in-person speed dating.
-                            Server-rendered Zig, embedded Turso,
-                            native links and forms; JavaScript
-                            only for the few things the browser
-                            or Stripe genuinely has to do.
+                            Event-commerce and operations software for in-person speed dating
+                            in Frankfurt (<a href="https://sparkdate.love/">sparkdate.love</a>):
+                            Stripe tickets, round pairings and mutual match reveals.
                         </p>
                         <p class="timeline-project-stack">
                             Zig · Turso · Stripe · HTML
@@ -494,30 +519,11 @@
                     <section class="timeline-project">
                         <h3><a href="/projects/web-zig">web.zig</a></h3>
                         <p>
-                            Small Zig libraries for the boring
-                            web primitives I kept rewriting:
-                            requests, responses, routing, HTML,
-                            assets, caching and security headers.
-                            Applications keep their own state and
-                            choices; the library does not try to
-                            become a framework.
+                            Small Zig libraries for server-rendered HTTP and HTML primitives
+                            without turning into a framework.
                         </p>
                         <p class="timeline-project-stack">
                             Zig · HTTP · Server-rendered HTML
-                        </p>
-                    </section>
-                    <section class="timeline-project">
-                        <h3>Cross-platform media sharing</h3>
-                        <p>
-                            A small FastAPI / React PWA around
-                            yt-dlp and ffmpeg, built because
-                            getting a clip from a link into a
-                            chat took too long. The full path
-                            went from roughly 20–30 seconds to
-                            7–10.
-                        </p>
-                        <p class="timeline-project-stack">
-                            FastAPI · React · yt-dlp · ffmpeg
                         </p>
                     </section>
                 </div>
@@ -621,7 +627,7 @@
         </article>
         </main>
 
-    <script defer src="https://analytico.plosca.ru/t/full-rum.71b0e4113ce6.js" data-site="f180dfe3-2081-4cd5-b4b2-1999d5fae1b3" data-page-type="about" data-content-id="about" data-release="plosca-2026-10-12"></script>
+    <script defer src="https://analytico.plosca.ru/t/full-rum.71b0e4113ce6.js" data-site="f180dfe3-2081-4cd5-b4b2-1999d5fae1b3" data-page-type="about" data-content-id="about" data-release="plosca-2026-11-29"></script>
 <template id="resume-preview">
   <aside id="link-preview" class="link-preview resume-preview" aria-label="Résumé preview" data-preview-href="/resume.pdf">
     <header class="resume-bar">
@@ -641,7 +647,7 @@
     <footer class="resume-bar resume-actions">
       <div class="resume-files">
         <a href="/resume.pdf" target="_blank" rel="noopener" aria-label="Open PDF"><span>Open<span class="resume-file-format"> PDF</span></span> <span aria-hidden="true">↗</span></a>
-        <a href="/resume.pdf" download>Download</a>
+        <a href="/resume.pdf" download="Mircea-Ilie-Ploscaru-Resume.pdf">Download</a>
       </div>
       <button type="button" class="resume-expand" data-page="1">Expand preview</button>
     </footer>

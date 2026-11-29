@@ -85,7 +85,7 @@ assert.ok(baseURL, 'Set PLOSCA_BASE_URL to the site under test');
         await page.keyboard.press('Tab');
         await job.focus();
         await underline(name, 'underline');
-        for (const selector of ['.directory-experience h2 a', '.directory-projects h2 a', '.project-leads a', '.writing-link a']) {
+        for (const selector of ['.directory-experience h2 a', '.directory-projects h2 a', '.software-title', '.writing-title']) {
             const link = page.locator(selector).first();
             await underline(link, 'none');
             await link.hover();
@@ -125,6 +125,26 @@ assert.ok(baseURL, 'Set PLOSCA_BASE_URL to the site under test');
         assert.equal(await earlyPage.locator('.nav-btn').evaluate(element => element.matches(':focus-visible')), false);
         await delayed.close();
         console.log('PASS menu opened before delayed navigation script finishes');
+
+        const locked = await createContext({ viewport: { width: 1280, height: 800 } });
+        await locked.addInitScript(() => {
+            const deny = () => { throw new DOMException('Storage disabled', 'SecurityError'); };
+            Object.defineProperty(window, 'localStorage', { get: deny, configurable: true });
+            Object.defineProperty(window, 'sessionStorage', { get: deny, configurable: true });
+            Object.defineProperty(window, 'BroadcastChannel', { value: function () { deny(); }, configurable: true });
+        });
+        const lockedPage = await locked.newPage();
+        const lockedErrors = [];
+        lockedPage.on('pageerror', error => lockedErrors.push(error.message));
+        await lockedPage.goto(baseURL + '/');
+        assert.deepEqual(lockedErrors, [], 'denied browser storage must not throw during theme bootstrap');
+        assert.equal(await lockedPage.locator('.theme-toggle').isVisible(), true, 'theme toggle must remain visible when storage is denied');
+        const initialTheme = await lockedPage.locator('html').getAttribute('data-theme');
+        await lockedPage.locator('.theme-toggle').click();
+        const toggledTheme = await lockedPage.locator('html').getAttribute('data-theme');
+        assert.notEqual(toggledTheme, initialTheme, 'theme toggle must still switch themes in memory when storage is denied');
+        await locked.close();
+        console.log('PASS theme toggle degrades cleanly when browser storage throws SecurityError');
     } finally {
         await browser.close();
     }

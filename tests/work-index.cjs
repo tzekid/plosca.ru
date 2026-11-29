@@ -13,8 +13,8 @@ assert.ok(base, 'Set PLOSCA_BASE_URL');
                 await context.route('https://analytico.plosca.ru/**', route => route.abort());
                 const page = await context.newPage();
                 for (const [name, id] of [
-                    ['Senior Full-Stack Engineer', 'insurance-broker-platform'],
-                    ['Air-cargo battery test planning', 'battery-tests'],
+                    ['Insurance broker portal', 'insurance-broker-platform'],
+                    ['Air-cargo container sensor validation', 'battery-tests'],
                     ['Business intelligence platform', 'bi-platform'],
                 ]) {
                     await page.goto(base + '/');
@@ -29,7 +29,12 @@ assert.ok(base, 'Set PLOSCA_BASE_URL');
                     }));
                 }
                 await page.goto(base + '/');
-                await page.getByRole('link', {name:'Independent Product Work', exact:true}).click();
+                // Verify both case-study and direct-tool/source sibling links on Selected Software
+                assert.equal(await page.locator('.software-card a[href="/projects/typer"]').count(), 1);
+                assert.equal(await page.locator('.software-card a[href="https://typer.plosca.ru"]').count(), 1);
+                assert.equal(await page.locator('.software-card a[href="/projects/xvid"]').count(), 1);
+                assert.equal(await page.locator('.software-card a[href="https://xvid.plosca.ru/"]').count(), 1);
+                await page.getByRole('link', {name:'Selected Software', exact:true}).click();
                 const projects = page.locator('main');
                 await projects.waitFor({state:'visible'});
                 const titleStyle = () => page.locator('main h1').evaluate(async heading => {

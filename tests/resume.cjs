@@ -10,7 +10,7 @@ assert.ok(baseURL, "Set PLOSCA_BASE_URL to the site under test");
     const publishedPDF = await fs.readFile(path.join(__dirname, "../site/resume.pdf"));
     async function checkDownload(page, link) {
         const [download] = await Promise.all([page.waitForEvent("download"), link.click()]);
-        assert.equal(download.suggestedFilename(), "resume.pdf");
+        assert.equal(download.suggestedFilename(), "Mircea-Ilie-Ploscaru-Resume.pdf");
         assert.ok((await fs.readFile(await download.path())).equals(publishedPDF), "download the full published résumé");
     }
     const browser = process.env.PLOSCA_BROWSER === "chrome"
@@ -136,6 +136,11 @@ assert.ok(baseURL, "Set PLOSCA_BASE_URL to the site under test");
                 await page.mouse.click(3, 3);
                 await reader.waitFor({ state: "hidden" });
                 await waitForFocus(trigger);
+                // Re-hovering after closing the modal via backdrop must immediately show the hover preview.
+                await trigger.hover();
+                await hover.waitFor({ state: "visible" });
+                await page.mouse.click(3, 3);
+                await hover.waitFor({ state: "hidden" });
             }
             assert.deepEqual(errors, []);
             await context.close();
@@ -144,6 +149,7 @@ assert.ok(baseURL, "Set PLOSCA_BASE_URL to the site under test");
         const plain = await browser.newContext({ javaScriptEnabled: false, acceptDownloads: true });
         const page = await plain.newPage();
         await page.goto(baseURL + "/about");
+        assert.equal(await page.locator(".theme-toggle").isVisible(), false, "theme toggle stays hidden without JavaScript");
         const sources = page.getByRole("link", { name: "Preview résumé" });
         assert.equal(await sources.count(), 2);
         for (const link of await sources.all()) assert.equal(await link.getAttribute("href"), "/resume.pdf");
@@ -152,7 +158,7 @@ assert.ok(baseURL, "Set PLOSCA_BASE_URL to the site under test");
         const pdf = await plain.request.get(new URL(await source.getAttribute("href"), baseURL).href);
         assert.equal(pdf.status(), 200);
         assert.equal((await pdf.body()).subarray(0, 5).toString(), "%PDF-");
-        console.log("PASS direct PDF and download without JavaScript");
+        console.log("PASS direct PDF, hidden theme toggle, and download without JavaScript");
         await plain.close();
     } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

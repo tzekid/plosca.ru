@@ -4,9 +4,21 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ilie Ploscaru</title>
-        <link rel="canonical" href="https://plosca.ru/" />
+    <title>Mircea Ilie Ploscaru</title>
+    <link rel="canonical" href="https://plosca.ru/" />
+    <meta name="author" content="Mircea Ilie Ploscaru" />
     <meta name="description" content="Mircea Ilie Ploscaru, senior full-stack engineer and data engineer in Frankfurt. Experience, independent software and writing." />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Mircea Ilie Ploscaru" />
+    <meta property="og:title" content="Mircea Ilie Ploscaru" />
+    <meta property="og:description" content="Senior full-stack engineer and data engineer in Frankfurt. Experience, independent software and writing." />
+    <meta property="og:url" content="https://plosca.ru/" />
+    <meta property="og:image" content="https://plosca.ru/og-card.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Mircea Ilie Ploscaru" />
+    <meta name="twitter:description" content="Senior full-stack engineer and data engineer in Frankfurt. Experience, independent software and writing." />
+    <meta name="twitter:image" content="https://plosca.ru/og-card.png" />
 
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -25,67 +37,121 @@
 
 <body>
     <a class="skip-to-content" href="#main-content">Skip to content</a>
-        <nav class="nav" aria-label="Primary">
-            <input type="checkbox" id="nav" class="nav-toggle sr-only" autocomplete="off" aria-label="Toggle navigation" aria-controls="primary-navigation" />
-            <label for="nav" class="nav-btn">
-                <i></i>
-                <i></i>
-                <i></i>
-            </label>
-            <div class="logo"><a href="/" aria-label="Home">&lt;{ x }&gt;</a></div>
-            <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
-                <span aria-hidden="true">&lt;{ ◐ }&gt;</span>
-            </button>
-            <div class="nav-wrapper" id="primary-navigation">
-                <ul>
-                    <li><a href="/" aria-current="page">Home</a></li>
-                    <li><a href="/projects">Projects</a></li>
-                    <li><a href="/about">About</a></li>
-                    <li><a href="/resume.pdf">Resume</a></li>
-                </ul>
-            </div>
+    <nav class="nav" aria-label="Primary">
+        <input type="checkbox" id="nav" class="nav-toggle sr-only" autocomplete="off" aria-label="Toggle navigation" aria-controls="primary-navigation" />
+        <label for="nav" class="nav-btn">
+            <i></i>
+            <i></i>
+            <i></i>
+        </label>
+        <div class="logo"><a href="/" aria-label="Home">&lt;{ x }&gt;</a></div>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+            <span aria-hidden="true">&lt;{ ◐ }&gt;</span>
+        </button>
+        <div class="nav-wrapper" id="primary-navigation">
+            <ul>
+                <li><a href="/" aria-current="page">Home</a></li>
+                <li><a href="/projects">Projects</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/resume.pdf">Résumé</a></li>
+            </ul>
+        </div>
     </nav>
     <main id="main-content" tabindex="-1">
         <div class="home-index">
-            <header class="home-identity">
-                <h1>Mircea Ilie<br>Ploscaru</h1>
-                <p class="home-role">Senior Full-Stack Engineer<br><span>Data Engineer · Frankfurt</span></p>
-                <p class="home-interest">Interested in psychology and tech.</p>
-                <div class="home-contact"><a href="/about">About</a><a href="https://github.com/tzekid">GitHub</a><a href="mailto:mircea@plosca.ru">Email</a></div>
-            </header>
-            <div class="home-directory">
+            <div class="home-top">
+                <header class="home-identity">
+                    <h1>Mircea Ilie<br>Ploscaru</h1>
+                    <p class="home-role">Senior Full-Stack Engineer<br><span>Data Engineer · Frankfurt</span></p>
+                    <p class="home-interest">Interested in psychology and tech.</p>
+                    <div class="home-contact"><a href="/about">About</a><a href="https://github.com/tzekid">GitHub</a><a href="mailto:mircea@plosca.ru">Email</a></div>
+                </header>
                 <section class="directory-experience" aria-labelledby="home-experience">
-                    <h2 id="home-experience"><a href="/about#experience">Experience</a></h2>
+                    <div class="section-bar">
+                        <h2 id="home-experience"><a href="/about#experience">Experience</a></h2>
+                        <a class="section-more" href="/about#experience">Full timeline →</a>
+                    </div>
                     <ul class="work-index">
-                        <li><a href="/about#insurance-broker-platform"><span class="work-name">Senior Full-Stack Engineer</span><span class="work-description">I own broker registration from invitation to sign-in. The insurance portal runs on Next.js and NestJS, with partner imports on AWS.</span><span class="work-employer">committance AG · July 2026–present</span></a></li>
-                        <li><a href="/about#battery-tests"><span class="work-name">Air-cargo battery test planning</span><span class="work-description">I built the Go importer and Python checks that use container sensor files to recommend which batteries need a runtime test.</span><span class="work-employer">committance AG · 2025–2026</span></a></li>
-                        <li><a href="/about#bi-platform"><span class="work-name">Business intelligence platform</span><span class="work-description">A colleague and I started the BI team. We grew a reporting setup on one PostgreSQL VM into an Azure platform for operational dashboards.</span><span class="work-employer">Northern Data AG · 2021–2025</span></a></li>
+                        <li>
+                            <a href="/about#insurance-broker-platform">
+                                <span class="work-name">Insurance broker portal</span>
+                                <span class="work-description">I own broker registration from invitation to sign-in, using Next.js, NestJS and Cognito with OIDC. I connected customer referrals to consultation and purchase services. I also built AWS imports that match partner records to MongoDB accounts and flag duplicates.</span>
+                                <span class="work-employer">Senior Full-Stack Engineer · committance AG · July 2026–present</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/about#battery-tests">
+                                <span class="work-name">Air-cargo container sensor validation</span>
+                                <span class="work-description">I was the sole engineer on the first version. I wrote a Go importer that can safely reprocess container sensor files and translated technicians’ checks into versioned Python rules on Azure Databricks. The rules recommend which batteries need a runtime test, and the logs show which rule produced each recommendation. Technicians use it daily in production.</span>
+                                <span class="work-employer">Data Engineer · committance AG · 2025–2026</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/about#bi-platform">
+                                <span class="work-name">Business intelligence platform</span>
+                                <span class="work-description">A colleague and I started the BI team with PostgreSQL on one server. I built data pipelines on Azure and scheduled them with Prefect. For over two years I maintained the FastAPI service that Finance, Controlling and Treasury used to pull company data into Excel.</span>
+                                <span class="work-employer">Northern Data AG · 2021–2025</span>
+                            </a>
+                        </li>
                     </ul>
-                </section>
-                <section class="directory-projects" aria-labelledby="home-independent">
-                    <h2 id="home-independent"><a href="/projects">Independent Product Work</a></h2>
-                    <ul class="project-links project-leads">
-                        <li><a href="/projects/analytico">Analytico</a>
-                            <span>The analytics behind this site. One Zig process stores visits in SQLite and serves the reports.</span></li>
-                        <li><a href="/projects/turso-zig">turso.zig</a>
-                            <span>I wanted to use Turso from Zig, so I wrote the binding.</span></li>
-                    </ul>
-                    <ul class="project-links">
-                        <li><a href="/projects/cloudio">Cloudio</a></li>
-                        <li><a href="/projects/sparkdate">SparkDate</a></li>
-                        <li><a href="/projects/web-zig">web.zig</a></li>
-                    </ul>
-                </section>
-                <section class="directory-writing" aria-labelledby="home-writing">
-                    <h2 id="home-writing">Writing</h2>
-                    <div class="writing-link"><a href="/hello_world" data-previewable data-preview-src="/previews/3979d6c13901b2e1.html">Hello World</a><time datetime="2019-01-01">1 January 2019</time></div>
                 </section>
             </div>
+
+            <section class="directory-projects" aria-labelledby="home-independent">
+                <div class="section-bar">
+                    <h2 id="home-independent"><a href="/projects">Selected Software</a></h2>
+                    <a class="section-more" href="/projects">All projects →</a>
+                </div>
+                <ul class="software-grid">
+                    <li class="software-card">
+                        <div class="software-head">
+                            <a class="software-title" href="/projects/analytico">Analytico</a>
+                            <a class="software-dest" href="https://github.com/tzekid/analytico">GitHub</a>
+                        </div>
+                        <p class="software-summary">Self-hosted Zig and SQLite analytics running on this site, with three server-enforced privacy modes and dated benchmarks.</p>
+                    </li>
+                    <li class="software-card">
+                        <div class="software-head">
+                            <a class="software-title" href="/projects/typer">typer</a>
+                            <a class="software-dest" href="https://typer.plosca.ru">Try typer</a>
+                        </div>
+                        <p class="software-summary">Typing test with Monkeytype’s rules in Odin: one 1.3 MB server binary, a 46 KB Brotli WebAssembly typing surface, and server-replayed leaderboards.</p>
+                    </li>
+                    <li class="software-card">
+                        <div class="software-head">
+                            <a class="software-title" href="/projects/xvid">xvid</a>
+                            <a class="software-dest" href="https://xvid.plosca.ru/">Open xvid</a>
+                        </div>
+                        <p class="software-summary">Save original X and Instagram photos and videos without recompression — one Zig resolver powering both the web server and a native iPhone app.</p>
+                    </li>
+                    <li class="software-card">
+                        <div class="software-head">
+                            <a class="software-title" href="/projects/cloudio">Cloudio</a>
+                            <a class="software-dest" href="https://github.com/tzekid/cloudio">GitHub</a>
+                        </div>
+                        <p class="software-summary">Single-VPS control plane in Zig that previews Caddy route changes, verifies the reload, and restores the last working state on failure.</p>
+                    </li>
+                </ul>
+            </section>
+
+            <section class="directory-writing" aria-labelledby="home-writing">
+                <div class="section-bar">
+                    <h2 id="home-writing">Writing</h2>
+                    <a class="section-more" href="/prose" data-previewable data-preview-src="/previews/a6bd590850d15a9b.html">Prose</a>
+                </div>
+                <div class="writing-entry">
+                    <div class="writing-copy">
+                        <a class="writing-title" href="/hello_world" data-previewable data-preview-src="/previews/3979d6c13901b2e1.html">Hello World</a>
+                        <span class="writing-premise">Building the first version of this site with pandoc and bash</span>
+                    </div>
+                    <time datetime="2019-01-01">1 January 2019</time>
+                </div>
+            </section>
         </div>
     </main>
 
-    <script defer src="https://analytico.plosca.ru/t/full-rum.71b0e4113ce6.js" data-site="f180dfe3-2081-4cd5-b4b2-1999d5fae1b3" data-page-type="home" data-content-id="home" data-release="plosca-2026-10-12"></script>
-<aside id="link-preview" class="link-preview" role="status" hidden></aside>
+    <script defer src="https://analytico.plosca.ru/t/full-rum.71b0e4113ce6.js" data-site="f180dfe3-2081-4cd5-b4b2-1999d5fae1b3" data-page-type="home" data-content-id="home" data-release="plosca-2026-11-29"></script>
+    <aside id="link-preview" class="link-preview" role="status" hidden></aside>
 </body>
 
 </html>

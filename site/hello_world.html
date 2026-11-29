@@ -4,27 +4,25 @@
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="dcterms.date" content="2019-01-01" />
-        <title>Hello World | Ilie Ploscaru</title>
+        <title>Hello World | Mircea Ilie Ploscaru</title>
         <link rel="canonical" href="https://plosca.ru/hello_world" />
-    <meta name="description" content="Hello World — first post by Ilie Ploscaru introducing the site and its themes." />
+        <meta name="description" content="Mircea Ilie Ploscaru’s 2019 account of building this site with Pandoc, Bash and entr." />
+        <meta name="author" content="Mircea Ilie Ploscaru" />
 
-        <link
-            rel="apple-touch-icon"
-            sizes="180x180"
-            href="/apple-touch-icon.png"
-        />
-        <link
-            rel="icon"
-            type="image/png"
-            sizes="32x32"
-            href="/favicon-32x32.png"
-        />
-        <link
-            rel="icon"
-            type="image/png"
-            sizes="16x16"
-            href="/favicon-16x16.png"
-        />
+        <meta property="og:type" content="article" />
+        <meta property="og:site_name" content="Mircea Ilie Ploscaru" />
+        <meta property="og:title" content="Hello World | Mircea Ilie Ploscaru" />
+        <meta property="og:description" content="Mircea Ilie Ploscaru’s 2019 account of building this site with Pandoc, Bash and entr." />
+        <meta property="og:url" content="https://plosca.ru/hello_world" />
+        <meta property="og:image" content="https://plosca.ru/og-card.png" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Hello World | Mircea Ilie Ploscaru" />
+        <meta name="twitter:description" content="Mircea Ilie Ploscaru’s 2019 account of building this site with Pandoc, Bash and entr." />
+        <meta name="twitter:image" content="https://plosca.ru/og-card.png" />
+
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
         <link rel="manifest" href="/site.webmanifest" />
         <meta name="theme-color" content="#ffffff" />
 
@@ -56,7 +54,7 @@
                         <li><a href="/">Home</a></li>
                         <li><a href="/projects">Projects</a></li>
                         <li><a href="/about">About</a></li>
-                        <li><a href="/resume.pdf">Resume</a></li>
+                        <li><a href="/resume.pdf">Résumé</a></li>
                     </ul>
                 </div>
         </nav>
@@ -150,13 +148,13 @@
                 <pre
                     class="sourceCode bash" tabindex="0" role="region" aria-label="Bash code: site build pipeline" aria-describedby="cb1-guidance"
                 ><code class="sourceCode bash" id="cb1-code"><span id="cb1-1"><span class="co"># a sample line from `scripts/process.sh`  </span></span>
-<span id="cb1-2"><span class="ex">scripts/add_checkboxes.sh</span> <span class="va">$1</span> <span class="kw">|</span> <span class="ex">pandoc</span> -s --toc -c style.css --katex <span class="kw">|</span><span class="ex">\ </span> </span>
+<span id="cb1-2"><span class="ex">scripts/add_checkboxes.sh</span> <span class="va">$1</span> <span class="kw">|</span> <span class="ex">pandoc</span> -s --toc -c style.css --katex <span class="kw">|</span><span class="ex">\</span></span>
 <span id="cb1-3"><span class="ex">scripts/refine.sh</span> <span class="op">&gt;</span> <span class="va">$new_file</span>  </span></code></pre>
                 <span class="sr-only" id="cb1-guidance">Scrollable Bash code. Use horizontal scrolling to read long lines.</span>
             </div>
             <p>
                 The next thing I discovered was
-                <a href="http://eradman.com/entrproject/" data-previewable data-preview-src="/previews/476664c3bfc8078c.html">entr</a>. It’s a tool
+                <a href="https://eradman.com/entrproject/" data-previewable data-preview-src="/previews/476664c3bfc8078c.html">entr</a>. It’s a tool
                 that watches for file changes and performs commands you give it
                 when one occurs.
             </p>
@@ -199,7 +197,7 @@
         </article>
         </main>
 
-    <script defer src="https://analytico.plosca.ru/t/full-rum.71b0e4113ce6.js" data-site="f180dfe3-2081-4cd5-b4b2-1999d5fae1b3" data-page-type="article" data-content-id="hello-world" data-release="plosca-2026-10-12"></script>
+    <script defer src="https://analytico.plosca.ru/t/full-rum.71b0e4113ce6.js" data-site="f180dfe3-2081-4cd5-b4b2-1999d5fae1b3" data-page-type="article" data-content-id="hello-world" data-release="plosca-2026-11-29"></script>
 <aside id="link-preview" class="link-preview" role="status" hidden></aside>
 </body>
 </html>

@@ -284,7 +284,8 @@
     // Keep its images inside the template until the first explicit open.
     const openReader = anchor => {
         if (reader.open) return;
-        opener = anchor;
+        opener = anchor || opener || triggers[0];
+        if (!opener) return;
         if (!reader.querySelector(".resume-sheets")) {
             const clone = overview.cloneNode(true);
             reader.prepend(...clone.children);
@@ -305,7 +306,7 @@
         const actions = reader.querySelector(".resume-actions");
         actions.hidden = false;
         const files = reader.querySelector(".resume-files");
-        files.querySelector("a[target]").href = opener.href;
+        if (opener) files.querySelector("a[target]").href = opener.href;
         actions.prepend(files);
     }
 
@@ -317,7 +318,7 @@
         const card = cards[index];
         const files = reader.querySelector(".resume-files");
         reader.querySelector(".resume-close").before(files);
-        files.querySelector("a[target]").href = opener.href + "#page=" + (index + 1);
+        if (opener) files.querySelector("a[target]").href = opener.href + "#page=" + (index + 1);
         reader.querySelector(".resume-sheets").hidden = true;
         reader.querySelector(".resume-actions").hidden = true;
         paper.hidden = tools.hidden = false;
@@ -396,8 +397,8 @@
     });
     reader.addEventListener("close", () => {
         if (reader.open) return;
-        dismissedAnchor = opener;
+        dismissedAnchor = opener && (opener.matches(":hover") || keyboardInput) ? opener : null;
         hide();
-        opener.focus({ preventScroll: true });
+        opener?.focus({ preventScroll: true });
     });
 })();

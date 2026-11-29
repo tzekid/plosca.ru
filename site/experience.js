@@ -48,4 +48,31 @@
             });
         });
     });
+
+    let printSnapshot = null;
+    const enterPrint = () => {
+        if (printSnapshot) return;
+        printSnapshot = periods.map(period => ({ open: period.open, name: period.getAttribute("name") }));
+        for (const period of periods) {
+            period.removeAttribute("name");
+            period.open = true;
+        }
+    };
+    const exitPrint = () => {
+        if (!printSnapshot) return;
+        periods.forEach((period, index) => {
+            const state = printSnapshot[index];
+            period.open = state.open;
+            if (state.name !== null) period.setAttribute("name", state.name);
+            else period.removeAttribute("name");
+        });
+        printSnapshot = null;
+        syncDisplay();
+    };
+    window.addEventListener("beforeprint", enterPrint);
+    window.addEventListener("afterprint", exitPrint);
+    const printMedia = window.matchMedia("print");
+    const onPrintMedia = event => (event.matches ? enterPrint() : exitPrint());
+    if (printMedia.addEventListener) printMedia.addEventListener("change", onPrintMedia);
+    else if (printMedia.addListener) printMedia.addListener(onPrintMedia);
 })();

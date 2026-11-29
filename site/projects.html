@@ -3,19 +3,38 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Projects | Ilie Ploscaru</title>
+    <title>Projects | Mircea Ilie Ploscaru</title>
+    <meta name="author" content="Mircea Ilie Ploscaru" />
     <meta
       name="description"
-      content="Independent software by Mircea Ilie Ploscaru: Analytico, Cloudio, SparkDate, turso.zig and web.zig."
+      content="Independent software by Mircea Ilie Ploscaru: Analytico, typer, xvid, Cloudio, SparkDate, turso.zig and web.zig."
     />
     <link rel="canonical" href="https://plosca.ru/projects" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Mircea Ilie Ploscaru" />
+    <meta property="og:title" content="Projects | Mircea Ilie Ploscaru" />
+    <meta
+      property="og:description"
+      content="Independent software by Mircea Ilie Ploscaru: Analytico, typer, xvid, Cloudio, SparkDate, turso.zig and web.zig."
+    />
+    <meta property="og:url" content="https://plosca.ru/projects" />
+    <meta property="og:image" content="https://plosca.ru/og-card.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Projects | Mircea Ilie Ploscaru" />
+    <meta
+      name="twitter:description"
+      content="Independent software by Mircea Ilie Ploscaru: Analytico, typer, xvid, Cloudio, SparkDate, turso.zig and web.zig."
+    />
+    <meta name="twitter:image" content="https://plosca.ru/og-card.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#ffffff" />
-    <link rel="icon" href="/favicon-32x32.png" type="image/png" />
     <link rel="preload" as="font" type="font/woff2" href="/PH1InQe0rvp_yN3TzIuyyQ.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/6xKtdSZaM9iE8KbpRA_hK1QN.woff2" crossorigin />
     <script src="/theme.js"></script>
     <script defer src="/nav.js"></script>
-    <script defer src="/projects.js"></script>
     <link rel="stylesheet" href="/style.css" />
     <link rel="stylesheet" href="/projects.css" />
   </head>
@@ -44,7 +63,7 @@
           <li><a href="/">Home</a></li>
           <li><a href="/projects" aria-current="page">Projects</a></li>
           <li><a href="/about">About</a></li>
-          <li><a href="/resume.pdf">Resume</a></li>
+          <li><a href="/resume.pdf">Résumé</a></li>
         </ul>
       </div>
     </nav>
@@ -83,24 +102,74 @@
         <h2 class="directory-label">Applications</h2>
         <div class="tiles">
           <section class="project-tile">
-            <a class="tile-link" href="/projects/cloudio"
-              ><div class="cloud-cover" aria-hidden="true">
-                <span>Preview route</span><i></i><b>Reload Caddy</b><i></i>
-                <div class="route-outcomes"><span>Verified</span><span>Restore</span></div>
+            <a class="tile-link" href="/projects/typer">
+              <div class="tile-cover">
+                <img
+                  src="/projects/media/typer-hero.webp"
+                  width="2560"
+                  height="992"
+                  alt="typer typing test interface in light theme"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="tile-copy">
+                <h3>typer</h3>
+                <p>
+                  Monkeytype’s rules rebuilt in Odin: one 1.3 MB server binary, a 46 KB WebAssembly typing
+                  surface and server-replayed leaderboards.
+                </p>
+                <span class="tile-arrow" aria-hidden="true">→</span>
+              </div>
+            </a>
+          </section>
+          <section class="project-tile">
+            <a class="tile-link" href="/projects/xvid">
+              <div class="tile-cover tile-cover--contain">
+                <img
+                  src="/projects/media/xvid-home.webp"
+                  width="858"
+                  height="546"
+                  alt="xvid web start screen with link input, resolution toggle and Paste button"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="tile-copy">
+                <h3>xvid</h3>
+                <p>
+                  Save original X and Instagram photos and videos without recompression — one Zig resolver
+                  powering the web server and a native iPhone app.
+                </p>
+                <span class="tile-arrow" aria-hidden="true">→</span>
+              </div>
+            </a>
+          </section>
+          <section class="project-tile">
+            <a class="tile-link" href="/projects/cloudio">
+              <div class="tile-cover tile-cover--top">
+                <img
+                  src="/projects/media/cloudio-dashboard.webp"
+                  width="1600"
+                  height="1400"
+                  alt="Cloudio dashboard showing reconciled host topology across DNS, Caddy and containers"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
               <div class="tile-copy">
                 <h3>Cloudio</h3>
                 <p>
-                  Routes, DNS and containers for a single VPS. Follow a routing change from observation to
-                  verified reload.
+                  Routes, DNS and containers for a single VPS. Preview a Caddy change, verify the reload, or
+                  restore the last working state on failure.
                 </p>
                 <span class="tile-arrow" aria-hidden="true">→</span>
-              </div></a
-            >
+              </div>
+            </a>
           </section>
           <section class="project-tile">
-            <a class="tile-link" href="/projects/sparkdate"
-              ><div class="spark-cover">
+            <a class="tile-link" href="/projects/sparkdate">
+              <div class="tile-cover spark-cover">
                 <img
                   src="/projects/media/sparkdate-home.webp"
                   width="1280"
@@ -117,8 +186,8 @@
                   to mutual matches.
                 </p>
                 <span class="tile-arrow" aria-hidden="true">→</span>
-              </div></a
-            >
+              </div>
+            </a>
           </section>
         </div>
       </section>
@@ -140,20 +209,17 @@ defer rows.deinit();</code></pre>
                   it returns.
                 </p>
                 <span class="tile-arrow" aria-hidden="true">→</span>
-              </div></a
-            >
+              </div>
+            </a>
           </section>
           <section class="project-tile">
             <a class="tile-link" href="/projects/web-zig">
-              <pre
-                class="index-code"
-                aria-hidden="true"
-              ><code>var writer: std.Io.Writer = .fixed(&amp;storage);
-try web_html.documentStart(&amp;writer, .{ .title = &quot;Consumer&quot; });
-try writer.writeAll(&quot;&lt;main&gt;&quot;);
-try web_html.text(&amp;writer, &quot;&lt;unsafe &amp; text&gt;&quot;);
-try writer.writeAll(&quot;&lt;/main&gt;&quot;);
-try web_html.documentEnd(&amp;writer);</code></pre>
+              <pre class="index-code" aria-hidden="true"><code>var w: std.Io.Writer = .fixed(&amp;b);
+try web_html.documentStart(&amp;w, .{
+    .title = &quot;Page&quot;,
+});
+try web_html.text(&amp;w, &quot;&lt;a &amp; b&gt;&quot;);
+try web_html.documentEnd(&amp;w);</code></pre>
               <div class="tile-copy">
                 <h3>web.zig</h3>
                 <p>
@@ -161,8 +227,8 @@ try web_html.documentEnd(&amp;writer);</code></pre>
                   a page.
                 </p>
                 <span class="tile-arrow" aria-hidden="true">→</span>
-              </div></a
-            >
+              </div>
+            </a>
           </section>
         </div>
       </section>
@@ -173,7 +239,7 @@ try web_html.documentEnd(&amp;writer);</code></pre>
       data-site="f180dfe3-2081-4cd5-b4b2-1999d5fae1b3"
       data-page-type="project"
       data-content-id="projects"
-      data-release="plosca-2026-10-12"
+      data-release="plosca-2026-11-29"
     ></script>
   </body>
 </html>

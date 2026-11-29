@@ -51,14 +51,23 @@
         choose(i);
       });
       link.addEventListener("keydown", (event) => {
+        const horizontal = narrow.matches;
         let next;
         switch (event.key) {
           case "ArrowLeft":
-          case "ArrowUp":
+            if (!horizontal) return;
             next = (i + links.length - 1) % links.length;
             break;
           case "ArrowRight":
+            if (!horizontal) return;
+            next = (i + 1) % links.length;
+            break;
+          case "ArrowUp":
+            if (horizontal) return;
+            next = (i + links.length - 1) % links.length;
+            break;
           case "ArrowDown":
+            if (horizontal) return;
             next = (i + 1) % links.length;
             break;
           case "Home":
@@ -129,16 +138,26 @@
     scroll.scrollTo(0, 0);
     scroll.focus({ preventScroll: true });
   });
-  viewer.addEventListener("click", (event) => {
-    if (event.target !== viewer) return;
+  const onBackdrop = (event) => {
+    if (event.target !== viewer) return false;
     const rect = viewer.getBoundingClientRect();
-    if (
+    return (
       event.clientX < rect.left ||
-      event.clientX > rect.right ||
+      event.clientX >= rect.right ||
       event.clientY < rect.top ||
-      event.clientY > rect.bottom
-    )
-      viewer.close();
+      event.clientY >= rect.bottom
+    );
+  };
+  let pressedBackdrop = false;
+  viewer.addEventListener("pointerdown", (event) => {
+    pressedBackdrop = event.isPrimary && event.button === 0 && onBackdrop(event);
+  });
+  viewer.addEventListener("pointercancel", () => {
+    pressedBackdrop = false;
+  });
+  viewer.addEventListener("click", (event) => {
+    if (pressedBackdrop && onBackdrop(event)) viewer.close();
+    pressedBackdrop = false;
   });
   viewer.querySelector(".image-close").addEventListener("click", () => viewer.close());
   viewer.addEventListener("close", () => opener?.focus({ preventScroll: true }));

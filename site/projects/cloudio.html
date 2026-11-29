@@ -3,14 +3,28 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Cloudio | Ilie Ploscaru</title>
+    <title>Cloudio | Mircea Ilie Ploscaru</title>
     <meta
       name="description"
       content="Explore how the single-host Cloudio control plane observes, previews and verifies a Caddy route change."
     />
     <link rel="canonical" href="https://plosca.ru/projects/cloudio" />
+    <meta name="author" content="Mircea Ilie Ploscaru" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Mircea Ilie Ploscaru" />
+    <meta property="og:title" content="Cloudio | Mircea Ilie Ploscaru" />
+    <meta property="og:description" content="Explore how the single-host Cloudio control plane observes, previews and verifies a Caddy route change." />
+    <meta property="og:url" content="https://plosca.ru/projects/cloudio" />
+    <meta property="og:image" content="https://plosca.ru/projects/media/cloudio-dashboard.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Cloudio | Mircea Ilie Ploscaru" />
+    <meta name="twitter:description" content="Explore how the single-host Cloudio control plane observes, previews and verifies a Caddy route change." />
+    <meta name="twitter:image" content="https://plosca.ru/projects/media/cloudio-dashboard.webp" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#ffffff" />
-    <link rel="icon" href="/favicon-32x32.png" type="image/png" />
     <link rel="preload" as="font" type="font/woff2" href="/PH1InQe0rvp_yN3TzIuyyQ.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/6xKtdSZaM9iE8KbpRA_hK1QN.woff2" crossorigin />
     <script src="/theme.js"></script>
@@ -44,7 +58,7 @@
           <li><a href="/">Home</a></li>
           <li><a href="/projects" aria-current="location">Projects</a></li>
           <li><a href="/about">About</a></li>
-          <li><a href="/resume.pdf">Resume</a></li>
+          <li><a href="/resume.pdf">Résumé</a></li>
         </ul>
       </div>
     </nav>
@@ -62,7 +76,7 @@
         <div class="project-actions">
           <a class="btn-primary" href="https://github.com/tzekid/cloudio">Source code</a
           ><a
-            href="https://github.com/tzekid/cloudio/blob/abe125dc2819bc84a6f9df617a3fe5cd43717323/docs/architecture.md"
+            href="https://github.com/tzekid/cloudio/blob/4faf90b63ea140d7101087116f47fcbb7f6880dd/docs/architecture.md"
             >Architecture</a
           >
         </div>
@@ -86,6 +100,16 @@
                 Cloudio reconciles observations from these sources. If a refresh fails, the last successful
                 observation stays visible, and writes to that target are blocked.
               </p>
+              <figure class="product-capture">
+                <a class="image-inspect" href="/projects/media/cloudio-dashboard.webp" aria-label="Enlarge image: Dashboard with five current observation sources and a DNS-only host missing a local route">
+                  <img src="/projects/media/cloudio-dashboard.webp" width="1600" height="1400"
+                    alt="Dashboard with five current observation sources and a DNS-only host missing a local route" loading="eager" decoding="async" />
+                </a>
+                <figcaption>
+                  Local Cloudio instance using the project’s provider fixtures.
+                  <a class="image-inspect" href="/projects/media/cloudio-dashboard.webp">Full size</a>
+                </figcaption>
+              </figure>
             </section>
             <section class="specimen" id="preview" aria-label="Preview">
               <h3>Compare the intended change</h3>
@@ -98,10 +122,20 @@
                 Only one Caddy fragment belongs to Cloudio. A preview shows the proposed routes. Before
                 applying, Cloudio checks that the fragment on disk still matches the observation.
               </p>
+              <figure class="product-capture">
+                <a class="image-inspect" href="/projects/media/cloudio-routes-preview.webp" aria-label="Enlarge image: Routes view comparing upstreams and showing the proposed Caddy fragment">
+                  <img src="/projects/media/cloudio-routes-preview.webp" width="1600" height="1575"
+                    alt="Routes view comparing upstreams and showing the proposed Caddy fragment" loading="lazy" decoding="async" />
+                </a>
+                <figcaption>
+                  Local Cloudio instance using the project’s provider fixtures. <a href="/projects/media/cloudio-mobile.webp">View the mobile Routes screen</a>.
+                  <a class="image-inspect" href="/projects/media/cloudio-routes-preview.webp">Full size</a>
+                </figcaption>
+              </figure>
               <figure class="code-specimen">
                 <figcaption>
                   <a
-                    href="https://github.com/tzekid/cloudio/blob/abe125dc2819bc84a6f9df617a3fe5cd43717323/src/app/caddy_desired.zig#L254-L258"
+                    href="https://github.com/tzekid/cloudio/blob/4faf90b63ea140d7101087116f47fcbb7f6880dd/src/app/caddy_desired.zig#L254-L258"
                     >caddy_desired.zig · lines 254–258</a
                   >
                 </figcaption>
@@ -126,10 +160,20 @@ if (!std.mem.eql(u8, before.text, observed_text)) return error.CaddyObservationC
                 A successful apply verifies the reload. A failed verification takes the restore path. Route
                 mutations are recorded in the audit history.
               </p>
+              <figure class="product-capture">
+                <a class="image-inspect" href="/projects/media/cloudio-audit-recovery.webp" aria-label="Enlarge image: Audit history showing a route edit and a failed runtime verification">
+                  <img src="/projects/media/cloudio-audit-recovery.webp" width="1600" height="1025"
+                    alt="Audit history showing a route edit and a failed runtime verification" loading="lazy" decoding="async" />
+                </a>
+                <figcaption>
+                  Local Cloudio instance using the project’s provider fixtures.
+                  <a class="image-inspect" href="/projects/media/cloudio-audit-recovery.webp">Full size</a>
+                </figcaption>
+              </figure>
               <figure class="code-specimen">
                 <figcaption>
                   <a
-                    href="https://github.com/tzekid/cloudio/blob/abe125dc2819bc84a6f9df617a3fe5cd43717323/src/app/caddy_desired.zig#L291-L298"
+                    href="https://github.com/tzekid/cloudio/blob/4faf90b63ea140d7101087116f47fcbb7f6880dd/src/app/caddy_desired.zig#L291-L298"
                     >caddy_desired.zig · lines 291–298</a
                   >
                 </figcaption>
@@ -169,18 +213,18 @@ verifyRuntime(ctx, opts.curl_executable, expected_runtime) catch |err| {
         </div>
         <p class="specimen-note">
           <a
-            href="https://github.com/tzekid/cloudio/blob/abe125dc2819bc84a6f9df617a3fe5cd43717323/src/app/caddy_desired.zig#L242-L305"
+            href="https://github.com/tzekid/cloudio/blob/4faf90b63ea140d7101087116f47fcbb7f6880dd/src/app/caddy_desired.zig#L242-L305"
             >Verified apply and restore implementation</a
           >
           ·
           <a
-            href="https://github.com/tzekid/cloudio/blob/abe125dc2819bc84a6f9df617a3fe5cd43717323/tests/product-acceptance.cjs#L674-L706"
+            href="https://github.com/tzekid/cloudio/blob/4faf90b63ea140d7101087116f47fcbb7f6880dd/tests/product-acceptance.cjs#L674-L706"
             >Browser acceptance checks</a
           >
         </p>
       </section>
       <footer class="project-pager">
-        <a href="/projects">All projects</a><a href="/projects/sparkdate">Next project · SparkDate</a>
+        <a href="/projects">All projects</a><a href="/projects/turso-zig">Next project · turso.zig</a>
       </footer>
     </main>
     <script
@@ -189,7 +233,7 @@ verifyRuntime(ctx, opts.curl_executable, expected_runtime) catch |err| {
       data-site="f180dfe3-2081-4cd5-b4b2-1999d5fae1b3"
       data-page-type="project"
       data-content-id="cloudio"
-      data-release="plosca-2026-10-12"
+      data-release="plosca-2026-11-29"
     ></script>
   </body>
 </html>
