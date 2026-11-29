@@ -85,9 +85,10 @@
                     <a href="#at-a-glance">At a Glance</a>
                     <a href="#connect">Connect</a>
                 </nav>
-                <p class="header-cta">
-                    <a href="/resume.pdf" download> Download Resume (PDF) </a>
-                </p>
+                <div class="resume-entry">
+                    <a class="btn-primary" href="/resume.pdf" data-previewable data-preview-src="#resume-preview">Preview résumé</a>
+                    <a href="/resume.pdf" download>Download PDF</a>
+                </div>
             </header>
 
             <section class="about-section" id="experience" data-analytics-section="experience">
@@ -638,7 +639,10 @@
       </button>
     </div>
     <footer class="resume-bar resume-actions">
-      <a href="/resume.pdf" target="_blank" rel="noopener">Open PDF <span aria-hidden="true">↗</span></a>
+      <div class="resume-files">
+        <a href="/resume.pdf" target="_blank" rel="noopener" aria-label="Open PDF"><span>Open<span class="resume-file-format"> PDF</span></span> <span aria-hidden="true">↗</span></a>
+        <a href="/resume.pdf" download>Download</a>
+      </div>
       <button type="button" class="resume-expand" data-page="1">Expand preview</button>
     </footer>
   </aside>

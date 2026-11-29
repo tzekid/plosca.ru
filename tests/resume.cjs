@@ -1,10 +1,18 @@
 // PLOSCA_BASE_URL=https://plosca.ru node tests/resume.cjs
 const assert = require("node:assert/strict");
+const fs = require("node:fs/promises");
+const path = require("node:path");
 const { webkit, chromium, devices } = require("playwright");
 const baseURL = process.env.PLOSCA_BASE_URL;
 assert.ok(baseURL, "Set PLOSCA_BASE_URL to the site under test");
 
 (async () => {
+    const publishedPDF = await fs.readFile(path.join(__dirname, "../site/resume.pdf"));
+    async function checkDownload(page, link) {
+        const [download] = await Promise.all([page.waitForEvent("download"), link.click()]);
+        assert.equal(download.suggestedFilename(), "resume.pdf");
+        assert.ok((await fs.readFile(await download.path())).equals(publishedPDF), "download the full published résumé");
+    }
     const browser = process.env.PLOSCA_BROWSER === "chrome"
         ? await chromium.launch({ channel: "chrome" }) : await webkit.launch();
     try {
@@ -22,10 +30,14 @@ assert.ok(baseURL, "Set PLOSCA_BASE_URL to the site under test");
             page.on("pageerror", e => errors.push(e.message));
             page.on("request", req => requests.push(new URL(req.url()).pathname));
             await page.goto(baseURL + "/about#experience");
-            const trigger = page.getByRole("link", { name: "Preview résumé" });
+            const trigger = page.locator(".resume-entry").getByRole("link", { name: "Preview résumé" });
+            const connect = page.locator("#connect").getByRole("link", { name: "Preview résumé" });
             const hover = page.locator("#link-preview");
             const reader = page.getByRole("dialog", { name: "Résumé preview" });
             const paper = reader.getByRole("region", { name: "Document page" });
+            const waitForFocus = async control => page.waitForFunction(
+                el => el === document.activeElement, await control.elementHandle(),
+            );
             const press = control => device ? control.tap() : control.click();
             const waitForPage = async number => {
                 await reader.getByText(number + " / 2", { exact: true }).waitFor();
@@ -40,13 +52,19 @@ assert.ok(baseURL, "Set PLOSCA_BASE_URL to the site under test");
             assert(!requests.some(p => p.startsWith("/resume-pages/") || p === "/resume.pdf"));
             if (!device) {
                 await trigger.hover();
+                await hover.waitFor({ state: "visible" });
+                await page.mouse.click(3, 3);
+                await hover.waitFor({ state: "hidden" });
+                await trigger.hover();
                 await hover.locator(".resume-sheet img").last().evaluate(img => img.decode());
                 assert(!requests.some(p => p.includes("/page-") || p === "/resume.pdf"));
+                await checkDownload(page, hover.getByRole("link", { name: "Download", exact: true }));
                 await press(hover.getByRole("button", { name: "Page 2 Projects & skills" }));
             } else {
                 await press(trigger);
                 await reader.getByRole("button", { name: "Page 2 Projects & skills" }).waitFor();
                 assert(!requests.some(p => p.includes("/page-") || p === "/resume.pdf"));
+                await checkDownload(page, reader.getByRole("link", { name: "Download", exact: true }));
                 await press(reader.getByRole("button", { name: "Page 2 Projects & skills" }));
             }
             await waitForPage(2);
@@ -55,6 +73,10 @@ assert.ok(baseURL, "Set PLOSCA_BASE_URL to the site under test");
             assert(await paper.evaluate(el => el.scrollWidth >= el.clientWidth * 1.8));
             await paper.evaluate(el => el.scrollTo(el.scrollWidth, el.scrollHeight));
             assert(await paper.evaluate(el => el.scrollTop > 0 && el.scrollLeft > 0));
+            const position = await paper.evaluate(el => [el.scrollLeft, el.scrollTop]);
+            await checkDownload(page, reader.getByRole("link", { name: "Download", exact: true }));
+            await waitForPage(2);
+            assert.deepEqual(await paper.evaluate(el => [el.scrollLeft, el.scrollTop]), position);
             await press(reader.getByRole("button", { name: "Previous page" }));
             await waitForPage(1);
             assert(await paper.evaluate(el => el.scrollTop === 0 && el.scrollLeft === 0));
@@ -62,6 +84,9 @@ assert.ok(baseURL, "Set PLOSCA_BASE_URL to the site under test");
             await reader.getByLabel("Page size").selectOption("page");
             assert(await paper.evaluate(el => el.scrollWidth <= el.clientWidth + 1 && el.scrollHeight <= el.clientHeight + 1));
             if (device) {
+                const closeBox = await reader.getByRole("button", { name: "Close preview" }).boundingBox();
+                const downloadBox = await reader.getByRole("link", { name: "Download", exact: true }).boundingBox();
+                assert.ok(Math.abs(closeBox.y - downloadBox.y) <= 1, "file actions and close share a row");
                 const bounds = await reader.locator(".resume-tools").boundingBox();
                 assert(bounds.y >= 0 && bounds.y + bounds.height <= viewport.height + 1);
                 assert(await reader.evaluate(el => el.scrollWidth <= el.clientWidth));
@@ -83,13 +108,34 @@ assert.ok(baseURL, "Set PLOSCA_BASE_URL to the site under test");
                 await page.keyboard.press("Escape");
             }
             await reader.waitFor({ state: "hidden" });
-            await page.waitForFunction(() => document.activeElement.id === "resume-trigger");
+            await waitForFocus(trigger);
             assert(Math.abs(await page.evaluate(() => window.scrollY) - scroll) <= 2);
             if (!device) {
                 await page.keyboard.press("Enter");
                 await reader.getByRole("button", { name: "Expand preview" }).press("Enter");
                 await waitForPage(1);
                 await page.keyboard.press("Escape");
+            }
+            await press(connect);
+            await reader.waitFor();
+            await reader.locator(".resume-heading").click();
+            assert.ok(await reader.isVisible(), "clicks inside the frame keep the preview open");
+            if (device) await page.touchscreen.tap(3, 3);
+            else await page.mouse.click(3, 3);
+            await reader.waitFor({ state: "hidden" });
+            await waitForFocus(connect);
+            if (!device) {
+                await trigger.click();
+                await reader.getByRole("button", { name: "Expand preview" }).click();
+                const frame = await reader.boundingBox();
+                await page.mouse.move(frame.x + 12, frame.y + 12);
+                await page.mouse.down();
+                await page.mouse.move(3, 3);
+                await page.mouse.up();
+                assert.ok(await reader.isVisible(), "dragging out of the reader must not dismiss it");
+                await page.mouse.click(3, 3);
+                await reader.waitFor({ state: "hidden" });
+                await waitForFocus(trigger);
             }
             assert.deepEqual(errors, []);
             await context.close();
@@ -98,13 +144,11 @@ assert.ok(baseURL, "Set PLOSCA_BASE_URL to the site under test");
         const plain = await browser.newContext({ javaScriptEnabled: false, acceptDownloads: true });
         const page = await plain.newPage();
         await page.goto(baseURL + "/about");
-        const source = page.getByRole("link", { name: "Preview résumé" });
-        assert.equal(await source.getAttribute("href"), "/resume.pdf");
-        const [download] = await Promise.all([
-            page.waitForEvent("download"),
-            page.getByRole("link", { name: /Download Resume/ }).click(),
-        ]);
-        assert.equal(download.suggestedFilename(), "resume.pdf");
+        const sources = page.getByRole("link", { name: "Preview résumé" });
+        assert.equal(await sources.count(), 2);
+        for (const link of await sources.all()) assert.equal(await link.getAttribute("href"), "/resume.pdf");
+        const source = sources.first();
+        await checkDownload(page, page.getByRole("link", { name: "Download PDF" }));
         const pdf = await plain.request.get(new URL(await source.getAttribute("href"), baseURL).href);
         assert.equal(pdf.status(), 200);
         assert.equal((await pdf.body()).subarray(0, 5).toString(), "%PDF-");

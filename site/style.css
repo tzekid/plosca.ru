@@ -970,7 +970,7 @@ article a[href^="http"]:not(.heading-anchor)::after {
   color: var(--color-brand);
   opacity: 0.72;
 }
-article a[href$=".pdf"]:not(.btn-primary):not(.btn-secondary):not(.btn-outline)::after {
+article a[href$=".pdf"]:not(.btn-primary, .btn-secondary, .btn-outline, [download])::after {
   display: inline-block;
   content: "PDF";
   margin-left: 0.35em;
@@ -985,10 +985,6 @@ article a[href$=".pdf"]:not(.btn-primary):not(.btn-secondary):not(.btn-outline):
   color: var(--color-brand-dark);
   text-decoration: none;
   vertical-align: 0.12em;
-}
-.header-cta a[href$=".pdf"]::after {
-  content: none !important;
-  display: none !important;
 }
 .link-preview {
   position: fixed;
@@ -1177,6 +1173,8 @@ html:has(#resume-reader[open]) { overflow: hidden; }
   padding: 0.38rem 0.85rem;
   background: var(--color-preview-header-bg);
 }
+.resume-files { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem; }
+.resume-actions .resume-expand { margin-inline-start: auto; }
 .resume-heading {
   display: flex;
   flex: 1;
@@ -1331,6 +1329,18 @@ html:has(#resume-reader[open]) { overflow: hidden; }
   .resume-tools .resume-both { padding-inline: 0.4rem; }
 }
 
+@media (max-width: 28rem) {
+  #resume-reader.reading header { gap: .1rem; }
+  #resume-reader.reading .resume-heading small { display: none; }
+  .resume-files a { padding-inline: .4rem; }
+  .resume-actions { gap: .15rem; }
+}
+@media (max-width: 22rem) {
+  #resume-reader.reading .resume-file-format { display: none; }
+  #resume-reader.reading .resume-files a { font-size: .9rem; padding-inline: .3rem; }
+  .resume-actions .resume-expand { flex-basis: 100%; }
+}
+
 #TOC {
   border-style: solid;
   border-width: 1px;
@@ -1417,10 +1427,22 @@ html:has(#resume-reader[open]) { overflow: hidden; }
   opacity: 50%;
 }
 
-.header-cta {
-  text-align: left;
+.resume-entry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem 1.25rem;
+  margin: .8rem 0 1.25rem;
 }
-.header-cta a, .btn-primary, .btn-secondary, .btn-outline {
+.resume-entry a[download] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: .95rem;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.btn-primary, .btn-secondary, .btn-outline {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1439,7 +1461,7 @@ html:has(#resume-reader[open]) { overflow: hidden; }
   transition-timing-function: var(--default-transition-timing-function);
   transition-duration: 200ms;
 }
-.header-cta a, .btn-primary {
+.btn-primary {
   border: 0;
   background-color: var(--color-brand);
   color: var(--color-paper);
@@ -2221,7 +2243,6 @@ html:has(#resume-reader[open]) { overflow: hidden; }
   #TOC ul li:hover::before {
     opacity: 0.7;
   }
-  .header-cta a:hover,
   .btn-primary:hover {
     background-color: var(--color-brand-hover);
     color: var(--color-paper);

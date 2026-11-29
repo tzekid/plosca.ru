@@ -269,7 +269,8 @@
 
     const reader = document.getElementById("resume-reader");
     if (!reader) return;
-    const trigger = document.getElementById("resume-trigger");
+    const triggers = document.querySelectorAll('a[data-preview-src="#resume-preview"]');
+    let opener;
     const overview = document.getElementById("resume-preview").content.firstElementChild;
     const paper = reader.querySelector(".resume-paper");
     const image = paper.querySelector("img");
@@ -278,19 +279,18 @@
     const previous = tools.querySelector('[data-step="-1"]');
     const next = tools.querySelector('[data-step="1"]');
     let pageIndex = 0;
-    trigger.setAttribute("aria-haspopup", "dialog");
-    trigger.setAttribute("aria-controls", reader.id);
 
     // Use the same authored overview in the hover card and the modal.
     // Keep its images inside the template until the first explicit open.
-    const openReader = () => {
+    const openReader = anchor => {
         if (reader.open) return;
+        opener = anchor;
         if (!reader.querySelector(".resume-sheets")) {
             const clone = overview.cloneNode(true);
             reader.prepend(...clone.children);
         }
         hide();
-        dismissedAnchor = trigger;
+        dismissedAnchor = opener;
         showOverview();
         reader.showModal();
         const first = keyboardInput ? reader.querySelector(".resume-sheet") : reader.querySelector(".resume-heading");
@@ -304,9 +304,9 @@
         reader.querySelector(".resume-sheets").hidden = false;
         const actions = reader.querySelector(".resume-actions");
         actions.hidden = false;
-        const pdf = reader.querySelector('a');
-        pdf.href = trigger.href;
-        actions.prepend(pdf);
+        const files = reader.querySelector(".resume-files");
+        files.querySelector("a[target]").href = opener.href;
+        actions.prepend(files);
     }
 
     function showPage(index) {
@@ -315,9 +315,9 @@
         const wasReading = !paper.hidden;
         pageIndex = index;
         const card = cards[index];
-        const pdf = reader.querySelector("a");
-        reader.querySelector(".resume-close").before(pdf);
-        pdf.href = trigger.href + "#page=" + (index + 1);
+        const files = reader.querySelector(".resume-files");
+        reader.querySelector(".resume-close").before(files);
+        files.querySelector("a[target]").href = opener.href + "#page=" + (index + 1);
         reader.querySelector(".resume-sheets").hidden = true;
         reader.querySelector(".resume-actions").hidden = true;
         paper.hidden = tools.hidden = false;
@@ -342,11 +342,15 @@
         else if (active === previous && previous.disabled) next.focus({ preventScroll: true });
     }
 
-    trigger.addEventListener("click", event => {
-        if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        openReader();
-    });
+    for (const trigger of triggers) {
+        trigger.setAttribute("aria-haspopup", "dialog");
+        trigger.setAttribute("aria-controls", reader.id);
+        trigger.addEventListener("click", event => {
+            if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            openReader(trigger);
+        });
+    }
     document.addEventListener("click", event => {
         const control = event.target.closest(".resume-preview button");
         if (!control) return;
@@ -354,7 +358,7 @@
             if (reader.open) reader.close();
             else dismissResumePeek();
         } else if (control.hasAttribute("data-page")) {
-            openReader();
+            openReader(activeAnchor);
             showPage(Number(control.dataset.page) - 1);
         } else if (control.hasAttribute("data-step")) {
             showPage(pageIndex + Number(control.dataset.step));
@@ -375,10 +379,25 @@
         event.preventDefault();
         showPage(pageIndex + (event.key === "ArrowRight" ? 1 : -1));
     });
+    const onBackdrop = event => {
+        if (event.target !== reader) return false;
+        const bounds = reader.getBoundingClientRect();
+        return event.clientX < bounds.left || event.clientX >= bounds.right ||
+            event.clientY < bounds.top || event.clientY >= bounds.bottom;
+    };
+    let pressedBackdrop = false;
+    reader.addEventListener("pointerdown", event => {
+        pressedBackdrop = event.isPrimary && event.button === 0 && onBackdrop(event);
+    });
+    reader.addEventListener("pointercancel", () => { pressedBackdrop = false; });
+    reader.addEventListener("click", event => {
+        if (pressedBackdrop && onBackdrop(event)) reader.close();
+        pressedBackdrop = false;
+    });
     reader.addEventListener("close", () => {
         if (reader.open) return;
-        dismissedAnchor = trigger;
+        dismissedAnchor = opener;
         hide();
-        trigger.focus({ preventScroll: true });
+        opener.focus({ preventScroll: true });
     });
 })();
