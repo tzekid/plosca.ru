@@ -8,7 +8,7 @@
         <link rel="canonical" href="https://plosca.ru/about" />
         <meta
             name="description"
-            content="Ilie Ploscaru · Senior Full‑Stack Developer &amp; Data Engineer · Frankfurt"
+            content="Ilie Ploscaru · Senior Full-Stack Engineer &amp; Data Engineer · Frankfurt"
         />
 
         <link
@@ -76,7 +76,7 @@
         <article class="about-page">
             <header id="title-block-header" data-analytics-section="hero">
                 <h1 class="title">Ilie Ploscaru</h1>
-                <p class="author">Senior Full‑Stack Developer &amp; Data Engineer</p>
+                <p class="author">Senior Full-Stack Engineer &amp; Data Engineer</p>
 
                 <nav class="about-index" aria-label="On this page">
                     <a href="#experience">Experience</a>
@@ -106,7 +106,7 @@
                             <span class="timeline-node" aria-hidden="true"></span>
                             <span class="timeline-title"
                                 >Senior Full‑Stack Engineer / Data &amp; Cloud
-                                Consultant<span class="period-projects">Insurance broker platform · Sensor validation &amp; battery tests</span></span
+                                Consultant<span class="period-projects">Insurance broker portal · Air-cargo sensor validation</span></span
                             >
                             <span
                                 class="timeline-chevron"
@@ -117,38 +117,32 @@
                             <div class="timeline-panel-inner">
                                 <div class="timeline-projects">
                                     <section class="timeline-project" id="insurance-broker-platform" tabindex="-1">
-                                        <span class="project-context">committance AG · 2025–present<span class="context-role">Senior Full‑Stack Engineer / Data &amp; Cloud Consultant</span></span>
-                                        <h3>Insurance broker platform<a class="project-permalink" href="#insurance-broker-platform" aria-label="Link to Insurance broker platform">#</a></h3>
+                                        <span class="project-context">committance AG · July 2026–present<span class="context-role">Senior Full-Stack Engineer</span></span>
+                                        <h3>Insurance broker portal<a class="project-permalink" href="#insurance-broker-platform" aria-label="Link to Insurance broker portal">#</a></h3>
                                         <p>
-                                            A multi-tenant platform for broker
-                                            registration and partner-data
-                                            imports. I work across the Next.js /
-                                            NestJS flow, Cognito / OIDC, MongoDB
-                                            and the AWS import pipeline,
-                                            including the position-dependent
-                                            legacy CSV format and the checks
-                                            that make retries safe.
+                                            I built sign-in, dashboards and customer referrals for a multi-tenant
+                                            insurance broker portal. On AWS, the imports match partner records to
+                                            existing MongoDB accounts and detect duplicates across file formats.
+                                            One legacy CSV format depends on column order, and imports have to be
+                                            safe to rerun. I also onboarded two engineers and supported partner launches.
                                         </p>
                                         <p class="timeline-project-stack">
                                             Next.js · NestJS · MongoDB · AWS
                                         </p>
+                                        <a class="project-resume" href="/resume.pdf#page=1">Résumé (PDF), page 1</a>
                                     </section>
                                     <section class="timeline-project" id="battery-tests" tabindex="-1">
-                                        <span class="project-context">committance AG · 2025–present<span class="context-role">Senior Full‑Stack Engineer / Data &amp; Cloud Consultant</span></span>
+                                        <span class="project-context">committance AG · 2025–2026<span class="context-role">Data Engineer</span></span>
                                         <h3>
-                                            Sensor validation &amp; battery tests
-                                        <a class="project-permalink" href="#battery-tests" aria-label="Link to Sensor validation &amp; battery tests">#</a></h3>
+                                            Air-cargo sensor validation
+                                        <a class="project-permalink" href="#battery-tests" aria-label="Link to Air-cargo sensor validation">#</a></h3>
                                         <p>
-                                            A cloud platform used daily in
-                                            production to turn raw IoT data into
-                                            validated results and
-                                            recommendations for the next battery
-                                            tests, reducing the client’s manual
-                                            workload. I took it from workshops
-                                            and POCs to production with Azure /
-                                            Databricks pipelines, versioned
-                                            rules, and the logging and tracing
-                                            needed to explain each result.
+                                            I built the first version as the sole engineer. It reads sensor files
+                                            from air-cargo containers and recommends which batteries technicians
+                                            should test next. I wrote the importer in Go and implemented the
+                                            technicians’ checks in Python on Azure Databricks. The platform is
+                                            used daily in production. Imports are safe to rerun, and versioned
+                                            rules, logs and traces let us explain each recommendation.
                                         </p>
                                         <p class="timeline-project-stack">
                                             Azure · Databricks · Python · Go
@@ -157,15 +151,11 @@
                                     </section>
                                     <section class="timeline-project" id="measurement-system-configurator" tabindex="-1">
                                         <span class="project-context">committance AG · 2025–present<span class="context-role">Senior Full‑Stack Engineer / Data &amp; Cloud Consultant</span></span>
-                                        <h3>Measurement-system configurator<a class="project-permalink" href="#measurement-system-configurator" aria-label="Link to Measurement-system configurator">#</a></h3>
+                                        <h3>Railway measurement configurator<a class="project-permalink" href="#measurement-system-configurator" aria-label="Link to Railway measurement configurator">#</a></h3>
                                         <p>
-                                            A Go application for a configuration
-                                            process with a lot of variants,
-                                            dependencies and rules. I work on
-                                            the domain logic, REST APIs and
-                                            SQLite layer, and automate the
-                                            recurring bits wherever it makes
-                                            sense.
+                                            I extended a Go and SQLite configurator for railway measurement systems.
+                                            The configuration rules cover hardware compatibility, defaults and copying
+                                            recurring setups. I worked on the domain logic and REST APIs.
                                         </p>
                                         <p class="timeline-project-stack">
                                             Go · SQLite · REST
@@ -187,7 +177,7 @@
                             <span class="timeline-node" aria-hidden="true"></span>
                             <span class="timeline-title"
                                 >Full‑Stack Developer / BI Analyst / Data
-                                Engineer<span class="period-projects">BI platform · Company data API</span></span
+                                Engineer<span class="period-projects">Business intelligence platform · Company data API</span></span
                             >
                             <span
                                 class="timeline-chevron"
@@ -197,21 +187,16 @@
                         <div class="timeline-panel">
                             <div class="timeline-panel-inner">
                                 <p class="timeline-intro">
-                                    I co-founded the BI function with a colleague
-                                    and then built a fairly wide assortment of
-                                    things around it. These are the projects I
-                                    would actually tell you about.
+                                    These are the projects I would actually tell you about.
                                 </p>
                                 <div class="timeline-projects">
                                     <section class="timeline-project" id="bi-platform" tabindex="-1">
                                         <span class="project-context">Northern Data AG · 2021–2025<span class="context-role">Full‑Stack Developer / BI Analyst / Data Engineer</span></span>
-                                        <h3>BI platform<a class="project-permalink" href="#bi-platform" aria-label="Link to BI platform">#</a></h3>
+                                        <h3>Business intelligence platform<a class="project-permalink" href="#bi-platform" aria-label="Link to Business intelligence platform">#</a></h3>
                                         <p>
-                                            The first version was PostgreSQL,
-                                            Python and cron on one VM. It grew
-                                            into the Azure data platform behind
-                                            our reporting, scraping, ETL and
-                                            dashboards.
+                                            A colleague and I co-founded the BI function. The first reporting setup
+                                            was PostgreSQL, Python and cron on one VM. It grew into an Azure data
+                                            platform, where Python and SQL pipelines fed operational dashboards.
                                         </p>
                                         <p class="timeline-project-stack">
                                             Azure · Python · PostgreSQL · Prefect
@@ -493,7 +478,7 @@
                         </p>
                     </section>
                     <section class="timeline-project">
-                        <h3><a href="https://sparkdate.love/">Sparkdate</a></h3>
+                        <h3><a href="https://sparkdate.love/">SparkDate</a></h3>
                         <p>
                             An event-commerce and operations
                             system for in-person speed dating.
@@ -543,7 +528,7 @@
                     <h2>At a Glance</h2>
                 </header>
                 <div class="fact-badges">
-                    <span class="fact">Focus: Data Platforms &amp; BI</span>
+                    <span class="fact">Focus: Full-stack engineering &amp; data platforms</span>
                     <span class="fact"
                         >Strengths: Automation &amp; Observability</span
                     >
@@ -553,9 +538,9 @@
                     >
                 </div>
                 <ul class="pill-list">
+                    <li>Full‑Stack</li>
                     <li>Data Eng</li>
                     <li>BI</li>
-                    <li>Full‑Stack</li>
                     <li>ML</li>
                     <li>CI/CD</li>
                     <li class="pill-neutral">Observability</li>
@@ -568,30 +553,29 @@
                 </header>
                 <div class="competency-columns">
                     <div class="competency-col">
-                        <h3>Data &amp; Analytics</h3>
+                        <h3>Full-stack engineering</h3>
                         <ul>
-                            <li>Modeling &amp; lineage clarity</li>
-                            <li>ETL / ELT orchestration</li>
-                            <li>Data quality &amp; validation</li>
-                            <li>Metric design / BI enablement</li>
+                            <li>Service and API design</li>
+                            <li>Performance tuning</li>
+                            <li>Logging and tracing</li>
+                            <li>CI/CD and deployment automation</li>
                         </ul>
                     </div>
                     <div class="competency-col">
-                        <h3>Engineering</h3>
+                        <h3>Data &amp; Analytics</h3>
                         <ul>
-                            <li>Service / API design</li>
-                            <li>Performance tuning</li>
-                            <li>Observability &amp; tracing</li>
-                            <li>Automation &amp; CI/CD</li>
+                            <li>Data modeling and lineage</li>
+                            <li>ETL / ELT orchestration</li>
+                            <li>Data quality &amp; validation</li>
+                            <li>Metrics and operational reporting</li>
                         </ul>
                     </div>
                     <div class="competency-col">
                         <h3>Applied ML</h3>
                         <ul>
-                            <li>Feature prep &amp; pipelines</li>
-                            <li>Experiment loops</li>
-                            <li>Model integration</li>
-                            <li>Impact measurement</li>
+                            <li>Image stitching and labeling</li>
+                            <li>Model training and validation</li>
+                            <li>Inference on Raspberry Pi and TPU</li>
                         </ul>
                     </div>
                 </div>

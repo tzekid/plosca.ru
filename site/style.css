@@ -414,8 +414,9 @@ img {
   margin: -.08em 0 .35em;
   color: var(--color-brand);
 }
-.home-interest { font: 400 clamp(1.05rem, 1.6vw, 1.35rem)/1.55 var(--font-display); margin: 0 0 1.25rem; }
-.home-role { font-size: 1.02rem; line-height: 1.6; margin: 0; color: var(--color-ink-soft); }
+.home-role { font: 400 clamp(1.05rem, 1.6vw, 1.35rem)/1.45 var(--font-display); margin: 0 0 1rem; }
+.home-role span, .home-interest { font: 400 1.02rem/1.55 var(--font-sans); color: var(--color-ink-soft); }
+.home-interest { margin: 0; }
 .home-contact, .about-index, .project-links { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; align-items: baseline; }
 .home-contact { margin-top: 1.3rem; }
 .home-contact a, .about-index a, .home-directory a, .independent-projects h3 a {
@@ -1986,17 +1987,15 @@ html:has(#resume-reader[open]) { overflow: hidden; }
     overscroll-behavior: contain;
   }
   .nav-wrapper ul {
-    position: absolute;
-    display: block;
-    width: 100%;
-    top: 50%;
-    transform: translateY(-50%);
+    display: grid;
+    justify-items: center;
+    gap: .5rem;
+    padding: 4rem 1rem;
+    margin: auto;
   }
   .nav-wrapper ul li {
-    margin-bottom: calc(var(--spacing) * 2.5);
-    display: block;
-    width: 90%;
-    text-align: right;
+    margin: 0;
+    text-align: center;
   }
   .nav-wrapper ul li a {
     padding-inline: calc(var(--spacing) * 6);
@@ -2024,43 +2023,21 @@ html:has(#resume-reader[open]) { overflow: hidden; }
     z-index: 9999;
   }
   .nav-btn i {
-    margin-left: calc(var(--spacing) * 3.5);
-    display: block;
-    height: calc(var(--spacing) * 0.5);
+    position: absolute;
+    top: 50%;
+    left: 50%;
     width: calc(var(--spacing) * 5);
+    height: calc(var(--spacing) * .5);
     border-radius: var(--radius-sm);
-    background-color: var(--color-brand);
+    background: var(--color-brand);
+    transform: translate(-50%, -50%);
   }
-  .nav-btn i:nth-child(1) {
-    margin-top: 16px;
-  }
-  .nav-btn i:nth-child(2), .nav-btn i:nth-child(3) {
-    margin-top: 4px;
-  }
-  .nav-btn i:nth-child(2) {
-    opacity: 1;
-  }
-  #nav:checked ~ .nav-btn {
-    transform: translateY(-50%) rotate(45deg);
-  }
-  #nav:checked ~ .nav-btn i {
-    background-color: var(--color-brand);
-    transition-property: transform, translate, scale, rotate;
-    transition-timing-function: var(--default-transition-timing-function);
-    transition-duration: 200ms;
-  }
-  #nav:checked ~ .nav-btn i:nth-child(1) {
-    transform: translateY(6px) rotate(180deg);
-  }
-  #nav:checked ~ .nav-btn i:nth-child(2) {
-    opacity: 0;
-  }
-  #nav:checked ~ .nav-btn i:nth-child(3) {
-    transform: translateY(-6px) rotate(90deg);
-  }
-  #nav:checked ~ .nav-wrapper {
-    display: block;
-  }
+  .nav-btn i:first-child { transform: translate(-50%, -50%) translateY(-6px); }
+  .nav-btn i:last-child { transform: translate(-50%, -50%) translateY(6px); }
+  #nav:checked ~ .nav-btn i:first-child { transform: translate(-50%, -50%) rotate(45deg); }
+  #nav:checked ~ .nav-btn i:nth-child(2) { opacity: 0; }
+  #nav:checked ~ .nav-btn i:last-child { transform: translate(-50%, -50%) rotate(-45deg); }
+  #nav:checked ~ .nav-wrapper { display: flex; }
   .home-box h1 {
     font-size: clamp(3.35rem, 14vw, 4.35rem);
   }

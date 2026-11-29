@@ -13,9 +13,9 @@ assert.ok(base, 'Set PLOSCA_BASE_URL');
                 await context.route('https://analytico.plosca.ru/**', route => route.abort());
                 const page = await context.newPage();
                 for (const [name, id] of [
-                    ['Sensor validation & battery tests', 'battery-tests'],
-                    ['BI platform', 'bi-platform'],
-                    ['Varroa detection', 'varroa-detection'],
+                    ['Senior Full-Stack Engineer', 'insurance-broker-platform'],
+                    ['Air-cargo sensor validation', 'battery-tests'],
+                    ['Business intelligence & reporting', 'bi-platform'],
                 ]) {
                     await page.goto(base + '/');
                     await page.getByRole('link', {name: new RegExp('^' + name)}).click();

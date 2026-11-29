@@ -105,9 +105,29 @@ const { webkit, devices } = require('playwright');
                 const expected = new URL(page.url()).pathname === '/' ? ['/'] : new URL(page.url()).pathname === '/about' ? ['/about'] : [];
                 assert.deepEqual(await page.locator('#primary-navigation [aria-current="page"]').evaluateAll(elements => elements.map(element => element.getAttribute('href'))), expected, 'current-page marker must reflect the page, not the first link');
             };
+            const assertGlyphCentered = async expectedStrokes => {
+                const icon = await page.locator('.nav-btn').evaluate(button => {
+                    const circle = button.getBoundingClientRect();
+                    const bars = [...button.querySelectorAll('i')]
+                        .filter(bar => Number(getComputedStyle(bar).opacity) > 0)
+                        .map(bar => bar.getBoundingClientRect());
+                    return {
+                        strokes: bars.length,
+                        dx: (Math.min(...bars.map(b => b.left)) + Math.max(...bars.map(b => b.right)) - circle.left - circle.right) / 2,
+                        dy: (Math.min(...bars.map(b => b.top)) + Math.max(...bars.map(b => b.bottom)) - circle.top - circle.bottom) / 2,
+                    };
+                });
+                assert.equal(icon.strokes, expectedStrokes);
+                assert.ok(Math.abs(icon.dx) < 0.6 && Math.abs(icon.dy) < 0.6, 'mobile menu glyph must be centered in its button');
+            };
             await page.goto(baseURL + '/');
             await assertClosed();
-            for (let i = 0; i < 6; i++) {
+            await assertGlyphCentered(3);
+            await open();
+            await assertGlyphCentered(2);
+            await page.locator('.nav-btn').tap();
+            await assertClosed();
+            for (let i = 0; i < 5; i++) {
                 await open();
                 await page.locator('.nav-btn').tap();
                 await assertClosed();
