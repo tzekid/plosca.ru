@@ -48,6 +48,21 @@ assert.ok(base, 'Set PLOSCA_BASE_URL');
                 assert.deepEqual(await titleStyle(), indexTitle, 'the transition to About must preserve title type and alignment');
                 await page.getByRole('button', {name:'Expand all'}).click();
                 const periods = page.locator('.experience-timeline details');
+                const row = page.locator('#hpc-crm-data');
+                const marker = () => row.evaluate(el => {
+                    const style = getComputedStyle(el, '::before');
+                    const shift = style.transform === 'none' ? 0 : new DOMMatrix(style.transform).m41;
+                    return {
+                        center: parseFloat(style.left) + parseFloat(style.width) / 2 + shift,
+                        height: parseFloat(style.height),
+                        rowHeight: el.getBoundingClientRect().height,
+                    };
+                });
+                const dot = await marker();
+                await row.locator('h3').click({position: {x: 12, y: 8}});
+                const line = await marker();
+                assert.ok(Math.abs(line.center - dot.center) < 0.1, 'the selection stays centered on its dot');
+                assert.ok(Math.abs(line.height - line.rowHeight) < 1, 'the dot becomes the full-height selection line');
                 const permalink = page.getByRole('link', {name:'Link to SWIFT statement converter', exact:true});
                 await permalink.click();
                 await page.reload();

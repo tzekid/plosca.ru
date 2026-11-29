@@ -469,13 +469,11 @@ img {
   padding: .8rem .9rem .9rem 1.15rem;
   scroll-margin-top: 0;
   background: var(--color-paper);
-  box-shadow: inset 3px 0 var(--color-brand);
 }
-.timeline-project[id]:target::before { content: none; }
+
 .timeline-project[id][tabindex="-1"]:focus {
-  /* Keep the indicator inside the disclosure's clipped animation container. */
+  /* The project marker below doubles as the focus indicator. */
   outline: none;
-  box-shadow: inset .24rem 0 var(--color-brand-dark);
 }
 .project-resume { display: inline-flex; align-items: center; font-size: .9rem; text-decoration: underline; text-underline-offset: .2em; margin-top: .3rem; }
 @media (pointer: coarse) { .project-resume { min-height: 44px; } }
@@ -1750,19 +1748,29 @@ html:has(#resume-reader[open]) { overflow: hidden; }
   gap: calc(var(--spacing) * 5);
 }
 .timeline-project {
+  --project-dot: 5px;
   position: relative;
   padding-left: 1.15rem;
 }
 .timeline-project::before {
   position: absolute;
   top: 0.55rem;
-  left: 0;
-  width: 5px;
-  height: 5px;
+  left: calc(var(--project-dot) / 2);
+  transform: translateX(-50%);
+  width: var(--project-dot);
+  height: var(--project-dot);
   border-radius: 50%;
   background-color: var(--color-brand);
   content: "";
 }
+.timeline-project[id]:is(:target, :focus)::before {
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  height: auto;
+  border-radius: 2px;
+}
+.timeline-project[id]:focus::before { background-color: var(--color-brand-dark); }
 .timeline-project h3 {
   border: 0;
   margin: 0 0 calc(var(--spacing) * 1.5);
