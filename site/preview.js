@@ -1,271 +1,652 @@
 (() => {
-    const showDelayMs = 300;
-    const hideDelayMs = 500;
-    const cache = new Map();
+    const COLD_SHOW_MS = 280;
+    const WARM_SHOW_MS = 80;
+    const WARM_WINDOW_MS = 600;
+    const HIDE_GRACE_MS = 140;
+    const EXIT_MS = 110;
+    const TRIGGER_SELECTOR = "a[data-previewable][data-preview-note], a[data-previewable][data-preview-src]";
+
+    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+
     let activeAnchor = null;
+    let activeBox = null;
+    let activeMode = null; // "pointer" | "focus"
     let pendingAnchor = null;
-    let activeRequest = null;
     let showTimer = null;
     let hideTimer = null;
+    let exitTimer = null;
+    let exitingBox = null;
+    let lastClosedAt = -Infinity;
     let keyboardInput = false;
-    let dismissedAnchor = null;
+    let dismissedPointerAnchor = null;
+    let focusOpenedAnchor = null;
+    let dismissedFocusAnchor = null;
+    let scrollDismissed = false;
+    let scrollDismissOrigin = null;
+    let activeCorridor = null;
+    let selectingInside = false;
+    let lastPointer = null;
 
-    const coarsePointer = () => window.matchMedia?.("(hover: none), (pointer: coarse)").matches === true;
-    const target = () => document.getElementById("link-preview");
+    const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+    const isNoteBox = box => Boolean(box?.classList.contains("link-preview--note"));
+    const isReducedMotion = () => reducedMotion?.matches === true;
 
-    const cancelShow = () => {
+    const clearShowTimer = () => {
         if (showTimer !== null) window.clearTimeout(showTimer);
         showTimer = null;
         pendingAnchor = null;
     };
 
-    const cancelHide = () => {
+    const clearHideTimer = () => {
         if (hideTimer !== null) window.clearTimeout(hideTimer);
         hideTimer = null;
     };
 
-    const cancelRequest = () => {
-        activeRequest?.abort();
-        activeRequest = null;
-    };
-
-    const hide = () => {
-        cancelShow();
-        cancelHide();
-        cancelRequest();
-        activeAnchor = null;
-        const box = target();
-        if (!box) return;
+    const finalizeExit = () => {
+        if (exitTimer !== null) window.clearTimeout(exitTimer);
+        exitTimer = null;
+        if (!exitingBox) return;
+        const box = exitingBox;
+        exitingBox = null;
         box.hidden = true;
-        box.removeAttribute("aria-busy");
+        delete box.dataset.open;
+        delete box.dataset.instant;
+        delete box.dataset.placement;
         box.style.left = "";
         box.style.top = "";
         box.style.width = "";
+        box.style.visibility = "";
+    };
+
+    const resetBoxImmediately = box => {
+        if (!box) return;
+        if (box === exitingBox) {
+            if (exitTimer !== null) window.clearTimeout(exitTimer);
+            exitTimer = null;
+            exitingBox = null;
+        }
+        box.hidden = true;
+        delete box.dataset.open;
+        delete box.dataset.instant;
+        delete box.dataset.placement;
+        box.style.left = "";
+        box.style.top = "";
+        box.style.width = "";
+        box.style.visibility = "";
+    };
+
+    const hide = (instant = false) => {
+        clearShowTimer();
+        clearHideTimer();
+        const box = activeBox;
+        activeAnchor = null;
+        activeBox = null;
+        activeMode = null;
+        activeCorridor = null;
+        if (!box) return;
+        lastClosedAt = performance.now();
+
+        if (!instant && isNoteBox(box) && !isReducedMotion()) {
+            finalizeExit();
+            exitingBox = box;
+            delete box.dataset.instant;
+            delete box.dataset.open;
+            exitTimer = window.setTimeout(finalizeExit, EXIT_MS);
+            return;
+        }
+        resetBoxImmediately(box);
+    };
+
+    const restoreFocusedIfEligible = () => {
+        const focused = document.activeElement instanceof Element
+            ? document.activeElement.closest(TRIGGER_SELECTOR)
+            : null;
+        if (
+            focused &&
+            focused === focusOpenedAnchor &&
+            focused !== dismissedFocusAnchor &&
+            !document.querySelector("dialog:modal")
+        ) {
+            open(focused, "focus");
+            return activeAnchor === focused && Boolean(activeBox && !activeBox.hidden);
+        }
+        return false;
+    };
+
+    const pointerInCorridor = () => {
+        if (!activeCorridor || !lastPointer) return false;
+        const { left, right, top, bottom } = activeCorridor;
+        return lastPointer.x >= left && lastPointer.x <= right &&
+            lastPointer.y >= top && lastPointer.y <= bottom;
     };
 
     const scheduleHide = () => {
-        cancelHide();
-        if (!activeAnchor) return;
+        clearHideTimer();
+        if (!activeAnchor || !activeBox) return;
         hideTimer = window.setTimeout(() => {
             hideTimer = null;
-            const box = target();
-            if (activeAnchor?.matches(":hover") ||
-                box?.matches(":hover") ||
-                activeAnchor === document.activeElement ||
-                box?.contains(document.activeElement)) return;
-            hide();
-        }, hideDelayMs);
+            if (!activeAnchor || !activeBox || selectingInside) return;
+            if (
+                activeAnchor.matches(":hover") ||
+                activeBox.matches(":hover") ||
+                pointerInCorridor() ||
+                (activeMode === "focus" && activeAnchor === document.activeElement) ||
+                activeBox.contains(document.activeElement)
+            ) {
+                return;
+            }
+            if (activeMode === "pointer" && restoreFocusedIfEligible()) return;
+            hide(false);
+        }, HIDE_GRACE_MS);
     };
 
-    const position = () => {
-        const box = target();
-        if (!box || !activeAnchor?.isConnected) return hide();
-        const anchorRect = activeAnchor.getBoundingClientRect();
-        const margin = 16;
-        const preferredWidth = box.classList.contains("resume-preview") ? 470
-            : box.classList.contains("link-preview--article") ? 560
-                : 420;
-        box.style.width = `${Math.min(preferredWidth, window.innerWidth - margin * 2)}px`;
-        const boxRect = box.getBoundingClientRect();
-        const left = Math.min(
-            Math.max(margin, anchorRect.left),
-            window.innerWidth - boxRect.width - margin,
+    const getTopInset = () => {
+        let inset = 12;
+        const nav = document.querySelector(".nav");
+        if (nav) {
+            const style = window.getComputedStyle(nav);
+            if (style.position === "fixed" || style.position === "sticky") {
+                const rect = nav.getBoundingClientRect();
+                if (rect.top <= 1 && rect.bottom > 0 && rect.width >= window.innerWidth * 0.5) {
+                    inset = Math.max(inset, rect.bottom + 8);
+                }
+            }
+        }
+        return inset;
+    };
+
+    const pickFocusRect = (rects, placement, mode) => {
+        if (mode === "pointer" && lastPointer) {
+            let best = rects[0];
+            let bestDist = Infinity;
+            for (const rect of rects) {
+                const dx = lastPointer.x < rect.left ? rect.left - lastPointer.x
+                    : lastPointer.x > rect.right ? lastPointer.x - rect.right : 0;
+                const dy = lastPointer.y < rect.top ? rect.top - lastPointer.y
+                    : lastPointer.y > rect.bottom ? lastPointer.y - rect.bottom : 0;
+                const dist = dx * dx + dy * dy;
+                if (dist < bestDist) {
+                    bestDist = dist;
+                    best = rect;
+                }
+            }
+            return best;
+        }
+        if (placement === "bottom") {
+            return rects.reduce((best, rect) => (rect.bottom > best.bottom ? rect : best), rects[0]);
+        }
+        return rects.reduce((best, rect) => (rect.top < best.top ? rect : best), rects[0]);
+    };
+
+    const place = (anchor, box, mode) => {
+        if (!anchor?.isConnected || !box?.isConnected) return false;
+        const rects = [...anchor.getClientRects()].filter(rect => rect.width > 0 && rect.height > 0);
+        if (!rects.length) return false;
+
+        let uTop = Infinity;
+        let uBottom = -Infinity;
+        let uLeft = Infinity;
+        let uRight = -Infinity;
+        for (const rect of rects) {
+            if (rect.top < uTop) uTop = rect.top;
+            if (rect.bottom > uBottom) uBottom = rect.bottom;
+            if (rect.left < uLeft) uLeft = rect.left;
+            if (rect.right > uRight) uRight = rect.right;
+        }
+
+        if (uBottom <= 0 || uTop >= window.innerHeight || uRight <= 0 || uLeft >= window.innerWidth) {
+            return false;
+        }
+
+        const margin = 12;
+        const topInset = getTopInset();
+        const isResume = box.classList.contains("resume-preview");
+        const gap = isResume ? 8 : 10;
+
+        if (isResume) {
+            box.style.width = `${Math.min(470, window.innerWidth - margin * 2)}px`;
+        } else {
+            box.style.width = "";
+        }
+
+        const wasHidden = box.hidden;
+        if (wasHidden) {
+            box.style.visibility = "hidden";
+            box.hidden = false;
+        }
+        const boxW = box.offsetWidth;
+        const boxH = box.offsetHeight;
+
+        const availBelow = window.innerHeight - margin - (uBottom + gap);
+        const availAbove = (uTop - gap) - topInset;
+
+        // If a multi-line link is hovered on an upper line, prefer placing the card above so
+        // crossing to the card never passes across lower lines or unrelated paragraph text.
+        const initialFocusRect = mode === "pointer" && lastPointer
+            ? pickFocusRect(rects, "bottom", mode)
+            : null;
+        const preferAbove = Boolean(
+            initialFocusRect && rects.length > 1 && initialFocusRect.bottom < uBottom - 2
         );
-        const below = anchorRect.bottom + margin;
-        const top = below + boxRect.height <= window.innerHeight - margin
-            ? below
-            : Math.max(margin, anchorRect.top - boxRect.height - margin);
-        box.style.left = `${left}px`;
-        box.style.top = `${top}px`;
+
+        let placement;
+        let top;
+        if (preferAbove && boxH <= availAbove) {
+            placement = "top";
+            top = uTop - gap - boxH;
+        } else if (boxH <= availBelow) {
+            placement = "bottom";
+            top = uBottom + gap;
+        } else if (boxH <= availAbove) {
+            placement = "top";
+            top = uTop - gap - boxH;
+        } else {
+            if (wasHidden) {
+                box.hidden = true;
+                box.style.visibility = "";
+            }
+            return false;
+        }
+
+        const focusRect = pickFocusRect(rects, placement, mode);
+        const anchorX = mode === "pointer" && lastPointer && focusRect.width > 180
+            ? clamp(lastPointer.x, focusRect.left + 16, focusRect.right - 16)
+            : focusRect.left + focusRect.width / 2;
+
+        const column = anchor.closest("p, li, .directory-writing, .home-directory, .home-box, main > article, main");
+        const columnRect = column?.getBoundingClientRect();
+        const fitsColumn = Boolean(columnRect && columnRect.width >= boxW);
+        const minLeft = fitsColumn ? Math.max(margin, columnRect.left) : margin;
+        const maxRight = fitsColumn
+            ? Math.min(window.innerWidth - margin, columnRect.right)
+            : window.innerWidth - margin;
+        const maxLeft = Math.max(minLeft, maxRight - boxW);
+        const left = clamp(anchorX - boxW / 2, minLeft, maxLeft);
+
+        const roundedLeft = Math.round(left);
+        const roundedTop = Math.round(top);
+
+        const overlaps = rects.some(rect =>
+            roundedLeft < rect.right && roundedLeft + boxW > rect.left &&
+            roundedTop < rect.bottom && roundedTop + boxH > rect.top
+        );
+        if (overlaps) {
+            if (wasHidden) {
+                box.hidden = true;
+                box.style.visibility = "";
+            }
+            return false;
+        }
+
+        // Keep the invisible hover bridge strictly inside the empty gap so it never intercepts clicks on any line of the trigger.
+        const caretX = clamp(anchorX - roundedLeft, 18, Math.max(18, boxW - 18));
+        const edgeRect = placement === "bottom"
+            ? rects.reduce((best, rect) => (rect.bottom > best.bottom ? rect : best), rects[0])
+            : rects.reduce((best, rect) => (rect.top < best.top ? rect : best), rects[0]);
+        const bridgeLeftEdge = Math.min(focusRect.left, edgeRect.left);
+        const bridgeRightEdge = Math.max(focusRect.right, edgeRect.right);
+        const bridgeSpan = Math.min(boxW, Math.max(48, Math.min(bridgeRightEdge - bridgeLeftEdge + 8, boxW)));
+        const bridgeX = clamp(caretX - bridgeSpan / 2, 0, Math.max(0, boxW - bridgeSpan));
+        const gapHeight = placement === "bottom"
+            ? Math.max(0, Math.floor(roundedTop - uBottom))
+            : Math.max(0, Math.floor(uTop - (roundedTop + boxH)));
+
+        // Non-intercepting crossing corridor for multi-line fallback where the hovered line is not adjacent to the card edge.
+        if (placement === "bottom" && focusRect.bottom < uBottom - 2) {
+            activeCorridor = {
+                left: Math.min(focusRect.left, roundedLeft + bridgeX) - 6,
+                right: Math.max(focusRect.right, roundedLeft + bridgeX + bridgeSpan) + 6,
+                top: focusRect.bottom,
+                bottom: roundedTop,
+            };
+        } else if (placement === "top" && focusRect.top > uTop + 2) {
+            activeCorridor = {
+                left: Math.min(focusRect.left, roundedLeft + bridgeX) - 6,
+                right: Math.max(focusRect.right, roundedLeft + bridgeX + bridgeSpan) + 6,
+                top: roundedTop + boxH,
+                bottom: focusRect.top,
+            };
+        } else {
+            activeCorridor = null;
+        }
+
+        box.dataset.placement = placement;
+        box.style.left = `${roundedLeft}px`;
+        box.style.top = `${roundedTop}px`;
+        box.style.setProperty("--caret-x", `${Math.round(caretX)}px`);
+        box.style.setProperty("--bridge-x", `${Math.round(bridgeX)}px`);
+        box.style.setProperty("--bridge-w", `${Math.round(bridgeSpan)}px`);
+        box.style.setProperty("--bridge-h", `${gapHeight}px`);
+        box.style.visibility = "";
+        return true;
     };
 
-    const install = (template, anchor) => {
-        if (anchor !== activeAnchor) return;
-        const replacement = template.content.firstElementChild?.cloneNode(true);
-        if (!(replacement instanceof HTMLElement) || replacement.id !== "link-preview") {
-            throw new Error("invalid preview fragment");
+    const resolveBox = anchor => {
+        const noteId = anchor.dataset.previewNote;
+        if (noteId) {
+            const note = document.getElementById(noteId);
+            return note instanceof HTMLElement ? note : null;
         }
-        if (replacement.dataset.previewHref !== anchor.getAttribute("href")) {
-            throw new Error("preview fragment does not match its link");
-        }
-        const box = target();
-        if (!box) throw new Error("preview target is missing");
-        box.replaceWith(replacement);
-        replacement.hidden = false;
-        replacement.removeAttribute("aria-busy");
-        position();
-    };
-
-    const request = async (anchor) => {
-        cancelShow();
-        cancelHide();
-        if (anchor === dismissedAnchor || document.querySelector("dialog:modal")) return;
-        if (activeAnchor === anchor && !target()?.hidden) return;
-        cancelRequest();
-        activeAnchor = anchor;
-
         const source = anchor.dataset.previewSrc;
-        if (!source) return hide();
-        if (source.startsWith("#")) {
-            install(document.getElementById(source.slice(1)), anchor);
+        if (!source || !source.startsWith("#")) return null;
+        const template = document.getElementById(source.slice(1));
+        const replacement = template?.content?.firstElementChild?.cloneNode(true);
+        if (!(replacement instanceof HTMLElement) || replacement.id !== "link-preview") return null;
+        if (replacement.dataset.previewHref !== anchor.getAttribute("href")) return null;
+        const mount = document.getElementById("link-preview");
+        if (!mount) return null;
+        replacement.hidden = true;
+        mount.replaceWith(replacement);
+        return replacement;
+    };
+
+    const open = (anchor, mode) => {
+        clearShowTimer();
+        if (!anchor?.isConnected || document.querySelector("dialog:modal")) return;
+        if (mode === "pointer" && anchor === dismissedPointerAnchor) return;
+        if (mode === "focus" && anchor === dismissedFocusAnchor) return;
+        if (activeAnchor === anchor && activeBox && !activeBox.hidden) {
+            clearHideTimer();
+            activeMode = mode;
+            if (!place(anchor, activeBox, mode)) hide(true);
             return;
         }
-        const url = new URL(source, window.location.href);
-        if (url.origin !== window.location.origin) return hide();
 
-        const cached = cache.get(url.pathname);
-        if (cached !== undefined) {
-            try {
-                install(cached, anchor);
-            } catch (error) {
-                console.error(error);
-                hide();
+        const previousBox = activeBox;
+        const previousCorridor = activeCorridor;
+        const switching = Boolean(previousBox);
+
+        const box = resolveBox(anchor);
+        if (!box) return;
+
+        // Cancel any in-flight fade-out on the same element before measuring/placing it.
+        const cancellingSameExit = box === exitingBox;
+        if (cancellingSameExit) {
+            if (exitTimer !== null) window.clearTimeout(exitTimer);
+            exitTimer = null;
+            exitingBox = null;
+        }
+
+        if (!place(anchor, box, mode)) {
+            activeCorridor = previousCorridor;
+            if (box !== previousBox) resetBoxImmediately(box);
+            if (previousBox && !previousBox.isConnected) {
+                activeAnchor = null;
+                activeBox = null;
+                activeMode = null;
+                activeCorridor = null;
+                restoreFocusedIfEligible();
+            } else if (
+                previousBox &&
+                activeMode === "pointer" &&
+                !activeAnchor?.matches(":hover") &&
+                !previousBox.matches(":hover")
+            ) {
+                scheduleHide();
             }
             return;
         }
 
-        const controller = new AbortController();
-        activeRequest = controller;
-        const loadingTarget = target();
-        if (loadingTarget) {
-            loadingTarget.hidden = true;
-            loadingTarget.setAttribute("aria-busy", "true");
-        }
-        try {
-            const response = await fetch(url.pathname, {
-                credentials: "same-origin",
-                headers: { Accept: "text/html" },
-                signal: controller.signal,
-            });
-            if (!response.ok) throw new Error(`preview request failed: ${response.status}`);
-            const html = await response.text();
-            const template = document.createElement("template");
-            template.innerHTML = html.trim();
-            cache.set(url.pathname, template);
-            if (!controller.signal.aborted) install(template, anchor);
-        } catch (error) {
-            if (error?.name !== "AbortError" && anchor === activeAnchor) {
-                console.error(error);
-                hide();
-            }
-        } finally {
-            if (activeRequest === controller) {
-                activeRequest = null;
-                target()?.removeAttribute("aria-busy");
+        clearHideTimer();
+        if (previousBox && previousBox !== box) resetBoxImmediately(previousBox);
+        finalizeExit();
+
+        activeAnchor = anchor;
+        activeBox = box;
+        activeMode = mode;
+        scrollDismissed = false;
+        scrollDismissOrigin = null;
+
+        if (isNoteBox(box)) {
+            if (isReducedMotion()) {
+                box.dataset.instant = "true";
+                box.dataset.open = "true";
+            } else {
+                delete box.dataset.instant;
+                delete box.dataset.open;
+                // Force initial offset/opacity before transitioning to open.
+                void box.offsetWidth;
+                if (switching) {
+                    box.dataset.open = "true";
+                } else {
+                    window.requestAnimationFrame(() => {
+                        if (activeBox === box && !box.hidden) box.dataset.open = "true";
+                    });
+                }
             }
         }
     };
 
-    const scheduleShow = (anchor) => {
-        cancelShow();
+    const scheduleShow = anchor => {
+        clearShowTimer();
         pendingAnchor = anchor;
+        const warm = Boolean(activeBox) || (performance.now() - lastClosedAt) < WARM_WINDOW_MS;
+        const delay = warm ? WARM_SHOW_MS : COLD_SHOW_MS;
         showTimer = window.setTimeout(() => {
             showTimer = null;
             const candidate = pendingAnchor;
             pendingAnchor = null;
-            if (candidate !== anchor || !anchor.isConnected || coarsePointer() || !anchor.matches(":hover")) return;
-            void request(anchor);
-        }, showDelayMs);
+            if (candidate !== anchor || !anchor.isConnected || scrollDismissed || !anchor.matches(":hover")) return;
+            open(anchor, "pointer");
+        }, delay);
     };
 
-    document.addEventListener("pointerover", (event) => {
+    const dismissActive = (restoreFocusToAnchor = false) => {
+        const anchor = activeAnchor;
+        const mode = activeMode;
+        const shouldRestore = restoreFocusToAnchor && Boolean(activeBox?.contains(document.activeElement));
+        hide(true);
+        if (anchor?.matches(":hover")) {
+            dismissedPointerAnchor = anchor;
+        }
+        if (mode === "focus" || anchor === focusOpenedAnchor) {
+            dismissedFocusAnchor = anchor;
+        }
+        if (shouldRestore) anchor?.focus({ preventScroll: true });
+    };
+
+    const trackPointer = event => {
+        const point = { x: event.clientX, y: event.clientY };
+        if (scrollDismissed) {
+            if (
+                !scrollDismissOrigin ||
+                Math.hypot(point.x - scrollDismissOrigin.x, point.y - scrollDismissOrigin.y) >= 2
+            ) {
+                scrollDismissed = false;
+                scrollDismissOrigin = null;
+            }
+        }
+        lastPointer = point;
+    };
+
+    document.addEventListener("pointermove", event => {
+        if (event.pointerType === "touch") return;
+        const prev = lastPointer;
+        const wasScrollDismissed = scrollDismissed;
+        trackPointer(event);
+        if (activeCorridor && activeBox && !pointerInCorridor() && !activeBox.matches(":hover") && !activeAnchor?.matches(":hover")) {
+            scheduleHide();
+        }
+        const clearedScrollGuard = wasScrollDismissed && !scrollDismissed;
+        const movedEnough = Boolean(prev && Math.hypot(event.clientX - prev.x, event.clientY - prev.y) >= 2);
+        if (!scrollDismissed && (clearedScrollGuard || movedEnough)) {
+            const element = event.target instanceof Element ? event.target : null;
+            const anchor = element?.closest(TRIGGER_SELECTOR);
+            if (anchor && anchor !== activeAnchor && anchor !== pendingAnchor && anchor !== dismissedPointerAnchor) {
+                scheduleShow(anchor);
+            }
+        }
+    }, { passive: true });
+
+    document.addEventListener("pointerover", event => {
+        if (event.pointerType === "touch") return;
+        trackPointer(event);
         const element = event.target instanceof Element ? event.target : null;
-        if (element?.id === "link-preview" || element?.closest("#link-preview")) {
-            cancelHide();
+        if (activeBox && (element === activeBox || element?.closest?.(".link-preview") === activeBox)) {
+            clearHideTimer();
             return;
         }
-        const anchor = element?.closest("a[data-previewable][data-preview-src]");
-        if (!anchor || coarsePointer() || anchor.contains(event.relatedTarget)) return;
-        if (anchor === activeAnchor) {
-            cancelHide();
+        const anchor = element?.closest(TRIGGER_SELECTOR);
+        if (!anchor || (event.relatedTarget instanceof Node && anchor.contains(event.relatedTarget))) return;
+        if (anchor === activeAnchor && activeBox && !activeBox.hidden) {
+            clearHideTimer();
             return;
         }
+        if (anchor === dismissedPointerAnchor || scrollDismissed) return;
         scheduleShow(anchor);
     });
 
-    document.addEventListener("pointerout", (event) => {
+    document.addEventListener("pointerout", event => {
+        if (event.pointerType === "touch") return;
         const element = event.target instanceof Element ? event.target : null;
         const related = event.relatedTarget instanceof Node ? event.relatedTarget : null;
-        const box = element?.id === "link-preview" ? element : element?.closest("#link-preview");
-        if (box) {
+        const box = element?.closest?.(".link-preview") || null;
+        if (box && box === activeBox) {
+            if (selectingInside) return;
             if (related && (box.contains(related) || activeAnchor?.contains(related))) return;
             scheduleHide();
             return;
         }
-        const anchor = element?.closest("a[data-previewable][data-preview-src]");
+        const anchor = element?.closest(TRIGGER_SELECTOR);
         if (!anchor || (related && anchor.contains(related))) return;
-        if (anchor === dismissedAnchor) dismissedAnchor = null;
-        if (anchor === pendingAnchor) cancelShow();
+        if (anchor === dismissedPointerAnchor) dismissedPointerAnchor = null;
+        if (anchor === pendingAnchor) clearShowTimer();
         if (anchor !== activeAnchor) return;
-        if (related && target()?.contains(related)) {
-            cancelHide();
+        if (related && activeBox?.contains(related)) {
+            clearHideTimer();
             return;
         }
         scheduleHide();
     });
 
-    document.addEventListener("focusin", (event) => {
+    document.addEventListener("focusin", event => {
         const element = event.target instanceof Element ? event.target : null;
-        if (element?.id === "link-preview" || element?.closest("#link-preview")) {
-            cancelHide();
+        if (activeBox && (element === activeBox || activeBox.contains(element))) {
+            clearHideTimer();
             return;
         }
-        const anchor = element?.closest("a[data-previewable][data-preview-src]");
-        if (anchor && keyboardInput) void request(anchor);
-    });
-
-    document.addEventListener("focusout", (event) => {
-        const element = event.target instanceof Element ? event.target : null;
-        const related = event.relatedTarget instanceof Node ? event.relatedTarget : null;
-        if (element?.id === "link-preview" || element?.closest("#link-preview")) {
-            if (related && (target()?.contains(related) || activeAnchor?.contains(related))) return;
-            scheduleHide();
-            return;
-        }
-        if (event.target === dismissedAnchor) dismissedAnchor = null;
-        if (event.target === activeAnchor && !(related && target()?.contains(related))) scheduleHide();
-    });
-
-    document.addEventListener("keydown", (event) => {
-        keyboardInput = true;
-        if (event.key === "Escape") {
-            if (activeAnchor && target()?.classList.contains("resume-preview")) {
-                dismissResumePeek();
-            } else {
-                hide();
+        const anchor = element?.closest(TRIGGER_SELECTOR);
+        if (anchor && keyboardInput) {
+            focusOpenedAnchor = anchor;
+            open(anchor, "focus");
+            // WebKit can dispatch focusin before native focus-scrolling moves an off-screen link into view.
+            if (activeAnchor !== anchor) {
+                window.requestAnimationFrame(() => {
+                    if (document.activeElement === anchor && activeAnchor !== anchor) {
+                        restoreFocusedIfEligible();
+                    }
+                });
             }
         }
     });
-    document.addEventListener("pointerdown", (event) => {
-        keyboardInput = false;
-        cancelShow();
+
+    document.addEventListener("focusout", event => {
         const element = event.target instanceof Element ? event.target : null;
-        if (element?.closest(".link-preview__close")) {
-            event.preventDefault();
-            hide();
-        } else if (!element?.closest("#link-preview") && !element?.closest("a[data-previewable]")) {
-            hide();
+        const related = event.relatedTarget instanceof Node ? event.relatedTarget : null;
+        if (activeBox && (element === activeBox || activeBox.contains(element))) {
+            if (related && (activeBox.contains(related) || activeAnchor?.contains(related))) return;
+            scheduleHide();
+            return;
+        }
+        if (event.target === dismissedFocusAnchor) dismissedFocusAnchor = null;
+        if (event.target === focusOpenedAnchor && !(related && activeBox?.contains(related))) {
+            focusOpenedAnchor = null;
+        }
+        if (event.target === activeAnchor && !(related && activeBox?.contains(related))) {
+            if (selectingInside) {
+                activeMode = "pointer";
+                return;
+            }
+            if (activeMode === "focus") hide(true);
+            else scheduleHide();
         }
     });
 
-    const dismissResumePeek = () => {
-        const anchor = activeAnchor;
-        const restoreFocus = target()?.contains(document.activeElement);
-        hide();
-        dismissedAnchor = anchor;
-        if (restoreFocus) anchor?.focus({ preventScroll: true });
-    };
+    document.addEventListener("keydown", event => {
+        keyboardInput = true;
+        if (event.key === "Escape") {
+            const queued = pendingAnchor;
+            if (activeBox && !activeBox.hidden) {
+                dismissActive(true);
+            }
+            if (queued) {
+                if (queued.matches(":hover")) dismissedPointerAnchor = queued;
+                clearShowTimer();
+            }
+            if (focusOpenedAnchor && document.activeElement === focusOpenedAnchor) {
+                dismissedFocusAnchor = focusOpenedAnchor;
+            }
+        }
+    });
 
-    const viewportChanged = () => {
-        if (activeAnchor === document.activeElement) {
-            position();
+    document.addEventListener("pointerdown", event => {
+        keyboardInput = false;
+        clearShowTimer();
+        const element = event.target instanceof Element ? event.target : null;
+        if (activeBox && (element === activeBox || activeBox.contains(element))) {
+            selectingInside = true;
+            clearHideTimer();
             return;
         }
-        hide();
+        focusOpenedAnchor = null;
+        dismissedFocusAnchor = null;
+        if (event.pointerType === "touch") {
+            hide(true);
+            return;
+        }
+        const anchor = element?.closest(TRIGGER_SELECTOR);
+        if (!anchor) {
+            hide(true);
+        } else if (anchor.dataset.previewNote) {
+            hide(true);
+        }
+    });
+
+    const endSelection = () => {
+        if (!selectingInside) return;
+        selectingInside = false;
+        if (activeBox && !activeBox.matches(":hover") && !activeAnchor?.matches(":hover")) {
+            scheduleHide();
+        }
     };
-    window.addEventListener("scroll", viewportChanged, { passive: true });
-    window.addEventListener("resize", viewportChanged);
-    window.addEventListener("blur", hide);
+    window.addEventListener("pointerup", endSelection, { passive: true });
+    window.addEventListener("pointercancel", endSelection, { passive: true });
+
+    window.addEventListener("scroll", () => {
+        if (!activeAnchor || !activeBox) {
+            if (pendingAnchor) {
+                const candidate = pendingAnchor;
+                if (candidate.isConnected && candidate.matches(":hover")) {
+                    scheduleShow(candidate);
+                } else {
+                    clearShowTimer();
+                }
+            }
+            restoreFocusedIfEligible();
+            return;
+        }
+        if (activeMode === "focus" && activeAnchor === document.activeElement) {
+            if (!place(activeAnchor, activeBox, "focus")) hide(true);
+            return;
+        }
+        scrollDismissed = true;
+        scrollDismissOrigin = lastPointer ? { ...lastPointer } : null;
+        hide(true);
+        restoreFocusedIfEligible();
+    }, { passive: true });
+
+    window.addEventListener("resize", () => {
+        if (!activeAnchor || !activeBox) {
+            restoreFocusedIfEligible();
+            return;
+        }
+        if (!place(activeAnchor, activeBox, activeMode || "pointer")) hide(true);
+    });
+
+    window.addEventListener("blur", () => {
+        selectingInside = false;
+        hide(true);
+    });
 
     const reader = document.getElementById("resume-reader");
     if (!reader) return;
@@ -290,8 +671,9 @@
             const clone = overview.cloneNode(true);
             reader.prepend(...clone.children);
         }
-        hide();
-        dismissedAnchor = opener;
+        hide(true);
+        dismissedPointerAnchor = opener.matches(":hover") ? opener : null;
+        dismissedFocusAnchor = opener;
         showOverview();
         reader.showModal();
         const first = keyboardInput ? reader.querySelector(".resume-sheet") : reader.querySelector(".resume-heading");
@@ -357,7 +739,7 @@
         if (!control) return;
         if (control.matches(".resume-close")) {
             if (reader.open) reader.close();
-            else dismissResumePeek();
+            else dismissActive(true);
         } else if (control.hasAttribute("data-page")) {
             openReader(activeAnchor);
             showPage(Number(control.dataset.page) - 1);
@@ -397,8 +779,9 @@
     });
     reader.addEventListener("close", () => {
         if (reader.open) return;
-        dismissedAnchor = opener && (opener.matches(":hover") || keyboardInput) ? opener : null;
-        hide();
+        dismissedPointerAnchor = opener && opener.matches(":hover") ? opener : null;
+        dismissedFocusAnchor = opener && keyboardInput ? opener : null;
+        hide(true);
         opener?.focus({ preventScroll: true });
     });
 })();

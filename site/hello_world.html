@@ -84,10 +84,10 @@
                 With free time on my hands these holidays I’ve decided that it
                 was about time to revamp my website. Learning to use an off the
                 shelf
-                <a href="https://www.staticgen.com/" data-previewable data-preview-src="/previews/155fda74a6e1d682.html">static site generator</a>
+                <a href="https://www.staticgen.com/" data-previewable data-preview-note="note-staticgen" aria-describedby="note-staticgen">static site generator</a>
                 looked daunting, so I’ve decided to
                 <a href="https://en.wikipedia.org/wiki/Reinventing_the_wheel"
-                     data-previewable data-preview-src="/previews/e4888b8bd8657028.html">build my own</a
+                     data-previewable data-preview-note="note-reinvent" aria-describedby="note-reinvent">build my own</a
                 >™.
             </p>
             <h3 id="goals">Goals<a class="heading-anchor" href="#goals" aria-label="Link to this section">&lt;{ # }&gt;</a></h3>
@@ -105,10 +105,10 @@
                 After I looked at how others built their websites, I decided
                 to follow
                 <a href="https://en.wikipedia.org/wiki/KISS_principle"
-                     data-previewable data-preview-src="/previews/0540764735407c9c.html">K.I.S.S.</a
+                     data-previewable data-preview-note="note-kiss" aria-describedby="note-kiss">K.I.S.S.</a
                 >
                 and mainly use
-                <a href="https://pandoc.org/demos.html" data-previewable data-preview-src="/previews/b970deabe725255c.html"><code>pandoc</code></a
+                <a href="https://pandoc.org/demos.html" data-previewable data-preview-note="note-pandoc" aria-describedby="note-pandoc"><code>pandoc</code></a
                 >’s markdown to html generation as a starting point. And it was
                 awesome.
             </p>
@@ -131,7 +131,7 @@
             <p>
                 I should definitely learn to use grep/sed/awk for text search and
                 manipulation. Second lesson, which may be even more important is
-                <a href="https://youtu.be/bkgeFi4PwOg" data-previewable data-preview-src="/previews/139d5101e58c2a7b.html">streams</a> in bash
+                <a href="https://youtu.be/bkgeFi4PwOg" data-previewable data-preview-note="note-streams" aria-describedby="note-streams">streams</a> in bash
                 scripts. The time ‘compiling’ the whole site went from over 10
                 seconds to just about a second.
             </p>
@@ -154,7 +154,7 @@
             </div>
             <p>
                 The next thing I discovered was
-                <a href="https://eradman.com/entrproject/" data-previewable data-preview-src="/previews/476664c3bfc8078c.html">entr</a>. It’s a tool
+                <a href="https://eradman.com/entrproject/" data-previewable data-preview-note="note-entr" aria-describedby="note-entr">entr</a>. It’s a tool
                 that watches for file changes and performs commands you give it
                 when one occurs.
             </p>
@@ -184,7 +184,7 @@
                 including the reading time of each article after the title.
                 While implementing that I found
                 <a href="https://en.wikipedia.org/wiki/Wc_(Unix)"
-                     data-previewable data-preview-src="/previews/d41b867a3dbbe912.html"><code>wc</code></a
+                     data-previewable data-preview-note="note-wc" aria-describedby="note-wc"><code>wc</code></a
                 >, a tool that prints character, word, line &amp;c. count. Small
                 things like this make your life easier.
             </p>
@@ -198,6 +198,54 @@
         </main>
 
     <script defer src="https://analytico.plosca.ru/t/full-rum.71b0e4113ce6.js" data-site="f180dfe3-2081-4cd5-b4b2-1999d5fae1b3" data-page-type="article" data-content-id="hello-world" data-release="plosca-2026-11-29"></script>
-<aside id="link-preview" class="link-preview" role="status" hidden></aside>
+    <div id="note-staticgen" class="link-preview link-preview--note" role="tooltip" hidden>
+        <div class="link-preview__surface">
+            <p class="link-note__meta">Jamstack</p>
+            <p class="link-note__title">Static site generators</p>
+            <p class="link-note__body">A directory of tools that build static sites. You can filter them by language, template engine, and license.</p>
+        </div>
+    </div>
+    <div id="note-reinvent" class="link-preview link-preview--note" role="tooltip" hidden>
+        <div class="link-preview__surface">
+            <p class="link-note__meta">Wikipedia</p>
+            <p class="link-note__title">Reinventing the wheel</p>
+            <p class="link-note__body">Building something that already exists. The link is a joke about writing a site generator when there were plenty to choose from.</p>
+        </div>
+    </div>
+    <div id="note-kiss" class="link-preview link-preview--note" role="tooltip" hidden>
+        <div class="link-preview__surface">
+            <p class="link-note__meta">Wikipedia</p>
+            <p class="link-note__title">KISS principle</p>
+            <p class="link-note__body">Keep it simple, stupid. Here that meant starting with Pandoc and adding only what the site needed.</p>
+        </div>
+    </div>
+    <div id="note-pandoc" class="link-preview link-preview--note" role="tooltip" hidden>
+        <div class="link-preview__surface">
+            <p class="link-note__meta">Pandoc</p>
+            <p class="link-note__title">Pandoc examples</p>
+            <p class="link-note__body">Commands and sample HTML output, including a page with a table of contents and a stylesheet.</p>
+        </div>
+    </div>
+    <div id="note-streams" class="link-preview link-preview--note" role="tooltip" hidden>
+        <div class="link-preview__surface">
+            <p class="link-note__meta">Luke Smith · YouTube</p>
+            <p class="link-note__title">Shell streams</p>
+            <p class="link-note__body">A video about shell streams. In the build command below, each pipe passes one step’s output straight into the next.</p>
+        </div>
+    </div>
+    <div id="note-entr" class="link-preview link-preview--note" role="tooltip" hidden>
+        <div class="link-preview__surface">
+            <p class="link-note__meta">Project documentation</p>
+            <p class="link-note__title">entr</p>
+            <p class="link-note__body">Give <code>entr</code> a list of files and a command. The example here runs <code>compile.sh</code> when a source file changes.</p>
+        </div>
+    </div>
+    <div id="note-wc" class="link-preview link-preview--note" role="tooltip" hidden>
+        <div class="link-preview__surface">
+            <p class="link-note__meta">Wikipedia</p>
+            <p class="link-note__title">wc</p>
+            <p class="link-note__body"><code>wc -w</code> counts words. The essay mentions it as a way to estimate an article’s reading time.</p>
+        </div>
+    </div>
 </body>
 </html>

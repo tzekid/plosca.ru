@@ -139,7 +139,14 @@ assert.ok(baseURL, "Set PLOSCA_BASE_URL to the site under test");
                 // Re-hovering after closing the modal via backdrop must immediately show the hover preview.
                 await trigger.hover();
                 await hover.waitFor({ state: "visible" });
+                // Clicking 2px inside the card-facing edge of Preview résumé while the hover card is open must still open the reader.
+                const triggerBox = await trigger.boundingBox();
+                const placement = await hover.getAttribute("data-placement");
+                const edgeY = placement === "top" ? triggerBox.y + 2 : triggerBox.y + triggerBox.height - 2;
+                await page.mouse.click(triggerBox.x + triggerBox.width / 2, edgeY);
+                await reader.waitFor({ state: "visible" });
                 await page.mouse.click(3, 3);
+                await reader.waitFor({ state: "hidden" });
                 await hover.waitFor({ state: "hidden" });
             }
             assert.deepEqual(errors, []);
