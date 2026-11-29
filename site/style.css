@@ -408,6 +408,7 @@ img {
   gap: clamp(2.75rem, 8vw, 7.5rem);
   align-items: start;
 }
+.home-identity { text-align: center; }
 .home-identity h1 {
   font: 400 clamp(3.8rem, 6.4vw, 6rem)/.95 var(--font-sans);
   letter-spacing: -.055em;
@@ -418,7 +419,7 @@ img {
 .home-role span, .home-interest { font: 400 1.02rem/1.55 var(--font-sans); color: var(--color-ink-soft); }
 .home-interest { margin: 0; }
 .home-contact, .about-index, .project-links { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; align-items: baseline; }
-.home-contact { margin-top: 1.3rem; }
+.home-contact { justify-content: center; margin-top: 1.3rem; }
 .home-contact a, .about-index a {
   text-decoration-line: underline;
   text-decoration-color: currentColor;
@@ -522,10 +523,9 @@ img {
 }
 @media (max-width: 740px) {
   .home-index { grid-template-columns: minmax(0, 1fr); padding-top: 2.1rem; gap: 2rem; }
-  .home-identity { text-align: center; }
   .home-identity h1 { font-size: clamp(3.5rem, 13.8vw, 5.5rem); }
   .home-interest { margin-bottom: .8rem; }
-  .home-contact { justify-content: center; margin-top: .65rem; }
+  .home-contact { margin-top: .65rem; }
   .independent-projects { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
 }
 @media (pointer: coarse) {

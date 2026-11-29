@@ -15,9 +15,10 @@ async function visitProjects(browser, options) {
             const links = el.querySelectorAll('.home-contact a');
             const midpoint = (links[0].getBoundingClientRect().left +
                 links[links.length - 1].getBoundingClientRect().right) / 2;
-            return getComputedStyle(el).textAlign === 'center' && Math.abs(midpoint - innerWidth / 2) < 2;
+            const column = el.getBoundingClientRect();
+            return getComputedStyle(el).textAlign === 'center' && Math.abs(midpoint - (column.left + column.width / 2)) < 2;
         });
-        assert.equal(centered, options.viewport.width <= 740);
+        assert.ok(centered, 'the identity and its contact links must center within their own column');
         await page.getByRole('link', { name: 'Analytico', exact: true }).click();
         await page.getByRole('link', { name: 'Explore the reports' }).click();
         const tour = page.locator('#product-tour');
@@ -52,6 +53,10 @@ async function visitProjects(browser, options) {
         await dialog.waitFor({ state: 'hidden' });
         await page.locator('#privacy-modes').getByRole('tab', { name: 'Full', exact: true }).click();
         assert.match(await page.locator('#mode-full').innerText(), /localStorage/);
+        const architecture = page.getByRole('group', { name: 'Trace an event' });
+        await architecture.getByRole('radio', { name: 'Confirmed order' }).check();
+        await architecture.getByRole('link', { name: 'Open the revenue report' }).click();
+        await tour.getByRole('tabpanel', { name: 'Revenue' }).waitFor();
 
         for (const [slug, stage, tab] of [
             ['cloudio', 'route-change', 'Apply and verify'],
@@ -83,6 +88,10 @@ async function visitProjects(browser, options) {
             }
             const context = await browser.newContext({ javaScriptEnabled: false });
             const page = await context.newPage();
+            await page.goto(base + '/projects/analytico#architecture');
+            const architecture = page.getByRole('group', { name: 'Trace an event' });
+            await architecture.getByRole('radio', { name: 'Masked replay' }).check();
+            assert.ok(await architecture.getByRole('link', { name: 'Open the masked replay' }).isVisible());
             await page.goto(base + '/projects/analytico#heatmap');
             const link = page.locator('#heatmap').getByRole('link', { name: 'Full size' });
             await link.click();

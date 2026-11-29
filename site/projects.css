@@ -618,3 +618,137 @@
     scroll-padding-inline: 1rem;
   }
 }
+
+.event-map {
+  min-width: 0;
+  margin: 0;
+  padding: clamp(0.9rem, 2.5vw, 2rem);
+  border: 1px solid var(--line);
+  background: var(--soft);
+}
+.event-map legend {
+  font-family: var(--font-display);
+  padding-inline: 0.4rem;
+}
+.event-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+.event-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+.event-options input {
+  accent-color: var(--color-brand);
+  margin: 0;
+}
+.event-wiring {
+  display: block;
+  width: 100%;
+  margin-block: 1.2rem;
+}
+.map-route {
+  fill: var(--color-ink-muted);
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+.map-route path {
+  fill: none;
+}
+.event-map:has([value="view"]:checked) .route-view,
+.event-map:has([value="order"]:checked) .route-order,
+.event-map:has([value="replay"]:checked) .route-replay {
+  fill: var(--color-brand);
+  stroke: var(--color-brand);
+  stroke-width: 3;
+}
+.map-labels {
+  fill: var(--color-ink);
+  font: 19px var(--font-display);
+}
+.map-labels rect {
+  fill: var(--color-paper);
+  stroke: var(--color-brand);
+}
+.map-sub {
+  font: 15px var(--font-sans);
+  fill: var(--color-ink-muted);
+}
+.map-method {
+  font: 14px var(--font-mono);
+}
+.route-detail {
+  display: none;
+}
+.event-map:has([value="view"]:checked) .detail-view,
+.event-map:has([value="order"]:checked) .detail-order,
+.event-map:has([value="replay"]:checked) .detail-replay {
+  display: block;
+}
+.route-inline {
+  font-weight: 600;
+}
+.event-map .route-inline code {
+  font: 500 0.94em var(--font-mono);
+}
+.route-detail a {
+  white-space: normal;
+}
+@media (max-width: 650px) {
+  .event-wiring {
+    display: none;
+  }
+  .route-detail {
+    margin-top: 0.6rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--line);
+  }
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) :is(.hero-specimen, .product-capture, .flag-stage, .spark-cover) img {
+    filter: brightness(0.91);
+  }
+}
+@media print {
+  .event-options {
+    display: none;
+  }
+  .event-map .route-detail {
+    display: block;
+  }
+}
+@media (max-width: 650px) {
+  .event-map .route-inline {
+    display: grid;
+    gap: 0.55rem;
+    padding-left: 1.3rem;
+  }
+  .route-inline [aria-hidden] {
+    display: none;
+  }
+  .route-inline > :not([aria-hidden]) {
+    position: relative;
+  }
+  .route-inline > :not([aria-hidden])::before {
+    content: "";
+    position: absolute;
+    left: -1.12rem;
+    top: 0.5em;
+    width: 0.42rem;
+    height: 0.42rem;
+    border-radius: 50%;
+    background: var(--color-brand);
+  }
+  .route-inline > :not([aria-hidden], :last-child)::after {
+    content: "";
+    position: absolute;
+    left: -0.94rem;
+    top: 0.7em;
+    height: calc(100% + 0.55rem);
+    border-left: 1px solid var(--color-brand);
+  }
+}
