@@ -426,6 +426,8 @@ img {
   text-underline-offset: .2em;
   text-decoration-thickness: 1px;
 }
+.front-list a.inline-source { font: inherit; }
+.software-index .earlier-project { font-size: .95rem; max-width: 46rem; color: var(--color-ink-soft); margin: 1.35rem 0 0; }
 .front-list p { margin: .25rem 0 0; font-size: 1rem; line-height: 1.5; }
 .front-writing, .front-links, .work-footer { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1.5rem; }
 .front-writing { justify-content: space-between; padding: .85rem 0; }
@@ -436,9 +438,7 @@ img {
 .work-note { margin-bottom: 4rem; }
 .work-back { display: inline-block; margin-top: 2.25rem; font-size: .95rem; }
 .about-page > #title-block-header { max-width: 44rem; }
-.software-index dl { border: 0; padding: 0; background: transparent; }
-.software-index dt { padding: 0; }
-.measurement { border-block: 1px solid var(--color-brand-border); padding: 1rem 0; }
+.measurement { text-align: left; border-top: 1px solid var(--color-brand-border); padding: 1rem 0; }
 .work-note .measurement figcaption { margin: 0; text-align: left; font-family: var(--font-display); font-size: 1.12rem; color: var(--color-ink); }
 .measurement dl { margin: 1rem 0; padding: 0; border: 0; background: transparent; }
 .measurement dl div + div { margin-top: .8rem; }
@@ -450,8 +450,8 @@ img {
 .measurement-track i::after { content: ""; display: block; height: 100%; margin-left: 50%; background: color-mix(in srgb, var(--color-paper) 55%, var(--color-brand)); }
 .measurement-track .after::after { margin-left: 66.6667%; }
 .work-note .measurement p { margin: 0; font-size: .9rem; color: var(--color-ink-muted); }
-.software-index dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.3rem 2rem; margin: .9rem 0; }
-.software-index dt { font-family: var(--font-display); }
+.software-index dl { padding: 0; border: 0; background: transparent; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.3rem 2rem; margin: .9rem 0; }
+.software-index dt { margin: 0; padding: 0; font-family: var(--font-display); }
 .software-index dd { margin: .28rem 0 0; color: var(--color-ink-soft); line-height: 1.55; font-size: .96rem; }
 .software-index a, .about-intro a { text-decoration: underline; text-underline-offset: .18em; }
 .about-page .about-intro { max-width: 44rem; margin: .7rem auto 1rem; }

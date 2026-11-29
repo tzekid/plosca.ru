@@ -90,11 +90,12 @@
                 <dl>
                     <div><dt><a href="/work/analytico">Analytico</a></dt><dd>My self-hosted web analytics service. <a href="https://github.com/tzekid/analytico">Source code</a></dd></div>
                     <div><dt><a href="https://github.com/tzekid/turso.zig">turso.zig</a></dt><dd>A Zig binding for Turso. <a href="/notes/keeping-a-turso-row">A row-ownership example</a></dd></div>
-                    <div><dt><a href="https://github.com/tzekid/cloudio">Cloudio</a></dt><dd>Routes, DNS and deployments for my VPS.</dd></div>
-                    <div><dt><a href="https://github.com/tzekid/web.zig">web.zig</a></dt><dd>The small HTTP and HTML libraries I kept rewriting.</dd></div>
+                    <div><dt><a href="https://github.com/tzekid/cloudio">Cloudio</a></dt><dd>The control plane I wanted for my VPS. One operator manages routes, DNS, deployments and rollbacks.</dd></div>
+                    <div><dt><a href="https://github.com/tzekid/web.zig">web.zig</a></dt><dd>The HTTP and HTML libraries I kept rewriting. Each application keeps its own state.</dd></div>
                     <div><dt><a href="https://sparkdate.love/">SparkDate</a></dt><dd>Tickets, pairings and mutual matches for speed dating in Frankfurt.</dd></div>
-                    <div><dt><a href="https://xvid.plosca.ru/">xvid</a></dt><dd>Save photos and videos from public X and Instagram posts. <a href="https://github.com/tzekid/xvid">Source code</a></dd></div>
+                    <div><dt><a href="https://xvid.plosca.ru/">xvid</a></dt><dd>Save original X and Instagram media to Photos. The iPhone app and web service share a Zig link resolver. <a href="https://github.com/tzekid/xvid">Source code</a></dd></div>
                 </dl>
+                <p class="earlier-project">Before xvid, I built a FastAPI and React media-sharing app around yt-dlp and ffmpeg. Getting a clip into a chat went from about 20–30 seconds to 7–10.</p>
             </section>
 
             <section class="about-section" id="experience" data-analytics-section="experience">
@@ -326,110 +327,6 @@
                         </div>
                     </details>
 
-                    <details class="timeline-item" name="experience">
-                        <summary class="timeline-summary">
-                            <span class="timeline-meta">
-                                <span class="timeline-dates">2025–present</span>
-                                <span class="timeline-company">Independent</span>
-                            </span>
-                            <span class="timeline-node" aria-hidden="true"></span>
-                            <span class="timeline-title"
-                                >Independent Product Work<small class="period-work">Self-hosted analytics, developer tools and event software.</small></span
-                            >
-                            <span
-                                class="timeline-chevron"
-                                aria-hidden="true"
-                            ></span>
-                        </summary>
-                        <div class="timeline-panel">
-                            <div class="timeline-panel-inner">
-                                <div class="timeline-projects">
-                                    <section class="timeline-project">
-                                        <h3><a href="https://github.com/tzekid/turso.zig">turso.zig</a></h3>
-                                        <p>
-                                            I wanted to use Turso from Zig, so I
-                                            wrote the binding. It exposes the C
-                                            API when you need it and adds a safer
-                                            API for normal use; exact upstream
-                                            pins, runnable examples and ownership
-                                            rules included.
-                                            <a href="/notes/keeping-a-turso-row">How a row survives the next read</a>.
-                                        </p>
-                                        <p class="timeline-project-stack">
-                                            Zig · Turso · C ABI
-                                        </p>
-                                    </section>
-                                    <section class="timeline-project">
-                                        <h3><a href="/work/analytico">Analytico</a></h3>
-                                        <p>
-                                            I built Analytico to run on one Linux server. One Zig executable writes events to SQLite and serves the reports. I use it on this site.
-                                        </p>
-                                        <p class="timeline-project-stack">
-                                            Zig · SQLite · HTML
-                                        </p>
-                                    </section>
-                                    <section class="timeline-project">
-                                        <h3><a href="https://github.com/tzekid/cloudio">Cloudio</a></h3>
-                                        <p>
-                                            The control plane I wanted for my
-                                            own VPS: routes, DNS, services,
-                                            containers, deploys, rollback and
-                                            audit history in one server-rendered
-                                            Zig application. It targets one
-                                            operator and one host on purpose.
-                                        </p>
-                                        <p class="timeline-project-stack">
-                                            Zig · SQLite · Caddy · Cloudflare
-                                        </p>
-                                    </section>
-                                    <section class="timeline-project">
-                                        <h3><a href="https://sparkdate.love/">SparkDate</a></h3>
-                                        <p>
-                                            An event-commerce and operations
-                                            system for in-person speed dating.
-                                            Server-rendered Zig, embedded Turso,
-                                            native links and forms; JavaScript
-                                            only for the few things the browser
-                                            or Stripe genuinely has to do.
-                                        </p>
-                                        <p class="timeline-project-stack">
-                                            Zig · Turso · Stripe · HTML
-                                        </p>
-                                    </section>
-                                    <section class="timeline-project">
-                                        <h3><a href="https://github.com/tzekid/web.zig">web.zig</a></h3>
-                                        <p>
-                                            Small Zig libraries for the boring
-                                            web primitives I kept rewriting:
-                                            requests, responses, routing, HTML,
-                                            assets, caching and security headers.
-                                            Applications keep their own state and
-                                            choices; the library does not try to
-                                            become a framework.
-                                        </p>
-                                        <p class="timeline-project-stack">
-                                            Zig · HTTP · Server-rendered HTML
-                                        </p>
-                                    </section>
-                                    <section class="timeline-project">
-                                        <h3>Cross-platform media sharing</h3>
-                                        <p>
-                                            A small FastAPI / React PWA around
-                                            yt-dlp and ffmpeg, built because
-                                            getting a clip from a link into a
-                                            chat took too long. The full path
-                                            went from roughly 20–30 seconds to
-                                            7–10.
-                                        </p>
-                                        <p>My <a href="https://github.com/tzekid/xvid">xvid iPhone app</a> saves original photos and videos from X and Instagram.</p>
-                                        <p class="timeline-project-stack">
-                                            FastAPI · React · yt-dlp · ffmpeg
-                                        </p>
-                                    </section>
-                                </div>
-                            </div>
-                        </div>
-                    </details>
 
                     <details class="timeline-item" name="experience">
                         <summary class="timeline-summary">

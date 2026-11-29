@@ -61,8 +61,13 @@
 UNION ALL
 SELECT 'later', X'AA'</code></pre>
             <p>On the first row, the test calls <code>toOwned</code> on both columns. For text and blobs the binding duplicates the bytes using the allocator you pass in. The caller owns that copy and releases it with <code>deinit</code>.</p>
-            <p>Then the test reads the second row, finishes the query and releases the rows. Only after all of that does it check the saved values: the string is still <code>retained</code>, and the bytes are still <code>00 FF</code>. Checking the values before releasing the rows would miss the lifetime this test is meant to cover.</p>
-            <p class="work-source"><a href="https://github.com/tzekid/turso.zig/blob/38f843a81e6208bdea5902399061ff75d07d44c0/tests/ergonomics.zig#L272-L294">Read the complete test</a> · <a href="https://github.com/tzekid/turso.zig/blob/38f843a81e6208bdea5902399061ff75d07d44c0/src/value.zig#L96-L103">How the copy works</a> · <a href="https://github.com/tzekid/turso.zig/blob/38f843a81e6208bdea5902399061ff75d07d44c0/README.md#ownership-basics">Ownership rules</a></p>
+            <pre class="note-code"><code>const first = (try rows.next()).?;
+var text = try first.toOwned(std.testing.allocator, 0);
+defer text.deinit(std.testing.allocator);</code></pre>
+            <p>The test makes the equivalent copy for the blob. Then it reads the second row, finishes the query and releases the rows. Only after all of that does it check the saved values: the string is still <code>retained</code>, and the bytes are still <code>00 FF</code>. Checking them before releasing the rows would miss the lifetime the test is meant to cover. At this revision, the <a href="https://github.com/tzekid/turso.zig/actions/runs/39051503049/job/117450967263">macOS ARM64 run</a> passed all 11 tests in the ergonomics suite, including this one.</p>
+            <h2>Try it in the binding</h2>
+            <p>The repository’s <a href="https://github.com/tzekid/turso.zig/blob/38f843a81e6208bdea5902399061ff75d07d44c0/examples/values.zig#L47-L63">values example</a> copies text and a blob, finishes the query, then prints the saved values. With the <a href="https://github.com/tzekid/turso.zig/tree/38f843a81e6208bdea5902399061ff75d07d44c0#install">pinned toolchain</a> installed, run <code>zig build example-values</code> from the project root.</p>
+            <p class="work-source"><a href="https://github.com/tzekid/turso.zig/blob/38f843a81e6208bdea5902399061ff75d07d44c0/tests/ergonomics.zig#L272-L293">Read the complete test</a> · <a href="https://github.com/tzekid/turso.zig/blob/38f843a81e6208bdea5902399061ff75d07d44c0/src/value.zig#L96-L104">How the copy works</a> · <a href="https://github.com/tzekid/turso.zig/blob/38f843a81e6208bdea5902399061ff75d07d44c0/README.md#ownership-basics">Ownership rules</a></p>
             <footer class="work-footer"><a href="/#writing-title">All writing</a><a href="/#work-title">Selected work</a></footer>
         </article>
     </main>
