@@ -66,7 +66,7 @@
     });
 
     navigation.addEventListener("click", (event) => {
-        if (event.target.closest("a")) close();
+        if (event.target.closest("a") || (mobile.matches && toggle.checked)) close();
     });
 
     // Reset before Safari saves a page and after it restores form controls.

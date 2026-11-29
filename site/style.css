@@ -1963,7 +1963,7 @@ html:has(#resume-reader[open]) { overflow: hidden; }
   }
 }
 @media screen and (max-width: 864px) {
-  html:has(#nav:checked), body:has(#nav:checked) {
+  html:has(#nav:checked) {
     overflow: hidden;
   }
   .nav {
@@ -2014,10 +2014,12 @@ html:has(#resume-reader[open]) { overflow: hidden; }
     height: calc(var(--spacing) * 12);
     width: calc(var(--spacing) * 12);
     cursor: pointer;
+    box-sizing: border-box;
+    border: 1px solid var(--color-brand-border-soft);
     border-radius: calc(infinity * 1px);
     background-color: var(--color-panel);
     box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
-    right: 1rem;
+    right: calc(var(--spacing) * 5);
     top: 50%;
     transform: translateY(-50%);
     z-index: 9999;
@@ -2031,6 +2033,7 @@ html:has(#resume-reader[open]) { overflow: hidden; }
     border-radius: var(--radius-sm);
     background: var(--color-brand);
     transform: translate(-50%, -50%);
+    transition: transform 160ms ease-out, opacity 120ms ease-out;
   }
   .nav-btn i:first-child { transform: translate(-50%, -50%) translateY(-6px); }
   .nav-btn i:last-child { transform: translate(-50%, -50%) translateY(6px); }

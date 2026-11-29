@@ -14,8 +14,8 @@ assert.ok(base, 'Set PLOSCA_BASE_URL');
                 const page = await context.newPage();
                 for (const [name, id] of [
                     ['Senior Full-Stack Engineer', 'insurance-broker-platform'],
-                    ['Air-cargo sensor validation', 'battery-tests'],
-                    ['Business intelligence & reporting', 'bi-platform'],
+                    ['Planning battery tests for air-cargo containers', 'battery-tests'],
+                    ['Business intelligence platform', 'bi-platform'],
                 ]) {
                     await page.goto(base + '/');
                     await page.getByRole('link', {name: new RegExp('^' + name)}).click();

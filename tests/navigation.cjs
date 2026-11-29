@@ -106,7 +106,8 @@ const { webkit, devices } = require('playwright');
                 assert.deepEqual(await page.locator('#primary-navigation [aria-current="page"]').evaluateAll(elements => elements.map(element => element.getAttribute('href'))), expected, 'current-page marker must reflect the page, not the first link');
             };
             const assertGlyphCentered = async expectedStrokes => {
-                const icon = await page.locator('.nav-btn').evaluate(button => {
+                const icon = await page.locator('.nav-btn').evaluate(async button => {
+                    await Promise.all(button.getAnimations({ subtree: true }).map(animation => animation.finished));
                     const circle = button.getBoundingClientRect();
                     const bars = [...button.querySelectorAll('i')]
                         .filter(bar => Number(getComputedStyle(bar).opacity) > 0)

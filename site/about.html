@@ -106,7 +106,7 @@
                             <span class="timeline-node" aria-hidden="true"></span>
                             <span class="timeline-title"
                                 >Senior Full‑Stack Engineer / Data &amp; Cloud
-                                Consultant<span class="period-projects">Insurance broker portal · Air-cargo sensor validation</span></span
+                                Consultant<span class="period-projects">Insurance broker portal · Planning battery tests for air-cargo containers</span></span
                             >
                             <span
                                 class="timeline-chevron"
@@ -120,11 +120,12 @@
                                         <span class="project-context">committance AG · July 2026–present<span class="context-role">Senior Full-Stack Engineer</span></span>
                                         <h3>Insurance broker portal<a class="project-permalink" href="#insurance-broker-platform" aria-label="Link to Insurance broker portal">#</a></h3>
                                         <p>
-                                            I built sign-in, dashboards and customer referrals for a multi-tenant
-                                            insurance broker portal. On AWS, the imports match partner records to
-                                            existing MongoDB accounts and detect duplicates across file formats.
-                                            One legacy CSV format depends on column order, and imports have to be
-                                            safe to rerun. I also onboarded two engineers and supported partner launches.
+                                            I took ownership of broker registration from invitation to sign-in,
+                                            including the Next.js interface, the NestJS services and authentication with
+                                            Cognito and OIDC. I also connected customer referrals to consultation
+                                            and purchase services. On AWS, I built imports that match partner
+                                            records to MongoDB accounts and catch duplicates even when a file
+                                            is delivered twice. I onboarded two engineers and supported partner launches.
                                         </p>
                                         <p class="timeline-project-stack">
                                             Next.js · NestJS · MongoDB · AWS
@@ -134,15 +135,15 @@
                                     <section class="timeline-project" id="battery-tests" tabindex="-1">
                                         <span class="project-context">committance AG · 2025–2026<span class="context-role">Data Engineer</span></span>
                                         <h3>
-                                            Air-cargo sensor validation
-                                        <a class="project-permalink" href="#battery-tests" aria-label="Link to Air-cargo sensor validation">#</a></h3>
+                                            Planning battery tests for air-cargo containers
+                                        <a class="project-permalink" href="#battery-tests" aria-label="Link to Planning battery tests for air-cargo containers">#</a></h3>
                                         <p>
-                                            I built the first version as the sole engineer. It reads sensor files
-                                            from air-cargo containers and recommends which batteries technicians
-                                            should test next. I wrote the importer in Go and implemented the
-                                            technicians’ checks in Python on Azure Databricks. The platform is
-                                            used daily in production. Imports are safe to rerun, and versioned
-                                            rules, logs and traces let us explain each recommendation.
+                                            I built the first version as the sole engineer. A Go importer reads
+                                            sensor files from air-cargo containers. On Azure Databricks, Python
+                                            rules apply the technicians’ checks and recommend which batteries need
+                                            a runtime test. The platform is used daily in production. Imports can
+                                            be rerun safely, and the rule versions and logs let us trace each
+                                            recommendation back to the checks that produced it.
                                         </p>
                                         <p class="timeline-project-stack">
                                             Azure · Databricks · Python · Go
@@ -150,7 +151,7 @@
                                         <a class="project-resume" href="/resume.pdf#page=1">Résumé (PDF), page 1</a>
                                     </section>
                                     <section class="timeline-project" id="measurement-system-configurator" tabindex="-1">
-                                        <span class="project-context">committance AG · 2025–present<span class="context-role">Senior Full‑Stack Engineer / Data &amp; Cloud Consultant</span></span>
+                                        <span class="project-context">committance AG · 2025–2026<span class="context-role">Backend Web Developer</span></span>
                                         <h3>Railway measurement configurator<a class="project-permalink" href="#measurement-system-configurator" aria-label="Link to Railway measurement configurator">#</a></h3>
                                         <p>
                                             I extended a Go and SQLite configurator for railway measurement systems.
@@ -187,16 +188,17 @@
                         <div class="timeline-panel">
                             <div class="timeline-panel-inner">
                                 <p class="timeline-intro">
-                                    These are the projects I would actually tell you about.
+                                    We built a lot around the BI team. These are the projects I would actually tell you about.
                                 </p>
                                 <div class="timeline-projects">
                                     <section class="timeline-project" id="bi-platform" tabindex="-1">
                                         <span class="project-context">Northern Data AG · 2021–2025<span class="context-role">Full‑Stack Developer / BI Analyst / Data Engineer</span></span>
                                         <h3>Business intelligence platform<a class="project-permalink" href="#bi-platform" aria-label="Link to Business intelligence platform">#</a></h3>
                                         <p>
-                                            A colleague and I co-founded the BI function. The first reporting setup
-                                            was PostgreSQL, Python and cron on one VM. It grew into an Azure data
-                                            platform, where Python and SQL pipelines fed operational dashboards.
+                                            A colleague from Business Development and I started the BI team.
+                                            Our first setup was PostgreSQL, Python and cron on one VM.
+                                            I built out the data platform on Azure, using Prefect to schedule the
+                                            pipelines that collected data from APIs and fed operational dashboards.
                                         </p>
                                         <p class="timeline-project-stack">
                                             Azure · Python · PostgreSQL · Prefect
@@ -343,10 +345,9 @@
                                         <span class="project-context">Institute for Bee Research Frankfurt · 2020–2021<span class="context-role">Freelance Data Scientist</span></span>
                                         <h3>Varroa detection<a class="project-permalink" href="#varroa-detection" aria-label="Link to Varroa detection">#</a></h3>
                                         <p>
-                                            Four synchronized cameras, image
-                                            stitching and a TensorFlow / Keras
-                                            model running on a Raspberry Pi +
-                                            TPU. It turned a one-to-two minute
+                                            I trained a TensorFlow / Keras model to count Varroa mites.
+                                            The setup combined four synchronized cameras, image
+                                            stitching and a Raspberry Pi with a TPU. It turned a one-to-two minute
                                             measurement into <strong>12–18 seconds</strong>
                                             without trading away accuracy; I
                                             also supervised the labelling work
@@ -549,20 +550,20 @@
 
             <section class="about-section" data-analytics-section="expertise">
                 <header class="about-section-head">
-                    <h2>Core Competencies</h2>
+                    <h2>Technical skills</h2>
                 </header>
                 <div class="competency-columns">
                     <div class="competency-col">
                         <h3>Full-stack engineering</h3>
                         <ul>
-                            <li>Service and API design</li>
-                            <li>Performance tuning</li>
-                            <li>Logging and tracing</li>
-                            <li>CI/CD and deployment automation</li>
+                            <li>React and Next.js interfaces</li>
+                            <li>NestJS services and REST APIs</li>
+                            <li>Single sign-on and access control</li>
+                            <li>Integration tests and CI/CD</li>
                         </ul>
                     </div>
                     <div class="competency-col">
-                        <h3>Data &amp; Analytics</h3>
+                        <h3>Data &amp; reporting</h3>
                         <ul>
                             <li>Data modeling and lineage</li>
                             <li>ETL / ELT orchestration</li>
@@ -571,7 +572,7 @@
                         </ul>
                     </div>
                     <div class="competency-col">
-                        <h3>Applied ML</h3>
+                        <h3>Applied machine learning</h3>
                         <ul>
                             <li>Image stitching and labeling</li>
                             <li>Model training and validation</li>
