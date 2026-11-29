@@ -11,10 +11,29 @@
     window.addEventListener("hashchange", revealProject);
     if (location.hash) revealProject();
 
-    document.querySelectorAll(".experience-timeline .timeline-item").forEach(period => {
+    const periods = [...document.querySelectorAll(".experience-timeline .timeline-item")];
+    const display = document.getElementById("experience-display");
+    display.hidden = false;
+    const syncDisplay = () => {
+        display.textContent = periods.every(period => period.open) ? "Collapse all" : "Expand all";
+        if (periods.every(period => !period.open)) {
+            for (const period of periods) period.setAttribute("name", "experience");
+        }
+    };
+    display.addEventListener("click", () => {
+        const expand = !periods.every(period => period.open);
+        for (const period of periods) {
+            if (expand) period.removeAttribute("name");
+            period.open = expand;
+        }
+        syncDisplay();
+    });
+
+    periods.forEach(period => {
+        period.addEventListener("toggle", syncDisplay);
         const summary = period.querySelector("summary");
         summary.addEventListener("click", event => {
-            if (period.open || event.defaultPrevented) return;
+            if (period.open || !period.hasAttribute("name") || event.defaultPrevented) return;
             event.preventDefault();
 
             const before = summary.getBoundingClientRect().top;

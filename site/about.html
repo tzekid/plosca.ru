@@ -90,10 +90,11 @@
             </header>
 
             <section class="about-section" id="experience" data-analytics-section="experience">
-                <header class="about-section-head">
+                <header class="about-section-head experience-heading">
                     <h2>Experience</h2>
+                    <button type="button" id="experience-display" aria-controls="experience-periods" hidden>Expand all</button>
                 </header>
-                <div class="experience-timeline">
+                <div class="experience-timeline" id="experience-periods">
                     <details class="timeline-item" name="experience">
                         <summary class="timeline-summary">
                             <span class="timeline-meta">
@@ -132,7 +133,7 @@
                                         </p>
                                     </section>
                                     <section class="timeline-project" id="battery-tests" tabindex="-1">
-                                        <span class="project-context">committance AG · 2025–present</span>
+                                        <span class="project-context">committance AG · 2025–present<span class="context-role">Senior Full‑Stack Engineer / Data &amp; Cloud Consultant</span></span>
                                         <h3>
                                             Sensor validation &amp; battery tests
                                         </h3>
@@ -200,7 +201,7 @@
                                 </p>
                                 <div class="timeline-projects">
                                     <section class="timeline-project" id="bi-platform" tabindex="-1">
-                                        <span class="project-context">Northern Data AG · 2021–2025</span>
+                                        <span class="project-context">Northern Data AG · 2021–2025<span class="context-role">Full‑Stack Developer / BI Analyst / Data Engineer</span></span>
                                         <h3>BI platform</h3>
                                         <p>
                                             The first version was PostgreSQL,
@@ -342,7 +343,7 @@
                             <div class="timeline-panel-inner">
                                 <div class="timeline-projects">
                                     <section class="timeline-project" id="varroa-detection" tabindex="-1">
-                                        <span class="project-context">Institute for Bee Research Frankfurt · 2020–2021</span>
+                                        <span class="project-context">Institute for Bee Research Frankfurt · 2020–2021<span class="context-role">Freelance Data Scientist</span></span>
                                         <h3>Varroa detection</h3>
                                         <p>
                                             Four synchronized cameras, image

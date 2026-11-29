@@ -23,7 +23,9 @@ assert.ok(base, 'Set PLOSCA_BASE_URL');
                     await project.waitFor({state:'visible'});
                     assert.ok(await project.evaluate(el => {
                         const box = el.getBoundingClientRect();
-                        return el.closest('details').open && box.bottom > 0 && box.top < innerHeight;
+                        const context = el.querySelector('.project-context');
+                        return el.closest('details').open && box.bottom > 0 && box.top < innerHeight &&
+                            context.getBoundingClientRect().height > 0 && context.innerText.includes('·');
                     }));
                 }
                 await page.goto(base + '/');
@@ -31,6 +33,11 @@ assert.ok(base, 'Set PLOSCA_BASE_URL');
                 const projects = page.locator('#independent-work');
                 await projects.waitFor({state:'visible'});
                 assert.equal(await projects.getByRole('link', {name:/^turso\.zig/}).getAttribute('href'), 'https://github.com/tzekid/turso.zig');
+                await page.getByRole('button', {name:'Expand all'}).click();
+                const periods = page.locator('.experience-timeline details');
+                assert.equal(await page.locator('.experience-timeline details[open]').count(), await periods.count());
+                await page.getByRole('button', {name:'Collapse all'}).click();
+                assert.equal(await page.locator('.experience-timeline details[open]').count(), 0);
                 assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
                 await context.close();
                 console.log('PASS', engine.name(), options.viewport.width, 'home to experience and project source');

@@ -9,11 +9,12 @@
     button.setAttribute("aria-label", toggle.getAttribute("aria-label"));
     button.setAttribute("aria-controls", toggle.getAttribute("aria-controls"));
     button.append(...label.childNodes);
-    label.replaceWith(button);
-    toggle.hidden = true;
     const navigation = document.getElementById("primary-navigation");
+    navigation.before(button);
+    label.remove();
+    toggle.hidden = true;
     const mobile = window.matchMedia("(max-width: 864px)");
-    const background = [document.querySelector("main"), document.querySelector(".logo"), document.querySelector(".theme-toggle")];
+    const background = [document.querySelector(".skip-to-content"), document.querySelector("main"), document.querySelector(".logo"), document.querySelector(".theme-toggle")];
     const links = Array.from(navigation.querySelectorAll("a"));
     const currentLink = navigation.querySelector('[aria-current="page"]');
     let keyboardInput = false;
