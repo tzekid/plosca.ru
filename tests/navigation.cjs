@@ -92,7 +92,7 @@ const { webkit, devices } = require('playwright');
                 assert.deepEqual(await page.evaluate(() => window.navigationArtifacts), [], 'no overlapping or faded menu frames');
                 assert.deepEqual(await page.evaluate(() => window.loadingArtifacts), [], 'no startup transitions from browser defaults');
                 assert.equal(await page.locator('main').evaluate(element => element.inert), false, 'content must be usable after closing');
-                assert.equal(await page.locator('#nav').evaluate(element => element === document.activeElement || element.matches(':focus-visible')), false, 'touch closing must not leave the menu toggle focused');
+                assert.equal(await page.locator('.nav-btn').evaluate(element => element === document.activeElement || element.matches(':focus-visible')), false, 'touch closing must not leave the menu toggle focused');
                 assert.equal(await page.evaluate(() => {
                     const rect = document.querySelector('h1').getBoundingClientRect();
                     return Math.abs(rect.width - window.initialHeading.width) < 0.1 && Math.abs(rect.height - window.initialHeading.height) < 0.1;
@@ -166,22 +166,22 @@ const { webkit, devices } = require('playwright');
         assert.equal(await page.locator('#primary-navigation').isVisible(), false);
 
         // A modal-sized menu must not scroll or focus the covered page.
-        await page.locator('#nav').focus();
+        await page.locator('.nav-btn').focus();
         await page.keyboard.press('Space');
         await page.waitForFunction(() => document.querySelector('main').inert, null, { timeout: 5000 });
         assert.equal(await page.locator('#nav').isChecked(), true);
         assert.equal(await page.locator('main').evaluate(element => element.inert), true);
-        assert.equal(await page.locator('#nav').getAttribute('aria-expanded'), 'true');
+        assert.equal(await page.locator('.nav-btn').getAttribute('aria-expanded'), 'true');
         assert.equal(await page.evaluate(() => document.activeElement.getAttribute('href')), '/about', 'keyboard opening should focus the current page');
         assert.equal(await page.evaluate(() => getComputedStyle(document.activeElement).outlineStyle), 'solid', 'keyboard links retain a visible focus outline');
         await page.keyboard.press('Shift+Tab');
         assert.equal(await page.evaluate(() => document.activeElement.getAttribute('href')), '/');
         await page.keyboard.press('Shift+Tab');
-        assert.equal(await page.locator('#nav').evaluate(element => element === document.activeElement), true);
+        assert.equal(await page.locator('.nav-btn').evaluate(element => element === document.activeElement), true);
         await page.keyboard.press('Shift+Tab');
         assert.equal(await page.evaluate(() => document.activeElement.getAttribute('href')), '/resume.pdf');
         await page.keyboard.press('Tab');
-        assert.equal(await page.locator('#nav').evaluate(element => element === document.activeElement), true);
+        assert.equal(await page.locator('.nav-btn').evaluate(element => element === document.activeElement), true);
         const scrollBefore = await page.evaluate(() => scrollY);
         await page.mouse.wheel(0, 600);
         await page.waitForTimeout(200);
@@ -189,7 +189,7 @@ const { webkit, devices } = require('playwright');
         await page.keyboard.press('Escape');
         assert.equal(await page.locator('#nav').isChecked(), false);
         assert.equal(await page.locator('main').evaluate(element => element.inert), false);
-        assert.equal(await page.locator('#nav').evaluate(element => element === document.activeElement), true);
+        assert.equal(await page.locator('.nav-btn').evaluate(element => element === document.activeElement), true);
 
         // An open menu must release the page when the desktop layout returns.
         await page.keyboard.press('Space');

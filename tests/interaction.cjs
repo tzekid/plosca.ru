@@ -46,18 +46,18 @@ assert.ok(baseURL, 'Set PLOSCA_BASE_URL to the site under test');
             await checkReleased(summary, summary.locator('.timeline-title'), 'expanded experience title');
 
             // A keyboard action followed by a tap must not leave a keyboard ring.
-            await page.locator('#nav').focus();
+            await page.locator('.nav-btn').focus();
             await page.keyboard.press('Space');
             assert.equal(await page.evaluate(() => document.activeElement.getAttribute('href')), '/about');
             await page.keyboard.press('Escape');
-            assert.equal(await page.locator('#nav').evaluate(element => element.matches(':focus-visible')), true, 'Escape must keep keyboard focus visible');
+            assert.equal(await page.locator('.nav-btn').evaluate(element => element.matches(':focus-visible')), true, 'Escape must keep keyboard focus visible');
             await page.locator('.theme-toggle').tap();
-            assert.equal(await page.locator('#nav').evaluate(element => element.matches(':focus-visible')), false, 'switching back to touch must clear the menu keyboard ring');
+            assert.equal(await page.locator('.nav-btn').evaluate(element => element.matches(':focus-visible')), false, 'switching back to touch must clear the menu keyboard ring');
             await page.locator('.nav-btn').tap();
             assert.equal(await page.locator('#primary-navigation').evaluate(element => element.contains(document.activeElement)), false);
             assert.equal(await page.locator('[aria-current="page"]').getAttribute('href'), '/about');
             await page.locator('.nav-btn').tap();
-            assert.equal(await page.locator('#nav').evaluate(element => element === document.activeElement || element.matches(':focus-visible')), false);
+            assert.equal(await page.locator('.nav-btn').evaluate(element => element === document.activeElement || element.matches(':focus-visible')), false);
 
             await page.goto(baseURL + '/hello_world');
             const heading = page.locator('article h2:has(.heading-anchor)').first();
@@ -99,7 +99,7 @@ assert.ok(baseURL, 'Set PLOSCA_BASE_URL to the site under test');
         assert.equal(await earlyPage.locator('main').evaluate(element => element.inert), true);
         await earlyPage.locator('.nav-btn').tap();
         assert.equal(await earlyPage.locator('#nav').isChecked(), false);
-        assert.equal(await earlyPage.locator('#nav').evaluate(element => element.matches(':focus-visible')), false);
+        assert.equal(await earlyPage.locator('.nav-btn').evaluate(element => element.matches(':focus-visible')), false);
         await delayed.close();
         console.log('PASS menu opened before delayed navigation script finishes');
     } finally {

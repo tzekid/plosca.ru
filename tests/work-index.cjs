@@ -18,10 +18,10 @@ assert.ok(base, 'Set PLOSCA_BASE_URL');
                     ['Varroa detection', 'varroa-detection'],
                 ]) {
                     await page.goto(base + '/');
-                    await page.getByRole('link', {name, exact: true}).click();
-                    const heading = page.locator('#' + id);
-                    await heading.waitFor({state:'visible'});
-                    assert.ok(await heading.evaluate(el => {
+                    await page.getByRole('link', {name: new RegExp('^' + name)}).click();
+                    const project = page.locator('#' + id);
+                    await project.waitFor({state:'visible'});
+                    assert.ok(await project.evaluate(el => {
                         const box = el.getBoundingClientRect();
                         return el.closest('details').open && box.bottom > 0 && box.top < innerHeight;
                     }));

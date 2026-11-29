@@ -1,5 +1,16 @@
 (() => {
     const toggle = document.getElementById("nav");
+    // The native checkbox and label already work before this script or without it.
+    // Keep the checked state if a visitor opened the menu during loading.
+    const label = toggle.labels[0];
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = label.className;
+    button.setAttribute("aria-label", toggle.getAttribute("aria-label"));
+    button.setAttribute("aria-controls", toggle.getAttribute("aria-controls"));
+    button.append(...label.childNodes);
+    label.replaceWith(button);
+    toggle.hidden = true;
     const navigation = document.getElementById("primary-navigation");
     const mobile = window.matchMedia("(max-width: 864px)");
     const background = [document.querySelector("main"), document.querySelector(".logo"), document.querySelector(".theme-toggle")];
@@ -11,13 +22,13 @@
 
     const clearMenuFocus = () => {
         const focused = document.activeElement;
-        if (focused === toggle || navigation.contains(focused)) focused.blur();
+        if (focused === button || navigation.contains(focused)) focused.blur();
     };
 
     const sync = () => {
         const open = mobile.matches && toggle.checked;
         background.forEach(element => { element.inert = open; });
-        toggle.setAttribute("aria-expanded", String(open));
+        button.setAttribute("aria-expanded", String(open));
     };
 
     const close = () => {
@@ -26,10 +37,11 @@
         clearMenuFocus();
     };
 
-    toggle.addEventListener("change", () => {
+    button.addEventListener("click", () => {
+        toggle.checked = !toggle.checked;
         sync();
         if (keyboardInput) {
-            const target = toggle.checked ? currentLink || links[0] : toggle;
+            const target = toggle.checked ? currentLink || links[0] : button;
             target.focus({ preventScroll: true });
         } else {
             clearMenuFocus();
@@ -42,10 +54,10 @@
         if (event.key === "Escape") {
             event.preventDefault();
             close();
-            toggle.focus({ preventScroll: true });
+            button.focus({ preventScroll: true });
         } else if (event.key === "Tab") {
             event.preventDefault();
-            const controls = [toggle, ...links];
+            const controls = [button, ...links];
             const current = controls.indexOf(document.activeElement);
             const next = (current + (event.shiftKey ? -1 : 1) + controls.length) % controls.length;
             controls[next].focus({ preventScroll: true });

@@ -5,6 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ilie Ploscaru</title>
+        <link rel="canonical" href="https://plosca.ru/" />
     <meta name="description" content="Ilie Ploscaru — personal site about psychology and tech." />
 
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -52,23 +53,29 @@
                 <div class="home-contact"><a href="/about">About</a><a href="https://github.com/tzekid">GitHub</a><a href="mailto:mircea@plosca.ru">Email</a></div>
             </header>
             <div class="home-directory">
-                <section aria-labelledby="home-experience">
+                <section class="directory-experience" aria-labelledby="home-experience">
                     <h2 id="home-experience"><a href="/about#experience">Experience</a></h2>
                     <ul class="work-index">
-                        <li><a href="/about#battery-tests">Sensor validation &amp; battery tests</a><span>committance AG</span></li>
-                        <li><a href="/about#bi-platform">BI platform</a><span>Northern Data AG</span></li>
-                        <li><a href="/about#varroa-detection">Varroa detection</a><span>Institute for Bee Research Frankfurt</span></li>
+                        <li><a href="/about#battery-tests"><span class="work-name">Sensor validation &amp; battery tests</span><span class="work-employer">committance AG</span></a></li>
+                        <li><a href="/about#bi-platform"><span class="work-name">BI platform</span><span class="work-employer">Northern Data AG</span></a></li>
+                        <li><a href="/about#varroa-detection"><span class="work-name">Varroa detection</span><span class="work-employer">Institute for Bee Research Frankfurt</span></a></li>
                     </ul>
                 </section>
-                <section aria-labelledby="home-independent">
+                <section class="directory-projects" aria-labelledby="home-independent">
                     <h2 id="home-independent"><a href="/about#independent-work">Independent Product Work</a></h2>
+                    <ul class="project-links project-leads">
+                        <li><a href="https://github.com/tzekid/analytico">Analytico</a>
+                            <span>A small, self-hosted analytics engine for sites like this one.</span></li>
+                        <li><a href="https://github.com/tzekid/turso.zig">turso.zig</a>
+                            <span>I wanted to use Turso from Zig, so I wrote the binding.</span></li>
+                    </ul>
                     <ul class="project-links">
-                        <li><a href="https://github.com/tzekid/analytico">Analytico</a></li>
-                        <li><a href="https://github.com/tzekid/turso.zig">turso.zig</a></li>
                         <li><a href="https://github.com/tzekid/cloudio">Cloudio</a></li>
+                        <li><a href="https://sparkdate.love/">Sparkdate</a></li>
+                        <li><a href="https://github.com/tzekid/web.zig">web.zig</a></li>
                     </ul>
                 </section>
-                <section aria-labelledby="home-writing">
+                <section class="directory-writing" aria-labelledby="home-writing">
                     <h2 id="home-writing">Writing</h2>
                     <div class="writing-link"><a href="/hello_world" data-previewable data-preview-src="/previews/3979d6c13901b2e1.html">Hello World</a><time datetime="2019-01-01">1 January 2019</time></div>
                 </section>

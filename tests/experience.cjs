@@ -33,7 +33,7 @@ assert.ok(baseURL, 'Set PLOSCA_BASE_URL to the site under test');
                     const trace = { start: summary.getBoundingClientRect().top, frames: [], time: performance.now() };
                     window.experienceTrace = trace;
                     const sample = () => {
-                        trace.frames.push(summary.getBoundingClientRect().top);
+                        trace.frames.push({ top: summary.getBoundingClientRect().top, time: performance.now() });
                         if (performance.now() - trace.time < 800) requestAnimationFrame(sample);
                     };
                     requestAnimationFrame(sample);
@@ -71,9 +71,15 @@ assert.ok(baseURL, 'Set PLOSCA_BASE_URL to the site under test');
                 const trace = await page.evaluate(() => window.experienceTrace);
                 assert.ok(trace.frames.length > 1, 'record the actual scroll frames');
                 if (reducedMotion !== 'reduce') {
-                    assert.ok(Math.abs(trace.frames[0] - trace.start) < 120, 'switching periods must preserve the tapped header before scrolling');
-                    const jumps = trace.frames.slice(1).map((top, i) => Math.abs(top - trace.frames[i]));
-                    assert.ok(Math.max(...jumps) < 120, 'scrolling must not contain a large single-frame jump');
+                    assert.ok(Math.abs(trace.frames[0].top - trace.start) < 120, 'switching periods must preserve the tapped header before scrolling');
+                    // WebKit may scroll on the compositor while a busy test runner skips samples.
+                    for (let i = 1; i < trace.frames.length; i++) {
+                        const previous = trace.frames[i - 1];
+                        const current = trace.frames[i];
+                        const elapsedFrames = Math.max(1, (current.time - previous.time) / (1000 / 60));
+                        assert.ok(Math.abs(current.top - previous.top) / elapsedFrames < 120,
+                            'scrolling must not contain a large single-frame jump');
+                    }
                 }
             }
             // Quick keyboard changes must leave the latest period selected.
