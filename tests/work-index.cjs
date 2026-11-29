@@ -41,8 +41,9 @@ assert.ok(base, 'Set PLOSCA_BASE_URL');
                 await projects.locator('a[href="/projects/turso-zig"]').click();
                 assert.deepEqual(await titleStyle(), indexTitle, 'project titles share the directory’s type and left edge');
                 assert.equal(await page.getByRole('link', {name:'Source code', exact:true}).getAttribute('href'), 'https://github.com/tzekid/turso.zig');
-                const menu = page.getByRole('button', {name:'Toggle navigation'});
-                if (await menu.isVisible()) await menu.click();
+                if (options.isMobile) {
+                    await page.getByRole('button', {name:'Toggle navigation'}).click();
+                }
                 await page.getByRole('navigation', {name:'Primary'}).getByRole('link', {name:'About', exact:true}).click();
                 assert.deepEqual(await titleStyle(), indexTitle, 'the transition to About must preserve title type and alignment');
                 await page.getByRole('button', {name:'Expand all'}).click();
