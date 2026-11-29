@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>web.zig | Mircea Ilie Ploscaru</title>
+    <meta
+      name="description"
+      content="Inspect the routing, HTML, response and caching primitives used to build server-rendered Zig applications."
+    />
+    <link rel="canonical" href="https://plosca.ru/projects/web-zig" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" />
+    <link rel="preload" as="font" type="font/woff2" href="/PH1InQe0rvp_yN3TzIuyyQ.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/6xKtdSZaM9iE8KbpRA_hK1QN.woff2" crossorigin />
+    <script src="/theme.js"></script>
+    <script defer src="/nav.js"></script>
+    <script defer src="/projects.js"></script>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/projects.css" />
+  </head>
+  <body>
+    <a class="skip-to-content" href="#main-content">Skip to content</a>
+    <nav class="nav" aria-label="Primary">
+      <input
+        type="checkbox"
+        id="nav"
+        class="nav-toggle sr-only"
+        autocomplete="off"
+        aria-label="Toggle navigation"
+        aria-controls="primary-navigation"
+      />
+      <label for="nav" class="nav-btn">
+        <i></i>
+        <i></i>
+        <i></i>
+      </label>
+      <div class="logo"><a href="/" aria-label="Home">&lt;{ x }&gt;</a></div>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+        <span aria-hidden="true">&lt;{ ◐ }&gt;</span>
+      </button>
+      <div class="nav-wrapper" id="primary-navigation">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/projects" aria-current="location">Projects</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/resume.pdf">Resume</a></li>
+        </ul>
+      </div>
+    </nav>
+    <main id="main-content" class="project-page" tabindex="-1">
+      <header class="project-title">
+        <a class="project-back" href="/projects">All projects</a>
+        <div class="project-kind">Web libraries · Zig / HTTP</div>
+        <h1>web.zig</h1>
+        <p>
+          Small Zig libraries for server-rendered applications. Pick the HTTP and HTML pieces you need. The
+          application owns its routes, data and rendering decisions.
+        </p>
+        <div class="project-actions">
+          <a class="project-primary" href="https://github.com/tzekid/web.zig">Source code</a
+          ><a
+            href="https://github.com/tzekid/web.zig/blob/82b2fab09461e451a9048121e10c5d0fdad84acc/docs/architecture.md"
+            >Architecture notes</a
+          >
+        </div>
+      </header>
+      <section id="primitives" class="project-band explorer" data-explorer>
+        <h2>Explore the primitives</h2>
+        <div class="explorer-layout">
+          <nav class="explorer-choices" aria-label="Explore the primitives">
+            <a href="#routing">Routing</a><a href="#html">HTML</a><a href="#response">Responses</a
+            ><a href="#cache">Caching</a><a href="#headers">Headers</a>
+          </nav>
+          <div class="specimens">
+            <section class="specimen" id="routing" aria-label="Routing">
+              <h3>Match a path to a method</h3>
+              <p class="specimen-note">
+                The consumer test matches GET /items/42 to a named parameter. The same path with POST is
+                rejected by the router.
+              </p>
+              <figure class="code-specimen">
+                <figcaption>
+                  <a
+                    href="https://github.com/tzekid/web.zig/blob/82b2fab09461e451a9048121e10c5d0fdad84acc/tests/consumer/src/main.zig#L14-L18"
+                    >tests/consumer/src/main.zig · lines 14–18</a
+                  >
+                </figcaption>
+                <pre
+                  tabindex="0"
+                  aria-label="Zig source excerpt"
+                ><code><span class="tok-kw">const</span> Route = struct { method: std.http.Method, pattern: []<span class="tok-kw">const</span> u8 };
+<span class="tok-kw">const</span> routes = [_]Route{.{ .method = .GET, .pattern = <span class="tok-string">&quot;/items/:id&quot;</span> }};
+<span class="tok-kw">const</span> matched = web_router.match(Route, &amp;routes, .GET, <span class="tok-string">&quot;/items/42&quot;</span>).matched;
+<span class="tok-kw">if</span> (!std.mem.eql(u8, matched.params.get(<span class="tok-string">&quot;id&quot;</span>).?, <span class="tok-string">&quot;42&quot;</span>)) <span class="tok-kw">return</span> error.RouteParameterLost;
+<span class="tok-kw">if</span> (web_router.match(Route, &amp;routes, .POST, <span class="tok-string">&quot;/items/42&quot;</span>) != .method_not_allowed) <span class="tok-kw">return</span> error.MethodNotRejected;</code></pre>
+              </figure>
+            </section>
+            <section class="specimen" id="html" aria-label="HTML">
+              <h3>Write text into a document</h3>
+              <p class="specimen-note">
+                The consumer writes a complete document and checks that HTML-significant characters in its
+                text are escaped.
+              </p>
+              <figure class="code-specimen">
+                <figcaption>
+                  <a
+                    href="https://github.com/tzekid/web.zig/blob/82b2fab09461e451a9048121e10c5d0fdad84acc/tests/consumer/src/main.zig#L6-L13"
+                    >tests/consumer/src/main.zig · lines 6–13</a
+                  >
+                </figcaption>
+                <pre
+                  tabindex="0"
+                  aria-label="Zig source excerpt"
+                ><code><span class="tok-kw">var</span> storage: [256]u8 = undefined;
+<span class="tok-kw">var</span> writer: std.Io.Writer = .fixed(&amp;storage);
+<span class="tok-kw">try</span> web_html.documentStart(&amp;writer, .{ .title = <span class="tok-string">&quot;Consumer&quot;</span> });
+<span class="tok-kw">try</span> writer.writeAll(<span class="tok-string">&quot;&lt;main&gt;&quot;</span>);
+<span class="tok-kw">try</span> web_html.text(&amp;writer, <span class="tok-string">&quot;&lt;unsafe &amp; text&gt;&quot;</span>);
+<span class="tok-kw">try</span> writer.writeAll(<span class="tok-string">&quot;&lt;/main&gt;&quot;</span>);
+<span class="tok-kw">try</span> web_html.documentEnd(&amp;writer);
+<span class="tok-kw">if</span> (std.mem.indexOf(u8, writer.buffered(), <span class="tok-string">&quot;&amp;lt;unsafe &amp;amp; text&amp;gt;&quot;</span>) == null) <span class="tok-kw">return</span> error.EscapingFailed;</code></pre>
+              </figure>
+            </section>
+            <section class="specimen" id="response" aria-label="Responses">
+              <h3>Send a typed response</h3>
+              <p class="specimen-note">
+                The HTML helper sets the response type and delegates the status and extra headers to the
+                shared response writer.
+              </p>
+              <figure class="code-specimen">
+                <figcaption>
+                  <a
+                    href="https://github.com/tzekid/web.zig/blob/82b2fab09461e451a9048121e10c5d0fdad84acc/src/response.zig#L49-L55"
+                    >src/response.zig · lines 49–55</a
+                  >
+                </figcaption>
+                <pre
+                  tabindex="0"
+                  aria-label="Zig source excerpt"
+                ><code><span class="tok-kw">pub</span> <span class="tok-kw">fn</span> html(request: *std.http.Server.Request, body: []<span class="tok-kw">const</span> u8, status: std.http.Status, extra: []<span class="tok-kw">const</span> std.http.Header) !void {
+    <span class="tok-kw">try</span> respond(request, body, .{
+        .status = status,
+        .content_type = <span class="tok-string">&quot;text/html; charset=utf-8&quot;</span>,
+        .extra_headers = extra,
+    });
+}</code></pre>
+              </figure>
+            </section>
+            <section class="specimen" id="cache" aria-label="Caching">
+              <h3>Choose a cache policy</h3>
+              <p class="specimen-note">
+                The cache policy maps a small set of Zig values to HTTP headers. The application chooses the
+                appropriate policy for each response.
+              </p>
+              <figure class="code-specimen">
+                <figcaption>
+                  <a
+                    href="https://github.com/tzekid/web.zig/blob/82b2fab09461e451a9048121e10c5d0fdad84acc/src/cache.zig#L11-L18"
+                    >src/cache.zig · lines 11–18</a
+                  >
+                </figcaption>
+                <pre
+                  tabindex="0"
+                  aria-label="Zig source excerpt"
+                ><code><span class="tok-kw">pub</span> <span class="tok-kw">fn</span> headerValue(policy: Policy) []<span class="tok-kw">const</span> u8 {
+    <span class="tok-kw">return</span> <span class="tok-kw">switch</span> (policy) {
+        .no_store =&gt; <span class="tok-string">&quot;private, no-store&quot;</span>,
+        .private_revalidate =&gt; <span class="tok-string">&quot;private, no-cache&quot;</span>,
+        .public_revalidate =&gt; <span class="tok-string">&quot;public, no-cache&quot;</span>,
+        .immutable =&gt; <span class="tok-string">&quot;public, max-age=31536000, immutable&quot;</span>,
+    };
+}</code></pre>
+              </figure>
+            </section>
+            <section class="specimen" id="headers" aria-label="Headers">
+              <h3>Check the production policy</h3>
+              <p class="specimen-note">
+                The header test checks the content type boundary, content security policy and HTTPS behavior
+                of a production response.
+              </p>
+              <figure class="code-specimen">
+                <figcaption>
+                  <a
+                    href="https://github.com/tzekid/web.zig/blob/82b2fab09461e451a9048121e10c5d0fdad84acc/src/security_headers.zig#L56-L65"
+                    >src/security_headers.zig · lines 56–65</a
+                  >
+                </figcaption>
+                <pre
+                  tabindex="0"
+                  aria-label="Zig source excerpt"
+                ><code><span class="tok-kw">test</span> <span class="tok-string">&quot;production HTML policy emits explicit browser boundaries&quot;</span> {
+    <span class="tok-kw">const</span> headers = build(.{
+        .content_security_policy = <span class="tok-string">&quot;default-src &#x27;self&#x27;&quot;</span>,
+        .secure_transport = true,
+        .noindex = true,
+    });
+    <span class="tok-kw">try</span> std.testing.expectEqualStrings(<span class="tok-string">&quot;nosniff&quot;</span>, headers.get(<span class="tok-string">&quot;x-content-type-options&quot;</span>).?);
+    <span class="tok-kw">try</span> std.testing.expectEqualStrings(<span class="tok-string">&quot;default-src &#x27;self&#x27;&quot;</span>, headers.get(<span class="tok-string">&quot;content-security-policy&quot;</span>).?);
+    <span class="tok-kw">try</span> std.testing.expect(headers.get(<span class="tok-string">&quot;strict-transport-security&quot;</span>) != null);
+    <span class="tok-kw">try</span> std.testing.expect(headers.get(<span class="tok-string">&quot;x-robots-tag&quot;</span>) != null);</code></pre>
+              </figure>
+            </section>
+          </div>
+        </div>
+      </section>
+      <section class="project-band">
+        <h2>Where the application takes over</h2>
+        <ol class="system-flow">
+          <li><strong>Request</strong><span>Parse the request and route it.</span></li>
+          <li><strong>Application</strong><span>Authorize, load state and build a typed view.</span></li>
+          <li><strong>Response</strong><span>Render the complete HTML view through a writer.</span></li>
+        </ol>
+        <p class="specimen-note">
+          The renderer consumes its view model without reading a database or changing application state.
+          HTMX can enhance navigation after the initial page.
+          <a
+            href="https://github.com/tzekid/web.zig/blob/82b2fab09461e451a9048121e10c5d0fdad84acc/docs/architecture.md#core-invariant"
+            >Rendering contract</a
+          >
+        </p>
+      </section>
+      <footer class="project-pager">
+        <a href="/projects">All projects</a><a href="/projects/analytico">Next project · Analytico</a>
+      </footer>
+    </main>
+    <script
+      defer
+      src="https://analytico.plosca.ru/t/full-rum.71b0e4113ce6.js"
+      data-site="f180dfe3-2081-4cd5-b4b2-1999d5fae1b3"
+      data-page-type="project"
+      data-content-id="web-zig"
+      data-release="plosca-2026-10-12"
+    ></script>
+  </body>
+</html>

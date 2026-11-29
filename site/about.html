@@ -67,6 +67,7 @@
                 <div class="nav-wrapper" id="primary-navigation">
                     <ul>
                         <li><a href="/">Home</a></li>
+                        <li><a href="/projects">Projects</a></li>
                         <li><a href="/about" aria-current="page">About</a></li>
                         <li><a href="/resume.pdf">Resume</a></li>
                     </ul>
@@ -106,7 +107,7 @@
                             <span class="timeline-node" aria-hidden="true"></span>
                             <span class="timeline-title"
                                 >Senior Full‑Stack Engineer / Data &amp; Cloud
-                                Consultant<span class="period-projects">Insurance broker portal · Planning battery tests for air-cargo containers</span></span
+                                Consultant<span class="period-projects">Insurance broker portal · Air-cargo battery test planning</span></span
                             >
                             <span
                                 class="timeline-chevron"
@@ -135,15 +136,14 @@
                                     <section class="timeline-project" id="battery-tests" tabindex="-1">
                                         <span class="project-context">committance AG · 2025–2026<span class="context-role">Data Engineer</span></span>
                                         <h3>
-                                            Planning battery tests for air-cargo containers
-                                        <a class="project-permalink" href="#battery-tests" aria-label="Link to Planning battery tests for air-cargo containers">#</a></h3>
+                                            Air-cargo battery test planning
+                                        <a class="project-permalink" href="#battery-tests" aria-label="Link to Air-cargo battery test planning">#</a></h3>
                                         <p>
-                                            I built the first version as the sole engineer. A Go importer reads
-                                            sensor files from air-cargo containers. On Azure Databricks, Python
-                                            rules apply the technicians’ checks and recommend which batteries need
-                                            a runtime test. The platform is used daily in production. Imports can
-                                            be rerun safely, and the rule versions and logs let us trace each
-                                            recommendation back to the checks that produced it.
+                                            As the sole engineer on the first version, I wrote a Go importer for
+                                            air-cargo container sensor files and translated the technicians’ checks
+                                            into Python rules on Azure Databricks. The platform is used daily in
+                                            production to recommend battery runtime tests. Imports can be rerun
+                                            safely, and versioned rules and logs explain each recommendation.
                                         </p>
                                         <p class="timeline-project-stack">
                                             Azure · Databricks · Python · Go
@@ -257,10 +257,8 @@
                                         <p>
                                             I read through the Ethereum source,
                                             modelled the move to proof of stake
-                                            and turned it into a business
-                                            decision: move from ETH to BTC
-                                            mining while the hardware could
-                                            still be sold well. The timing put
+                                            and worked with Business Development on the switch from ETH
+                                            to BTC mining while the hardware could still be sold. The timing put
                                             the GPU sales <strong>20–30% above later
                                             market prices</strong>.
                                         </p>
@@ -437,7 +435,7 @@
                 <header class="about-section-head dated-section"><h2>Independent Product Work</h2><span>2025–present</span></header>
                 <div class="independent-projects">
                     <section class="timeline-project">
-                        <h3><a href="https://github.com/tzekid/turso.zig">turso.zig</a></h3>
+                        <h3><a href="/projects/turso-zig">turso.zig</a></h3>
                         <p>
                             I wanted to use Turso from Zig, so I
                             wrote the binding. It exposes the C
@@ -451,7 +449,7 @@
                         </p>
                     </section>
                     <section class="timeline-project">
-                        <h3><a href="https://github.com/tzekid/analytico">Analytico</a></h3>
+                        <h3><a href="/projects/analytico">Analytico</a></h3>
                         <p>
                             A small, self-hosted analytics
                             engine for sites like this one. One
@@ -465,7 +463,7 @@
                         </p>
                     </section>
                     <section class="timeline-project">
-                        <h3><a href="https://github.com/tzekid/cloudio">Cloudio</a></h3>
+                        <h3><a href="/projects/cloudio">Cloudio</a></h3>
                         <p>
                             The control plane I wanted for my
                             own VPS: routes, DNS, services,
@@ -479,7 +477,7 @@
                         </p>
                     </section>
                     <section class="timeline-project">
-                        <h3><a href="https://sparkdate.love/">SparkDate</a></h3>
+                        <h3><a href="/projects/sparkdate">SparkDate</a></h3>
                         <p>
                             An event-commerce and operations
                             system for in-person speed dating.
@@ -493,7 +491,7 @@
                         </p>
                     </section>
                     <section class="timeline-project">
-                        <h3><a href="https://github.com/tzekid/web.zig">web.zig</a></h3>
+                        <h3><a href="/projects/web-zig">web.zig</a></h3>
                         <p>
                             Small Zig libraries for the boring
                             web primitives I kept rewriting:
@@ -531,7 +529,7 @@
                 <div class="fact-badges">
                     <span class="fact">Focus: Full-stack engineering &amp; data platforms</span>
                     <span class="fact"
-                        >Strengths: Automation &amp; Observability</span
+                        >Strengths: Automation &amp; observability</span
                     >
                     <span class="fact">Location: Frankfurt</span>
                     <span class="fact"
@@ -572,11 +570,12 @@
                         </ul>
                     </div>
                     <div class="competency-col">
-                        <h3>Applied machine learning</h3>
+                        <h3>Cloud &amp; systems</h3>
                         <ul>
-                            <li>Image stitching and labeling</li>
-                            <li>Model training and validation</li>
-                            <li>Inference on Raspberry Pi and TPU</li>
+                            <li>AWS imports with S3 and SQS</li>
+                            <li>Python pipelines on Azure Databricks</li>
+                            <li>Go services with SQLite</li>
+                            <li>Versioned rules, logging and tracing</li>
                         </ul>
                     </div>
                 </div>

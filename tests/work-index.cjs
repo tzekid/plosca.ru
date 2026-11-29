@@ -14,7 +14,7 @@ assert.ok(base, 'Set PLOSCA_BASE_URL');
                 const page = await context.newPage();
                 for (const [name, id] of [
                     ['Senior Full-Stack Engineer', 'insurance-broker-platform'],
-                    ['Planning battery tests for air-cargo containers', 'battery-tests'],
+                    ['Air-cargo battery test planning', 'battery-tests'],
                     ['Business intelligence platform', 'bi-platform'],
                 ]) {
                     await page.goto(base + '/');
@@ -30,9 +30,11 @@ assert.ok(base, 'Set PLOSCA_BASE_URL');
                 }
                 await page.goto(base + '/');
                 await page.getByRole('link', {name:'Independent Product Work', exact:true}).click();
-                const projects = page.locator('#independent-work');
+                const projects = page.locator('main');
                 await projects.waitFor({state:'visible'});
-                assert.equal(await projects.getByRole('link', {name:/^turso\.zig/}).getAttribute('href'), 'https://github.com/tzekid/turso.zig');
+                await projects.locator('a[href="/projects/turso-zig"]').click();
+                assert.equal(await page.getByRole('link', {name:'Source code', exact:true}).getAttribute('href'), 'https://github.com/tzekid/turso.zig');
+                await page.goto(base + '/about');
                 await page.getByRole('button', {name:'Expand all'}).click();
                 const periods = page.locator('.experience-timeline details');
                 const permalink = page.getByRole('link', {name:'Link to SWIFT statement converter', exact:true});

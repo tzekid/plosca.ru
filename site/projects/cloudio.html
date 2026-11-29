@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cloudio | Mircea Ilie Ploscaru</title>
+    <meta
+      name="description"
+      content="Explore how the single-host Cloudio control plane observes, previews and verifies a Caddy route change."
+    />
+    <link rel="canonical" href="https://plosca.ru/projects/cloudio" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" />
+    <link rel="preload" as="font" type="font/woff2" href="/PH1InQe0rvp_yN3TzIuyyQ.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/6xKtdSZaM9iE8KbpRA_hK1QN.woff2" crossorigin />
+    <script src="/theme.js"></script>
+    <script defer src="/nav.js"></script>
+    <script defer src="/projects.js"></script>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/projects.css" />
+  </head>
+  <body>
+    <a class="skip-to-content" href="#main-content">Skip to content</a>
+    <nav class="nav" aria-label="Primary">
+      <input
+        type="checkbox"
+        id="nav"
+        class="nav-toggle sr-only"
+        autocomplete="off"
+        aria-label="Toggle navigation"
+        aria-controls="primary-navigation"
+      />
+      <label for="nav" class="nav-btn">
+        <i></i>
+        <i></i>
+        <i></i>
+      </label>
+      <div class="logo"><a href="/" aria-label="Home">&lt;{ x }&gt;</a></div>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+        <span aria-hidden="true">&lt;{ ◐ }&gt;</span>
+      </button>
+      <div class="nav-wrapper" id="primary-navigation">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/projects" aria-current="location">Projects</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/resume.pdf">Resume</a></li>
+        </ul>
+      </div>
+    </nav>
+    <main id="main-content" class="project-page" tabindex="-1">
+      <header class="project-title">
+        <a class="project-back" href="/projects">All projects</a>
+        <div class="project-kind">VPS operations · Zig / SQLite</div>
+        <h1>Cloudio</h1>
+        <p>
+          One control panel for one VPS. Cloudio brings DNS, Caddy routes, services and containers into a
+          server-rendered workspace for a single operator.
+        </p>
+        <div class="project-actions">
+          <a class="project-primary" href="https://github.com/tzekid/cloudio">Source code</a
+          ><a
+            href="https://github.com/tzekid/cloudio/blob/abe125dc2819bc84a6f9df617a3fe5cd43717323/docs/architecture.md"
+            >Architecture</a
+          >
+        </div>
+      </header>
+      <section id="route-change" class="project-band explorer" data-explorer>
+        <h2>Inspect a route change</h2>
+        <div class="explorer-layout">
+          <nav class="explorer-choices" aria-label="Inspect a route change">
+            <a href="#observe">Observe</a><a href="#preview">Preview</a
+            ><a href="#verify">Apply and verify</a>
+          </nav>
+          <div class="specimens">
+            <section class="specimen" id="observe" aria-label="Observe">
+              <h3>Start with the host as it is</h3>
+              <ol class="system-flow">
+                <li><strong>DNS</strong><span>Cloudflare records</span></li>
+                <li><strong>Routing</strong><span>Caddy fragment</span></li>
+                <li><strong>Host</strong><span>Sockets and services</span></li>
+              </ol>
+              <p class="specimen-note">
+                Cloudio reconciles observations from these sources. If a refresh fails, the last successful
+                observation stays visible, and writes to that target are blocked.
+              </p>
+            </section>
+            <section class="specimen" id="preview" aria-label="Preview">
+              <h3>Compare the intended change</h3>
+              <ol class="system-flow">
+                <li><strong>Observed</strong><span>Last successful observation</span></li>
+                <li><strong>Desired</strong><span>Edited route</span></li>
+                <li><strong>Preview</strong><span>Proposed Caddy fragment</span></li>
+              </ol>
+              <p class="specimen-note">
+                Only one Caddy fragment belongs to Cloudio. A preview shows the proposed routes. Before
+                applying, Cloudio checks that the fragment on disk still matches the observation.
+              </p>
+            </section>
+            <section class="specimen" id="verify" aria-label="Apply and verify">
+              <h3>Keep a way back</h3>
+              <ol class="system-flow">
+                <li><strong>Apply</strong><span>Validate the configuration</span></li>
+                <li><strong>Reload</strong><span>Check the running configuration</span></li>
+                <li><strong>Recover</strong><span>Restore the previous state on failure</span></li>
+              </ol>
+              <p class="specimen-note">
+                A successful apply verifies the reload. A failed verification takes the restore path. Route
+                mutations are recorded in the audit history.
+              </p>
+            </section>
+          </div>
+        </div>
+      </section>
+      <section class="project-band">
+        <h2>The operating boundary</h2>
+        <div class="project-pair">
+          <div>
+            <h3>One operator</h3>
+            <p>
+              The web UI sends native form posts. Passkeys protect access, and mutations are recorded in
+              SQLite. Cloudio manages local Docker containers and its own Caddy fragment.
+            </p>
+          </div>
+          <div>
+            <h3>One host</h3>
+            <p>
+              The operator still owns Caddy, systemd and the provider accounts. Cloudio keeps a narrow view
+              of the resources it can observe and safely change.
+            </p>
+          </div>
+        </div>
+        <p class="specimen-note">
+          <a
+            href="https://github.com/tzekid/cloudio/blob/abe125dc2819bc84a6f9df617a3fe5cd43717323/src/app/caddy_desired.zig#L242-L305"
+            >Verified apply and restore implementation</a
+          >
+          ·
+          <a
+            href="https://github.com/tzekid/cloudio/blob/abe125dc2819bc84a6f9df617a3fe5cd43717323/tests/product-acceptance.cjs#L674-L706"
+            >Browser acceptance checks</a
+          >
+        </p>
+      </section>
+      <footer class="project-pager">
+        <a href="/projects">All projects</a><a href="/projects/sparkdate">Next project · SparkDate</a>
+      </footer>
+    </main>
+    <script
+      defer
+      src="https://analytico.plosca.ru/t/full-rum.71b0e4113ce6.js"
+      data-site="f180dfe3-2081-4cd5-b4b2-1999d5fae1b3"
+      data-page-type="project"
+      data-content-id="cloudio"
+      data-release="plosca-2026-10-12"
+    ></script>
+  </body>
+</html>

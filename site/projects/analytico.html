@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Analytico | Mircea Ilie Ploscaru</title>
+    <meta
+      name="description"
+      content="Explore a self-hosted Zig and SQLite analytics service through its real demo-shop reports, privacy modes and measured performance."
+    />
+    <link rel="canonical" href="https://plosca.ru/projects/analytico" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" />
+    <link rel="preload" as="font" type="font/woff2" href="/PH1InQe0rvp_yN3TzIuyyQ.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/6xKtdSZaM9iE8KbpRA_hK1QN.woff2" crossorigin />
+    <script src="/theme.js"></script>
+    <script defer src="/nav.js"></script>
+    <script defer src="/projects.js"></script>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/projects.css" />
+  </head>
+  <body>
+    <a class="skip-to-content" href="#main-content">Skip to content</a>
+    <nav class="nav" aria-label="Primary">
+      <input
+        type="checkbox"
+        id="nav"
+        class="nav-toggle sr-only"
+        autocomplete="off"
+        aria-label="Toggle navigation"
+        aria-controls="primary-navigation"
+      />
+      <label for="nav" class="nav-btn">
+        <i></i>
+        <i></i>
+        <i></i>
+      </label>
+      <div class="logo"><a href="/" aria-label="Home">&lt;{ x }&gt;</a></div>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+        <span aria-hidden="true">&lt;{ ◐ }&gt;</span>
+      </button>
+      <div class="nav-wrapper" id="primary-navigation">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/projects" aria-current="location">Projects</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/resume.pdf">Resume</a></li>
+        </ul>
+      </div>
+    </nav>
+    <main id="main-content" class="project-page" tabindex="-1">
+      <div class="flagship-detail">
+        <header class="project-title">
+          <a class="project-back" href="/projects">All projects</a>
+          <div class="project-kind">Web analytics · Zig / SQLite</div>
+          <h1>Analytico</h1>
+          <p>
+            Self-hosted analytics for websites and shops. One Zig executable collects visits, keeps them in
+            SQLite and serves the reports you can explore below.
+          </p>
+          <div class="project-actions">
+            <a class="project-primary" href="#product-tour">Explore the reports</a
+            ><a href="https://github.com/tzekid/analytico">Source code</a>
+          </div>
+        </header>
+        <figure class="hero-specimen">
+          <a href="#funnel" aria-label="Inspect the checkout funnel"
+            ><img
+              src="/projects/media/analytico-funnel.webp"
+              width="1280"
+              height="729"
+              alt="The four checkout steps in the Field Notes demo shop"
+              loading="eager"
+              decoding="async"
+          /></a>
+          <figcaption><a href="#funnel">Checkout funnel</a> · Field Notes demo shop</figcaption>
+        </figure>
+      </div>
+      <dl class="proof-strip">
+        <div>
+          <dt>Linux executable</dt>
+          <dd>27 MB</dd>
+        </div>
+        <div>
+          <dt>Lite tracker, gzipped</dt>
+          <dd>5.2 KB</dd>
+        </div>
+        <div>
+          <dt>Median server page time¹</dt>
+          <dd>29 ms</dd>
+        </div>
+        <div>
+          <dt>Ingest benchmark¹</dt>
+          <dd>1,400–1,700 batches/s</dd>
+        </div>
+      </dl>
+      <p class="source-line">
+        ¹ Shared 8-vCPU test host, 7 October 2026. The page-time result is for the 66,000-views-per-month
+        workspace.
+        <a
+          href="https://github.com/tzekid/analytico/blob/f451b8b5e3a0d5c76376bdfc356175b1517fb85c/README.md#numbers"
+          >Benchmark conditions</a
+        >
+      </p>
+      <nav class="project-contents" aria-label="On this project">
+        <a href="#product-tour">Report tour</a><a href="#privacy-modes">Privacy modes</a
+        ><a href="#architecture">Data flow</a><a href="#measurements">Measurements</a
+        ><a href="#tradeoffs">Limits</a>
+      </nav>
+      <section id="product-tour" class="project-band explorer" data-explorer>
+        <h2>Product tour</h2>
+        <div class="explorer-layout">
+          <nav class="explorer-choices" aria-label="Product tour">
+            <a href="#overview">Overview</a><a href="#funnel">Funnel</a><a href="#replay">Masked replay</a
+            ><a href="#heatmap">Click heatmap</a><a href="#revenue">Revenue</a><a href="#phone">Phone</a
+            ><a href="#lite-report">Lite report</a>
+          </nav>
+          <div class="specimens">
+            <section class="specimen" id="overview" aria-label="Overview">
+              <h3>Read a traffic spike</h3>
+              <p class="specimen-note">
+                The demo shop has a spike in visits. The overview places the source note beside the traffic
+                chart so the change has a date and a cause.
+              </p>
+              <figure class="product-capture">
+                <a
+                  class="image-inspect"
+                  href="/projects/media/analytico-overview.webp"
+                  aria-label="Enlarge Dashboard with the traffic comparison and a note on a Reddit spike"
+                  ><img
+                    src="/projects/media/analytico-overview.webp"
+                    width="1280"
+                    height="853"
+                    alt="Dashboard with the traffic comparison and a note on a Reddit spike"
+                    loading="eager"
+                    decoding="async"
+                /></a>
+                <figcaption>
+                  Field Notes · demo data from the published Chromium tour.
+                  <a class="image-inspect" href="/projects/media/analytico-overview.webp">Full size</a>
+                </figcaption>
+              </figure>
+            </section>
+            <section class="specimen" id="funnel" aria-label="Funnel">
+              <h3>Follow the checkout</h3>
+              <p class="specimen-note">
+                A step-by-step funnel shows where visits stop before a purchase. The sample follows the demo
+                shop through checkout.
+              </p>
+              <figure class="product-capture">
+                <a
+                  class="image-inspect"
+                  href="/projects/media/analytico-funnel.webp"
+                  aria-label="Enlarge Shop conversion funnel from first step to completed purchase"
+                  ><img
+                    src="/projects/media/analytico-funnel.webp"
+                    width="1280"
+                    height="729"
+                    alt="Shop conversion funnel from first step to completed purchase"
+                    loading="lazy"
+                    decoding="async"
+                /></a>
+                <figcaption>
+                  Field Notes · demo data from the published Chromium tour.
+                  <a class="image-inspect" href="/projects/media/analytico-funnel.webp">Full size</a>
+                </figcaption>
+              </figure>
+            </section>
+            <section class="specimen" id="replay" aria-label="Masked replay">
+              <h3>Inspect a recorded visit</h3>
+              <p class="specimen-note">
+                In Full mode, eligible visits can be replayed as a sequence of page events. Text and input
+                values are masked in the browser.
+              </p>
+              <figure class="product-capture">
+                <a
+                  class="image-inspect"
+                  href="/projects/media/analytico-replay.webp"
+                  aria-label="Enlarge Masked replay with its event timeline"
+                  ><img
+                    src="/projects/media/analytico-replay.webp"
+                    width="1280"
+                    height="729"
+                    alt="Masked replay with its event timeline"
+                    loading="lazy"
+                    decoding="async"
+                /></a>
+                <figcaption>
+                  Field Notes · demo data from the published Chromium tour.
+                  <a class="image-inspect" href="/projects/media/analytico-replay.webp">Full size</a>
+                </figcaption>
+              </figure>
+            </section>
+            <section class="specimen" id="heatmap" aria-label="Click heatmap">
+              <h3>See where people clicked</h3>
+              <p class="specimen-note">
+                Click counts sit over the corresponding elements of the shop page. The report keeps the page
+                layout visible while showing how people used it.
+              </p>
+              <figure class="product-capture">
+                <a
+                  class="image-inspect"
+                  href="/projects/media/analytico-heatmap.webp"
+                  aria-label="Enlarge Click cells overlaid on the demo shop page"
+                  ><img
+                    src="/projects/media/analytico-heatmap.webp"
+                    width="1280"
+                    height="853"
+                    alt="Click cells overlaid on the demo shop page"
+                    loading="lazy"
+                    decoding="async"
+                /></a>
+                <figcaption>
+                  Field Notes · demo data from the published Chromium tour.
+                  <a class="image-inspect" href="/projects/media/analytico-heatmap.webp">Full size</a>
+                </figcaption>
+              </figure>
+            </section>
+            <section class="specimen" id="revenue" aria-label="Revenue">
+              <h3>Count a purchase once</h3>
+              <p class="specimen-note">
+                The browser and the shop server can both report an order. When they describe the same
+                purchase, the server-confirmed event takes precedence.
+              </p>
+              <figure class="product-capture">
+                <a
+                  class="image-inspect"
+                  href="/projects/media/analytico-revenue.webp"
+                  aria-label="Enlarge Revenue report with order and campaign breakdowns"
+                  ><img
+                    src="/projects/media/analytico-revenue.webp"
+                    width="1280"
+                    height="889"
+                    alt="Revenue report with order and campaign breakdowns"
+                    loading="lazy"
+                    decoding="async"
+                /></a>
+                <figcaption>
+                  Field Notes · demo data from the published Chromium tour.
+                  <a class="image-inspect" href="/projects/media/analytico-revenue.webp">Full size</a>
+                </figcaption>
+              </figure>
+            </section>
+            <section class="specimen" id="phone" aria-label="Phone">
+              <h3>Read the workspace on a phone</h3>
+              <p class="specimen-note">
+                The same workspace fits a narrow screen. This capture comes from the mobile portion of the
+                browser tour.
+              </p>
+              <figure class="product-capture">
+                <a
+                  class="image-inspect"
+                  href="/projects/media/analytico-phone.webp"
+                  aria-label="Enlarge Mobile layout of the analytics workspace"
+                  ><img
+                    src="/projects/media/analytico-phone.webp"
+                    width="1280"
+                    height="905"
+                    alt="Mobile layout of the analytics workspace"
+                    loading="lazy"
+                    decoding="async"
+                /></a>
+                <figcaption>
+                  Field Notes · demo data from the published Chromium tour.
+                  <a class="image-inspect" href="/projects/media/analytico-phone.webp">Full size</a>
+                </figcaption>
+              </figure>
+            </section>
+            <section class="specimen" id="lite-report" aria-label="Lite report">
+              <h3>See the storage-free view</h3>
+              <p class="specimen-note">
+                Seed Library is the tour’s second demo site. Lite mode reports page views and sources
+                without storing an identifier in the browser.
+              </p>
+              <figure class="product-capture">
+                <a
+                  class="image-inspect"
+                  href="/projects/media/analytico-lite.webp"
+                  aria-label="Enlarge Seed Library report using Lite mode"
+                  ><img
+                    src="/projects/media/analytico-lite.webp"
+                    width="1280"
+                    height="853"
+                    alt="Seed Library report using Lite mode"
+                    loading="lazy"
+                    decoding="async"
+                /></a>
+                <figcaption>
+                  Seed Library · demo data from the published Chromium tour.
+                  <a class="image-inspect" href="/projects/media/analytico-lite.webp">Full size</a>
+                </figcaption>
+              </figure>
+            </section>
+          </div>
+        </div>
+      </section>
+      <section id="privacy-modes" class="project-band explorer compact-explorer" data-explorer>
+        <h2>What each mode remembers</h2>
+        <div class="explorer-layout">
+          <nav class="explorer-choices" aria-label="What each mode remembers">
+            <a href="#mode-lite">Lite</a><a href="#mode-session">Session</a><a href="#mode-full">Full</a>
+          </nav>
+          <div class="specimens">
+            <section class="specimen" id="mode-lite" aria-label="Lite">
+              <h3>Lite mode</h3>
+              <p class="specimen-note">Count page views, sources and engagement without browser storage.</p>
+              <dl class="proof-strip">
+                <div>
+                  <dt>Browser storage</dt>
+                  <dd>None</dd>
+                </div>
+                <div>
+                  <dt>Visitor continuity</dt>
+                  <dd>Per-day count</dd>
+                </div>
+                <div>
+                  <dt>Tracker size</dt>
+                  <dd>5.2 KB gzip</dd>
+                </div>
+              </dl>
+            </section>
+            <section class="specimen" id="mode-session" aria-label="Session">
+              <h3>Session mode</h3>
+              <p class="specimen-note">
+                Follow paths and funnels within a single visit. The identifier disappears when the tab
+                closes.
+              </p>
+              <dl class="proof-strip">
+                <div>
+                  <dt>Browser storage</dt>
+                  <dd>sessionStorage</dd>
+                </div>
+                <div>
+                  <dt>Visitor continuity</dt>
+                  <dd>One tab session</dd>
+                </div>
+                <div>
+                  <dt>Tracker size</dt>
+                  <dd>5.9 KB gzip</dd>
+                </div>
+              </dl>
+            </section>
+            <section class="specimen" id="mode-full" aria-label="Full">
+              <h3>Full mode</h3>
+              <p class="specimen-note">
+                Where consent is required, the visitor opts in before persistent identification. Full mode
+                adds returning visitors, revenue and optional masked replays.
+              </p>
+              <dl class="proof-strip">
+                <div>
+                  <dt>Browser storage</dt>
+                  <dd>localStorage after consent where required</dd>
+                </div>
+                <div>
+                  <dt>Visitor continuity</dt>
+                  <dd>Returning visitors and sessions</dd>
+                </div>
+                <div>
+                  <dt>Tracker size</dt>
+                  <dd>10.4 KB gzip</dd>
+                </div>
+              </dl>
+            </section>
+          </div>
+        </div>
+      </section>
+      <section class="project-band" id="architecture">
+        <h2>From event to report</h2>
+        <ol class="system-flow">
+          <li>
+            <strong>Browser or backend</strong
+            ><span>The browser sends visits. The shop server sends signed order events.</span>
+          </li>
+          <li>
+            <strong>Zig collector</strong
+            ><span
+              >One process batches events into SQLite. Masked replay chunks go to a separate database.</span
+            >
+          </li>
+          <li>
+            <strong>Raw events and daily totals</strong
+            ><span>Closed days are summarized. Reports also read recent raw events.</span>
+          </li>
+          <li>
+            <strong>Report interfaces</strong
+            ><span>The HTML workspace, CLI, read API and read-only MCP connector expose the reports.</span>
+          </li>
+        </ol>
+        <p class="specimen-note">
+          <a
+            href="https://github.com/tzekid/analytico/blob/f451b8b5e3a0d5c76376bdfc356175b1517fb85c/README.md#how-it-works"
+            >Architecture and data flow</a
+          >
+        </p>
+      </section>
+      <section class="project-band" id="measurements">
+        <h2>What the tour caught</h2>
+        <div class="project-pair">
+          <div>
+            <p>
+              The tour seeded 88 days of demo traffic, then exercised the workspace in Chromium. All 77
+              steps passed in the published October run. Several reports became much faster after the first
+              run exposed slow queries.
+            </p>
+            <a
+              href="https://github.com/tzekid/analytico/blob/f451b8b5e3a0d5c76376bdfc356175b1517fb85c/docs/TOUR.md#what-it-found"
+              >Read the tour and its measurements</a
+            >
+          </div>
+          <div>
+            <table class="evidence-table">
+              <caption>
+                Server time · 66,000 page views/month
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Report</th>
+                  <th scope="col">Before</th>
+                  <th scope="col">After</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">People</th>
+                  <td>Over 2 min</td>
+                  <td>904 ms</td>
+                </tr>
+                <tr>
+                  <th scope="row">Paths</th>
+                  <td>10.2 s</td>
+                  <td>955 ms</td>
+                </tr>
+                <tr>
+                  <th scope="row">Live sessions</th>
+                  <td>9.5 s</td>
+                  <td>135 ms</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <section class="project-band" id="tradeoffs">
+        <h2>Where it slows down</h2>
+        <p>
+          Analytico runs on one Linux machine. In the 2.5-million-views-per-month benchmark, most workspace
+          pages rendered in under 400 ms, while Campaigns and Revenue took one to two seconds. The figures
+          describe a benchmark, not visitor traffic on plosca.ru.
+        </p>
+        <a
+          href="https://github.com/tzekid/analytico/blob/f451b8b5e3a0d5c76376bdfc356175b1517fb85c/README.md#why-you-might-not-want-it"
+          >Deployment tradeoffs</a
+        >
+      </section>
+      <footer class="project-pager">
+        <a href="/projects">All projects</a><a href="/projects/cloudio">Next project · Cloudio</a>
+      </footer>
+    </main>
+    <script
+      defer
+      src="https://analytico.plosca.ru/t/full-rum.71b0e4113ce6.js"
+      data-site="f180dfe3-2081-4cd5-b4b2-1999d5fae1b3"
+      data-page-type="project"
+      data-content-id="analytico"
+      data-release="plosca-2026-10-12"
+    ></script>
+  </body>
+</html>

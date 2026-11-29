@@ -16,7 +16,7 @@
     const mobile = window.matchMedia("(max-width: 864px)");
     const background = [document.querySelector(".skip-to-content"), document.querySelector("main"), document.querySelector(".logo"), document.querySelector(".theme-toggle")];
     const links = Array.from(navigation.querySelectorAll("a"));
-    const currentLink = navigation.querySelector('[aria-current="page"]');
+    const currentLink = navigation.querySelector('[aria-current]');
     let keyboardInput = false;
 
     document.addEventListener("pointerdown", () => { keyboardInput = false; }, true);

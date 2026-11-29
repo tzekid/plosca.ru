@@ -102,8 +102,9 @@ const { webkit, devices } = require('playwright');
                 await page.locator('.nav-btn').tap();
                 await page.locator('#primary-navigation').waitFor({ state: 'visible' });
                 assert.equal(await page.locator('#primary-navigation').evaluate(element => element.contains(document.activeElement)), false, 'touch opening must not force focus onto a menu link');
-                const expected = new URL(page.url()).pathname === '/' ? ['/'] : new URL(page.url()).pathname === '/about' ? ['/about'] : [];
-                assert.deepEqual(await page.locator('#primary-navigation [aria-current="page"]').evaluateAll(elements => elements.map(element => element.getAttribute('href'))), expected, 'current-page marker must reflect the page, not the first link');
+                const pathname = new URL(page.url()).pathname;
+                const expected = ['/', '/projects', '/about'].includes(pathname) ? [pathname] : pathname.startsWith('/projects/') ? ['/projects'] : [];
+                assert.deepEqual(await page.locator('#primary-navigation [aria-current]').evaluateAll(elements => elements.map(element => element.getAttribute('href'))), expected, 'current-page marker must reflect the page, not the first link');
             };
             const assertGlyphCentered = async expectedStrokes => {
                 const icon = await page.locator('.nav-btn').evaluate(async button => {
@@ -154,7 +155,7 @@ const { webkit, devices } = require('playwright');
             const restored = await page.evaluate(previous => ({sameDocument: window.documentToken === previous, pageshow: window.historyRestores}), token);
 
             // Check every document that shares the navigation, including the 404.
-            for (const pathname of ['/', '/about', '/hello_world', '/prose', '/navigation-test-missing']) {
+            for (const pathname of ['/', '/projects', '/projects/analytico', '/about', '/hello_world', '/prose', '/navigation-test-missing']) {
                 await page.goto(baseURL + pathname);
                 await assertClosed();
                 await open();
@@ -172,7 +173,7 @@ const { webkit, devices } = require('playwright');
             assert.equal(await page.locator('html').getAttribute('data-theme'), theme);
             await assertClosed();
             assert.deepEqual(errors, [], 'no browser script errors');
-            console.log(`PASS mobile ${colorScheme}: toggles, page links, back/forward, reload, history reset ${JSON.stringify(restored)}, five documents, theme persistence`);
+            console.log(`PASS mobile ${colorScheme}: toggles, page links, back/forward, reload, history reset ${JSON.stringify(restored)}, shared documents, theme persistence`);
             await context.close();
         }
         const desktop = await createContext({ viewport: { width: 1440, height: 1000 } });
@@ -195,6 +196,8 @@ const { webkit, devices } = require('playwright');
         assert.equal(await page.locator('.nav-btn').getAttribute('aria-expanded'), 'true');
         assert.equal(await page.evaluate(() => document.activeElement.getAttribute('href')), '/about', 'keyboard opening should focus the current page');
         assert.equal(await page.evaluate(() => getComputedStyle(document.activeElement).outlineStyle), 'solid', 'keyboard links retain a visible focus outline');
+        await page.keyboard.press('Shift+Tab');
+        assert.equal(await page.evaluate(() => document.activeElement.getAttribute('href')), '/projects');
         await page.keyboard.press('Shift+Tab');
         assert.equal(await page.evaluate(() => document.activeElement.getAttribute('href')), '/');
         await page.keyboard.press('Shift+Tab');

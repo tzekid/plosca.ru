@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Projects | Mircea Ilie Ploscaru</title>
+    <meta
+      name="description"
+      content="Independent software by Mircea Ilie Ploscaru: Analytico, Cloudio, SparkDate, turso.zig and web.zig."
+    />
+    <link rel="canonical" href="https://plosca.ru/projects" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" />
+    <link rel="preload" as="font" type="font/woff2" href="/PH1InQe0rvp_yN3TzIuyyQ.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/6xKtdSZaM9iE8KbpRA_hK1QN.woff2" crossorigin />
+    <script src="/theme.js"></script>
+    <script defer src="/nav.js"></script>
+    <script defer src="/projects.js"></script>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/projects.css" />
+  </head>
+  <body>
+    <a class="skip-to-content" href="#main-content">Skip to content</a>
+    <nav class="nav" aria-label="Primary">
+      <input
+        type="checkbox"
+        id="nav"
+        class="nav-toggle sr-only"
+        autocomplete="off"
+        aria-label="Toggle navigation"
+        aria-controls="primary-navigation"
+      />
+      <label for="nav" class="nav-btn">
+        <i></i>
+        <i></i>
+        <i></i>
+      </label>
+      <div class="logo"><a href="/" aria-label="Home">&lt;{ x }&gt;</a></div>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+        <span aria-hidden="true">&lt;{ ◐ }&gt;</span>
+      </button>
+      <div class="nav-wrapper" id="primary-navigation">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/projects" aria-current="page">Projects</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/resume.pdf">Resume</a></li>
+        </ul>
+      </div>
+    </nav>
+    <main id="main-content" class="project-page" tabindex="-1">
+      <header class="projects-intro">
+        <h1>Projects</h1>
+        <p>Independent software by Mircea Ilie Ploscaru.</p>
+      </header>
+      <section class="flagship">
+        <div class="flag-copy">
+          <p class="project-kind">Analytics · Running on this site</p>
+          <h2><a href="/projects/analytico">Analytico</a></h2>
+          <p>
+            One Zig process collects visits, keeps them in SQLite and serves the reports. Explore the
+            workspace through a real browser tour of a demo shop.
+          </p>
+          <div class="project-actions">
+            <a class="project-primary" href="/projects/analytico">Explore Analytico</a
+            ><a href="https://github.com/tzekid/analytico">GitHub</a>
+          </div>
+        </div>
+        <a
+          class="flag-stage"
+          href="/projects/analytico#product-tour"
+          aria-label="Explore the Analytico report tour"
+          ><img
+            src="/projects/media/analytico-overview.webp"
+            width="1280"
+            height="853"
+            alt="Overview of the Field Notes demo shop in Analytico"
+            loading="eager"
+            decoding="async" /><img
+            src="/projects/media/analytico-phone.webp"
+            width="1280"
+            height="905"
+            alt="The mobile workspace"
+            loading="lazy"
+            decoding="async"
+        /></a>
+      </section>
+      <section class="project-band">
+        <h2>Applications</h2>
+        <div class="tiles">
+          <section class="project-tile">
+            <a class="tile-link" href="/projects/cloudio"
+              ><div class="cloud-cover" aria-hidden="true">
+                <span>Caddy</span><i></i><b>Cloudio</b><i></i><span>SQLite</span>
+              </div>
+              <div class="tile-copy">
+                <h3>Cloudio</h3>
+                <p>
+                  Routes, DNS and containers for a single VPS. Follow a routing change from observation to
+                  verified reload.
+                </p>
+                <span class="tile-arrow" aria-hidden="true">→</span>
+              </div></a
+            >
+          </section>
+          <section class="project-tile">
+            <a class="tile-link" href="/projects/sparkdate"
+              ><div class="spark-cover">
+                <img
+                  src="/projects/media/sparkdate-home.webp"
+                  width="1280"
+                  height="616"
+                  alt="Public SparkDate homepage"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="tile-copy">
+                <h3>SparkDate</h3>
+                <p>
+                  The software behind a speed-dating evening in Frankfurt, from tickets and round pairings
+                  to mutual matches.
+                </p>
+                <span class="tile-arrow" aria-hidden="true">→</span>
+              </div></a
+            >
+          </section>
+        </div>
+      </section>
+      <section class="project-band">
+        <h2>Zig libraries</h2>
+        <div class="tiles">
+          <section class="project-tile">
+            <a class="tile-link" href="/projects/turso-zig">
+              <pre class="index-code" aria-hidden="true"><code>var rows = try connection.query(
+    &quot;SELECT id, name FROM users&quot;,
+    &amp;.{},
+    .{},
+);
+defer rows.deinit();</code></pre>
+              <div class="tile-copy">
+                <h3>turso.zig</h3>
+                <p>
+                  A Zig interface to an embedded Turso database. Inspect a query and the lifetime of the row
+                  it returns.
+                </p>
+                <span class="tile-arrow" aria-hidden="true">→</span>
+              </div></a
+            >
+          </section>
+          <section class="project-tile">
+            <a class="tile-link" href="/projects/web-zig">
+              <pre
+                class="index-code"
+                aria-hidden="true"
+              ><code>var writer: std.Io.Writer = .fixed(&amp;storage);
+try web_html.documentStart(&amp;writer, .{ .title = &quot;Consumer&quot; });
+try writer.writeAll(&quot;&lt;main&gt;&quot;);
+try web_html.text(&amp;writer, &quot;&lt;unsafe &amp; text&gt;&quot;);
+try writer.writeAll(&quot;&lt;/main&gt;&quot;);
+try web_html.documentEnd(&amp;writer);</code></pre>
+              <div class="tile-copy">
+                <h3>web.zig</h3>
+                <p>
+                  The HTTP and HTML pieces for a server-rendered application. Explore how a request becomes
+                  a page.
+                </p>
+                <span class="tile-arrow" aria-hidden="true">→</span>
+              </div></a
+            >
+          </section>
+        </div>
+      </section>
+    </main>
+    <script
+      defer
+      src="https://analytico.plosca.ru/t/full-rum.71b0e4113ce6.js"
+      data-site="f180dfe3-2081-4cd5-b4b2-1999d5fae1b3"
+      data-page-type="project"
+      data-content-id="projects"
+      data-release="plosca-2026-10-12"
+    ></script>
+  </body>
+</html>
