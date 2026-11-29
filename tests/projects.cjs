@@ -58,6 +58,19 @@ async function visitProjects(browser, options) {
         await architecture.getByRole('link', { name: 'Open the revenue report' }).click();
         await tour.getByRole('tabpanel', { name: 'Revenue' }).waitFor();
 
+        const nextProject = page.locator('.project-pager').getByRole('link', { name: /Next project/ });
+        await page.keyboard.press('End');
+        await nextProject.focus();
+        const footer = await nextProject.evaluate(link => {
+            window.scrollTo({top: document.documentElement.scrollHeight, behavior: 'instant'});
+            const rect = link.getBoundingClientRect();
+            return { clearance: innerHeight - rect.bottom, targetHeight: rect.height };
+        });
+        assert.ok(footer.clearance >= 48, 'the final project link needs visible space beneath it at scroll end');
+        assert.ok(footer.targetHeight >= 44, 'keep the whole footer link tappable');
+        await page.keyboard.press('Enter');
+        await page.getByRole('heading', { name: 'Cloudio', exact: true, level: 1 }).waitFor();
+
         for (const [slug, stage, tab] of [
             ['cloudio', 'route-change', 'Apply and verify'],
             ['sparkdate', 'guest-experience', 'How it works'],
