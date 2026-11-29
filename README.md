@@ -6,7 +6,7 @@ application server, or generated output.
 
 ## Source layout
 
-- `site/*.html` contains the five full-document pages.
+- `site/*.html` contains the main pages. Project briefs live in `site/work/` and technical notes in `site/notes/`.
 - `site/previews/` contains the authored link-preview fragments.
 - `site/archive/` contains the external-link registry and records.
 - The remaining files under `site/` are the CSS, small vanilla-JavaScript

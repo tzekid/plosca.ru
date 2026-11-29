@@ -25,7 +25,14 @@ assert.ok(baseURL, 'Set PLOSCA_BASE_URL to the site under test');
                 await page.locator('figure img').evaluate(image => image.decode());
                 assert.equal(await page.getByRole('link', {name: 'Source code'}).getAttribute('href'), 'https://github.com/tzekid/analytico');
                 await page.getByRole('link', { name: 'All selected work' }).click();
+                await page.getByRole('link', { name: 'Keeping a Turso row after the next read' }).click();
+                assert.ok((await page.locator('pre').innerText()).includes("X'00FF'"));
+                assert.match(await page.getByRole('link', { name: 'Read the complete test' }).getAttribute('href'), /tests\/ergonomics\.zig#L/);
+                await page.getByRole('link', { name: 'All writing' }).click();
                 await page.getByRole('link', { name: 'Counting Varroa mites' }).click();
+                assert.equal(await page.locator('h1').innerText(), 'Counting Varroa mites');
+                assert.ok((await page.locator('figure').innerText()).includes('12–18 seconds'));
+                await page.getByRole('link', { name: 'Original experience entry and reported times' }).click();
                 const entry = page.locator('#varroa-detection');
                 await entry.waitFor({ state: 'visible' });
                 const visible = await entry.evaluate(el => {
