@@ -125,8 +125,10 @@ const { webkit, devices } = require('playwright');
             await page.goto(baseURL + '/');
             await assertClosed();
             await assertGlyphCentered(3);
+            const restingBox = await page.locator('.nav-btn').boundingBox();
             await open();
             await assertGlyphCentered(2);
+            assert.deepEqual(await page.locator('.nav-btn').boundingBox(), restingBox, 'the menu button must open in place at the top of the page');
             await page.locator('.nav-btn').tap();
             await assertClosed();
             for (let i = 0; i < 5; i++) {

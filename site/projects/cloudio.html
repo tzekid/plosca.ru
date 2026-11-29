@@ -96,6 +96,22 @@
                 Only one Caddy fragment belongs to Cloudio. A preview shows the proposed routes. Before
                 applying, Cloudio checks that the fragment on disk still matches the observation.
               </p>
+              <figure class="code-specimen">
+                <figcaption>
+                  <a
+                    href="https://github.com/tzekid/cloudio/blob/abe125dc2819bc84a6f9df617a3fe5cd43717323/src/app/caddy_desired.zig#L254-L258"
+                    >caddy_desired.zig · lines 254–258</a
+                  >
+                </figcaption>
+                <pre
+                  tabindex="0"
+                  aria-label="Zig source excerpt"
+                ><code>const before = try readFragment(ctx);
+defer before.deinit(ctx.gpa);
+const observed_text = (try latestObservedText(ctx)) orelse return error.CaddyWriteUnavailable;
+defer ctx.gpa.free(observed_text);
+if (!std.mem.eql(u8, before.text, observed_text)) return error.CaddyObservationChanged;</code></pre>
+              </figure>
             </section>
             <section class="specimen" id="verify" aria-label="Apply and verify">
               <h3>Keep a way back</h3>
@@ -108,6 +124,25 @@
                 A successful apply verifies the reload. A failed verification takes the restore path. Route
                 mutations are recorded in the audit history.
               </p>
+              <figure class="code-specimen">
+                <figcaption>
+                  <a
+                    href="https://github.com/tzekid/cloudio/blob/abe125dc2819bc84a6f9df617a3fe5cd43717323/src/app/caddy_desired.zig#L291-L298"
+                    >caddy_desired.zig · lines 291–298</a
+                  >
+                </figcaption>
+                <pre
+                  tabindex="0"
+                  aria-label="Zig source excerpt"
+                ><code>reloadConfig(ctx, opts.caddy_executable) catch |err| {
+    try restoreAndReload(ctx, opts, before, previous_runtime);
+    return err;
+};
+verifyRuntime(ctx, opts.curl_executable, expected_runtime) catch |err| {
+    try restoreAndReload(ctx, opts, before, previous_runtime);
+    return err;
+};</code></pre>
+              </figure>
             </section>
           </div>
         </div>

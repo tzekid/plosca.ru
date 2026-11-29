@@ -10,15 +10,32 @@
         panels[i].hidden = i !== index;
       });
     };
+    const revealTab = (index) => {
+      if (!narrow.matches) return;
+      const tab = links[index].getBoundingClientRect();
+      const rail = choices.getBoundingClientRect();
+      if (tab.left < rail.left + 16) choices.scrollLeft += tab.left - rail.left - 16;
+      else if (tab.right > rail.right - 16) choices.scrollLeft += tab.right - rail.right + 16;
+    };
     const choose = (index) => {
       activate(index);
       history.replaceState(history.state, "", links[index].hash);
+      revealTab(index);
     };
     const indexFromHash = () => links.findIndex((link) => link.hash === location.hash);
     choices.setAttribute("role", "tablist");
     const narrow = window.matchMedia("(max-width: 760px)");
-    const setOrientation = () =>
+    const showOverflow = () =>
+      choices.classList.toggle(
+        "has-more",
+        narrow.matches && choices.scrollWidth - choices.clientWidth - choices.scrollLeft > 2,
+      );
+    const setOrientation = () => {
       choices.setAttribute("aria-orientation", narrow.matches ? "horizontal" : "vertical");
+      showOverflow();
+    };
+    choices.addEventListener("scroll", showOverflow, { passive: true });
+    new ResizeObserver(showOverflow).observe(choices);
     setOrientation();
     narrow.addEventListener("change", setOrientation);
     for (const [i, link] of links.entries()) {
@@ -64,10 +81,17 @@
       const i = indexFromHash();
       if (i < 0) return;
       activate(i);
+      revealTab(i);
       explorer.scrollIntoView({ block: "start" });
     };
     window.addEventListener("hashchange", followHash);
-    if (indexFromHash() >= 0) followHash();
+    if (indexFromHash() >= 0) {
+      followHash();
+      document.fonts.ready.then(() => {
+        const index = indexFromHash();
+        if (index >= 0) revealTab(index);
+      });
+    }
   }
 
   const openers = document.querySelectorAll(".image-inspect");
@@ -104,6 +128,17 @@
     scale.textContent = zoomed ? "Fit image" : "Actual size";
     scroll.scrollTo(0, 0);
     scroll.focus({ preventScroll: true });
+  });
+  viewer.addEventListener("click", (event) => {
+    if (event.target !== viewer) return;
+    const rect = viewer.getBoundingClientRect();
+    if (
+      event.clientX < rect.left ||
+      event.clientX > rect.right ||
+      event.clientY < rect.top ||
+      event.clientY > rect.bottom
+    )
+      viewer.close();
   });
   viewer.querySelector(".image-close").addEventListener("click", () => viewer.close());
   viewer.addEventListener("close", () => opener?.focus({ preventScroll: true }));

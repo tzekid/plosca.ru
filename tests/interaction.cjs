@@ -70,7 +70,30 @@ assert.ok(baseURL, 'Set PLOSCA_BASE_URL to the site under test');
         }
         const context = await createContext({ viewport: { width: 1440, height: 1000 } });
         const page = await context.newPage();
+        await page.goto(baseURL + '/');
+        const job = page.locator('.work-index a').first();
+        const name = job.locator('.work-name');
+        const underline = async (locator, expected) => assert.equal((await styles(locator)).decoration, expected);
+        await underline(name, 'none');
+        await underline(page.locator('.home-contact a').first(), 'underline');
+        await job.locator('.work-employer').hover();
+        await underline(name, 'underline');
+        await underline(job, 'none');
+        await underline(job.locator('.work-description'), 'none');
+        await underline(job.locator('.work-employer'), 'none');
+        await page.mouse.move(0, 0);
+        await page.keyboard.press('Tab');
+        await job.focus();
+        await underline(name, 'underline');
+        for (const selector of ['.directory-experience h2 a', '.directory-projects h2 a', '.project-leads a', '.writing-link a']) {
+            const link = page.locator(selector).first();
+            await underline(link, 'none');
+            await link.hover();
+            await underline(link, 'underline');
+            await page.mouse.move(0, 0);
+        }
         await page.goto(baseURL + '/about');
+        await underline(page.locator('.about-index a').first(), 'underline');
         const theme = page.locator('.theme-toggle');
         const normal = await styles(theme);
         await theme.hover();

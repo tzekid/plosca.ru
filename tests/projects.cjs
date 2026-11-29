@@ -39,6 +39,17 @@ async function visitProjects(browser, options) {
         assert.ok(await fullSize.evaluate(el => el === document.activeElement));
         await page.reload();
         await replay.waitFor();
+        await page.goto(base + '/projects/analytico#phone');
+        const phoneTab = tour.getByRole('tab', { name: 'Phone', exact: true });
+        assert.ok(await phoneTab.evaluate(async tab => {
+            await document.fonts.ready;
+            const rail = tab.parentElement.getBoundingClientRect();
+            const bounds = tab.getBoundingClientRect();
+            return bounds.left >= rail.left - 1 && bounds.right <= rail.right + 1;
+        }), 'a shared report must reveal its selected tab');
+        await page.locator('#phone').getByRole('link', { name: 'Full size' }).click();
+        await page.mouse.click(1, 1);
+        await dialog.waitFor({ state: 'hidden' });
         await page.locator('#privacy-modes').getByRole('tab', { name: 'Full', exact: true }).click();
         assert.match(await page.locator('#mode-full').innerText(), /localStorage/);
 

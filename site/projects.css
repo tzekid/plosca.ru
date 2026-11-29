@@ -59,6 +59,7 @@
   text-align: start;
 }
 .project-page img {
+  margin: 0;
   max-width: 100%;
   height: auto;
   display: block;
@@ -143,17 +144,9 @@
 .flag-stage {
   display: block;
   position: relative;
-  padding: 0.4rem 6% 1.5rem 0;
 }
 .flag-stage img {
   border: 1px solid var(--line);
-}
-.flag-stage img + img {
-  position: absolute;
-  width: 23%;
-  right: 0;
-  bottom: 0;
-  border: 3px solid var(--color-paper);
 }
 .project-band {
   margin-top: clamp(2.5rem, 6vw, 5rem);
@@ -488,9 +481,6 @@
   .flag-stage {
     padding: 0;
   }
-  .flag-stage img + img {
-    display: none;
-  }
   .project-title .project-back {
     margin-bottom: 1.15rem;
   }
@@ -601,5 +591,30 @@
     right: auto;
     bottom: -1.55rem;
     left: 0.25rem;
+  }
+}
+
+.route-outcomes {
+  display: grid;
+  gap: 0.45rem;
+  position: relative;
+}
+.cloud-cover .route-outcomes span {
+  padding: 0.3rem 0.55rem;
+}
+.route-outcomes::before {
+  content: "";
+  position: absolute;
+  inset: 23% 100% 23% auto;
+  width: 0.4rem;
+  border: 1px solid var(--color-ink-muted);
+  border-right: 0;
+}
+@media (max-width: 760px) {
+  .explorer-choices.has-more {
+    mask-image: linear-gradient(to right, black calc(100% - 1rem), transparent);
+  }
+  .explorer-choices {
+    scroll-padding-inline: 1rem;
   }
 }

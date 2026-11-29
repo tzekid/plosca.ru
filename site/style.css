@@ -419,7 +419,7 @@ img {
 .home-interest { margin: 0; }
 .home-contact, .about-index, .project-links { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; align-items: baseline; }
 .home-contact { margin-top: 1.3rem; }
-.home-contact a, .about-index a, .home-directory a, .independent-projects h3 a {
+.home-contact a, .about-index a {
   text-decoration-line: underline;
   text-decoration-color: currentColor;
   text-decoration-thickness: 1px;
@@ -436,12 +436,12 @@ img {
 }
 .home-directory h2 a { color: inherit; text-decoration: none; }
 .home-contact a[href^="https://"]::after, .project-links a[href^="https://"]::after { content: "↗\FE0E" / ""; font-family: var(--font-sans); font-size: .75em; margin-left: .2em; }
-.home-directory h2 a:hover { text-decoration: underline; }
+
 .work-index, .project-links { margin: 0; padding: 0; list-style: none; }
 .work-index li { display: grid; }
 .work-index a, .project-links a, .writing-link a { font: 400 1.16rem/1.5 var(--font-display); }
 .work-index a { display: grid; align-content: center; min-height: 44px; padding: .4rem 0; text-decoration: none; }
-.work-index .work-name { font: inherit; color: var(--color-brand); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+.work-index .work-name { font: inherit; color: var(--color-brand); text-decoration-thickness: 1px; text-underline-offset: .22em; }
 .work-index .work-employer, .writing-link time { font-family: var(--font-sans); font-size: .9rem; line-height: 1.55; color: var(--color-ink-muted); }
 .project-links { padding-top: .5rem; column-gap: 1.5rem; }
 .writing-link { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .25rem 1rem; padding-top: .5rem; }
@@ -500,7 +500,14 @@ img {
 .work-index .work-employer { margin-top: .15rem; }
 @media (pointer: coarse) { .experience-heading button { min-height: 44px; } }
 
-.home-directory h2 a { text-decoration: underline; text-underline-offset: .2em; }
+/* A whole job row is one link. Only its title carries the interactive underline. */
+.home-directory a, .independent-projects h3 a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: .22em;
+}
+.home-directory :is(h2, .project-links, .writing-link) a:focus-visible,
+.independent-projects h3 a:focus-visible,
+.work-index a:focus-visible .work-name { text-decoration-line: underline; }
 .project-leads { display: grid; gap: .7rem; }
 .project-leads span { display: block; font-size: .96rem; line-height: 1.5; color: var(--color-ink-soft); }
 .project-leads + .project-links { margin-top: .35rem; }
@@ -2021,8 +2028,7 @@ html:has(#resume-reader[open]) { overflow: hidden; }
     background-color: var(--color-panel);
     box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
     right: calc(var(--spacing) * 5);
-    top: 50%;
-    transform: translateY(-50%);
+    top: max(7px, env(safe-area-inset-top));
     z-index: 9999;
   }
   .nav-btn i {
@@ -2038,7 +2044,10 @@ html:has(#resume-reader[open]) { overflow: hidden; }
   }
   .nav-btn i:first-child { transform: translate(-50%, -50%) translateY(-6px); }
   .nav-btn i:last-child { transform: translate(-50%, -50%) translateY(6px); }
-  #nav:checked ~ .nav-btn { position: fixed; top: max(.875rem, env(safe-area-inset-top)); transform: none; }
+  @media (pointer: coarse) {
+    .nav-btn { top: max(.875rem, env(safe-area-inset-top)); }
+  }
+  #nav:checked ~ .nav-btn { position: fixed; }
   #nav:checked ~ .nav-btn i:first-child { transform: translate(-50%, -50%) rotate(45deg); }
   #nav:checked ~ .nav-btn i:nth-child(2) { opacity: 0; }
   #nav:checked ~ .nav-btn i:last-child { transform: translate(-50%, -50%) rotate(-45deg); }
@@ -2165,6 +2174,10 @@ html:has(#resume-reader[open]) { overflow: hidden; }
     color: var(--color-brand-hover);
     text-decoration-line: underline;
   }
+  .home-directory :is(h2, .project-links, .writing-link) a:hover,
+  .independent-projects h3 a:hover,
+  .work-index a:hover .work-name { text-decoration-line: underline; }
+  .work-index a:hover { text-decoration-line: none; }
   .theme-toggle:hover {
     border-color: var(--color-brand-border);
     background-color: var(--color-toggle-bg-hover);
