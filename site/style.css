@@ -473,12 +473,17 @@ img {
 }
 .project-resume { display: inline-flex; align-items: center; font-size: .9rem; text-decoration: underline; text-underline-offset: .2em; margin-top: .3rem; }
 @media (pointer: coarse) { .project-resume { min-height: 44px; } }
+.timeline-panel .timeline-project h3 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: .4rem;
+}
 .project-permalink {
   display: inline-grid;
   place-items: center;
   min-width: 24px;
   min-height: 24px;
-  margin-inline-start: .25rem;
   font: 400 .85rem/1 var(--font-sans);
   color: var(--color-ink-muted);
   text-decoration: none;
@@ -486,7 +491,7 @@ img {
 .project-permalink:hover, .project-permalink:focus-visible { color: var(--color-brand-dark); text-decoration: underline; }
 @media (pointer: coarse) { .project-permalink { min-width: 44px; min-height: 44px; } }
 .context-role { display: block; }
-article:not(.about-page) p a:not(.up-btn) { text-decoration: underline; text-underline-offset: .18em; }
+.independent-projects p a, article:not(.about-page) p a:not(.up-btn) { text-decoration: underline; text-underline-offset: .18em; }
 .experience-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .35rem 1rem; }
 .experience-heading button { font: inherit; font-size: .94rem; color: var(--color-brand-dark); background: transparent; border: 0; padding: .45rem .2rem; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
 .experience-heading button:focus-visible { outline: 2px solid var(--color-brand-dark); outline-offset: 2px; }
