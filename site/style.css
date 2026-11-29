@@ -471,7 +471,20 @@ img {
   outline: none;
   box-shadow: inset .24rem 0 var(--color-brand-dark);
 }
-.timeline-project[id]:focus-visible h3 { text-decoration: underline; text-underline-offset: .2em; }
+.project-resume { display: inline-flex; align-items: center; font-size: .9rem; text-decoration: underline; text-underline-offset: .2em; margin-top: .3rem; }
+@media (pointer: coarse) { .project-resume { min-height: 44px; } }
+.project-permalink {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  min-height: 24px;
+  margin-inline-start: .25rem;
+  font: 400 .85rem/1 var(--font-sans);
+  color: var(--color-ink-muted);
+  text-decoration: none;
+}
+.project-permalink:hover, .project-permalink:focus-visible { color: var(--color-brand-dark); text-decoration: underline; }
+@media (pointer: coarse) { .project-permalink { min-width: 44px; min-height: 44px; } }
 .context-role { display: block; }
 article:not(.about-page) p a:not(.up-btn) { text-decoration: underline; text-underline-offset: .18em; }
 .experience-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .35rem 1rem; }
