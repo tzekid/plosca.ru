@@ -51,6 +51,7 @@
         <link rel="stylesheet" href="/style.css" />
     </head>
     <body id="top">
+        <a class="skip-to-content" href="#main-content">Skip to content</a>
         <nav class="nav" aria-label="Primary">
                 <input type="checkbox" id="nav" class="nav-toggle sr-only" autocomplete="off" aria-label="Toggle navigation" aria-controls="primary-navigation" />
                 <label for="nav" class="nav-btn">
@@ -58,7 +59,7 @@
                     <i></i>
                     <i></i>
                 </label>
-                <div class="logo"><a href="/">&lt;{ x }&gt;</a></div>
+                <div class="logo"><a href="/" aria-label="Home">&lt;{ x }&gt;</a></div>
                 <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
                     <span aria-hidden="true">&lt;{ ◐ }&gt;</span>
                 </button>
@@ -70,75 +71,22 @@
                     </ul>
                 </div>
         </nav>
-        <main>
+        <main id="main-content" tabindex="-1">
         <article class="about-page">
             <header id="title-block-header" data-analytics-section="hero">
                 <h1 class="title">Ilie Ploscaru</h1>
                 <p class="author">Senior Full‑Stack Developer &amp; Data Engineer</p>
 
+                <nav class="about-index" aria-label="On this page">
+                    <a href="#experience">Experience</a>
+                    <a href="#independent-work">Independent Product Work</a>
+                    <a href="#at-a-glance">At a Glance</a>
+                    <a href="#connect">Connect</a>
+                </nav>
                 <p class="header-cta">
                     <a href="/resume.pdf" download> Download Resume (PDF) </a>
                 </p>
             </header>
-
-            <section class="about-section" id="at-a-glance" data-analytics-section="overview">
-                <header class="about-section-head">
-                    <h2>At a Glance</h2>
-                </header>
-                <div class="fact-badges">
-                    <span class="fact">Focus: Data Platforms &amp; BI</span>
-                    <span class="fact"
-                        >Strengths: Automation &amp; Observability</span
-                    >
-                    <span class="fact">Location: Frankfurt</span>
-                    <span class="fact"
-                        >Languages: EN / DE / RO / FR (basic)</span
-                    >
-                </div>
-                <ul class="pill-list">
-                    <li>Data Eng</li>
-                    <li>BI</li>
-                    <li>Full‑Stack</li>
-                    <li>ML</li>
-                    <li>CI/CD</li>
-                    <li class="pill-neutral">Observability</li>
-                </ul>
-            </section>
-
-            <section class="about-section" data-analytics-section="expertise">
-                <header class="about-section-head">
-                    <h2>Core Competencies</h2>
-                </header>
-                <div class="competency-columns">
-                    <div class="competency-col">
-                        <h3>Data &amp; Analytics</h3>
-                        <ul>
-                            <li>Modeling &amp; lineage clarity</li>
-                            <li>ETL / ELT orchestration</li>
-                            <li>Data quality &amp; validation</li>
-                            <li>Metric design / BI enablement</li>
-                        </ul>
-                    </div>
-                    <div class="competency-col">
-                        <h3>Engineering</h3>
-                        <ul>
-                            <li>Service / API design</li>
-                            <li>Performance tuning</li>
-                            <li>Observability &amp; tracing</li>
-                            <li>Automation &amp; CI/CD</li>
-                        </ul>
-                    </div>
-                    <div class="competency-col">
-                        <h3>Applied ML</h3>
-                        <ul>
-                            <li>Feature prep &amp; pipelines</li>
-                            <li>Experiment loops</li>
-                            <li>Model integration</li>
-                            <li>Impact measurement</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
 
             <section class="about-section" id="experience" data-analytics-section="experience">
                 <header class="about-section-head">
@@ -183,7 +131,7 @@
                                         </p>
                                     </section>
                                     <section class="timeline-project">
-                                        <h3>
+                                        <h3 id="battery-tests">
                                             Sensor validation &amp; battery tests
                                         </h3>
                                         <p>
@@ -250,7 +198,7 @@
                                 </p>
                                 <div class="timeline-projects">
                                     <section class="timeline-project">
-                                        <h3>BI platform</h3>
+                                        <h3 id="bi-platform">BI platform</h3>
                                         <p>
                                             The first version was PostgreSQL,
                                             Python and cron on one VM. It grew
@@ -369,113 +317,6 @@
                         </div>
                     </details>
 
-                    <details class="timeline-item" name="experience">
-                        <summary class="timeline-summary">
-                            <span class="timeline-meta">
-                                <span class="timeline-dates">2025–present</span>
-                                <span class="timeline-company">Independent</span>
-                            </span>
-                            <span class="timeline-node" aria-hidden="true"></span>
-                            <span class="timeline-title"
-                                >Independent Product Work</span
-                            >
-                            <span
-                                class="timeline-chevron"
-                                aria-hidden="true"
-                            ></span>
-                        </summary>
-                        <div class="timeline-panel">
-                            <div class="timeline-panel-inner">
-                                <div class="timeline-projects">
-                                    <section class="timeline-project">
-                                        <h3>turso.zig</h3>
-                                        <p>
-                                            I wanted to use Turso from Zig, so I
-                                            wrote the binding. It exposes the C
-                                            API when you need it and adds a safer
-                                            API for normal use; exact upstream
-                                            pins, runnable examples and ownership
-                                            rules included.
-                                        </p>
-                                        <p class="timeline-project-stack">
-                                            Zig · Turso · C ABI
-                                        </p>
-                                    </section>
-                                    <section class="timeline-project">
-                                        <h3>Analytico</h3>
-                                        <p>
-                                            A small, self-hosted analytics
-                                            engine for sites like this one. One
-                                            Zig process, embedded Turso + DuckDB,
-                                            useful HTML from the server, no
-                                            ClickHouse cluster or admin SPA
-                                            hiding behind the word “simple”.
-                                        </p>
-                                        <p class="timeline-project-stack">
-                                            Zig · Turso · DuckDB · HTMX
-                                        </p>
-                                    </section>
-                                    <section class="timeline-project">
-                                        <h3>Cloudio</h3>
-                                        <p>
-                                            The control plane I wanted for my
-                                            own VPS: routes, DNS, services,
-                                            containers, deploys, rollback and
-                                            audit history in one server-rendered
-                                            Zig application. It targets one
-                                            operator and one host on purpose.
-                                        </p>
-                                        <p class="timeline-project-stack">
-                                            Zig · SQLite · Caddy · Cloudflare
-                                        </p>
-                                    </section>
-                                    <section class="timeline-project">
-                                        <h3>Sparkdate</h3>
-                                        <p>
-                                            An event-commerce and operations
-                                            system for in-person speed dating.
-                                            Server-rendered Zig, embedded Turso,
-                                            native links and forms; JavaScript
-                                            only for the few things the browser
-                                            or Stripe genuinely has to do.
-                                        </p>
-                                        <p class="timeline-project-stack">
-                                            Zig · Turso · Stripe · HTML
-                                        </p>
-                                    </section>
-                                    <section class="timeline-project">
-                                        <h3>web.zig</h3>
-                                        <p>
-                                            Small Zig libraries for the boring
-                                            web primitives I kept rewriting:
-                                            requests, responses, routing, HTML,
-                                            assets, caching and security headers.
-                                            Applications keep their own state and
-                                            choices; the library does not try to
-                                            become a framework.
-                                        </p>
-                                        <p class="timeline-project-stack">
-                                            Zig · HTTP · Server-rendered HTML
-                                        </p>
-                                    </section>
-                                    <section class="timeline-project">
-                                        <h3>Cross-platform media sharing</h3>
-                                        <p>
-                                            A small FastAPI / React PWA around
-                                            yt-dlp and ffmpeg, built because
-                                            getting a clip from a link into a
-                                            chat took too long. The full path
-                                            went from roughly 20–30 seconds to
-                                            7–10.
-                                        </p>
-                                        <p class="timeline-project-stack">
-                                            FastAPI · React · yt-dlp · ffmpeg
-                                        </p>
-                                    </section>
-                                </div>
-                            </div>
-                        </div>
-                    </details>
 
                     <details class="timeline-item" name="experience">
                         <summary class="timeline-summary">
@@ -498,7 +339,7 @@
                             <div class="timeline-panel-inner">
                                 <div class="timeline-projects">
                                     <section class="timeline-project">
-                                        <h3>Varroa detection</h3>
+                                        <h3 id="varroa-detection">Varroa detection</h3>
                                         <p>
                                             Four synchronized cameras, image
                                             stitching and a TensorFlow / Keras
@@ -585,6 +426,156 @@
                     </details>
                 </div>
             </section>
+            <section class="about-section" id="independent-work" data-analytics-section="projects">
+                <header class="about-section-head"><h2>Independent Product Work</h2></header>
+                <div class="independent-projects">
+                    <section class="timeline-project">
+                        <h3><a href="https://github.com/tzekid/turso.zig">turso.zig</a></h3>
+                        <p>
+                            I wanted to use Turso from Zig, so I
+                            wrote the binding. It exposes the C
+                            API when you need it and adds a safer
+                            API for normal use; exact upstream
+                            pins, runnable examples and ownership
+                            rules included.
+                        </p>
+                        <p class="timeline-project-stack">
+                            Zig · Turso · C ABI
+                        </p>
+                    </section>
+                    <section class="timeline-project">
+                        <h3><a href="https://github.com/tzekid/analytico">Analytico</a></h3>
+                        <p>
+                            A small, self-hosted analytics
+                            engine for sites like this one. One
+                            Zig process, embedded SQLite,
+                            useful HTML from the server, no
+                            ClickHouse cluster or admin SPA
+                            hiding behind the word “simple”.
+                        </p>
+                        <p class="timeline-project-stack">
+                            Zig · SQLite
+                        </p>
+                    </section>
+                    <section class="timeline-project">
+                        <h3><a href="https://github.com/tzekid/cloudio">Cloudio</a></h3>
+                        <p>
+                            The control plane I wanted for my
+                            own VPS: routes, DNS, services,
+                            containers, deploys, rollback and
+                            audit history in one server-rendered
+                            Zig application. It targets one
+                            operator and one host on purpose.
+                        </p>
+                        <p class="timeline-project-stack">
+                            Zig · SQLite · Caddy · Cloudflare
+                        </p>
+                    </section>
+                    <section class="timeline-project">
+                        <h3><a href="https://sparkdate.love/">Sparkdate</a></h3>
+                        <p>
+                            An event-commerce and operations
+                            system for in-person speed dating.
+                            Server-rendered Zig, embedded Turso,
+                            native links and forms; JavaScript
+                            only for the few things the browser
+                            or Stripe genuinely has to do.
+                        </p>
+                        <p class="timeline-project-stack">
+                            Zig · Turso · Stripe · HTML
+                        </p>
+                    </section>
+                    <section class="timeline-project">
+                        <h3><a href="https://github.com/tzekid/web.zig">web.zig</a></h3>
+                        <p>
+                            Small Zig libraries for the boring
+                            web primitives I kept rewriting:
+                            requests, responses, routing, HTML,
+                            assets, caching and security headers.
+                            Applications keep their own state and
+                            choices; the library does not try to
+                            become a framework.
+                        </p>
+                        <p class="timeline-project-stack">
+                            Zig · HTTP · Server-rendered HTML
+                        </p>
+                    </section>
+                    <section class="timeline-project">
+                        <h3>Cross-platform media sharing</h3>
+                        <p>
+                            A small FastAPI / React PWA around
+                            yt-dlp and ffmpeg, built because
+                            getting a clip from a link into a
+                            chat took too long. The full path
+                            went from roughly 20–30 seconds to
+                            7–10.
+                        </p>
+                        <p class="timeline-project-stack">
+                            FastAPI · React · yt-dlp · ffmpeg
+                        </p>
+                    </section>
+                </div>
+            </section>
+
+            <section class="about-section" id="at-a-glance" data-analytics-section="overview">
+                <header class="about-section-head">
+                    <h2>At a Glance</h2>
+                </header>
+                <div class="fact-badges">
+                    <span class="fact">Focus: Data Platforms &amp; BI</span>
+                    <span class="fact"
+                        >Strengths: Automation &amp; Observability</span
+                    >
+                    <span class="fact">Location: Frankfurt</span>
+                    <span class="fact"
+                        >Languages: EN / DE / RO / FR (basic)</span
+                    >
+                </div>
+                <ul class="pill-list">
+                    <li>Data Eng</li>
+                    <li>BI</li>
+                    <li>Full‑Stack</li>
+                    <li>ML</li>
+                    <li>CI/CD</li>
+                    <li class="pill-neutral">Observability</li>
+                </ul>
+            </section>
+
+            <section class="about-section" data-analytics-section="expertise">
+                <header class="about-section-head">
+                    <h2>Core Competencies</h2>
+                </header>
+                <div class="competency-columns">
+                    <div class="competency-col">
+                        <h3>Data &amp; Analytics</h3>
+                        <ul>
+                            <li>Modeling &amp; lineage clarity</li>
+                            <li>ETL / ELT orchestration</li>
+                            <li>Data quality &amp; validation</li>
+                            <li>Metric design / BI enablement</li>
+                        </ul>
+                    </div>
+                    <div class="competency-col">
+                        <h3>Engineering</h3>
+                        <ul>
+                            <li>Service / API design</li>
+                            <li>Performance tuning</li>
+                            <li>Observability &amp; tracing</li>
+                            <li>Automation &amp; CI/CD</li>
+                        </ul>
+                    </div>
+                    <div class="competency-col">
+                        <h3>Applied ML</h3>
+                        <ul>
+                            <li>Feature prep &amp; pipelines</li>
+                            <li>Experiment loops</li>
+                            <li>Model integration</li>
+                            <li>Impact measurement</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
             <section class="about-section" id="connect" data-analytics-section="contact">
                 <header class="about-section-head">
                     <h2>Connect</h2>

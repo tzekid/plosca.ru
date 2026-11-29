@@ -1,0 +1,40 @@
+// Run against the local or deployed website with PLOSCA_BASE_URL set.
+const assert = require('node:assert/strict');
+const {chromium, webkit, devices} = require('playwright');
+const base = process.env.PLOSCA_BASE_URL;
+assert.ok(base, 'Set PLOSCA_BASE_URL');
+
+(async () => {
+    for (const engine of [webkit, chromium]) {
+        const browser = await engine.launch(engine === chromium ? {channel: 'chrome'} : {});
+        try {
+            for (const options of [{viewport: {width: 1440, height: 900}}, devices['iPhone 13']]) {
+                const context = await browser.newContext({...options, reducedMotion: 'reduce'});
+                await context.route('https://analytico.plosca.ru/**', route => route.abort());
+                const page = await context.newPage();
+                for (const [name, id] of [
+                    ['Sensor validation & battery tests', 'battery-tests'],
+                    ['BI platform', 'bi-platform'],
+                    ['Varroa detection', 'varroa-detection'],
+                ]) {
+                    await page.goto(base + '/');
+                    await page.getByRole('link', {name, exact: true}).click();
+                    const heading = page.locator('#' + id);
+                    await heading.waitFor({state:'visible'});
+                    assert.ok(await heading.evaluate(el => {
+                        const box = el.getBoundingClientRect();
+                        return el.closest('details').open && box.bottom > 0 && box.top < innerHeight;
+                    }));
+                }
+                await page.goto(base + '/');
+                await page.getByRole('link', {name:'Independent Product Work', exact:true}).click();
+                const projects = page.locator('#independent-work');
+                await projects.waitFor({state:'visible'});
+                assert.equal(await projects.getByRole('link', {name:/^turso\.zig/}).getAttribute('href'), 'https://github.com/tzekid/turso.zig');
+                assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+                await context.close();
+                console.log('PASS', engine.name(), options.viewport.width, 'home to experience and project source');
+            }
+        } finally { await browser.close(); }
+    }
+})().catch(error => {console.error(error);process.exitCode=1});

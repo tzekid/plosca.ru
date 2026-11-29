@@ -23,14 +23,15 @@
 </head>
 
 <body>
-    <nav class="nav" aria-label="Primary">
+    <a class="skip-to-content" href="#main-content">Skip to content</a>
+        <nav class="nav" aria-label="Primary">
             <input type="checkbox" id="nav" class="nav-toggle sr-only" autocomplete="off" aria-label="Toggle navigation" aria-controls="primary-navigation" />
             <label for="nav" class="nav-btn">
                 <i></i>
                 <i></i>
                 <i></i>
             </label>
-            <div class="logo"><a href="/">&lt;{ x }&gt;</a></div>
+            <div class="logo"><a href="/" aria-label="Home">&lt;{ x }&gt;</a></div>
             <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
                 <span aria-hidden="true">&lt;{ ◐ }&gt;</span>
             </button>
@@ -42,15 +43,35 @@
                 </ul>
             </div>
     </nav>
-    <main>
-        <div class="home-box">
-            <h1><span>Mircea</span> Ilie</h1>
-            <h1>Ploscaru</h1>
-
-            <p>Interested in psychology and tech.</p>
-
-            <div class="article">
-                <span class="a-date">1 January 2019</span><a class="a-title" href="/hello_world" data-previewable data-preview-src="/previews/3979d6c13901b2e1.html">Hello World</a>
+    <main id="main-content" tabindex="-1">
+        <div class="home-index">
+            <header class="home-identity">
+                <h1>Mircea Ilie<br>Ploscaru</h1>
+                <p class="home-interest">Interested in psychology and tech.</p>
+                <p class="home-role">Senior Full‑Stack Developer &amp; Data Engineer<br>Frankfurt</p>
+                <div class="home-contact"><a href="/about">About</a><a href="https://github.com/tzekid">GitHub</a><a href="mailto:mircea@plosca.ru">Email</a></div>
+            </header>
+            <div class="home-directory">
+                <section aria-labelledby="home-experience">
+                    <h2 id="home-experience"><a href="/about#experience">Experience</a></h2>
+                    <ul class="work-index">
+                        <li><a href="/about#battery-tests">Sensor validation &amp; battery tests</a><span>committance AG</span></li>
+                        <li><a href="/about#bi-platform">BI platform</a><span>Northern Data AG</span></li>
+                        <li><a href="/about#varroa-detection">Varroa detection</a><span>Institute for Bee Research Frankfurt</span></li>
+                    </ul>
+                </section>
+                <section aria-labelledby="home-independent">
+                    <h2 id="home-independent"><a href="/about#independent-work">Independent Product Work</a></h2>
+                    <ul class="project-links">
+                        <li><a href="https://github.com/tzekid/analytico">Analytico</a></li>
+                        <li><a href="https://github.com/tzekid/turso.zig">turso.zig</a></li>
+                        <li><a href="https://github.com/tzekid/cloudio">Cloudio</a></li>
+                    </ul>
+                </section>
+                <section aria-labelledby="home-writing">
+                    <h2 id="home-writing">Writing</h2>
+                    <div class="writing-link"><a href="/hello_world" data-previewable data-preview-src="/previews/3979d6c13901b2e1.html">Hello World</a><time datetime="2019-01-01">1 January 2019</time></div>
+                </section>
             </div>
         </div>
     </main>

@@ -36,6 +36,7 @@
     <link rel="stylesheet" href="/style.css" />
     </head>
     <body id="top">
+        <a class="skip-to-content" href="#main-content">Skip to content</a>
         <nav class="nav" aria-label="Primary">
                 <input type="checkbox" id="nav" class="nav-toggle sr-only" autocomplete="off" aria-label="Toggle navigation" aria-controls="primary-navigation" />
                 <label for="nav" class="nav-btn">
@@ -43,7 +44,7 @@
                     <i></i>
                     <i></i>
                 </label>
-                <div class="logo"><a href="/">&lt;{ x }&gt;</a></div>
+                <div class="logo"><a href="/" aria-label="Home">&lt;{ x }&gt;</a></div>
                 <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
                     <span aria-hidden="true">&lt;{ ◐ }&gt;</span>
                 </button>
@@ -55,7 +56,7 @@
                     </ul>
                 </div>
         </nav>
-        <main>
+        <main id="main-content" tabindex="-1">
         <article class="prose-page">
             <header id="title-block-header">
                 <h1 class="title">Prose</h1>

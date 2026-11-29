@@ -38,6 +38,7 @@
         <link rel="stylesheet" href="/style.css" />
     </head>
     <body id="top">
+        <a class="skip-to-content" href="#main-content">Skip to content</a>
         <nav class="nav" aria-label="Primary">
                 <input type="checkbox" id="nav" class="nav-toggle sr-only" autocomplete="off" aria-label="Toggle navigation" aria-controls="primary-navigation" />
                 <label for="nav" class="nav-btn">
@@ -45,7 +46,7 @@
                     <i></i>
                     <i></i>
                 </label>
-                <div class="logo"><a href="/">&lt;{ x }&gt;</a></div>
+                <div class="logo"><a href="/" aria-label="Home">&lt;{ x }&gt;</a></div>
                 <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
                     <span aria-hidden="true">&lt;{ ◐ }&gt;</span>
                 </button>
@@ -57,7 +58,7 @@
                     </ul>
                 </div>
         </nav>
-        <main>
+        <main id="main-content" tabindex="-1">
         <article class="article-with-summary">
             <header id="title-block-header" class="article-header--with-summary">
                 <h1 class="title">Hello World</h1>
@@ -91,7 +92,7 @@
             </p>
             <h3 id="goals">Goals<a class="heading-anchor" href="#goals" aria-label="Link to this section">&lt;{ # }&gt;</a></h3>
             <p>
-                The main goals of this website was to put myself out there and
+                The main goals of this website were to put myself out there and
                 learn to write for an audience.
             </p>
             <p>
@@ -101,7 +102,7 @@
             </p>
             <h3 id="implementation">Implementation<a class="heading-anchor" href="#implementation" aria-label="Link to this section">&lt;{ # }&gt;</a></h3>
             <p>
-                After I’ve look at how other’s built their websites, I decided
+                After I looked at how others built their websites, I decided
                 to follow
                 <a href="https://en.wikipedia.org/wiki/KISS_principle"
                      data-previewable data-preview-src="/previews/0540764735407c9c.html">K.I.S.S.</a
@@ -128,7 +129,7 @@
             </p>
             <h2 id="lessons-learned">Lessons learned<a class="heading-anchor" href="#lessons-learned" aria-label="Link to this section">&lt;{ # }&gt;</a></h2>
             <p>
-                I should definetly learn to use grep/sed/awk for text search and
+                I should definitely learn to use grep/sed/awk for text search and
                 manipulation. Second lesson, which may be even more important is
                 <a href="https://youtu.be/bkgeFi4PwOg" data-previewable data-preview-src="/previews/139d5101e58c2a7b.html">streams</a> in bash
                 scripts. The time ‘compiling’ the whole site went from over 10
@@ -146,9 +147,9 @@
                 </div>
                 <pre
                     class="sourceCode bash" tabindex="0" role="region" aria-label="Bash code: site build pipeline" aria-describedby="cb1-guidance"
-                ><code class="sourceCode bash" id="cb1-code"><span id="cb1-1"><a href="#cb1-1"></a><span class="co"># a sample line from `scripts/process.sh`  </span></span>
-<span id="cb1-2"><a href="#cb1-2"></a><span class="ex">scripts/add_checkboxes.sh</span> <span class="va">$1</span> <span class="kw">|</span> <span class="ex">pandoc</span> -s --toc -c style.css --katex <span class="kw">|</span><span class="ex">\ </span> </span>
-<span id="cb1-3"><a href="#cb1-3"></a><span class="ex">scripts/refine.sh</span> <span class="op">&gt;</span> <span class="va">$new_file</span>  </span></code></pre>
+                ><code class="sourceCode bash" id="cb1-code"><span id="cb1-1"><span class="co"># a sample line from `scripts/process.sh`  </span></span>
+<span id="cb1-2"><span class="ex">scripts/add_checkboxes.sh</span> <span class="va">$1</span> <span class="kw">|</span> <span class="ex">pandoc</span> -s --toc -c style.css --katex <span class="kw">|</span><span class="ex">\ </span> </span>
+<span id="cb1-3"><span class="ex">scripts/refine.sh</span> <span class="op">&gt;</span> <span class="va">$new_file</span>  </span></code></pre>
                 <span class="sr-only" id="cb1-guidance">Scrollable Bash code. Use horizontal scrolling to read long lines.</span>
             </div>
             <p>
@@ -169,8 +170,8 @@
                 </div>
                 <pre
                     class="sourceCode bash" tabindex="0" role="region" aria-label="Bash code: rebuild on file changes" aria-describedby="cb2-guidance"
-                ><code class="sourceCode bash" id="cb2-code"><span id="cb2-1"><a href="#cb2-1"></a><span class="co"># automagically compile when a file in `src/` changes  </span></span>
-<span id="cb2-2"><a href="#cb2-2"></a><span class="fu">ls</span> src/* <span class="kw">|</span> <span class="ex">entr</span> -p ./compile.sh  </span></code></pre>
+                ><code class="sourceCode bash" id="cb2-code"><span id="cb2-1"><span class="co"># automagically compile when a file in `src/` changes  </span></span>
+<span id="cb2-2"><span class="fu">ls</span> src/* <span class="kw">|</span> <span class="ex">entr</span> -p ./compile.sh  </span></code></pre>
                 <span class="sr-only" id="cb2-guidance">Scrollable Bash code. Use horizontal scrolling to read long lines.</span>
             </div>
             <p>
