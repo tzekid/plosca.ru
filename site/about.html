@@ -4,13 +4,11 @@
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="author" content="Ilie Ploscaru" />
-        <title>About Mircea Ilie Ploscaru</title>
-        <meta name="description" content="Engineering work, independent projects, résumé and contact details for Mircea Ilie Ploscaru, a senior full-stack developer and data engineer in Frankfurt." />
-    <link rel="canonical" href="https://plosca.ru/about" />
-    <meta property="og:title" content="About Mircea Ilie Ploscaru" />
-    <meta property="og:description" content="Engineering work, independent projects, résumé and contact details for Mircea Ilie Ploscaru, a senior full-stack developer and data engineer in Frankfurt." />
-    <meta property="og:url" content="https://plosca.ru/about" />
-    <meta property="og:type" content="website" />
+        <title>About</title>
+        <meta
+            name="description"
+            content="About Ilie Ploscaru — background, interests in psychology and technology, and site purpose."
+        />
 
         <link
             rel="apple-touch-icon"
@@ -53,7 +51,6 @@
         <link rel="stylesheet" href="/style.css" />
     </head>
     <body id="top">
-        <a class="skip-link" href="#main-content">Skip to content</a>
         <nav class="nav" aria-label="Primary">
                 <input type="checkbox" id="nav" class="nav-toggle sr-only" autocomplete="off" aria-label="Toggle navigation" aria-controls="primary-navigation" />
                 <label for="nav" class="nav-btn">
@@ -61,7 +58,7 @@
                     <i></i>
                     <i></i>
                 </label>
-                <div class="logo"><a href="/" aria-label="Home">&lt;{ x }&gt;</a></div>
+                <div class="logo"><a href="/">&lt;{ x }&gt;</a></div>
                 <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
                     <span aria-hidden="true">&lt;{ ◐ }&gt;</span>
                 </button>
@@ -73,29 +70,74 @@
                     </ul>
                 </div>
         </nav>
-        <main id="main-content" tabindex="-1">
+        <main>
         <article class="about-page">
             <header id="title-block-header" data-analytics-section="hero">
-                <h1 class="title">Mircea Ilie Ploscaru</h1>
+                <h1 class="title">Ilie Ploscaru</h1>
                 <p class="author">Senior Full‑Stack Developer &amp; Data Engineer</p>
 
-                <p class="about-intro">A colleague and I started the BI function at Northern Data. Our first reporting setup was PostgreSQL, Python and cron on one VM. At committance AG I build data systems, including a <a href="/work/battery-tests">battery-test platform</a> that technicians use daily.</p>
                 <p class="header-cta">
-                    <a href="/resume.pdf" download>Download résumé (PDF)</a>
+                    <a href="/resume.pdf" download> Download Resume (PDF) </a>
                 </p>
             </header>
 
-            <section class="about-section software-index" id="public-software" data-analytics-section="projects">
-                <header class="about-section-head"><h2>Public software</h2></header>
-                <dl>
-                    <div><dt><a href="/work/analytico">Analytico</a></dt><dd>My self-hosted web analytics service. <a href="https://github.com/tzekid/analytico">Source code</a></dd></div>
-                    <div><dt><a href="https://github.com/tzekid/turso.zig">turso.zig</a></dt><dd>A Zig binding for Turso. <a href="/notes/keeping-a-turso-row">A row-ownership example</a></dd></div>
-                    <div><dt><a href="https://github.com/tzekid/cloudio">Cloudio</a></dt><dd>The control plane I wanted for my VPS. One operator manages routes, DNS, deployments and rollbacks.</dd></div>
-                    <div><dt><a href="https://github.com/tzekid/web.zig">web.zig</a></dt><dd>The HTTP and HTML libraries I kept rewriting. Each application keeps its own state.</dd></div>
-                    <div><dt><a href="https://sparkdate.love/">SparkDate</a></dt><dd>Tickets, pairings and mutual matches for speed dating in Frankfurt.</dd></div>
-                    <div><dt><a href="https://xvid.plosca.ru/">xvid</a></dt><dd>Save original X and Instagram media to Photos. The iPhone app and web service share a Zig link resolver. <a href="https://github.com/tzekid/xvid">Source code</a></dd></div>
-                </dl>
-                <p class="earlier-project">Before xvid, I built a FastAPI and React media-sharing app around yt-dlp and ffmpeg. Getting a clip into a chat went from about 20–30 seconds to 7–10.</p>
+            <section class="about-section" id="at-a-glance" data-analytics-section="overview">
+                <header class="about-section-head">
+                    <h2>At a Glance</h2>
+                </header>
+                <div class="fact-badges">
+                    <span class="fact">Focus: Data Platforms &amp; BI</span>
+                    <span class="fact"
+                        >Strengths: Automation &amp; Observability</span
+                    >
+                    <span class="fact">Location: Frankfurt</span>
+                    <span class="fact"
+                        >Languages: EN / DE / RO / FR (basic)</span
+                    >
+                </div>
+                <ul class="pill-list">
+                    <li>Data Eng</li>
+                    <li>BI</li>
+                    <li>Full‑Stack</li>
+                    <li>ML</li>
+                    <li>CI/CD</li>
+                    <li class="pill-neutral">Observability</li>
+                </ul>
+            </section>
+
+            <section class="about-section" data-analytics-section="expertise">
+                <header class="about-section-head">
+                    <h2>Core Competencies</h2>
+                </header>
+                <div class="competency-columns">
+                    <div class="competency-col">
+                        <h3>Data &amp; Analytics</h3>
+                        <ul>
+                            <li>Modeling &amp; lineage clarity</li>
+                            <li>ETL / ELT orchestration</li>
+                            <li>Data quality &amp; validation</li>
+                            <li>Metric design / BI enablement</li>
+                        </ul>
+                    </div>
+                    <div class="competency-col">
+                        <h3>Engineering</h3>
+                        <ul>
+                            <li>Service / API design</li>
+                            <li>Performance tuning</li>
+                            <li>Observability &amp; tracing</li>
+                            <li>Automation &amp; CI/CD</li>
+                        </ul>
+                    </div>
+                    <div class="competency-col">
+                        <h3>Applied ML</h3>
+                        <ul>
+                            <li>Feature prep &amp; pipelines</li>
+                            <li>Experiment loops</li>
+                            <li>Model integration</li>
+                            <li>Impact measurement</li>
+                        </ul>
+                    </div>
+                </div>
             </section>
 
             <section class="about-section" id="experience" data-analytics-section="experience">
@@ -114,7 +156,7 @@
                             <span class="timeline-node" aria-hidden="true"></span>
                             <span class="timeline-title"
                                 >Senior Full‑Stack Engineer / Data &amp; Cloud
-                                Consultant<small class="period-work">Broker registration and air-cargo battery tests.</small></span
+                                Consultant</span
                             >
                             <span
                                 class="timeline-chevron"
@@ -142,7 +184,7 @@
                                     </section>
                                     <section class="timeline-project">
                                         <h3>
-                                            <a href="/work/battery-tests">Sensor validation &amp; battery tests</a>
+                                            Sensor validation &amp; battery tests
                                         </h3>
                                         <p>
                                             A cloud platform used daily in
@@ -191,7 +233,7 @@
                             <span class="timeline-node" aria-hidden="true"></span>
                             <span class="timeline-title"
                                 >Full‑Stack Developer / BI Analyst / Data
-                                Engineer<small class="period-work">From one reporting VM to an Azure data platform.</small></span
+                                Engineer</span
                             >
                             <span
                                 class="timeline-chevron"
@@ -327,6 +369,113 @@
                         </div>
                     </details>
 
+                    <details class="timeline-item" name="experience">
+                        <summary class="timeline-summary">
+                            <span class="timeline-meta">
+                                <span class="timeline-dates">2025–present</span>
+                                <span class="timeline-company">Independent</span>
+                            </span>
+                            <span class="timeline-node" aria-hidden="true"></span>
+                            <span class="timeline-title"
+                                >Independent Product Work</span
+                            >
+                            <span
+                                class="timeline-chevron"
+                                aria-hidden="true"
+                            ></span>
+                        </summary>
+                        <div class="timeline-panel">
+                            <div class="timeline-panel-inner">
+                                <div class="timeline-projects">
+                                    <section class="timeline-project">
+                                        <h3>turso.zig</h3>
+                                        <p>
+                                            I wanted to use Turso from Zig, so I
+                                            wrote the binding. It exposes the C
+                                            API when you need it and adds a safer
+                                            API for normal use; exact upstream
+                                            pins, runnable examples and ownership
+                                            rules included.
+                                        </p>
+                                        <p class="timeline-project-stack">
+                                            Zig · Turso · C ABI
+                                        </p>
+                                    </section>
+                                    <section class="timeline-project">
+                                        <h3>Analytico</h3>
+                                        <p>
+                                            A small, self-hosted analytics
+                                            engine for sites like this one. One
+                                            Zig process, embedded Turso + DuckDB,
+                                            useful HTML from the server, no
+                                            ClickHouse cluster or admin SPA
+                                            hiding behind the word “simple”.
+                                        </p>
+                                        <p class="timeline-project-stack">
+                                            Zig · Turso · DuckDB · HTMX
+                                        </p>
+                                    </section>
+                                    <section class="timeline-project">
+                                        <h3>Cloudio</h3>
+                                        <p>
+                                            The control plane I wanted for my
+                                            own VPS: routes, DNS, services,
+                                            containers, deploys, rollback and
+                                            audit history in one server-rendered
+                                            Zig application. It targets one
+                                            operator and one host on purpose.
+                                        </p>
+                                        <p class="timeline-project-stack">
+                                            Zig · SQLite · Caddy · Cloudflare
+                                        </p>
+                                    </section>
+                                    <section class="timeline-project">
+                                        <h3>Sparkdate</h3>
+                                        <p>
+                                            An event-commerce and operations
+                                            system for in-person speed dating.
+                                            Server-rendered Zig, embedded Turso,
+                                            native links and forms; JavaScript
+                                            only for the few things the browser
+                                            or Stripe genuinely has to do.
+                                        </p>
+                                        <p class="timeline-project-stack">
+                                            Zig · Turso · Stripe · HTML
+                                        </p>
+                                    </section>
+                                    <section class="timeline-project">
+                                        <h3>web.zig</h3>
+                                        <p>
+                                            Small Zig libraries for the boring
+                                            web primitives I kept rewriting:
+                                            requests, responses, routing, HTML,
+                                            assets, caching and security headers.
+                                            Applications keep their own state and
+                                            choices; the library does not try to
+                                            become a framework.
+                                        </p>
+                                        <p class="timeline-project-stack">
+                                            Zig · HTTP · Server-rendered HTML
+                                        </p>
+                                    </section>
+                                    <section class="timeline-project">
+                                        <h3>Cross-platform media sharing</h3>
+                                        <p>
+                                            A small FastAPI / React PWA around
+                                            yt-dlp and ffmpeg, built because
+                                            getting a clip from a link into a
+                                            chat took too long. The full path
+                                            went from roughly 20–30 seconds to
+                                            7–10.
+                                        </p>
+                                        <p class="timeline-project-stack">
+                                            FastAPI · React · yt-dlp · ffmpeg
+                                        </p>
+                                    </section>
+                                </div>
+                            </div>
+                        </div>
+                    </details>
 
                     <details class="timeline-item" name="experience">
                         <summary class="timeline-summary">
@@ -338,7 +487,7 @@
                             </span>
                             <span class="timeline-node" aria-hidden="true"></span>
                             <span class="timeline-title"
-                                >Freelance Data Scientist<small class="period-work">Four cameras and a Raspberry Pi reduced a mite measurement to 12–18 seconds.</small></span
+                                >Freelance Data Scientist</span
                             >
                             <span
                                 class="timeline-chevron"
@@ -349,7 +498,7 @@
                             <div class="timeline-panel-inner">
                                 <div class="timeline-projects">
                                     <section class="timeline-project">
-                                        <h3 id="varroa-detection"><a href="/work/counting-varroa-mites">Varroa detection</a></h3>
+                                        <h3>Varroa detection</h3>
                                         <p>
                                             Four synchronized cameras, image
                                             stitching and a TensorFlow / Keras
@@ -380,7 +529,7 @@
                             </span>
                             <span class="timeline-node" aria-hidden="true"></span>
                             <span class="timeline-title"
-                                >Earlier Engineering Work<small class="period-work">Deployment automation, computer vision and recruiting software.</small></span
+                                >Earlier Engineering Work</span
                             >
                             <span
                                 class="timeline-chevron"
@@ -436,22 +585,6 @@
                     </details>
                 </div>
             </section>
-            <section class="about-section" id="at-a-glance" data-analytics-section="overview">
-                <header class="about-section-head">
-                    <h2>At a Glance</h2>
-                </header>
-                <div class="fact-badges">
-                    <span class="fact">Focus: Data Platforms &amp; BI</span>
-                    <span class="fact"
-                        >Strengths: Automation &amp; Observability</span
-                    >
-                    <span class="fact">Location: Frankfurt</span>
-                    <span class="fact"
-                        >Languages: EN / DE / RO / FR (basic)</span
-                    >
-                </div>
-            </section>
-
             <section class="about-section" id="connect" data-analytics-section="contact">
                 <header class="about-section-head">
                     <h2>Connect</h2>
@@ -493,7 +626,7 @@
         </article>
         </main>
 
-    <script defer src="https://analytico.plosca.ru/t/full-rum.1b92fe97d8a9.js" data-site="f180dfe3-2081-4cd5-b4b2-1999d5fae1b3" data-page-type="about" data-content-id="about" data-release="plosca-2026-11-29"></script>
+    <script defer src="https://analytico.plosca.ru/t/full-rum.1b92fe97d8a9.js" data-site="f180dfe3-2081-4cd5-b4b2-1999d5fae1b3" data-page-type="about" data-content-id="about" data-release="plosca-2026-10-12"></script>
 <template id="resume-preview">
   <aside id="link-preview" class="link-preview resume-preview" aria-label="Résumé preview" data-preview-href="/resume.pdf">
     <header class="resume-bar">

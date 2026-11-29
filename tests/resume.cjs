@@ -102,7 +102,7 @@ assert.ok(baseURL, "Set PLOSCA_BASE_URL to the site under test");
         assert.equal(await source.getAttribute("href"), "/resume.pdf");
         const [download] = await Promise.all([
             page.waitForEvent("download"),
-            page.getByRole("link", { name: "Download résumé (PDF)", exact: true }).click(),
+            page.getByRole("link", { name: /Download Resume/ }).click(),
         ]);
         assert.equal(download.suggestedFilename(), "resume.pdf");
         const pdf = await plain.request.get(new URL(await source.getAttribute("href"), baseURL).href);

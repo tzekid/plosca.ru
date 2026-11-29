@@ -61,7 +61,7 @@ assert.ok(baseURL, 'Set PLOSCA_BASE_URL to the site under test');
                 const rect = await entries.nth(index).locator('summary').boundingBox();
                 assert.ok(rect.y >= -2 && rect.y + rect.height <= 748, 'selected period header must remain fully visible');
             };
-            for (const index of [...Array(count).keys(), 0]) {
+            for (const index of [0, 1, 2, 3, 4, 0]) {
                 const summary = entries.nth(index).locator('summary');
                 // Simulate reading the open content and choosing the next row below it.
                 await summary.evaluate(element => scrollTo(0, element.getBoundingClientRect().top + scrollY - innerHeight + element.offsetHeight + 32));

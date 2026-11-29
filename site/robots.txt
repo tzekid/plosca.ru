@@ -1,4 +1,2 @@
 User-agent: *
 Disallow:
-
-Sitemap: https://plosca.ru/sitemap.xml
