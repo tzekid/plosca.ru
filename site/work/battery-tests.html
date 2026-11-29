@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Air-cargo battery tests | Mircea Ilie Ploscaru</title>
+    <meta name="description" content="How I built a platform that turns air-cargo sensor files into battery-test recommendations for technicians." />
+    <link rel="canonical" href="https://plosca.ru/work/battery-tests" />
+    <meta property="og:title" content="Air-cargo battery tests | Mircea Ilie Ploscaru" />
+    <meta property="og:description" content="How I built a platform that turns air-cargo sensor files into battery-test recommendations for technicians." />
+    <meta property="og:url" content="https://plosca.ru/work/battery-tests" />
+    <meta property="og:type" content="article" />
+
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#ffffff" />
+
+    <link rel="preload" as="font" type="font/woff2" href="/PH1InQe0rvp_yN3TzIuyyQ.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/6xKtdSZaM9iE8KbpRA_hK1QN.woff2" crossorigin />
+
+    <script src="/theme.js"></script>
+    <script src="/nav.js" defer></script>
+    <link rel="stylesheet" href="/style.css" />
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+        <nav class="nav" aria-label="Primary">
+            <input type="checkbox" id="nav" class="nav-toggle sr-only" autocomplete="off" aria-label="Toggle navigation" aria-controls="primary-navigation" />
+            <label for="nav" class="nav-btn">
+                <i></i>
+                <i></i>
+                <i></i>
+            </label>
+            <div class="logo"><a href="/" aria-label="Home">&lt;{ x }&gt;</a></div>
+            <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+                <span aria-hidden="true">&lt;{ ◐ }&gt;</span>
+            </button>
+            <div class="nav-wrapper" id="primary-navigation">
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/about">About</a></li>
+                    <li><a href="/resume.pdf">Resume</a></li>
+                </ul>
+            </div>
+    </nav>
+    <main id="main-content" tabindex="-1">
+        <article class="work-note">
+            <header id="title-block-header"><a class="work-back" href="/#work-title">Selected work</a>
+                <h1 class="title">Air-cargo battery tests</h1>
+            </header>
+            <p class="work-byline">Client work at committance AG · 2025–2026</p>
+            <p class="work-lead">Which batteries need testing? The technicians working on air-cargo containers had sensor files and a set of checks. My job was to turn those checks into a recommendation they could trace back to the data.</p>
+            <h2>From workshop to importer</h2>
+            <p>I brought mobile mockups to a workshop so the technicians could review how results would appear on their phones. As the sole engineer on the MVP, I wrote the file importer in Go and implemented their checks in Python on Azure Databricks.</p>
+            <h2>When an import needs a second run</h2>
+            <p>I made the imports safe to rerun and added alerts for failures. The validation rules are versioned. Logs and traces let us explain how a result was reached.</p>
+            <h2>What changed for the technicians</h2>
+            <p>The platform is used daily in production. It turns the raw sensor data into validated results and recommendations for the next battery tests, reducing the checks the client has to do by hand.</p>
+            <p class="work-source">My <a href="/resume.pdf#page=1">résumé, page 1</a>, describes the importer, technician workshops and my role on the MVP.</p>
+            <footer class="work-footer"><a href="/#work-title">All selected work</a><a href="/about#experience">Experience</a></footer>
+        </article>
+    </main>
+
+    <script defer src="https://analytico.plosca.ru/t/full-rum.1b92fe97d8a9.js" data-site="f180dfe3-2081-4cd5-b4b2-1999d5fae1b3" data-page-type="project" data-content-id="battery-tests" data-release="plosca-2026-10-12"></script>
+</body>
+
+</html>

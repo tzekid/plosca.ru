@@ -4,11 +4,13 @@
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="author" content="Ilie Ploscaru" />
-        <title>About</title>
-        <meta
-            name="description"
-            content="About Ilie Ploscaru — background, interests in psychology and technology, and site purpose."
-        />
+        <title>About Mircea Ilie Ploscaru</title>
+        <meta name="description" content="Engineering work, independent projects, résumé and contact details for Mircea Ilie Ploscaru, a senior full-stack developer and data engineer in Frankfurt." />
+    <link rel="canonical" href="https://plosca.ru/about" />
+    <meta property="og:title" content="About Mircea Ilie Ploscaru" />
+    <meta property="og:description" content="Engineering work, independent projects, résumé and contact details for Mircea Ilie Ploscaru, a senior full-stack developer and data engineer in Frankfurt." />
+    <meta property="og:url" content="https://plosca.ru/about" />
+    <meta property="og:type" content="website" />
 
         <link
             rel="apple-touch-icon"
@@ -51,6 +53,7 @@
         <link rel="stylesheet" href="/style.css" />
     </head>
     <body id="top">
+        <a class="skip-link" href="#main-content">Skip to content</a>
         <nav class="nav" aria-label="Primary">
                 <input type="checkbox" id="nav" class="nav-toggle sr-only" autocomplete="off" aria-label="Toggle navigation" aria-controls="primary-navigation" />
                 <label for="nav" class="nav-btn">
@@ -58,7 +61,7 @@
                     <i></i>
                     <i></i>
                 </label>
-                <div class="logo"><a href="/">&lt;{ x }&gt;</a></div>
+                <div class="logo"><a href="/" aria-label="Home">&lt;{ x }&gt;</a></div>
                 <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
                     <span aria-hidden="true">&lt;{ ◐ }&gt;</span>
                 </button>
@@ -70,10 +73,10 @@
                     </ul>
                 </div>
         </nav>
-        <main>
+        <main id="main-content" tabindex="-1">
         <article class="about-page">
             <header id="title-block-header" data-analytics-section="hero">
-                <h1 class="title">Ilie Ploscaru</h1>
+                <h1 class="title">Mircea Ilie Ploscaru</h1>
                 <p class="author">Senior Full‑Stack Developer &amp; Data Engineer</p>
 
                 <p class="header-cta">
@@ -184,7 +187,7 @@
                                     </section>
                                     <section class="timeline-project">
                                         <h3>
-                                            Sensor validation &amp; battery tests
+                                            <a href="/work/battery-tests">Sensor validation &amp; battery tests</a>
                                         </h3>
                                         <p>
                                             A cloud platform used daily in
@@ -388,7 +391,7 @@
                             <div class="timeline-panel-inner">
                                 <div class="timeline-projects">
                                     <section class="timeline-project">
-                                        <h3>turso.zig</h3>
+                                        <h3><a href="https://github.com/tzekid/turso.zig">turso.zig</a></h3>
                                         <p>
                                             I wanted to use Turso from Zig, so I
                                             wrote the binding. It exposes the C
@@ -402,21 +405,16 @@
                                         </p>
                                     </section>
                                     <section class="timeline-project">
-                                        <h3>Analytico</h3>
+                                        <h3><a href="/work/analytico">Analytico</a></h3>
                                         <p>
-                                            A small, self-hosted analytics
-                                            engine for sites like this one. One
-                                            Zig process, embedded Turso + DuckDB,
-                                            useful HTML from the server, no
-                                            ClickHouse cluster or admin SPA
-                                            hiding behind the word “simple”.
+                                            I built Analytico to run on one Linux server. One Zig executable writes events to SQLite and serves the reports. I use it on this site.
                                         </p>
                                         <p class="timeline-project-stack">
-                                            Zig · Turso · DuckDB · HTMX
+                                            Zig · SQLite · HTML
                                         </p>
                                     </section>
                                     <section class="timeline-project">
-                                        <h3>Cloudio</h3>
+                                        <h3><a href="https://github.com/tzekid/cloudio">Cloudio</a></h3>
                                         <p>
                                             The control plane I wanted for my
                                             own VPS: routes, DNS, services,
@@ -430,7 +428,7 @@
                                         </p>
                                     </section>
                                     <section class="timeline-project">
-                                        <h3>Sparkdate</h3>
+                                        <h3><a href="https://sparkdate.love/">SparkDate</a></h3>
                                         <p>
                                             An event-commerce and operations
                                             system for in-person speed dating.
@@ -444,7 +442,7 @@
                                         </p>
                                     </section>
                                     <section class="timeline-project">
-                                        <h3>web.zig</h3>
+                                        <h3><a href="https://github.com/tzekid/web.zig">web.zig</a></h3>
                                         <p>
                                             Small Zig libraries for the boring
                                             web primitives I kept rewriting:
@@ -468,6 +466,7 @@
                                             went from roughly 20–30 seconds to
                                             7–10.
                                         </p>
+                                        <p>My <a href="https://github.com/tzekid/xvid">xvid iPhone app</a> saves original photos and videos from X and Instagram.</p>
                                         <p class="timeline-project-stack">
                                             FastAPI · React · yt-dlp · ffmpeg
                                         </p>
@@ -498,7 +497,7 @@
                             <div class="timeline-panel-inner">
                                 <div class="timeline-projects">
                                     <section class="timeline-project">
-                                        <h3>Varroa detection</h3>
+                                        <h3 id="varroa-detection">Varroa detection</h3>
                                         <p>
                                             Four synchronized cameras, image
                                             stitching and a TensorFlow / Keras
