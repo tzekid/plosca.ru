@@ -422,18 +422,123 @@
                 </div>
             </section>
             <section class="about-section" id="independent-work" data-analytics-section="projects">
-                <header class="about-section-head"><h2>Personal projects</h2></header>
-                <div class="about-projects-summary">
-                    <p class="no-top-margin">
-                        Most of my side projects start the same way: I use a service, find it
-                        bloated, and rewrite the parts I need with a cleaner UX. I built
-                        <a href="/projects/sparkdate">SparkDate</a> for speed dating in Frankfurt,
-                        <a href="/projects/analytico">Analytico</a> for analytics on both SparkDate
-                        and this site, <a href="/projects/cloudio">Cloudio</a> to manage my VPS,
-                        and <a href="/projects/typer">typer</a> and
-                        <a href="/projects/xvid">xvid</a> as small everyday tools.
-                    </p>
-                    <p><a href="/projects">All projects →</a></p>
+                <header class="about-section-head section-head-split">
+                    <h2>Personal projects</h2>
+                    <a class="section-head-link" href="/projects">All projects →</a>
+                </header>
+                <div class="about-project-grid">
+                    <section class="about-project-card">
+                        <div class="about-project-head">
+                            <h3><a href="/projects/analytico">Analytico</a></h3>
+                            <a class="about-project-ext" href="https://github.com/tzekid/analytico">GitHub</a>
+                        </div>
+                        <p class="about-project-desc">
+                            Self-hosted web analytics I run on this site and SparkDate. One binary
+                            collects visits, stores them in SQLite and serves reports with
+                            server-enforced privacy modes.
+                        </p>
+                        <ul class="about-project-stack" aria-label="Technologies">
+                            <li>Zig</li>
+                            <li>SQLite (WAL)</li>
+                            <li>HTML</li>
+                            <li>WebAuthn / Passkeys</li>
+                            <li>MCP</li>
+                            <li>Linux</li>
+                        </ul>
+                    </section>
+                    <section class="about-project-card">
+                        <div class="about-project-head">
+                            <h3><a href="/projects/typer">typer</a></h3>
+                            <a class="about-project-ext" href="https://typer.plosca.ru">Live</a>
+                        </div>
+                        <p class="about-project-desc">
+                            Typing test using Monkeytype’s scoring rules and word lists with no
+                            accounts or JS framework. One Odin engine runs in WebAssembly in the
+                            browser and replays keystrokes on the server to verify leaderboard scores.
+                        </p>
+                        <ul class="about-project-stack" aria-label="Technologies">
+                            <li>Odin</li>
+                            <li>WebAssembly</li>
+                            <li>SQLite</li>
+                            <li>HTML5 Canvas</li>
+                            <li>Brotli</li>
+                            <li>Non-blocking I/O</li>
+                        </ul>
+                    </section>
+                    <section class="about-project-card">
+                        <div class="about-project-head">
+                            <h3><a href="/projects/xvid">xvid</a></h3>
+                            <a class="about-project-ext" href="https://xvid.plosca.ru/">Live</a>
+                        </div>
+                        <p class="about-project-desc">
+                            Saves original photos and videos from public X and Instagram posts
+                            without re-encoding. The web app and an iPhone SwiftUI development
+                            build share the same Zig resolver.
+                        </p>
+                        <ul class="about-project-stack" aria-label="Technologies">
+                            <li>Zig</li>
+                            <li>SwiftUI</li>
+                            <li>iOS Share Extension</li>
+                            <li>C FFI</li>
+                            <li>HTTP Streaming</li>
+                        </ul>
+                    </section>
+                    <section class="about-project-card">
+                        <div class="about-project-head">
+                            <h3><a href="/projects/cloudio">Cloudio</a></h3>
+                            <a class="about-project-ext" href="https://github.com/tzekid/cloudio">GitHub</a>
+                        </div>
+                        <p class="about-project-desc">
+                            Control panel for managing my VPS in one place. Pairs Cloudflare DNS
+                            with Caddy routes and local Docker containers, previews config diffs
+                            and rolls back automatically if a reload or check fails.
+                        </p>
+                        <ul class="about-project-stack" aria-label="Technologies">
+                            <li>Zig</li>
+                            <li>SQLite</li>
+                            <li>Caddy</li>
+                            <li>Cloudflare API</li>
+                            <li>Docker</li>
+                            <li>WebAuthn / Passkeys</li>
+                        </ul>
+                    </section>
+                    <section class="about-project-card">
+                        <div class="about-project-head">
+                            <h3><a href="/projects/sparkdate">SparkDate</a></h3>
+                            <a class="about-project-ext" href="https://sparkdate.love/">Live</a>
+                        </div>
+                        <p class="about-project-desc">
+                            Web app for in-person speed-dating events in Frankfurt. Handles Stripe
+                            ticketing, round pairings, private per-date choices and mutual match
+                            reveals after the event.
+                        </p>
+                        <ul class="about-project-stack" aria-label="Technologies">
+                            <li>Zig</li>
+                            <li>SQLite</li>
+                            <li>Stripe</li>
+                            <li>Datastar SSE</li>
+                            <li>Web Push</li>
+                            <li>SMTP</li>
+                        </ul>
+                    </section>
+                    <section class="about-project-card">
+                        <div class="about-project-head">
+                            <h3><a href="/projects/turso-zig">turso.zig</a></h3>
+                            <a class="about-project-ext" href="https://github.com/tzekid/turso.zig">GitHub</a>
+                        </div>
+                        <p class="about-project-desc">
+                            Unofficial Zig binding for embedded Turso databases with typed queries,
+                            explicit row ownership and direct access to Turso’s pinned C
+                            declarations.
+                        </p>
+                        <ul class="about-project-stack" aria-label="Technologies">
+                            <li>Zig</li>
+                            <li>C ABI / FFI</li>
+                            <li>Embedded SQL</li>
+                            <li>Rust (libturso)</li>
+                            <li>GitHub Actions CI</li>
+                        </ul>
+                    </section>
                 </div>
             </section>
 

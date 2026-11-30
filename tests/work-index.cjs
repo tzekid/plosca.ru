@@ -51,8 +51,8 @@ assert.ok(base, 'Set PLOSCA_BASE_URL');
                 }
                 await page.getByRole('navigation', {name:'Primary'}).getByRole('link', {name:'About', exact:true}).click();
                 assert.deepEqual(await titleStyle(), indexTitle, 'the transition to About must preserve title type and alignment');
-                for (const href of ['/projects/sparkdate', '/projects/analytico', '/projects/cloudio', '/projects/typer', '/projects/xvid', '/projects']) {
-                    assert.ok(await page.locator(`#independent-work a[href="${href}"]`).count() >= 1, `About personal projects roundup must link ${href}`);
+                for (const href of ['/projects/analytico', '/projects/typer', '/projects/xvid', '/projects/cloudio', '/projects/sparkdate', '/projects/turso-zig', '/projects']) {
+                    assert.ok(await page.locator(`#independent-work a[href="${href}"]`).count() >= 1, `About personal projects cards must link ${href}`);
                 }
                 await page.getByRole('button', {name:'Expand all'}).click();
                 const periods = page.locator('.experience-timeline details');
