@@ -93,7 +93,7 @@ assert.ok(baseURL, 'Set PLOSCA_BASE_URL to the site under test');
             await page.mouse.move(0, 0);
         }
         await page.goto(baseURL + '/about');
-        await underline(page.locator('.about-index a').first(), 'underline');
+        await underline(page.locator('.resume-entry a[download]'), 'underline');
         const theme = page.locator('.theme-toggle');
         const normal = await styles(theme);
         await theme.hover();

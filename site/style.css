@@ -339,9 +339,8 @@ img {
 .home-role { font: 400 clamp(1.05rem, 1.6vw, 1.35rem)/1.45 var(--font-display); margin: 0 0 1rem; }
 .home-role span, .home-interest { font: 400 1.02rem/1.55 var(--font-sans); color: var(--color-ink-soft); }
 .home-interest { margin: 0; }
-.home-contact, .about-index { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; align-items: baseline; }
-.home-contact { justify-content: center; margin-top: 1.3rem; }
-.home-contact a, .about-index a {
+.home-contact { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; align-items: baseline; justify-content: center; margin-top: 1.3rem; }
+.home-contact a {
   text-decoration-line: underline;
   text-decoration-color: currentColor;
   text-decoration-thickness: 1px;
@@ -457,7 +456,6 @@ img {
 }
 .writing-entry time { white-space: nowrap; }
 .about-page > #title-block-header { max-width: 44rem; }
-.about-index { margin: .8rem 0; }
 .independent-projects { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.5rem 2.5rem; }
 .independent-projects .timeline-project { min-width: 0; }
 .about-section[id], .timeline-project[id] { scroll-margin-top: 2rem; }
@@ -540,7 +538,7 @@ img {
 @media (pointer: coarse) {
   .logo a { display: inline-flex; align-items: center; min-height: 44px; }
   .theme-toggle { min-height: 44px; box-sizing: border-box; }
-  .home-contact a, .about-index a, .section-bar a, .software-title, .software-dest, .writing-title {
+  .home-contact a, .section-bar a, .software-title, .software-dest, .writing-title {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
@@ -1445,7 +1443,7 @@ html:has(#resume-reader[open]) { overflow: hidden; }
   flex-wrap: wrap;
   align-items: center;
   gap: .25rem 1.25rem;
-  margin: .8rem 0 1.25rem;
+  margin: 1.15rem 0 1.25rem;
 }
 .resume-entry a[download] {
   display: inline-flex;
@@ -1899,7 +1897,6 @@ html:has(#resume-reader[open]) { overflow: hidden; }
   .nav,
   .theme-toggle,
   .skip-to-content,
-  .about-index,
   .resume-entry,
   #experience-display,
   .project-permalink,
