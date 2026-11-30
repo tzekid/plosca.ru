@@ -42,7 +42,8 @@ async function visitProjects(browser, options) {
             assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${slug} must not overflow horizontally`);
 
             if (slug === 'cloudio') {
-                // Focused crop opens the full original in the native lightbox dialog.
+                // Focused crop opens the full original in the native lightbox dialog once deferred projects.js runs.
+                await page.locator('dialog.project-viewer').waitFor({ state: 'attached' });
                 const opener = page.locator('.image-inspect').first();
                 await opener.focus();
                 await page.keyboard.press('Enter');
