@@ -6,7 +6,7 @@
     <title>typer | Mircea Ilie Ploscaru</title>
     <meta
       name="description"
-      content="How typer validates a run by replaying its keystrokes through the same Odin engine in the browser and on the server."
+      content="A typing test written in Odin using Monkeytype’s scoring rules, word lists and quotes."
     />
     <link rel="canonical" href="https://plosca.ru/projects/typer" />
     <meta name="author" content="Mircea Ilie Ploscaru" />
@@ -15,7 +15,7 @@
     <meta property="og:title" content="typer | Mircea Ilie Ploscaru" />
     <meta
       property="og:description"
-      content="How typer validates a run by replaying its keystrokes through the same Odin engine in the browser and on the server."
+      content="A typing test written in Odin using Monkeytype’s scoring rules, word lists and quotes."
     />
     <meta property="og:url" content="https://plosca.ru/projects/typer" />
     <meta property="og:image" content="https://plosca.ru/projects/media/typer-hero.webp" />
@@ -23,7 +23,7 @@
     <meta name="twitter:title" content="typer | Mircea Ilie Ploscaru" />
     <meta
       name="twitter:description"
-      content="How typer validates a run by replaying its keystrokes through the same Odin engine in the browser and on the server."
+      content="A typing test written in Odin using Monkeytype’s scoring rules, word lists and quotes."
     />
     <meta name="twitter:image" content="https://plosca.ru/projects/media/typer-hero.webp" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -68,165 +68,71 @@
         </ul>
       </div>
     </nav>
-    <main id="main-content" class="project-page" tabindex="-1">
-      <header class="project-title">
-        <div class="project-heading">
-          <h1 class="page-heading">typer</h1>
-          <a class="project-back" href="/projects">All projects</a>
-        </div>
-        <div class="project-kind">Typing test · Odin / WebAssembly</div>
-        <p>
-          The browser can show a score as soon as a test ends. To decide whether that score belongs on
-          the leaderboard, the server replays the target text and every keystroke, checks the rules for
-          the chosen test and saves the result in SQLite.
-        </p>
+    <main id="main-content" class="project-page project-note" tabindex="-1">
+      <header class="project-header">
+        <h1 class="page-heading">typer</h1>
         <div class="project-actions">
-          <a class="btn-primary" href="https://typer.plosca.ru">Try typer</a>
-          <a href="https://github.com/tzekid/typer">Source code</a>
+          <a class="btn-primary" href="https://typer.plosca.ru">Take a typing test</a>
+          <a href="https://github.com/tzekid/typer">Source code on GitHub</a>
         </div>
       </header>
-      <section id="typing-tour" class="project-band explorer" data-explorer>
-        <h2>Follow a typing run</h2>
-        <div class="explorer-layout">
-          <nav class="explorer-choices" aria-label="Follow a typing run">
-            <a href="#surface">Typing surface</a>
-            <a href="#results">Finished run</a>
-            <a href="#leaderboard">Replayed leaderboard</a>
-            <a href="#mobile">Phone layout</a>
-          </nav>
-          <div class="specimens">
-            <section class="specimen" id="surface" aria-label="Typing surface">
-              <h3>A test in progress</h3>
-              <p class="specimen-note">
-                The Odin engine draws the words on a canvas. Each keystroke repaints the words it
-                changed.
-              </p>
-              <figure class="product-capture">
-                <a
-                  class="image-inspect"
-                  href="/projects/media/typer-hero.webp"
-                  aria-label="Enlarge image: A 30-second typing test with a mistyped word underlined"
-                >
-                  <img
-                    src="/projects/media/typer-hero.webp"
-                    width="2560"
-                    height="992"
-                    alt="A 30-second typing test with a mistyped word underlined"
-                    loading="eager"
-                    decoding="async"
-                  />
-                </a>
-                <figcaption>
-                  Light theme · typer project documentation.
-                  <a class="image-inspect" href="/projects/media/typer-hero.webp">Full size</a>
-                </figcaption>
-              </figure>
-            </section>
-            <section class="specimen" id="results" aria-label="Finished run">
-              <h3>What happened at second 18?</h3>
-              <p class="specimen-note">
-                The result gives the final speed and accuracy. The chart lets the typist inspect the pace
-                and mistakes at each second.
-              </p>
-              <figure class="product-capture">
-                <a
-                  class="image-inspect"
-                  href="/projects/media/typer-result.webp"
-                  aria-label="Enlarge image: Result showing 80 WPM, 97% accuracy and the readout for second 18"
-                >
-                  <img
-                    src="/projects/media/typer-result.webp"
-                    width="2128"
-                    height="892"
-                    alt="Result showing 80 WPM, 97% accuracy and the readout for second 18"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </a>
-                <figcaption>
-                  Light theme · typer project documentation.
-                  <a class="image-inspect" href="/projects/media/typer-result.webp">Full size</a>
-                </figcaption>
-              </figure>
-            </section>
-            <section class="specimen" id="leaderboard" aria-label="Replayed leaderboard">
-              <h3>Which runs count?</h3>
-              <p class="specimen-note">
-                The leaderboard takes each typist’s best valid result for a given mode, length and
-                language. The server computes the score by replaying the submitted record through the
-                same engine that ran the test.
-              </p>
-              <figure class="product-capture">
-                <a
-                  class="image-inspect"
-                  href="/projects/media/typer-leaderboard.webp"
-                  aria-label="Enlarge image: Ten typists ranked in the 30-second English leaderboard"
-                >
-                  <img
-                    src="/projects/media/typer-leaderboard.webp"
-                    width="2128"
-                    height="1288"
-                    alt="Ten typists ranked in the 30-second English leaderboard"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </a>
-                <figcaption>
-                  Light theme · typer project documentation.
-                  <a class="image-inspect" href="/projects/media/typer-leaderboard.webp">Full size</a>
-                </figcaption>
-              </figure>
-            </section>
-            <section class="specimen" id="mobile" aria-label="Phone layout">
-              <h3>A run on a phone</h3>
-              <p class="specimen-note">
-                The phone capture pairs an active test with its result. The per-second speed chart fits
-                the same narrow screen.
-              </p>
-              <figure class="product-capture">
-                <a
-                  class="image-inspect"
-                  href="/projects/media/typer-phones.webp"
-                  aria-label="Enlarge image: Phone layouts of a test in progress and its finished result"
-                >
-                  <img
-                    src="/projects/media/typer-phones.webp"
-                    width="1656"
-                    height="1520"
-                    alt="Phone layouts of a test in progress and its finished result"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </a>
-                <figcaption>
-                  Light theme · typer project documentation.
-                  <a class="image-inspect" href="/projects/media/typer-phones.webp">Full size</a>
-                </figcaption>
-              </figure>
-            </section>
-          </div>
-        </div>
-      </section>
-      <section class="project-band">
-        <h2>One engine, two builds</h2>
-        <p>
-          The 46 KB Brotli-compressed WebAssembly typing module includes the English word list.
-          JavaScript and CSS add 18 KB compressed. The same Odin engine also compiles into the 1.3 MB
-          server executable, which embeds the web assets.
-        </p>
-        <p>
-          The browser sends the test setup, target text and keystrokes. For a timed run, the server
-          checks the elapsed time. For a words test, it checks the word count. For a quote, it checks the
-          text against the chosen quote.
-        </p>
-        <p>
-          The scoring rules, word lists and quotes come from
-          <a href="https://github.com/monkeytypegame/monkeytype">Monkeytype</a>. Monkeytype and typer are
-          both licensed under <a href="https://github.com/tzekid/typer/blob/HEAD/LICENSE">GPL-3.0</a>.
-        </p>
-      </section>
-      <footer class="project-pager">
-        <a href="/projects">All projects</a><a href="/projects/xvid">Next project · xvid</a>
+
+      <p>
+        I liked Monkeytype’s scoring rules and word lists, so I rebuilt the parts I use in Odin without a JS
+        framework or accounts. After your first test, you can change your generated name.
+      </p>
+      <p>
+        The same Odin engine compiles twice: once to WebAssembly for the typing canvas in the browser, and
+        once into the server. That lets the browser show your speed and per-second chart as soon as you
+        finish, while the server replays your keystrokes from scratch before your best eligible score counts
+        on the leaderboard.
+      </p>
+
+      <figure class="project-figure">
+        <a
+          class="image-inspect"
+          href="/projects/media/typer-hero.webp"
+          data-viewer-title="typer test in progress"
+          aria-label="Enlarge typer typing test screenshot"
+        >
+          <img
+            src="/projects/media/typer-hero.webp"
+            width="2560"
+            height="992"
+            alt="A 30-second typing test in progress with a mistyped word underlined"
+            loading="eager"
+            decoding="async"
+          />
+        </a>
+      </figure>
+
+      <figure class="project-figure">
+        <a
+          class="image-inspect"
+          href="/projects/media/typer-result.webp"
+          data-viewer-title="typer finished run"
+          aria-label="Enlarge typer result chart screenshot"
+        >
+          <img
+            src="/projects/media/typer-result.webp"
+            width="2128"
+            height="892"
+            alt="Finished typing result showing 80 WPM, 97% accuracy and a per-second speed chart"
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
+      </figure>
+
+      <p>
+        Scoring rules, word lists and quotes come from
+        <a href="https://github.com/monkeytypegame/monkeytype">Monkeytype</a>. Both projects are licensed
+        under <a href="https://github.com/tzekid/typer/blob/HEAD/LICENSE">GPL-3.0</a>.
+      </p>
+
+      <footer class="project-footer">
+        <a href="https://github.com/tzekid/typer">Source code on GitHub</a>
+        <a href="/projects">All projects</a>
       </footer>
     </main>
     <script
@@ -235,7 +141,7 @@
       data-site="f180dfe3-2081-4cd5-b4b2-1999d5fae1b3"
       data-page-type="project"
       data-content-id="typer"
-      data-release="plosca-2026-11-29"
+      data-release="plosca-2026-11-30"
     ></script>
   </body>
 </html>

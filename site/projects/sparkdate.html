@@ -4,21 +4,18 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>SparkDate | Mircea Ilie Ploscaru</title>
-    <meta
-      name="description"
-      content="A look at SparkDate’s public Frankfurt event experience and the software for tickets, round pairings and mutual matches."
-    />
+    <meta name="description" content="Software for in-person speed-dating events in Frankfurt." />
     <link rel="canonical" href="https://plosca.ru/projects/sparkdate" />
     <meta name="author" content="Mircea Ilie Ploscaru" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Mircea Ilie Ploscaru" />
     <meta property="og:title" content="SparkDate | Mircea Ilie Ploscaru" />
-    <meta property="og:description" content="A look at SparkDate’s public Frankfurt event experience and the software for tickets, round pairings and mutual matches." />
+    <meta property="og:description" content="Software for in-person speed-dating events in Frankfurt." />
     <meta property="og:url" content="https://plosca.ru/projects/sparkdate" />
     <meta property="og:image" content="https://plosca.ru/projects/media/sparkdate-home.webp" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="SparkDate | Mircea Ilie Ploscaru" />
-    <meta name="twitter:description" content="A look at SparkDate’s public Frankfurt event experience and the software for tickets, round pairings and mutual matches." />
+    <meta name="twitter:description" content="Software for in-person speed-dating events in Frankfurt." />
     <meta name="twitter:image" content="https://plosca.ru/projects/media/sparkdate-home.webp" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -62,108 +59,46 @@
         </ul>
       </div>
     </nav>
-    <main id="main-content" class="project-page" tabindex="-1">
-      <header class="project-title">
-        <div class="project-heading">
-          <h1 class="page-heading">SparkDate</h1>
-          <a class="project-back" href="/projects">All projects</a>
-        </div>
-        <div class="project-kind">Event software · Frankfurt</div>
-        <p>
-          A platform for in-person speed dating in Frankfurt. It handles tickets, round pairings and the
-          mutual choices guests make after meeting.
-        </p>
+    <main id="main-content" class="project-page project-note" tabindex="-1">
+      <header class="project-header">
+        <h1 class="page-heading">SparkDate</h1>
         <div class="project-actions">
-          <a class="btn-primary" href="https://sparkdate.love/">Visit SparkDate</a
-          ><a href="/resume.pdf#page=2">Résumé, page 2</a>
+          <a class="btn-primary" href="https://sparkdate.love/">Visit SparkDate</a>
         </div>
       </header>
-      <section id="guest-experience" class="project-band explorer" data-explorer>
-        <h2>The guest experience</h2>
-        <div class="explorer-layout">
-          <nav class="explorer-choices" aria-label="The guest experience">
-            <a href="#format">The format</a><a href="#evening">How it works</a>
-          </nav>
-          <div class="specimens">
-            <section class="specimen" id="format" aria-label="The format">
-              <h3>An evening at the table</h3>
-              <p class="specimen-note">
-                The public homepage describes a format with seven six-minute dates and two hosts. The live
-                site lists availability for upcoming evenings.
-              </p>
-              <figure class="product-capture">
-                <a
-                  class="image-inspect"
-                  href="/projects/media/sparkdate-home.webp"
-                  aria-label="Enlarge SparkDate public homepage and illustrated Frankfurt event poster"
-                  ><img
-                    src="/projects/media/sparkdate-home.webp"
-                    width="1280"
-                    height="616"
-                    alt="SparkDate public homepage and illustrated Frankfurt event poster"
-                    loading="eager"
-                    decoding="async"
-                /></a>
-                <figcaption>
-                  Public homepage · sparkdate.love · captured 29 November 2026.
-                  <a class="image-inspect" href="/projects/media/sparkdate-home.webp">Full size</a>
-                </figcaption>
-              </figure>
-            </section>
-            <section class="specimen" id="evening" aria-label="How it works">
-              <h3>From invitation to introductions</h3>
-              <p class="specimen-note">
-                The public format explains how preferences shape the group, how guests receive an invitation
-                and how the hosts run the rounds.
-              </p>
-              <figure class="product-capture">
-                <a
-                  class="image-inspect"
-                  href="/projects/media/sparkdate-format.webp"
-                  aria-label="Enlarge SparkDate’s public explanation of the event format"
-                  ><img
-                    src="/projects/media/sparkdate-format.webp"
-                    width="1280"
-                    height="520"
-                    alt="SparkDate’s public explanation of the event format"
-                    loading="lazy"
-                    decoding="async"
-                /></a>
-                <figcaption>
-                  Public event-format section · sparkdate.love · captured 29 November 2026.
-                  <a class="image-inspect" href="/projects/media/sparkdate-format.webp">Full size</a>
-                </figcaption>
-              </figure>
-            </section>
-          </div>
-        </div>
-      </section>
-      <section class="project-band">
-        <h2>Behind the evening</h2>
-        <ol class="system-flow">
-          <li><strong>Ticketing</strong><span>Stripe payments for event tickets.</span></li>
-          <li><strong>Round pairings</strong><span>Guest pairings set for each round.</span></li>
-          <li>
-            <strong>Mutual choice</strong
-            ><span>A match is revealed when both guests choose each other.</span>
-          </li>
-        </ol>
-        <p class="specimen-note">
-          These are capabilities of the platform described in the
-          <a href="/resume.pdf#page=2">published résumé</a>. Check the
-          <a href="https://sparkdate.love/">live event site</a> for the current format and booking status.
-        </p>
-      </section>
-      <section class="project-band">
-        <h2>Built around real events</h2>
-        <p>
-          Server-rendered Zig and embedded Turso handle the event workflows. Guests navigate with ordinary
-          links and forms. JavaScript handles the interactions that need the browser or Stripe.
-        </p>
-        <a href="/about#independent-work">Independent work on About</a>
-      </section>
-      <footer class="project-pager">
-        <a href="/projects">All projects</a><a href="/projects/web-zig">Next project · web.zig</a>
+
+      <p>
+        I built SparkDate for in-person speed dating in Frankfurt. Instead of patching together separate
+        ticketing, spreadsheet pairing and email tools, I wrote one web app for the whole evening.
+      </p>
+
+      <figure class="project-figure">
+        <a
+          class="image-inspect"
+          href="/projects/media/sparkdate-home.webp"
+          data-viewer-title="SparkDate homepage"
+          aria-label="Enlarge SparkDate homepage screenshot"
+        >
+          <img
+            src="/projects/media/sparkdate-home.webp"
+            width="1280"
+            height="616"
+            alt="SparkDate homepage poster for speed dating in Frankfurt"
+            loading="eager"
+            decoding="async"
+          />
+        </a>
+      </figure>
+
+      <p>
+        Guests book a spot through Stripe, get paired for each six-minute date and enter a private choice
+        after each round. After the event, SparkDate reveals a match only when both people picked each
+        other.
+      </p>
+
+      <footer class="project-footer">
+        <a href="https://sparkdate.love/">sparkdate.love</a>
+        <a href="/projects">All projects</a>
       </footer>
     </main>
     <script
@@ -172,7 +107,7 @@
       data-site="f180dfe3-2081-4cd5-b4b2-1999d5fae1b3"
       data-page-type="project"
       data-content-id="sparkdate"
-      data-release="plosca-2026-11-29"
+      data-release="plosca-2026-11-30"
     ></script>
   </body>
 </html>

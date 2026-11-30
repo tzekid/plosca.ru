@@ -29,12 +29,12 @@ assert.ok(base, 'Set PLOSCA_BASE_URL');
                     }));
                 }
                 await page.goto(base + '/');
-                // Verify both case-study and direct-tool/source sibling links on Selected Software
+                // Verify both case-study and direct-tool/source sibling links on Projects
                 assert.equal(await page.locator('.software-card a[href="/projects/typer"]').count(), 1);
                 assert.equal(await page.locator('.software-card a[href="https://typer.plosca.ru"]').count(), 1);
                 assert.equal(await page.locator('.software-card a[href="/projects/xvid"]').count(), 1);
                 assert.equal(await page.locator('.software-card a[href="https://xvid.plosca.ru/"]').count(), 1);
-                await page.getByRole('link', {name:'Selected Software', exact:true}).click();
+                await page.getByRole('heading', {name:'Projects', exact:true}).getByRole('link').click();
                 const projects = page.locator('main');
                 await projects.waitFor({state:'visible'});
                 const titleStyle = () => page.locator('main h1').evaluate(async heading => {
@@ -45,12 +45,15 @@ assert.ok(base, 'Set PLOSCA_BASE_URL');
                 const indexTitle = await titleStyle();
                 await projects.locator('a[href="/projects/turso-zig"]').click();
                 assert.deepEqual(await titleStyle(), indexTitle, 'project titles share the directory’s type and left edge');
-                assert.equal(await page.getByRole('link', {name:'Source code', exact:true}).getAttribute('href'), 'https://github.com/tzekid/turso.zig');
+                assert.equal(await page.getByRole('link', {name:'Source and runnable examples on GitHub', exact:true}).getAttribute('href'), 'https://github.com/tzekid/turso.zig');
                 if (options.isMobile) {
                     await page.getByRole('button', {name:'Toggle navigation'}).click();
                 }
                 await page.getByRole('navigation', {name:'Primary'}).getByRole('link', {name:'About', exact:true}).click();
                 assert.deepEqual(await titleStyle(), indexTitle, 'the transition to About must preserve title type and alignment');
+                for (const href of ['/projects/sparkdate', '/projects/analytico', '/projects/cloudio', '/projects/typer', '/projects/xvid', '/projects']) {
+                    assert.ok(await page.locator(`#independent-work a[href="${href}"]`).count() >= 1, `About personal projects roundup must link ${href}`);
+                }
                 await page.getByRole('button', {name:'Expand all'}).click();
                 const periods = page.locator('.experience-timeline details');
                 const row = page.locator('#hpc-crm-data');

@@ -6,20 +6,26 @@
     <title>Cloudio | Mircea Ilie Ploscaru</title>
     <meta
       name="description"
-      content="Explore how the single-host Cloudio control plane observes, previews and verifies a Caddy route change."
+      content="A small control panel written in Zig for managing DNS, Caddy routes and containers on one VPS."
     />
     <link rel="canonical" href="https://plosca.ru/projects/cloudio" />
     <meta name="author" content="Mircea Ilie Ploscaru" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Mircea Ilie Ploscaru" />
     <meta property="og:title" content="Cloudio | Mircea Ilie Ploscaru" />
-    <meta property="og:description" content="Explore how the single-host Cloudio control plane observes, previews and verifies a Caddy route change." />
+    <meta
+      property="og:description"
+      content="A small control panel written in Zig for managing DNS, Caddy routes and containers on one VPS."
+    />
     <meta property="og:url" content="https://plosca.ru/projects/cloudio" />
-    <meta property="og:image" content="https://plosca.ru/projects/media/cloudio-dashboard.webp" />
+    <meta property="og:image" content="https://plosca.ru/projects/media/cloudio-routes-preview.webp" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Cloudio | Mircea Ilie Ploscaru" />
-    <meta name="twitter:description" content="Explore how the single-host Cloudio control plane observes, previews and verifies a Caddy route change." />
-    <meta name="twitter:image" content="https://plosca.ru/projects/media/cloudio-dashboard.webp" />
+    <meta
+      name="twitter:description"
+      content="A small control panel written in Zig for managing DNS, Caddy routes and containers on one VPS."
+    />
+    <meta name="twitter:image" content="https://plosca.ru/projects/media/cloudio-routes-preview.webp" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
@@ -62,169 +68,50 @@
         </ul>
       </div>
     </nav>
-    <main id="main-content" class="project-page" tabindex="-1">
-      <header class="project-title">
-        <div class="project-heading">
-          <h1 class="page-heading">Cloudio</h1>
-          <a class="project-back" href="/projects">All projects</a>
-        </div>
-        <div class="project-kind">VPS operations · Zig / SQLite</div>
-        <p>
-          One control panel for one VPS. Cloudio brings DNS, Caddy routes, services and containers into a
-          server-rendered workspace for a single operator.
-        </p>
-        <div class="project-actions">
-          <a class="btn-primary" href="https://github.com/tzekid/cloudio">Source code</a
-          ><a
-            href="https://github.com/tzekid/cloudio/blob/4faf90b63ea140d7101087116f47fcbb7f6880dd/docs/architecture.md"
-            >Architecture</a
-          >
-        </div>
+    <main id="main-content" class="project-page project-note" tabindex="-1">
+      <header class="project-header">
+        <h1 class="page-heading">Cloudio</h1>
       </header>
-      <section id="route-change" class="project-band explorer" data-explorer>
-        <h2>Inspect a route change</h2>
-        <div class="explorer-layout">
-          <nav class="explorer-choices" aria-label="Inspect a route change">
-            <a href="#observe">Observe</a><a href="#preview">Preview</a
-            ><a href="#verify">Apply and verify</a>
-          </nav>
-          <div class="specimens">
-            <section class="specimen" id="observe" aria-label="Observe">
-              <h3>Start with the host as it is</h3>
-              <ol class="system-flow">
-                <li><strong>DNS</strong><span>Cloudflare records</span></li>
-                <li><strong>Routing</strong><span>Caddy fragment</span></li>
-                <li><strong>Host</strong><span>Sockets and services</span></li>
-              </ol>
-              <p class="specimen-note">
-                Cloudio reconciles observations from these sources. If a refresh fails, the last successful
-                observation stays visible, and writes to that target are blocked.
-              </p>
-              <figure class="product-capture">
-                <a class="image-inspect" href="/projects/media/cloudio-dashboard.webp" aria-label="Enlarge image: Dashboard with five current observation sources and a DNS-only host missing a local route">
-                  <img src="/projects/media/cloudio-dashboard.webp" width="1600" height="1400"
-                    alt="Dashboard with five current observation sources and a DNS-only host missing a local route" loading="eager" decoding="async" />
-                </a>
-                <figcaption>
-                  Local Cloudio instance using the project’s provider fixtures.
-                  <a class="image-inspect" href="/projects/media/cloudio-dashboard.webp">Full size</a>
-                </figcaption>
-              </figure>
-            </section>
-            <section class="specimen" id="preview" aria-label="Preview">
-              <h3>Compare the intended change</h3>
-              <ol class="system-flow">
-                <li><strong>Observed</strong><span>Last successful observation</span></li>
-                <li><strong>Desired</strong><span>Edited route</span></li>
-                <li><strong>Preview</strong><span>Proposed Caddy fragment</span></li>
-              </ol>
-              <p class="specimen-note">
-                Only one Caddy fragment belongs to Cloudio. A preview shows the proposed routes. Before
-                applying, Cloudio checks that the fragment on disk still matches the observation.
-              </p>
-              <figure class="product-capture">
-                <a class="image-inspect" href="/projects/media/cloudio-routes-preview.webp" aria-label="Enlarge image: Routes view comparing upstreams and showing the proposed Caddy fragment">
-                  <img src="/projects/media/cloudio-routes-preview.webp" width="1600" height="1575"
-                    alt="Routes view comparing upstreams and showing the proposed Caddy fragment" loading="lazy" decoding="async" />
-                </a>
-                <figcaption>
-                  Local Cloudio instance using the project’s provider fixtures. <a href="/projects/media/cloudio-mobile.webp">View the mobile Routes screen</a>.
-                  <a class="image-inspect" href="/projects/media/cloudio-routes-preview.webp">Full size</a>
-                </figcaption>
-              </figure>
-              <figure class="code-specimen">
-                <figcaption>
-                  <a
-                    href="https://github.com/tzekid/cloudio/blob/4faf90b63ea140d7101087116f47fcbb7f6880dd/src/app/caddy_desired.zig#L254-L258"
-                    >caddy_desired.zig · lines 254–258</a
-                  >
-                </figcaption>
-                <pre
-                  tabindex="0"
-                  aria-label="Zig source excerpt"
-                ><code>const before = try readFragment(ctx);
-defer before.deinit(ctx.gpa);
-const observed_text = (try latestObservedText(ctx)) orelse return error.CaddyWriteUnavailable;
-defer ctx.gpa.free(observed_text);
-if (!std.mem.eql(u8, before.text, observed_text)) return error.CaddyObservationChanged;</code></pre>
-              </figure>
-            </section>
-            <section class="specimen" id="verify" aria-label="Apply and verify">
-              <h3>Keep a way back</h3>
-              <ol class="system-flow">
-                <li><strong>Apply</strong><span>Validate the configuration</span></li>
-                <li><strong>Reload</strong><span>Check the running configuration</span></li>
-                <li><strong>Recover</strong><span>Restore the previous state on failure</span></li>
-              </ol>
-              <p class="specimen-note">
-                A successful apply verifies the reload. A failed verification takes the restore path. Route
-                mutations are recorded in the audit history.
-              </p>
-              <figure class="product-capture">
-                <a class="image-inspect" href="/projects/media/cloudio-audit-recovery.webp" aria-label="Enlarge image: Audit history showing a route edit and a failed runtime verification">
-                  <img src="/projects/media/cloudio-audit-recovery.webp" width="1600" height="1025"
-                    alt="Audit history showing a route edit and a failed runtime verification" loading="lazy" decoding="async" />
-                </a>
-                <figcaption>
-                  Local Cloudio instance using the project’s provider fixtures.
-                  <a class="image-inspect" href="/projects/media/cloudio-audit-recovery.webp">Full size</a>
-                </figcaption>
-              </figure>
-              <figure class="code-specimen">
-                <figcaption>
-                  <a
-                    href="https://github.com/tzekid/cloudio/blob/4faf90b63ea140d7101087116f47fcbb7f6880dd/src/app/caddy_desired.zig#L291-L298"
-                    >caddy_desired.zig · lines 291–298</a
-                  >
-                </figcaption>
-                <pre
-                  tabindex="0"
-                  aria-label="Zig source excerpt"
-                ><code>reloadConfig(ctx, opts.caddy_executable) catch |err| {
-    try restoreAndReload(ctx, opts, before, previous_runtime);
-    return err;
-};
-verifyRuntime(ctx, opts.curl_executable, expected_runtime) catch |err| {
-    try restoreAndReload(ctx, opts, before, previous_runtime);
-    return err;
-};</code></pre>
-              </figure>
-            </section>
-          </div>
-        </div>
-      </section>
-      <section class="project-band">
-        <h2>The operating boundary</h2>
-        <div class="project-pair">
-          <div>
-            <h3>One operator</h3>
-            <p>
-              The web UI sends native form posts. Passkeys protect access, and mutations are recorded in
-              SQLite. Cloudio manages local Docker containers and its own Caddy fragment.
-            </p>
-          </div>
-          <div>
-            <h3>One host</h3>
-            <p>
-              The operator still owns Caddy, systemd and the provider accounts. Cloudio keeps a narrow view
-              of the resources it can observe and safely change.
-            </p>
-          </div>
-        </div>
-        <p class="specimen-note">
-          <a
-            href="https://github.com/tzekid/cloudio/blob/4faf90b63ea140d7101087116f47fcbb7f6880dd/src/app/caddy_desired.zig#L242-L305"
-            >Verified apply and restore implementation</a
-          >
-          ·
-          <a
-            href="https://github.com/tzekid/cloudio/blob/4faf90b63ea140d7101087116f47fcbb7f6880dd/tests/product-acceptance.cjs#L674-L706"
-            >Browser acceptance checks</a
-          >
-        </p>
-      </section>
-      <footer class="project-pager">
-        <a href="/projects">All projects</a><a href="/projects/turso-zig">Next project · turso.zig</a>
+
+      <p>
+        I built Cloudio for my own VPS because I wanted DNS, Caddy routes, local Docker containers and
+        services in one small interface instead of bouncing between dashboards and SSH sessions. DNS tells
+        me which machine a domain points to; Caddy tells me which service on that machine gets the request.
+        Cloudio puts both answers on the same screen.
+      </p>
+      <p>
+        Say I move an app from port <code>8081</code> to <code>8090</code>. Before applying the change, I
+        can see the old port, the new one and the exact Caddy configuration Cloudio will write.
+      </p>
+
+      <figure class="project-figure">
+        <a
+          class="image-inspect"
+          href="/projects/media/cloudio-routes-preview.webp"
+          data-viewer-title="Cloudio Routes preview"
+          aria-label="Enlarge full Cloudio Routes screenshot"
+        >
+          <img
+            src="/projects/media/cloudio-pending-changes.webp"
+            width="1344"
+            height="565"
+            alt="Cloudio pending changes showing app.example.com moving from port 8081 to 8090 and the generated Caddy configuration"
+            loading="eager"
+            decoding="async"
+          />
+        </a>
+        <figcaption>Example configuration. Open for the full Routes screen.</figcaption>
+      </figure>
+
+      <p>
+        Cloudio only owns one file that Caddy imports. If I edit that file by hand after Cloudio last read
+        it, Cloudio stops instead of overwriting my edit. After a reload, it checks what Caddy is actually
+        running, and if the check fails it puts the previous file back and reloads it.
+      </p>
+
+      <footer class="project-footer">
+        <a href="https://github.com/tzekid/cloudio">Source code on GitHub</a>
+        <a href="/projects">All projects</a>
       </footer>
     </main>
     <script
@@ -233,7 +120,7 @@ verifyRuntime(ctx, opts.curl_executable, expected_runtime) catch |err| {
       data-site="f180dfe3-2081-4cd5-b4b2-1999d5fae1b3"
       data-page-type="project"
       data-content-id="cloudio"
-      data-release="plosca-2026-11-29"
+      data-release="plosca-2026-11-30"
     ></script>
   </body>
 </html>

@@ -4,21 +4,18 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>turso.zig | Mircea Ilie Ploscaru</title>
-    <meta
-      name="description"
-      content="Inspect the Zig binding for Turso through its actual query, ownership and C ABI examples."
-    />
+    <meta name="description" content="An unofficial Zig binding for embedded Turso databases." />
     <link rel="canonical" href="https://plosca.ru/projects/turso-zig" />
     <meta name="author" content="Mircea Ilie Ploscaru" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Mircea Ilie Ploscaru" />
     <meta property="og:title" content="turso.zig | Mircea Ilie Ploscaru" />
-    <meta property="og:description" content="Inspect the Zig binding for Turso through its actual query, ownership and C ABI examples." />
+    <meta property="og:description" content="An unofficial Zig binding for embedded Turso databases." />
     <meta property="og:url" content="https://plosca.ru/projects/turso-zig" />
     <meta property="og:image" content="https://plosca.ru/og-card.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="turso.zig | Mircea Ilie Ploscaru" />
-    <meta name="twitter:description" content="Inspect the Zig binding for Turso through its actual query, ownership and C ABI examples." />
+    <meta name="twitter:description" content="An unofficial Zig binding for embedded Turso databases." />
     <meta name="twitter:image" content="https://plosca.ru/og-card.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -29,7 +26,6 @@
     <link rel="preload" as="font" type="font/woff2" href="/6xKtdSZaM9iE8KbpRA_hK1QN.woff2" crossorigin />
     <script src="/theme.js"></script>
     <script defer src="/nav.js"></script>
-    <script defer src="/projects.js"></script>
     <link rel="stylesheet" href="/style.css" />
     <link rel="stylesheet" href="/projects.css" />
   </head>
@@ -62,172 +58,33 @@
         </ul>
       </div>
     </nav>
-    <main id="main-content" class="project-page" tabindex="-1">
-      <header class="project-title">
-        <div class="project-heading">
-          <h1 class="page-heading">turso.zig</h1>
-          <a class="project-back" href="/projects">All projects</a>
-        </div>
-        <div class="project-kind">Database binding · Zig / Turso</div>
-        <p>
-          An unofficial Zig binding for Turso. Open a local database through the Zig API, or reach the
-          pinned C declarations directly when you need them.
-        </p>
-        <div class="project-actions">
-          <a class="btn-primary" href="https://github.com/tzekid/turso.zig">Source code</a
-          ><a
-            href="https://github.com/tzekid/turso.zig/tree/7d7083cf51c0aa65c2160777b32ec05a6cc865a7/examples"
-            >Runnable examples</a
-          >
-        </div>
+    <main id="main-content" class="project-page project-note" tabindex="-1">
+      <header class="project-header">
+        <h1 class="page-heading">turso.zig</h1>
       </header>
-      <section id="code-examples" class="project-band explorer" data-explorer>
-        <h2>Inside the binding</h2>
-        <div class="explorer-layout">
-          <nav class="explorer-choices" aria-label="Inside the binding">
-            <a href="#query">Query</a><a href="#ownership">Owned values</a><a href="#abi">C ABI</a>
-          </nav>
-          <div class="specimens">
-            <section class="specimen" id="query" aria-label="Query">
-              <h3>Read a typed row</h3>
-              <p class="specimen-note">
-                The basic example opens an in-memory database, inserts a user and queries two columns. The
-                loop reads the ID as an integer and the name as bytes.
-              </p>
-              <figure class="code-specimen">
-                <figcaption>
-                  <a
-                    href="https://github.com/tzekid/turso.zig/blob/7d7083cf51c0aa65c2160777b32ec05a6cc865a7/examples/basic.zig#L25-L37"
-                    >examples/basic.zig · lines 25–37</a
-                  >
-                </figcaption>
-                <pre
-                  tabindex="0"
-                  aria-label="Zig source excerpt"
-                ><code><span class="tok-kw">var</span> rows = <span class="tok-kw">try</span> connection.query(
-    <span class="tok-string">&quot;SELECT id, name FROM users&quot;</span>,
-    &amp;.{},
-    .{},
-);
+
+      <p>
+        I wanted to use Turso from Zig, so I wrote the binding. It opens a local database file, or an
+        in-memory database for a test, and exposes Turso’s raw C declarations when you need to drop down a
+        level.
+      </p>
+      <p>With a connection open, this prints <code>Ada</code>:</p>
+
+      <pre class="project-code" tabindex="0" aria-label="Zig query example"><code><span class="tok-kw">var</span> rows = <span class="tok-kw">try</span> connection.queryParams(<span class="tok-string">&quot;SELECT ?1&quot;</span>, .{<span class="tok-string">&quot;Ada&quot;</span>}, .{});
 <span class="tok-kw">defer</span> rows.deinit();
 
 <span class="tok-kw">while</span> (<span class="tok-kw">try</span> rows.next()) |row| {
-    std.debug.print(<span class="tok-string">&quot;{d}: {s}\n&quot;</span>, .{
-        <span class="tok-kw">try</span> row.get(i64, 0),
-        <span class="tok-kw">try</span> row.get([]<span class="tok-kw">const</span> u8, 1),
-    });
+    std.debug.print(<span class="tok-string">&quot;{s}\n&quot;</span>, .{<span class="tok-kw">try</span> row.get([]<span class="tok-kw">const</span> u8, 0)});
 }</code></pre>
-              </figure>
-            </section>
-            <section class="specimen" id="ownership" aria-label="Owned values">
-              <h3>Keep a value after the query</h3>
-              <p class="specimen-note">
-                Text and blobs borrowed from the current row expire on the next operation on that statement.
-                The example makes owned copies before finishing the query.
-              </p>
-              <figure class="product-capture">
-                <a class="image-inspect" href="/projects/media/turso-row-lifetime.svg" aria-label="Enlarge image: Borrowed row data expires on the next statement operation. A toOwned copy survives until its owner frees it.">
-                  <img src="/projects/media/turso-row-lifetime.svg" width="760" height="334"
-                    alt="Borrowed row data expires on the next statement operation. A toOwned copy survives until its owner frees it." loading="lazy" decoding="async" />
-                </a>
-                <figcaption>
-                  Row and owner lifetimes · turso.zig documentation.
-                  <a class="image-inspect" href="/projects/media/turso-row-lifetime.svg">Full size</a>
-                </figcaption>
-              </figure>
-              <figure class="code-specimen">
-                <figcaption>
-                  <a
-                    href="https://github.com/tzekid/turso.zig/blob/7d7083cf51c0aa65c2160777b32ec05a6cc865a7/examples/values.zig#L47-L53"
-                    >examples/values.zig · lines 47–53</a
-                  >
-                </figcaption>
-                <pre
-                  tabindex="0"
-                  aria-label="Zig source excerpt"
-                ><code><span class="tok-comment">// These copies remain valid after the native row is advanced or released.</span>
-<span class="tok-kw">var</span> label = <span class="tok-kw">try</span> row.toOwned(init.gpa, 3);
-<span class="tok-kw">defer</span> label.deinit(init.gpa);
-<span class="tok-kw">var</span> owned_payload = <span class="tok-kw">try</span> row.toOwned(init.gpa, 4);
-<span class="tok-kw">defer</span> owned_payload.deinit(init.gpa);
 
-<span class="tok-kw">try</span> rows.finish(null);</code></pre>
-              </figure>
-              <p class="specimen-note">
-                The caller releases each copy using the allocator that made it.
-                <a
-                  href="https://github.com/tzekid/turso.zig/blob/7d7083cf51c0aa65c2160777b32ec05a6cc865a7/tests/ergonomics.zig#L272-L293"
-                  >Read the regression test</a
-                >
-              </p>
-            </section>
-            <section class="specimen" id="abi" aria-label="C ABI">
-              <h3>Follow the binding to its upstream API</h3>
-              <p class="specimen-note">
-                The build translates the pinned SDK Kit header. The raw module exposes those declarations
-                alongside the higher-level Zig interface.
-              </p>
-              <figure class="code-specimen">
-                <figcaption>
-                  <a
-                    href="https://github.com/tzekid/turso.zig/blob/7d7083cf51c0aa65c2160777b32ec05a6cc865a7/src/raw.zig#L7-L16"
-                    >src/raw.zig · lines 7–16</a
-                  >
-                </figcaption>
-                <pre
-                  tabindex="0"
-                  aria-label="Zig source excerpt"
-                ><code><span class="tok-kw">pub</span> <span class="tok-kw">const</span> c = @import(<span class="tok-string">&quot;turso_c&quot;</span>);
-<span class="tok-kw">pub</span> <span class="tok-kw">const</span> version = @import(<span class="tok-string">&quot;version.zig&quot;</span>);
+      <p>
+        Text and blobs belong to the current row. If you need a value after advancing the query, copy it
+        with <code>row.toOwned</code> first.
+      </p>
 
-<span class="tok-kw">test</span> <span class="tok-string">&quot;pinned ABI translates&quot;</span> {
-    _ = c.turso_database_t;
-    _ = c.turso_connection_t;
-    _ = c.turso_statement_t;
-    _ = c.turso_database_new;
-    _ = c.turso_statement_step;
-}</code></pre>
-              </figure>
-            </section>
-          </div>
-        </div>
-      </section>
-      <section class="project-band">
-        <h2>Run the examples</h2>
-        <div class="project-pair">
-          <div>
-            <h3>Basic query</h3>
-            <p>The basic example creates a table and reads its rows back.</p>
-            <pre class="run-command"><code>zig build example-basic</code></pre>
-          </div>
-          <div>
-            <h3>Value ownership</h3>
-            <p>The values example prints owned text and a blob after finishing the query.</p>
-            <pre class="run-command"><code>zig build example-values</code></pre>
-          </div>
-        </div>
-        <p class="specimen-note">
-          Run these from the repository with the
-          <a
-            href="https://github.com/tzekid/turso.zig/blob/7d7083cf51c0aa65c2160777b32ec05a6cc865a7/README.md#install"
-            >matching Zig, Rust and C toolchains</a
-          >.
-        </p>
-      </section>
-      <section class="project-band">
-        <h2>Who owns the memory?</h2>
-        <p>
-          A connection belongs to its database, and a row borrows from a statement. The binding checks
-          destruction order, but Zig does not enforce move-only types. Copying an owner by value can still
-          break that contract.
-        </p>
-        <a
-          href="https://github.com/tzekid/turso.zig/blob/7d7083cf51c0aa65c2160777b32ec05a6cc865a7/README.md#ownership-basics"
-          >Ownership contract</a
-        >
-      </section>
-      <footer class="project-pager">
-        <a href="/projects">All projects</a><a href="/projects/sparkdate">Next project · SparkDate</a>
+      <footer class="project-footer">
+        <a href="https://github.com/tzekid/turso.zig">Source and runnable examples on GitHub</a>
+        <a href="/projects">All projects</a>
       </footer>
     </main>
     <script
@@ -236,7 +93,7 @@
       data-site="f180dfe3-2081-4cd5-b4b2-1999d5fae1b3"
       data-page-type="project"
       data-content-id="turso-zig"
-      data-release="plosca-2026-11-29"
+      data-release="plosca-2026-11-30"
     ></script>
   </body>
 </html>

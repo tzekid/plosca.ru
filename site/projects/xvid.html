@@ -6,7 +6,7 @@
     <title>xvid | Mircea Ilie Ploscaru</title>
     <meta
       name="description"
-      content="How xvid resolves public X and Instagram links and saves the original file on the web or on iPhone."
+      content="Saves original photos and videos from public X and Instagram posts on the web or iPhone."
     />
     <link rel="canonical" href="https://plosca.ru/projects/xvid" />
     <meta name="author" content="Mircea Ilie Ploscaru" />
@@ -15,17 +15,17 @@
     <meta property="og:title" content="xvid | Mircea Ilie Ploscaru" />
     <meta
       property="og:description"
-      content="How xvid resolves public X and Instagram links and saves the original file on the web or on iPhone."
+      content="Saves original photos and videos from public X and Instagram posts on the web or iPhone."
     />
     <meta property="og:url" content="https://plosca.ru/projects/xvid" />
-    <meta property="og:image" content="https://plosca.ru/projects/media/xvid-home.webp" />
+    <meta property="og:image" content="https://plosca.ru/og-card.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="xvid | Mircea Ilie Ploscaru" />
     <meta
       name="twitter:description"
-      content="How xvid resolves public X and Instagram links and saves the original file on the web or on iPhone."
+      content="Saves original photos and videos from public X and Instagram posts on the web or iPhone."
     />
-    <meta name="twitter:image" content="https://plosca.ru/projects/media/xvid-home.webp" />
+    <meta name="twitter:image" content="https://plosca.ru/og-card.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
@@ -35,7 +35,6 @@
     <link rel="preload" as="font" type="font/woff2" href="/6xKtdSZaM9iE8KbpRA_hK1QN.woff2" crossorigin />
     <script src="/theme.js"></script>
     <script defer src="/nav.js"></script>
-    <script defer src="/projects.js"></script>
     <link rel="stylesheet" href="/style.css" />
     <link rel="stylesheet" href="/projects.css" />
   </head>
@@ -68,152 +67,36 @@
         </ul>
       </div>
     </nav>
-    <main id="main-content" class="project-page" tabindex="-1">
-      <header class="project-title">
-        <div class="project-heading">
-          <h1 class="page-heading">xvid</h1>
-          <a class="project-back" href="/projects">All projects</a>
-        </div>
-        <div class="project-kind">Media downloads · Zig / SwiftUI</div>
-        <p>
-          Paste a public X or Instagram post link. The Zig resolver finds the files the provider already
-          offers. Choosing a smaller resolution selects one of those files and preserves its original
-          encoding.
-        </p>
+    <main id="main-content" class="project-page project-note" tabindex="-1">
+      <header class="project-header">
+        <h1 class="page-heading">xvid</h1>
         <div class="project-actions">
           <a class="btn-primary" href="https://xvid.plosca.ru/">Open xvid</a>
-          <a href="https://github.com/tzekid/xvid">Source code</a>
+          <a href="https://github.com/tzekid/xvid">Source code on GitHub</a>
         </div>
       </header>
-      <section id="media-flow" class="project-band explorer" data-explorer>
-        <h2>Follow a download</h2>
-        <div class="explorer-layout">
-          <nav class="explorer-choices" aria-label="Follow a download">
-            <a href="#paste">Start screen</a>
-            <a href="#download">Completed download</a>
-            <a href="#iphone">Native iPhone app &amp; Share Extension</a>
-          </nav>
-          <div class="specimens">
-            <section class="specimen" id="paste" aria-label="Start screen">
-              <h3>Choose a post and a resolution</h3>
-              <p class="specimen-note">
-                Paste the post link to get the best available version, or turn on Choose resolution to
-                pick a smaller video.
-              </p>
-              <figure class="product-capture">
-                <a
-                  class="image-inspect"
-                  href="/projects/media/xvid-home.webp"
-                  aria-label="Enlarge image: Start screen with a link field, Choose resolution switch and Paste button"
-                >
-                  <img
-                    src="/projects/media/xvid-home.webp"
-                    width="858"
-                    height="546"
-                    alt="Start screen with a link field, Choose resolution switch and Paste button"
-                    loading="eager"
-                    decoding="async"
-                  />
-                </a>
-                <figcaption>
-                  Web start screen · xvid project documentation.
-                  <a class="image-inspect" href="/projects/media/xvid-home.webp">Full size</a>
-                </figcaption>
-              </figure>
-            </section>
-            <section class="specimen" id="download" aria-label="Completed download">
-              <h3>Where the bytes travel</h3>
-              <p class="specimen-note">
-                For X, the browser fetches the original directly from the X CDN. For Instagram, the
-                server downloads the selected photo or video and serves it from a temporary result page.
-                A carousel lets you choose the item.
-              </p>
-              <figure class="product-capture">
-                <a
-                  class="image-inspect"
-                  href="/projects/media/xvid-download.webp"
-                  aria-label="Enlarge image: Completed download with a video preview and Share and Download controls"
-                >
-                  <img
-                    src="/projects/media/xvid-download.webp"
-                    width="1173"
-                    height="1391"
-                    alt="Completed download with a video preview and Share and Download controls"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </a>
-                <figcaption>
-                  Web download result · xvid project documentation.
-                  <a class="image-inspect" href="/projects/media/xvid-download.webp">Full size</a>
-                </figcaption>
-              </figure>
-            </section>
-            <section class="specimen" id="iphone" aria-label="Native iPhone app &amp; Share Extension">
-              <h3>Resolve the post on the phone</h3>
-              <p class="specimen-note">
-                The iOS 17+ development build uses the same Zig resolver as the server. Paste into the
-                SwiftUI app or choose xvid from the Share Sheet.
-              </p>
-              <ol class="system-flow">
-                <li>
-                  <strong>Resolve</strong
-                  ><span
-                    >The app or Share Extension finds the original. A carousel opens an item
-                    picker.</span
-                  >
-                </li>
-                <li>
-                  <strong>Download</strong
-                  ><span>URLSession fetches the chosen file directly from the provider.</span>
-                </li>
-                <li>
-                  <strong>Save</strong
-                  ><span
-                    >PhotoKit requests add-only access. With Photos access denied, the original is
-                    available to export from Downloads.</span
-                  >
-                </li>
-              </ol>
-              <p class="specimen-note">
-                Both builds compile
-                <a
-                  href="https://github.com/tzekid/xvid/blob/5082ef25792fbd47d4e4228232978de196b4916a/src/x.zig"
-                  ><code>src/x.zig</code></a
-                >
-                and
-                <a
-                  href="https://github.com/tzekid/xvid/blob/5082ef25792fbd47d4e4228232978de196b4916a/src/instagram.zig"
-                  ><code>src/instagram.zig</code></a
-                >.
-                <a
-                  href="https://github.com/tzekid/xvid/blob/5082ef25792fbd47d4e4228232978de196b4916a/src/native.zig"
-                  ><code>src/native.zig</code></a
-                >
-                exposes the resolver to Swift. The development build has launched on an iPhone. Live
-                provider transfers and background completion still need verification on hardware.
-                <a
-                  href="https://github.com/tzekid/xvid/blob/5082ef25792fbd47d4e4228232978de196b4916a/docs/ios/VALIDATION.md"
-                  >Device validation</a
-                >.
-              </p>
-            </section>
-          </div>
-        </div>
-      </section>
-      <section class="project-band">
-        <h2>Saving an X original in the browser</h2>
-        <p>
-          The browser can prepare up to 64 MiB for download or sharing. A ZIP of several photos shares
-          that limit across all its files.
-        </p>
-        <p>
-          For a larger X video, desktop browsers with the File System Access save picker can stream up to
-          4 GiB straight to disk. Other browsers open the original so you can use their save controls.
-        </p>
-      </section>
-      <footer class="project-pager">
-        <a href="/projects">All projects</a><a href="/projects/cloudio">Next project · Cloudio</a>
+
+      <p>
+        I wanted a simple way to save photos and videos from public X and Instagram posts without
+        re-encoding them. Paste a post link to get the best available version, or pick a smaller resolution
+        the provider already offers.
+      </p>
+      <p>
+        A small Zig resolver finds the media URLs. For X posts, your browser downloads the file straight
+        from X’s CDN without passing through my server. For Instagram, the server fetches the selected photo
+        or video and serves it from a temporary page.
+      </p>
+      <p>
+        There is also an iPhone development build (SwiftUI app and Share Extension) that compiles the same
+        Zig resolver so the phone can resolve and download posts directly without a server.
+        <a href="https://github.com/tzekid/xvid/blob/5082ef25792fbd47d4e4228232978de196b4916a/ios/README.md"
+          >iPhone build notes</a
+        >.
+      </p>
+
+      <footer class="project-footer">
+        <a href="https://github.com/tzekid/xvid">Source code on GitHub</a>
+        <a href="/projects">All projects</a>
       </footer>
     </main>
     <script
@@ -222,7 +105,7 @@
       data-site="f180dfe3-2081-4cd5-b4b2-1999d5fae1b3"
       data-page-type="project"
       data-content-id="xvid"
-      data-release="plosca-2026-11-29"
+      data-release="plosca-2026-11-30"
     ></script>
   </body>
 </html>
