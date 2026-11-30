@@ -128,9 +128,9 @@ async function runDesktopJourneys(browser, engineName) {
 
             // Enter card and select text inside body.
             const bodyBox = await firstNote.locator(".link-note__body").boundingBox();
-            await page.mouse.move(bodyBox.x + 8, bodyBox.y + bodyBox.height / 2);
+            await page.mouse.move(bodyBox.x + 8, bodyBox.y + 10);
             await page.mouse.down();
-            await page.mouse.move(bodyBox.x + Math.min(120, bodyBox.width - 8), bodyBox.y + bodyBox.height / 2, { steps: 4 });
+            await page.mouse.move(bodyBox.x + Math.min(120, bodyBox.width - 8), bodyBox.y + 10, { steps: 4 });
             await page.mouse.up();
             assert.ok((await page.evaluate(() => window.getSelection().toString().trim().length)) > 0, "Note text must be selectable");
             assert.equal(await firstNote.isVisible(), true, "Selecting text must keep the note open");

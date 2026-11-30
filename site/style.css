@@ -456,19 +456,15 @@ img {
 }
 .writing-entry time { white-space: nowrap; }
 .about-page > #title-block-header { max-width: 44rem; }
-.independent-projects { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.5rem 2.5rem; }
-.independent-projects .timeline-project { min-width: 0; }
+.about-projects-summary { max-width: 65ch; }
+.about-projects-summary p { font-size: 1rem; line-height: 1.65; }
+.about-projects-summary a { text-decoration: underline; text-underline-offset: .18em; }
 .about-section[id], .timeline-project[id] { scroll-margin-top: 2rem; }
 .project-context { display: none; }
 .timeline-project:target .project-context { display: block; color: var(--color-ink-muted); font-size: .88rem; margin-bottom: .45rem; }
 .timeline-project:target h3 { color: var(--color-brand-dark); font-family: var(--font-display); font-size: 1.12rem; }
 .period-projects { display: block; color: var(--color-ink-muted); font-weight: 400; font-size: .9rem; margin-top: .35rem; }
-.dated-section { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem 1rem; justify-content: space-between; }
-.dated-section > span { color: var(--color-ink-muted); font-size: .9rem; }
-.independent-projects .timeline-project { padding: .8rem 0 0; border-top: 1px solid var(--color-brand-border-soft); }
-.independent-projects .timeline-project::before { content: none; }
-.independent-projects .timeline-project h3 { font-family: var(--font-display); font-size: 1.12rem; line-height: 1.5; font-weight: 400; }
-.independent-projects .timeline-project p:not(.timeline-project-stack), .timeline-panel .timeline-project p:not(.timeline-project-stack) { font-size: 1rem; line-height: 1.65; }
+.timeline-panel .timeline-project p:not(.timeline-project-stack) { font-size: 1rem; line-height: 1.65; }
 .timeline-project[id]:target {
   padding: .8rem .9rem .9rem 1.15rem;
   scroll-margin-top: 0;
@@ -499,7 +495,7 @@ img {
 .project-permalink:hover, .project-permalink:focus-visible { color: var(--color-brand-dark); text-decoration: underline; }
 @media (pointer: coarse) { .project-permalink { min-width: 44px; min-height: 44px; } }
 .context-role { display: block; }
-.independent-projects p a, article:not(.about-page) p a:not(.up-btn) { text-decoration: underline; text-underline-offset: .18em; }
+article:not(.about-page) p a:not(.up-btn) { text-decoration: underline; text-underline-offset: .18em; }
 .experience-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .35rem 1rem; }
 .experience-heading button { font: inherit; font-size: .94rem; color: var(--color-brand-dark); background: transparent; border: 0; padding: .45rem .2rem; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
 .experience-heading button:focus-visible { outline: 2px solid var(--color-brand-dark); outline-offset: 2px; }
@@ -508,12 +504,11 @@ img {
 @media (pointer: coarse) { .experience-heading button { min-height: 44px; } }
 
 /* A whole job row is one link. Only its title carries the interactive underline. */
-.home-index a, .independent-projects h3 a {
+.home-index a {
   text-decoration-thickness: 1px;
   text-underline-offset: .22em;
 }
 :is(.section-bar, .software-head, .writing-entry) a:focus-visible,
-.independent-projects h3 a:focus-visible,
 .work-index a:focus-visible .work-name { text-decoration-line: underline; }
 @media (min-width: 741px) {
   .software-card:nth-child(n + 3) {
@@ -533,7 +528,6 @@ img {
     padding-top: 1.15rem;
     border-top: 1px solid var(--color-brand-border-soft);
   }
-  .independent-projects { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
 }
 @media (pointer: coarse) {
   .logo a { display: inline-flex; align-items: center; min-height: 44px; }
@@ -1510,14 +1504,13 @@ html:has(#resume-reader[open]) { overflow: hidden; }
   margin: 0 0 1rem;
 }
 .fact-badges {
-  margin-bottom: 18px;
   display: flex;
   flex-wrap: wrap;
   gap: calc(var(--spacing) * 2.5);
 }
-.fact-badges .fact, .pill-list li {
+.fact-badges .fact {
   display: inline-block;
-  border-radius: calc(infinity * 1px);
+  border-radius: 14px;
   border: 1px solid var(--color-brand-border-soft);
   background-color: var(--color-brand-wash);
   padding-inline: calc(var(--spacing) * 3);
@@ -1532,23 +1525,6 @@ html:has(#resume-reader[open]) { overflow: hidden; }
   transition-property: background-color, border-color;
   transition-timing-function: var(--default-transition-timing-function);
   transition-duration: 200ms;
-}
-.fact-badges .fact {
-  border-radius: 14px;
-}
-
-.pill-list {
-  display: flex;
-  list-style-type: none;
-  flex-wrap: wrap;
-  gap: calc(var(--spacing) * 2);
-  padding: 0;
-  margin: 4px 0 0;
-}
-.pill-neutral {
-  border-color: var(--color-brand-border-soft);
-  background-color: var(--color-panel-soft);
-  color: var(--color-ink-muted);
 }
 .competency-columns {
   display: grid;
@@ -1766,15 +1742,6 @@ html:has(#resume-reader[open]) { overflow: hidden; }
   overflow: hidden;
   margin-left: var(--timeline-content-start);
   padding: 0 3.5rem 1.75rem 0;
-}
-.timeline-intro {
-  margin: 0;
-  color: var(--color-ink-soft);
-  font-size: 0.9em;
-  line-height: 1.55;
-}
-.timeline-intro + .timeline-projects {
-  margin-top: calc(var(--spacing) * 5);
 }
 .timeline-projects {
   display: grid;
@@ -2153,7 +2120,7 @@ html:has(#resume-reader[open]) { overflow: hidden; }
   .competency-columns {
     grid-template-columns: 1fr;
   }
-  .fact-badges .fact, .pill-list li {
+  .fact-badges .fact {
     padding-inline: calc(var(--spacing) * 2.5);
     padding-top: 5px;
     padding-bottom: var(--spacing);
@@ -2208,7 +2175,6 @@ html:has(#resume-reader[open]) { overflow: hidden; }
     text-decoration-line: underline;
   }
   :is(.section-bar, .software-head, .writing-entry) a:hover,
-  .independent-projects h3 a:hover,
   .work-index a:hover .work-name { text-decoration-line: underline; }
   .work-index a:hover { text-decoration-line: none; }
   .section-more:hover,

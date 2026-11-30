@@ -200,9 +200,6 @@
                         </summary>
                         <div class="timeline-panel">
                             <div class="timeline-panel-inner">
-                                <p class="timeline-intro">
-                                    We built a lot around the BI team. These are the projects I would actually tell you about.
-                                </p>
                                 <div class="timeline-projects">
                                     <section class="timeline-project" id="bi-platform" tabindex="-1">
                                         <span class="project-context">Northern Data AG · 2021–2025<span class="context-role">Full‑Stack Developer / BI Analyst / Data Engineer</span></span>
@@ -224,9 +221,8 @@
                                         <p>
                                             For over two years I designed and maintained the FastAPI
                                             service that Finance, Controlling and Treasury used to pull
-                                            company data into Excel: auth, rate limits, caching,
-                                            background work, streaming, monitoring and all the other
-                                            unglamorous things that keep an internal API useful.
+                                            company data into Excel. I handled authentication, rate
+                                            limits, caching, background jobs, streaming and monitoring.
                                         </p>
                                         <p class="timeline-project-stack">
                                             FastAPI · OpenAPI · RBAC · Excel
@@ -236,11 +232,10 @@
                                         <span class="project-context">Northern Data AG · 2021–2025<span class="context-role">Full‑Stack Developer / BI Analyst / Data Engineer</span></span>
                                         <h3>Mining analytics<a class="project-permalink" href="#mining-analytics" aria-label="Link to Mining analytics">#</a></h3>
                                         <p>
-                                            Minute-level mining data came from
-                                            BigQuery, landed cheaply in Azure
-                                            Blob Storage and stayed queryable in
-                                            Snowflake. Python ETL and Power BI
-                                            did the rest.
+                                            We moved minute-level mining data from BigQuery into Azure
+                                            Blob Storage to keep storage costs low, queried it in
+                                            Snowflake, and built the pipelines and dashboards with
+                                            Python and Power BI.
                                         </p>
                                         <p class="timeline-project-stack">
                                             BigQuery · Azure · Snowflake · Power BI
@@ -250,12 +245,10 @@
                                         <span class="project-context">Northern Data AG · 2021–2025<span class="context-role">Full‑Stack Developer / BI Analyst / Data Engineer</span></span>
                                         <h3>Bitcoin sales<a class="project-permalink" href="#bitcoin-sales" aria-label="Link to Bitcoin sales">#</a></h3>
                                         <p>
-                                            A rule-based Coinbase Prime selling
-                                            script and a Teams bot for balances
-                                            and trades. The bot eventually lost
-                                            a fight with webhook deprecation;
-                                            the selling script kept doing its
-                                            job.
+                                            I built a rule-based Coinbase Prime selling script and a
+                                            Teams bot for balances and trades. The bot stopped working
+                                            when Teams deprecated its webhooks, while the selling
+                                            script kept running.
                                         </p>
                                         <p class="timeline-project-stack">
                                             Python · Coinbase Prime · Teams
@@ -280,13 +273,12 @@
                                         <span class="project-context">Northern Data AG · 2021–2025<span class="context-role">Full‑Stack Developer / BI Analyst / Data Engineer</span></span>
                                         <h3>SWIFT statement converter<a class="project-permalink" href="#swift-statement-converter" aria-label="Link to SWIFT statement converter">#</a></h3>
                                         <p>
-                                            The expensive in-house software
-                                            could not read some bank statements,
-                                            so I wrote a parser and a small
-                                            SvelteKit upload / download UI. POC
-                                            in a few hours, <strong>MVP in two days</strong>; it
-                                            stayed as the thing Finance used
-                                            when the expensive thing failed.
+                                            Our in-house software couldn’t read some bank statements,
+                                            so I wrote a parser and a small SvelteKit page where
+                                            Finance could upload a file and download the converted
+                                            result. I had a prototype in a few hours and an
+                                            <strong>MVP in two days</strong>, and Finance kept using it
+                                            whenever the existing tool failed.
                                         </p>
                                         <p class="timeline-project-stack">
                                             Python · SvelteKit · Excel
@@ -297,12 +289,10 @@
                                         <span class="project-context">Northern Data AG · 2021–2025<span class="context-role">Full‑Stack Developer / BI Analyst / Data Engineer</span></span>
                                         <h3>Ask the database<a class="project-permalink" href="#ask-the-database" aria-label="Link to Ask the database">#</a></h3>
                                         <p>
-                                            Telegram in, SQL out: GPT and n8n
-                                            translated questions into queries
-                                            against a mirrored database and
-                                            returned text, CSV or Excel. A
-                                            deliberately bounded POC for PMO and
-                                            Operations.
+                                            I built a prototype for PMO and Operations where they could
+                                            ask a question in Telegram and get results back as text,
+                                            CSV or Excel. GPT and n8n turned each question into SQL and
+                                            ran it against a mirrored database.
                                         </p>
                                         <p class="timeline-project-stack">
                                             n8n · PostgreSQL · Telegram · GPT
@@ -312,12 +302,10 @@
                                         <span class="project-context">Northern Data AG · 2021–2025<span class="context-role">Full‑Stack Developer / BI Analyst / Data Engineer</span></span>
                                         <h3>HPC + CRM data<a class="project-permalink" href="#hpc-crm-data" aria-label="Link to HPC + CRM data">#</a></h3>
                                         <p>
-                                            Connected Nautobot, GCP metrics,
-                                            HubSpot, on-prem HPC, Azure and
-                                            Databricks. The point was not
-                                            collecting cloud names; it was
-                                            linking sales data to what the
-                                            machines were actually doing.
+                                            I connected HubSpot sales data with network inventory from
+                                            Nautobot, GCP metrics and our on-premises HPC clusters,
+                                            using Azure and Databricks to report on how sales lined up
+                                            with machine usage.
                                         </p>
                                         <p class="timeline-project-stack">
                                             Databricks · GCP · HubSpot · Grafana
@@ -354,12 +342,11 @@
                                         <p>
                                             I trained a TensorFlow / Keras model to count Varroa mites.
                                             The setup combined four synchronized cameras, image
-                                            stitching and a Raspberry Pi with a TPU. It turned a one-to-two minute
-                                            measurement into <strong>12–18 seconds</strong>
-                                            without trading away accuracy; I
-                                            also supervised the labelling work
-                                            and checked the results with the
-                                            researchers.
+                                            stitching and a Raspberry Pi with a TPU. That cut a
+                                            one-to-two minute measurement down to
+                                            <strong>12–18 seconds</strong> with the same accuracy. I
+                                            also supervised the data labelling and verified the results
+                                            with the researchers.
                                         </p>
                                         <p class="timeline-project-stack">
                                             Python · TensorFlow · Raspberry Pi · TPU
@@ -395,10 +382,9 @@
                                         <span class="project-context">Consist · Cloudflight · SINETCON · 2019–2021<span class="context-role">Earlier Engineering Work</span></span>
                                         <h3>Splunk CI/CD · Consist<a class="project-permalink" href="#splunk-ci-cd-consist" aria-label="Link to Splunk CI/CD · Consist">#</a></h3>
                                         <p>
-                                            A Jenkins pipeline for Splunk
-                                            projects across AWS and VMware, with
-                                            fresh-instance tests, documentation
-                                            and rollout to a three-person team.
+                                            I built a Jenkins pipeline for Splunk deployments on AWS
+                                            and VMware, added fresh-instance tests, wrote the
+                                            documentation and rolled it out to a three-person team.
                                         </p>
                                         <p class="timeline-project-stack">
                                             Jenkins · Splunk · AWS · VMware
@@ -408,12 +394,9 @@
                                         <span class="project-context">Consist · Cloudflight · SINETCON · 2019–2021<span class="context-role">Earlier Engineering Work</span></span>
                                         <h3>Airport-gate vision · Cloudflight<a class="project-permalink" href="#airport-gate-vision-cloudflight" aria-label="Link to Airport-gate vision · Cloudflight">#</a></h3>
                                         <p>
-                                            TensorFlow / Keras people and object
-                                            detection on TPU hardware, plus the
-                                            Flask / MySQL / jQuery dashboard
-                                            around it. I worked across the model,
-                                            backend, frontend and data—the
-                                            full-stack habit started early.
+                                            Our model ran on a TPU and detected people and objects at
+                                            airport gates. I worked on the TensorFlow and Keras model,
+                                            the data pipeline and the Flask, MySQL and jQuery dashboard.
                                         </p>
                                         <p class="timeline-project-stack">
                                             TensorFlow · Flask · MySQL · TPU
@@ -423,12 +406,10 @@
                                         <span class="project-context">Consist · Cloudflight · SINETCON · 2019–2021<span class="context-role">Earlier Engineering Work</span></span>
                                         <h3>Recruiting &amp; skills · SINETCON<a class="project-permalink" href="#recruiting-skills-sinetcon" aria-label="Link to Recruiting &amp; skills · SINETCON">#</a></h3>
                                         <p>
-                                            An internal Laravel / PostgreSQL /
-                                            jQuery tool for recruiting, skills
-                                            and project matching, fed by
-                                            LinkedIn / Xing profile data. Built
-                                            while also doing third-level support
-                                            and leading a small hardware rollout.
+                                            I built an internal Laravel, PostgreSQL and jQuery tool
+                                            that used LinkedIn and Xing profile data to match
+                                            candidates’ skills to projects, while also handling
+                                            third-level support and leading a small hardware rollout.
                                         </p>
                                         <p class="timeline-project-stack">
                                             Laravel · PostgreSQL · jQuery
@@ -441,109 +422,31 @@
                 </div>
             </section>
             <section class="about-section" id="independent-work" data-analytics-section="projects">
-                <header class="about-section-head dated-section"><h2>Independent Product Work</h2><span>2025–present · <a href="/projects">All projects</a></span></header>
-                <div class="independent-projects">
-                    <section class="timeline-project">
-                        <h3><a href="/projects/analytico">Analytico</a></h3>
-                        <p>
-                            Self-hosted web analytics running on this site: one Zig process,
-                            embedded SQLite, three server-enforced privacy modes and
-                            <a href="https://github.com/tzekid/analytico">dated benchmarks</a>.
-                        </p>
-                        <p class="timeline-project-stack">
-                            Zig · SQLite · Server-rendered HTML
-                        </p>
-                    </section>
-                    <section class="timeline-project">
-                        <h3><a href="/projects/typer">typer</a></h3>
-                        <p>
-                            Monkeytype’s rules rebuilt in Odin: one 1.3 MB server binary, a
-                            46 KB Brotli WebAssembly typing island and server-replayed
-                            leaderboards, live at <a href="https://typer.plosca.ru">typer.plosca.ru</a>.
-                        </p>
-                        <p class="timeline-project-stack">
-                            Odin · WebAssembly · SQLite
-                        </p>
-                    </section>
-                    <section class="timeline-project">
-                        <h3><a href="/projects/xvid">xvid</a></h3>
-                        <p>
-                            Save original X and Instagram photos and videos without recompression.
-                            One Zig resolver powers both <a href="https://xvid.plosca.ru/">xvid.plosca.ru</a>
-                            and a native SwiftUI iPhone app and Share Extension running on-device.
-                        </p>
-                        <p class="timeline-project-stack">
-                            Zig · SwiftUI · iOS Share Extension
-                        </p>
-                    </section>
-                    <section class="timeline-project">
-                        <h3><a href="/projects/cloudio">Cloudio</a></h3>
-                        <p>
-                            Single-VPS control plane for routes, DNS, containers and audit
-                            history. Previews Caddy fragment changes, verifies reloads and
-                            restores automatically on failure.
-                        </p>
-                        <p class="timeline-project-stack">
-                            Zig · SQLite · Caddy · Cloudflare
-                        </p>
-                    </section>
-                    <section class="timeline-project">
-                        <h3><a href="/projects/turso-zig">turso.zig</a></h3>
-                        <p>
-                            Unofficial Zig binding for Turso’s SDK Kit C ABI with checked row
-                            lifetimes, <a href="https://github.com/tzekid/turso.zig/tree/master/examples">runnable examples</a>
-                            and raw C declarations under <code>turso.raw.c</code>.
-                        </p>
-                        <p class="timeline-project-stack">
-                            Zig · Turso · C ABI
-                        </p>
-                    </section>
-                    <section class="timeline-project">
-                        <h3><a href="/projects/sparkdate">SparkDate</a></h3>
-                        <p>
-                            Event-commerce and operations software for in-person speed dating
-                            in Frankfurt (<a href="https://sparkdate.love/">sparkdate.love</a>):
-                            Stripe tickets, round pairings and mutual match reveals.
-                        </p>
-                        <p class="timeline-project-stack">
-                            Zig · Turso · Stripe · HTML
-                        </p>
-                    </section>
-                    <section class="timeline-project">
-                        <h3><a href="/projects/web-zig">web.zig</a></h3>
-                        <p>
-                            Small Zig libraries for server-rendered HTTP and HTML primitives
-                            without turning into a framework.
-                        </p>
-                        <p class="timeline-project-stack">
-                            Zig · HTTP · Server-rendered HTML
-                        </p>
-                    </section>
+                <header class="about-section-head"><h2>Personal projects</h2></header>
+                <div class="about-projects-summary">
+                    <p class="no-top-margin">
+                        Most of my side projects start the same way: I use a service, find it
+                        bloated, and rewrite the parts I need with a cleaner UX. I built
+                        <a href="/projects/sparkdate">SparkDate</a> for speed dating in Frankfurt,
+                        <a href="/projects/analytico">Analytico</a> for analytics on both SparkDate
+                        and this site, <a href="/projects/cloudio">Cloudio</a> to manage my VPS,
+                        and <a href="/projects/typer">typer</a> and
+                        <a href="/projects/xvid">xvid</a> as small everyday tools.
+                    </p>
+                    <p><a href="/projects">All projects →</a></p>
                 </div>
             </section>
 
             <section class="about-section" id="at-a-glance" data-analytics-section="overview">
                 <header class="about-section-head">
-                    <h2>At a Glance</h2>
+                    <h2>Location and languages</h2>
                 </header>
                 <div class="fact-badges">
-                    <span class="fact">Focus: Full-stack engineering &amp; data platforms</span>
-                    <span class="fact"
-                        >Strengths: Automation &amp; observability</span
-                    >
-                    <span class="fact">Location: Frankfurt</span>
-                    <span class="fact"
-                        >Languages: EN / DE / RO / FR (basic)</span
-                    >
+                    <span class="fact">Frankfurt</span>
+                    <span class="fact">Romanian (native)</span>
+                    <span class="fact">German &amp; English (fluent)</span>
+                    <span class="fact">French (basic)</span>
                 </div>
-                <ul class="pill-list">
-                    <li>Full‑Stack</li>
-                    <li>Data Eng</li>
-                    <li>BI</li>
-                    <li>ML</li>
-                    <li>CI/CD</li>
-                    <li class="pill-neutral">Observability</li>
-                </ul>
             </section>
 
             <section class="about-section" data-analytics-section="expertise">
@@ -566,7 +469,7 @@
                             <li>Data modeling and lineage</li>
                             <li>ETL / ELT orchestration</li>
                             <li>Data quality &amp; validation</li>
-                            <li>Metrics and operational reporting</li>
+                            <li>Metrics, BI and operational reporting</li>
                         </ul>
                     </div>
                     <div class="competency-col">
@@ -575,7 +478,7 @@
                             <li>AWS imports with S3 and SQS</li>
                             <li>Python pipelines on Azure Databricks</li>
                             <li>Go services with SQLite</li>
-                            <li>Versioned rules, logging and tracing</li>
+                            <li>Automation, logging and tracing</li>
                         </ul>
                     </div>
                 </div>
@@ -583,14 +486,13 @@
 
             <section class="about-section" id="connect" data-analytics-section="contact">
                 <header class="about-section-head">
-                    <h2>Connect</h2>
+                    <h2>Contact</h2>
                 </header>
                 <div class="connect-grid">
                     <div>
                         <p class="no-top-margin">
-                            Based in Frankfurt. Open to high‑impact product /
-                            platform / data infrastructure roles (remote /
-                            hybrid).
+                            Based in Frankfurt. Open to remote or hybrid engineering roles on
+                            product, platform or data infrastructure teams.
                         </p>
                         <div class="cta-row">
                             <a
