@@ -7,7 +7,7 @@ assert.ok(base, 'Set PLOSCA_BASE_URL');
 
 const PROJECTS = [
     ['analytico', 'Analytico', 'Source code and setup on GitHub', 'https://github.com/tzekid/analytico'],
-    ['typer', 'typer', 'Take a typing test', 'https://typer.plosca.ru'],
+    ['typer', 'typer', 'typer.plosca.ru (take a typing test)', 'https://typer.plosca.ru'],
     ['xvid', 'xvid', 'Open xvid', 'https://xvid.plosca.ru/'],
     ['cloudio', 'Cloudio', 'Source code on GitHub', 'https://github.com/tzekid/cloudio'],
     ['sparkdate', 'SparkDate', 'Visit SparkDate', 'https://sparkdate.love/'],

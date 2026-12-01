@@ -195,6 +195,12 @@ body:has(.atlas) { --page-width: 83rem; }
 .mode-name small { display: block; font: 500 .78rem/1.4 var(--font-mono); color: var(--color-ink-muted); }
 
 /* typer */
+.typer-story { --color-ink-muted: light-dark(#625954, #c1bbb6); }
+.typer-story > section > p:not(.fine) { font-size: clamp(1.0625rem, 1.3vw, 1.125rem); line-height: 1.45; }
+.typer-story .practice-copy p { font-size: 1.0625rem; line-height: 1.47; }
+.typer-story .chart-pairs h3, .correction > strong, .typer-metrics dt { color: var(--color-ink-muted); font-weight: 700; }
+.correction > strong { font-size: .9375rem; }
+.typer-story .scoring-grid + .fine { font-size: .9375rem; }
 .typing-hero, .scoring-grid, .practice-grid { display: grid; align-items: start; gap: 1rem clamp(1rem, 2vw, 2rem); }
 .typing-hero { grid-template-columns: minmax(0, .56fr) minmax(0, 1fr); }
 .typing-hero figure, .scoring-grid figure { align-self: stretch; display: grid; background: var(--inset); align-items: center; }
@@ -206,6 +212,7 @@ body:has(.atlas) { --page-width: 83rem; }
 .chart-pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.8rem; }
 .chart-pairs h3 { font: 600 .85rem/1.5 var(--font-sans); }
 .chart-row { display: grid; grid-template-columns: 5.2rem minmax(0, 1fr) 4rem; align-items: center; gap: .4rem; font-size: .87rem; }
+.chart-row span:first-child { font-weight: 700; }
 .chart-row svg { width: 100%; height: 1.75rem; overflow: visible; }
 .chart-row span:last-child { font: 500 .8rem var(--font-mono); }
 .chart-row .bar { stroke: var(--color-ink-soft); stroke-width: 5; }
@@ -232,6 +239,8 @@ body:has(.atlas) { --page-width: 83rem; }
 .replay-state small { font: .82rem var(--font-mono); color: var(--color-ink-muted); }
 .replay-state p { margin-bottom: 0; }
 .practice-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+.practice-copy { grid-column: 2; grid-row: 1; }
+.practice-grid figure { grid-column: 1; grid-row: 1; }
 .practice-grid h3 { margin-top: .65rem; font-size: 1.55rem; }
 .practice-grid img { width: 84%; margin-inline: auto; }
 .typer-metrics { grid-template-columns: repeat(3,minmax(0,1fr)); }
@@ -265,6 +274,7 @@ body:has(.atlas) { --page-width: 83rem; }
   .typing-hero { gap: .6rem; }
   .typing-hero figure { min-height: auto; }
   .typing-hero .lead { margin-bottom: .2rem; }
+  .practice-copy, .practice-grid figure { grid-column: auto; grid-row: auto; }
   .chart-pairs { gap: .9rem; }
   .typer-metrics { gap: .65rem; }
   .typer-metrics dd { font-size: clamp(1.14rem, 4.8vw, 1.65rem); }

@@ -120,9 +120,7 @@
             </picture>
           </a>
         </figure>
-        <a class="try-typer" href="https://typer.plosca.ru"
-          >Take a typing test <span aria-hidden="true">↗</span></a
-        >
+        <a class="try-typer" href="https://typer.plosca.ru">typer.plosca.ru <span aria-hidden="true">↗</span><span class="sr-only"> (take a typing test)</span></a>
       </header>
       <section>
         <h2>From keypress to screen</h2>
@@ -180,21 +178,32 @@
         </p>
         <details id="measurement-notes" class="measurement-notes">
           <summary>Measurement notes</summary>
+          <h3>Latency</h3>
           <p>
-            The v1 comparison ran interleaved typing tests on the same laptop. Each sample starts at the operating
-            system’s input timestamp and ends at the next presented frame. Both pairs use the same scale. The 7 MB
-            server figure in the gallery comes from a separate local v1 measurement.
+            The v1 comparison comes from monkeytype_super_perf/PLAN.md, section 1. Chrome 154 ran interleaved
+            tests on a 16 GB Apple M1 on 20 October 2026. The measure runs from the OS input timestamp to the
+            next presented frame. Median key-to-paint was 15.3 vs 10.7 ms unthrottled and 27.6 vs 10.3 ms with 4×
+            CPU throttling (Monkeytype vs typer v1). The v1 server’s 7 MB RSS belongs to a separate local test.
           </p>
-          <h3>The saved run</h3>
+          <h3>One recorded correction</h3>
           <p>
-            The example below comes from a local ten-word test. The browser recorded 154 timed input events.
-            The server replayed them and saved a valid result of 103.52 WPM and 98% accuracy over 5.68 seconds.
+            Captured a ten-word run through the local browser app. The first word was life. The saved TYR1 record
+            contains 154 timed input events. Relative to the first inserted letter, z arrived at 133 ms,
+            Backspace at 258 ms and the last e at 491 ms. SQLite recorded one valid result at 103.52 WPM, 98%
+            accuracy and 5.68 seconds. The screenshot is the server’s rendered /results/1.
           </p>
-          <h3>Production footprint · 1 December 2026</h3>
+          <h3>Production footprint</h3>
           <p>
-            The Linux executable was 1,375,448 bytes. Five resident-memory readings, half a second apart, each
-            showed 18,236 KiB. The browser downloaded 48,482 bytes of Brotli-compressed WebAssembly with the
-            English word list included.
+            VPS release e10de35, 1 December 2026. The running Linux executable was 1,375,448 bytes. Five VmRSS
+            readings, half a second apart, were 18,236 KiB (18.7 decimal MB). The public core.8a68a60c11.wasm
+            resource transferred 48,482 bytes with Brotli encoding. The English word list is embedded.
+          </p>
+          <h3>Screen evidence</h3>
+          <p>
+            The test surface, phone and key-map images come from typer/docs/screenshots. These are sample
+            accounts. The replay example and saved-result screen are a separate local run; its input was
+            automated. Architecture sources: src/engine/record.odin, src/engine/stats.odin, src/island and
+            src/server.
           </p>
         </details>
       </section>
@@ -219,6 +228,7 @@
             </div>
             <details>
               <summary>Replay the correction</summary>
+              <p>The first word was “life”. Step through the input that the Odin engine replayed on the server.</p>
               <fieldset>
                 <legend class="sr-only">Replay step</legend>
                 <label><input type="radio" name="step" value="mistype" aria-describedby="mistype-description" checked /> Mistype</label>
@@ -252,6 +262,7 @@
                   </p>
                 </div>
               </fieldset>
+              <p class="fine">Local 10-word demo · 104 WPM · 98% accuracy · 5.68 seconds</p>
             </details>
           </div>
           <figure>
@@ -290,6 +301,15 @@
       <section>
         <h2>What should I practice next?</h2>
         <div class="practice-grid">
+          <div class="practice-copy">
+            <h3 class="desktop-copy">19 misses on m</h3>
+            <p>
+              <span class="desktop-copy">The demo typist missed m in 19 of 252 attempts.</span>
+              <span class="phone-copy">In this demo profile, m was missed 19 times in 252 attempts.</span>
+              Fixing a mistake with Backspace still leaves it on the map. I can see what to work on even when the
+              finished words look right.
+            </p>
+          </div>
           <figure>
             <a
               class="image-inspect"
@@ -318,13 +338,6 @@
             </a>
             <figcaption>Key accuracy across the sample profile’s tests.</figcaption>
           </figure>
-          <div>
-            <h3>19 misses on m</h3>
-            <p>
-              The demo typist missed m in 19 of 252 attempts. Fixing a mistake with Backspace still leaves it on
-              the map. I can see what to work on even when the finished words look right.
-            </p>
-          </div>
         </div>
       </section>
       <section>
