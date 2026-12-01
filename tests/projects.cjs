@@ -41,6 +41,28 @@ async function visitProjects(browser, options) {
             assert.equal(await primary.getAttribute('href'), expectedHref);
             assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${slug} must not overflow horizontally`);
 
+            if (slug === 'typer') {
+                const correction = page.locator('.correction');
+                await correction.getByText('Replay the correction', { exact: true }).click();
+                for (const [label, time, key] of [['Mistype', 133, 'z'], ['Backspace', 258, '⌫'], ['Correct', 491, 'e']]) {
+                    await correction.getByRole('radio', { name: label }).check();
+                    const stage = correction.locator('.replay-state:visible');
+                    assert.equal(await stage.locator('small').innerText(), time + ' ms after the first letter');
+                    assert.equal(await stage.locator('kbd.used').innerText(), key);
+                }
+                // Follow the selected theme even when it differs from the browser's preference.
+                await page.getByRole('button', { name: 'Switch to dark theme' }).click();
+                await page.locator('.typing-hero .image-inspect').click();
+                const dialog = page.getByRole('dialog');
+                await dialog.waitFor();
+                const fullImage = dialog.locator('img');
+                const expected = isNarrow ? 'typer-phones-dark.webp' : 'typer-hero-dark.webp';
+                assert.ok((await fullImage.getAttribute('src')).endsWith(expected));
+                await fullImage.evaluate(img => img.decode());
+                await dialog.getByRole('button', { name: 'Close' }).click();
+                await page.getByRole('button', { name: 'Switch to light theme' }).click();
+            }
+
             if (slug === 'cloudio') {
                 // Focused crop opens the full original in the native lightbox dialog once deferred projects.js runs.
                 await page.locator('dialog.project-viewer').waitFor({ state: 'attached' });
@@ -70,6 +92,17 @@ async function visitProjects(browser, options) {
             }
 
             if (slug === 'analytico') {
+                await page.locator('#measurement-notes summary').click();
+                assert.ok(await page.getByText(/32 clients on the same VM/).last().isVisible());
+                for (const [mode, file] of [['Lite', 'lite'], ['Session', 'funnel'], ['Full', 'heatmap']]) {
+                    await page.locator('.mode-list').getByRole('link', { name: new RegExp('^' + mode) }).click();
+                    const report = page.getByRole('dialog');
+                    await report.waitFor();
+                    const capture = report.locator('img');
+                    assert.ok((await capture.getAttribute('src')).endsWith('analytico-' + file + '.webp'));
+                    await capture.evaluate(img => img.decode());
+                    await report.getByRole('button', { name: 'Close' }).click();
+                }
                 const allProjects = page.locator('.project-footer').getByRole('link', { name: 'All projects', exact: true });
                 const footer = await allProjects.evaluate(link => {
                     window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
@@ -96,7 +129,7 @@ async function visitProjects(browser, options) {
         try {
             for (const options of [{ viewport: { width: 1440, height: 900 } }, devices['iPhone 13']]) {
                 await visitProjects(browser, options);
-                console.log('PASS', engine.name(), options.viewport.width, 'project directory, notes, and image viewer');
+                console.log('PASS', engine.name(), options.viewport.width, 'gallery, project links, report captures, theme and correction replay');
             }
 
             // Without JavaScript, published #product-tour anchor works and image links open directly.
@@ -111,7 +144,7 @@ async function visitProjects(browser, options) {
             const zoomed = await browser.newContext({ viewport: { width: 320, height: 568 }, reducedMotion: 'reduce' });
             await zoomed.route('https://analytico.plosca.ru/**', route => route.abort());
             const zoomedPage = await zoomed.newPage();
-            for (const pathname of ['/projects', '/about', '/projects/turso-zig', '/projects/web-zig', '/projects/cloudio']) {
+            for (const pathname of ['/projects', '/about', '/projects/analytico', '/projects/typer', '/projects/turso-zig', '/projects/web-zig', '/projects/cloudio']) {
                 await zoomedPage.goto(base + pathname, { waitUntil: 'networkidle' });
                 await zoomedPage.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
                 const overflow = await zoomedPage.evaluate(() => document.documentElement.scrollWidth - innerWidth);

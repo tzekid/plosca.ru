@@ -44,45 +44,6 @@
   font-size: inherit;
 }
 
-/* Directory (/projects) */
-.project-group {
-  margin-top: clamp(1.85rem, 3.5vw, 2.75rem);
-}
-.project-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.project-list li {
-  display: grid;
-  grid-template-columns: minmax(9.5rem, 12rem) minmax(0, 1fr);
-  align-items: baseline;
-  gap: 0.25rem 2.25rem;
-  padding-block: 0.9rem;
-  border-bottom: 1px solid var(--line-soft);
-}
-.project-list li:last-child {
-  border-bottom: 0;
-}
-.project-list .project-name {
-  font: 400 1.2rem/1.45 var(--font-display);
-  color: var(--color-brand);
-  text-decoration: none;
-}
-.project-list .project-name:focus-visible {
-  text-decoration: underline;
-}
-@media (hover: hover) {
-  .project-list .project-name:hover {
-    text-decoration: underline;
-  }
-}
-.project-list p {
-  margin: 0;
-  max-width: 60ch;
-  color: var(--color-ink-soft);
-}
-
 /* Individual project notes (/projects/*) */
 .project-header {
   margin-bottom: 1.5rem;
@@ -237,20 +198,6 @@ html:has(.project-viewer[open]) {
   }
 }
 
-@media (max-width: 680px) {
-  .project-list li {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.2rem;
-    padding-block: 0.85rem;
-  }
-}
-@media (pointer: coarse) {
-  .project-list .project-name {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-  }
-}
 @media print {
   .project-actions,
   .project-footer {

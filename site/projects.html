@@ -26,8 +26,10 @@
     <link rel="preload" as="font" type="font/woff2" href="/6xKtdSZaM9iE8KbpRA_hK1QN.woff2" crossorigin />
     <script src="/theme.js"></script>
     <script defer src="/nav.js"></script>
+    <script defer src="/projects.js"></script>
     <link rel="stylesheet" href="/style.css" />
     <link rel="stylesheet" href="/projects.css" />
+    <link rel="stylesheet" href="/gallery.css" />
   </head>
   <body>
     <a class="skip-to-content" href="#main-content">Skip to content</a>
@@ -58,47 +60,180 @@
         </ul>
       </div>
     </nav>
-    <main id="main-content" class="project-page project-directory" tabindex="-1">
+    <main id="main-content" class="project-page presentation gallery" tabindex="-1">
       <h1 class="page-heading">Projects</h1>
-
-      <section class="project-group" aria-labelledby="projects-apps">
-        <h2 id="projects-apps" class="directory-label">Applications</h2>
-        <ul class="project-list">
-          <li>
-            <a class="project-name" href="/projects/analytico">Analytico</a>
-            <p>The analytics I run on this site. It tells me which pages people read and how they found them.</p>
-          </li>
-          <li>
-            <a class="project-name" href="/projects/typer">typer</a>
-            <p>A typing test with Monkeytype’s scoring rules. The server replays each run, and each board ranks typists by their best eligible score.</p>
-          </li>
-          <li>
-            <a class="project-name" href="/projects/xvid">xvid</a>
-            <p>Paste a public X or Instagram post to save its photos or videos at the best quality the post offers.</p>
-          </li>
-          <li>
-            <a class="project-name" href="/projects/cloudio">Cloudio</a>
-            <p>A control panel for my VPS. I can see which service a domain points to and preview what will change if I move it.</p>
-          </li>
-          <li>
-            <a class="project-name" href="/projects/sparkdate">SparkDate</a>
-            <p>Software for speed dating in Frankfurt. It pairs guests for each round and tells them afterwards if they both want to meet again.</p>
-          </li>
-        </ul>
+      <section id="projects-apps" aria-label="Applications">
+        <div class="featured gallery-card">
+          <div class="card-copy">
+            <h2><a class="project-name" href="/projects/analytico">Analytico</a></h2>
+            <p>
+              Plausible used too much RAM on my server. I got my own analytics tool under 100 MB. One Zig
+              executable serves the website and the reports my iPhone and Mac apps use.
+            </p>
+            <div class="stack">ZIG · SQLITE · SWIFTUI</div>
+          </div>
+          <div class="featured-media">
+            <img
+              src="/projects/media/analytico-overview.webp"
+              alt="Overview of the Field Notes demo shop"
+              width="1280"
+              height="853"
+              loading="eager"
+              decoding="async"
+            />
+            <div class="featured-stats">
+              <strong>On my VPS</strong>
+              <dl class="metrics">
+                <div>
+                  <dt>Live process RAM</dt>
+                  <dd>50.8 MB</dd>
+                </div>
+                <div>
+                  <dt>Linux executable</dt>
+                  <dd>28.2 MB</dd>
+                </div>
+              </dl>
+            </div>
+            <small>Field Notes demo shop</small>
+          </div>
+        </div>
+        <div class="card-grid">
+          <div class="gallery-card typer">
+            <div class="card-art" aria-hidden="true">
+              <picture>
+                <source
+                  data-dark
+                  media="(prefers-color-scheme: dark)"
+                  srcset="/projects/media/typer-card-dark.webp"
+                />
+                <img
+                  src="/projects/media/typer-card-light.webp"
+                  alt=""
+                  width="1088"
+                  height="230"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+            </div>
+            <div class="card-copy">
+              <h3><a class="project-name" href="/projects/typer">typer</a></h3>
+              <p>
+                Monkeytype felt sluggish on my laptop, so I wrote typer. In my v1 test the median keypress reached
+                the screen in 10.7 ms, against Monkeytype’s 15.3 ms. The v1 server ran as one executable and used
+                7 MB of RAM in a separate local test.
+              </p>
+              <div class="stack">ODIN · WEBASSEMBLY · SQLITE</div>
+            </div>
+          </div>
+          <div class="gallery-card sparkdate">
+            <div class="card-art" aria-hidden="true">
+              <img
+                src="/projects/media/sparkdate-card.webp"
+                alt=""
+                width="798"
+                height="384"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="card-copy">
+              <h3><a class="project-name" href="/projects/sparkdate">SparkDate</a></h3>
+              <p>
+                I wanted to learn how to run a business. In 2026 a partner and I hosted speed-dating nights in
+                Frankfurt. I wrote the app we used for tickets, pairings and private matches.
+              </p>
+              <div class="stack">ZIG · SQLITE · STRIPE</div>
+            </div>
+          </div>
+          <div class="gallery-card xvid">
+            <div class="card-art" aria-hidden="true">
+              <img
+                src="/projects/media/xvid-share-card.webp"
+                alt=""
+                width="925"
+                height="327"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="card-copy">
+              <h3><a class="project-name" href="/projects/xvid">xvid</a></h3>
+              <p>
+                I wanted the quickest way to save a photo or video from a post. I built a website, but on my
+                iPhone I usually just tap Share, choose Xvid and find the original in Photos.
+              </p>
+              <div class="stack">ZIG · SWIFTUI · HTTP STREAMING</div>
+            </div>
+          </div>
+          <div class="gallery-card cloudio">
+            <div class="card-art" aria-hidden="true">
+              <img
+                src="/projects/media/cloudio-card.webp"
+                alt=""
+                width="617"
+                height="328"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="card-copy">
+              <h3><a class="project-name" href="/projects/cloudio">Cloudio</a></h3>
+              <p>
+                I use Cloudio to manage my projects, Hostinger servers and Cloudflare DNS in one place. I can see
+                what’s running and check where a domain points.
+              </p>
+              <div class="stack">ZIG · CADDY · DOCKER · CLOUDFLARE</div>
+            </div>
+          </div>
+        </div>
       </section>
-
-      <section class="project-group" aria-labelledby="projects-libs">
-        <h2 id="projects-libs" class="directory-label">Zig libraries</h2>
-        <ul class="project-list">
-          <li>
-            <a class="project-name" href="/projects/turso-zig">turso.zig</a>
-            <p>An unofficial binding for opening a Turso database inside a Zig program.</p>
-          </li>
-          <li>
-            <a class="project-name" href="/projects/web-zig">web.zig</a>
-            <p>The routing and HTML code I kept rewriting for small Zig web apps.</p>
-          </li>
-        </ul>
+      <section aria-labelledby="projects-libs">
+        <h2 id="projects-libs">Libraries</h2>
+        <div class="card-grid">
+          <div class="gallery-card turso-zig">
+            <div class="card-art" aria-hidden="true">
+              <div class="sql-sample">
+                <strong>In-memory database</strong><code>SELECT id, name FROM users</code>
+                <div>
+                  <span>ID<b>1</b></span
+                  ><span>Name<b>Ada</b></span>
+                </div>
+              </div>
+            </div>
+            <div class="card-copy">
+              <h3><a class="project-name" href="/projects/turso-zig">turso.zig</a></h3>
+              <p>
+                I wanted Turso to feel natural to use in Zig. I wrapped its C API and use agents and automated
+                checks to keep the binding up to date.
+              </p>
+              <div class="stack">ZIG · SQL · RUST · C ABI</div>
+            </div>
+          </div>
+          <div class="gallery-card web-zig">
+            <div class="card-art" aria-hidden="true">
+              <div class="html-sample">
+                <strong>Cloudio / page title</strong><code>web_html.text(out, active.title())</code
+                ><img
+                  src="/projects/media/web-zig-title.webp"
+                  alt=""
+                  width="524"
+                  height="79"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </div>
+            <div class="card-copy">
+              <h3><a class="project-name" href="/projects/web-zig">web.zig</a></h3>
+              <p>
+                I kept rewriting the same HTTP and HTML helpers for small Zig sites, so I pulled them into a
+                library. Cloudio uses its HTML writer to build the pages I use to manage my server.
+              </p>
+              <div class="stack">ZIG · HTTP · SERVER-RENDERED HTML</div>
+            </div>
+          </div>
+        </div>
       </section>
     </main>
     <script
@@ -107,7 +242,7 @@
       data-site="f180dfe3-2081-4cd5-b4b2-1999d5fae1b3"
       data-page-type="project"
       data-content-id="projects"
-      data-release="plosca-2026-11-30"
+      data-release="plosca-2026-12-01"
     ></script>
   </body>
 </html>

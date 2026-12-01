@@ -1,4 +1,30 @@
 (() => {
+  // Keep the responsive screenshots and their full-size links on the visitor’s chosen theme.
+  const darkSources = Array.from(document.querySelectorAll("picture source[data-dark]"), source => ({
+    source, media: source.media,
+  }));
+  const pictures = document.querySelectorAll("a[data-use-picture]");
+  function updateFullImage(link) {
+    const source = Array.from(link.querySelectorAll("source")).find(item => matchMedia(item.media).matches);
+    link.href = (source || link.querySelector("img")).dataset.full;
+  }
+  function updatePictures() {
+    const dark = document.documentElement.dataset.theme === "dark";
+    for (const { source, media } of darkSources) {
+      source.media = dark ? media.replace("(prefers-color-scheme: dark)", "(min-width: 0px)") : "not all";
+    }
+    pictures.forEach(updateFullImage);
+  }
+  if (darkSources.length) {
+    updatePictures();
+    new MutationObserver(updatePictures).observe(document.documentElement, {
+      attributes: true, attributeFilter: ["data-theme"],
+    });
+    for (const link of pictures) {
+      link.querySelector("img").addEventListener("load", () => updateFullImage(link));
+    }
+  }
+
   const openers = document.querySelectorAll(".image-inspect");
   if (!openers.length) return;
 
@@ -22,7 +48,7 @@
       opener = link;
       const source = link.querySelector("img");
       image.src = link.getAttribute("href") || source?.currentSrc || source?.src || "";
-      image.alt = source?.alt || "";
+      image.alt = link.dataset.viewerAlt || source?.alt || "";
       title.textContent = link.dataset.viewerTitle || source?.alt || "Screenshot";
       viewer.classList.remove("is-zoomed");
       scale.textContent = "Actual size";
