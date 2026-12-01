@@ -130,6 +130,34 @@ async function visitProjects(browser, options) {
                     assert.equal(gallery.width, 880);
                     assert.equal(prose.x + prose.width / 2, gallery.x + gallery.width / 2);
                 }
+                for (const [label, href] of [
+                    ['Plausible', 'https://plausible.io/self-hosted-web-analytics'],
+                    ['Zig', 'https://ziglang.org/learn/overview/'],
+                    ['server-side rendering', 'https://developer.mozilla.org/en-US/docs/Glossary/SSR'],
+                ]) {
+                    const reference = page.getByRole('link', { name: label, exact: true });
+                    assert.equal(await reference.getAttribute('href'), href);
+                    const id = await reference.getAttribute('aria-describedby');
+                    assert.equal(await reference.getAttribute('data-preview-note'), id);
+                    const note = page.locator('#' + id);
+                    assert.equal(await note.getAttribute('role'), 'tooltip');
+                    if (!options.hasTouch) {
+                        await reference.hover();
+                        await note.waitFor({ state: 'visible' });
+                        await page.keyboard.press('Escape');
+                        await note.waitFor({ state: 'hidden' });
+                    }
+                }
+                if (!options.hasTouch) {
+                    const reference = page.getByRole('link', { name: 'Plausible', exact: true });
+                    await page.getByRole('link', { name: 'View on GitHub', exact: true }).focus();
+                    await page.keyboard.press(browser.browserType().name() === 'webkit' ? 'Shift+Alt+Tab' : 'Shift+Tab');
+                    await page.waitForFunction(el => document.activeElement === el, await reference.elementHandle());
+                    const note = page.locator('#note-analytico-plausible');
+                    await note.waitFor({ state: 'visible' });
+                    await page.keyboard.press('Escape');
+                    await note.waitFor({ state: 'hidden' });
+                }
                 assert.ok(await page.locator('.benchmark + p.fine').isVisible(), 'the benchmark caption follows the numbers directly');
                 for (const [mode, file] of [['Lite', 'lite'], ['Session', 'funnel'], ['Full', 'heatmap']]) {
                     await page.locator('.mode-list').getByRole('link', { name: new RegExp('^' + mode) }).click();
