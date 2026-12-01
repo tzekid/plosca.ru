@@ -109,6 +109,13 @@ async function visitProjects(browser, options) {
             }
 
             if (slug === 'analytico') {
+                const source = page.locator('.atlas-hero').getByRole('link', { name: 'View on GitHub', exact: true });
+                assert.equal(await source.getAttribute('href'), expectedHref);
+                assert.ok(await source.evaluate(async link => {
+                    await document.fonts.ready;
+                    const box = link.getBoundingClientRect();
+                    return box.top >= 0 && box.bottom <= innerHeight && box.height >= 44;
+                }), 'the repository link is tappable in the first viewport');
                 await page.locator('#measurement-notes summary').click();
                 assert.ok(await page.locator('#measurement-notes').getByText(/32 concurrent senders/).isVisible());
                 await page.locator('#measurement-notes summary').click();
