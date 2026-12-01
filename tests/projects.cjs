@@ -17,7 +17,7 @@ const PROJECTS = [
 
 async function returnToTop(page, touch) {
     const link = page.getByRole('link', { name: 'Back to top', exact: true });
-    assert.equal(await link.textContent(), '<{ ⇡ }>');
+    assert.equal(await link.locator('[aria-hidden="true"]').innerText(), '<{ ⇡ }>');
     assert.equal(await link.getAttribute('href'), '#top');
     await link.scrollIntoViewIfNeeded();
     const box = await link.boundingBox();
