@@ -66,8 +66,9 @@
           <h1 class="page-heading">Analytico</h1>
           <p class="lead">A web analytics system in Zig.</p>
           <p class="origin-story">
-            I didn’t understand why Plausible was using over 1 GB of RAM on my server. I bet I could run web
-            analytics for my sites in <strong>under 100&nbsp;MB</strong>, so I wrote my own and got it there.
+            I got annoyed at <span class="copy-accent">Plausible</span> because it was using over 1 GB of RAM on my server so I
+            wrote my own lightweight web analytics in Zig that sips resources at 50 MB RAM and 0.1% CPU
+            usage.
           </p>
           <div class="project-actions">
             <a href="https://github.com/tzekid/analytico">View on GitHub<span aria-hidden="true">&nbsp;↗</span></a>
@@ -123,11 +124,11 @@
             <h3 class="metric-heading">On my VPS</h3>
             <dl class="metrics">
               <div>
-                <dt>RAM used by the running server</dt>
+                <dt>RAM used</dt>
                 <dd>50.8 MB</dd>
               </div>
               <div>
-                <dt>Linux executable on disk</dt>
+                <dt>Binary size</dt>
                 <dd>28.2 MB</dd>
               </div>
             </dl>
@@ -148,9 +149,9 @@
           <section>
             <h2 id="architecture">The tech question</h2>
             <p>
-              Why not just use tech that’s fast by default? I like Zig because I can see what my code does and
-              where the memory goes. The biggest hurdle was the menial work of building features from scratch.
-              Recent LLMs made that practical for me.
+              Why not just use tech that’s fast by default? I like <span class="copy-accent">Zig</span> because of it's transparency
+              and performance. The biggest hurdle was always the menial work of building features from
+              scratch, but now with recent LLMs all of that can be delegated away.
             </p>
             <p>
               The collector, HTTP server, report queries and CLI are written in Zig. I kept it old school and
@@ -159,8 +160,8 @@
               and fewer headaches.
             </p>
             <p>
-              Page views and confirmed orders go into my analytics database. Replay recordings are larger and
-              expire on their own schedule, so I gave them their own database.
+              Page views and confirmed orders go into the analytics database. Replay recordings are larger
+              and expire on their own schedule, so they have their own database.
             </p>
             <figure class="write-diagram">
               <svg
@@ -292,9 +293,10 @@
               </figure>
             </div>
             <p>
-              For the web version, I prefer server-side rendering where everything is computed on the server so
-              the first frame / page the user sees is complete and Javascript is only sprinkled in where necessary
-              for interactivity — page sizes sit around 235&nbsp;KB.
+              For the web version, I prefer <span class="copy-accent">server-side rendering</span> where everything is computed on
+              the server so the first frame / page the user sees is complete and Javascript is only
+              sprinkled in where necessary for interactivity — page sizes sit around 235&nbsp;KB and the
+              experience ended up pretty snappy.
             </p>
             <p>
               Both Apple apps use AnalyticoKit, a shared Swift package that requests the same report and decodes
@@ -331,8 +333,9 @@
             <div class="security-grid">
               <div>
                 <p>
-                  This project got me hooked on passkeys. I’d rather touch the fingerprint sensor on my Mac or
-                  look at my iPhone to sign in than type an email and password. It’s very convenient.
+                  This project got me hooked on passkeys. I like how it can auto-prompt you for fingerprint
+                  or faceID and you don't have to worry about username / passwords or password managers.
+                  It’s very convenient.
                 </p>
                 <p class="security-note">
                   WebAuthn lets the server verify a signed challenge. The Apple apps sign in through the system
@@ -361,9 +364,9 @@
           <section>
             <h2>Collection modes</h2>
             <p>
-              GPT originally snuck Lite mode into the architecture plan because it had taken GDPR into account. I
-              wanted to see where visits ended, who came back and what people clicked. Pushing for full telemetry
-              forced me to pin down which features I really wanted out of Analytico.
+              GPT originally snuck Lite mode into the architecture plan because it had taken GDPR and other
+              boring stuff into account, which in turn made me rethink and be more purposeful about the
+              features I was going to include.
             </p>
             <div class="mode-list">
               <a
