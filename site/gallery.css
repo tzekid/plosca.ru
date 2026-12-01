@@ -102,6 +102,10 @@ body:has(.atlas) { --page-width: 83rem; }
 .featured-stats .metrics dd { font-size: clamp(1.3rem, 2vw, 1.9rem); color: var(--color-brand); }
 
 /* Atlas */
+.atlas {
+  --color-ink: light-dark(#292522, #eeeeee);
+  --color-ink-muted: light-dark(#625c58, #c6c1bd);
+}
 .overview-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 1.1fr); align-items: start; gap: 1.5rem; margin-top: 2rem; }
 .screen-notes { list-style: none; counter-reset: annotation; margin: 0; padding: 0; }
 .screen-notes li { border-top: 1px solid var(--hairline); padding-block: .7rem; counter-increment: annotation; }
@@ -163,9 +167,13 @@ body:has(.atlas) { --page-width: 83rem; }
 .footprint { width: 100%; border-collapse: collapse; margin-top: 1.4rem; text-align: left; }
 .footprint caption { text-align: left; font-weight: 650; margin-bottom: .35rem; }
 .footprint :is(td, th) { padding: .4rem .3rem; border-bottom: 1px solid var(--hairline); }
-.footprint thead { font-size: .85rem; }
+.footprint thead { color: var(--color-ink-muted); font-size: .8125rem; }
+.footprint td { font: 400 clamp(.9375rem, 1.25vw, 1.0625rem)/1.4 var(--font-mono); }
 .security-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
-.security-grid p:first-child { margin-top: 0; }
+.security-grid p:first-child { margin-top: 0; font-size: clamp(1.0625rem, 1.3vw, 1.125rem); line-height: 1.45; }
+.security-note, .mode-list .image-inspect > span:last-child { color: var(--color-ink-muted); font-weight: 400; }
+.security-note { font-size: 1rem; line-height: 1.4375; }
+.mode-list .image-inspect > span:last-child { font-size: 1rem; line-height: 1.375; }
 .security-grid a { padding: 1rem; background: light-dark(#f5f3f1, #292827); }
 .security-grid img { max-height: 14rem; object-fit: contain; }
 .mode-list { border-block: 1px solid var(--hairline); }
@@ -239,7 +247,7 @@ body:has(.atlas) { --page-width: 83rem; }
   .native-gallery figure:nth-child(2) { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1fr); align-items: center; gap: .85rem; }
   .native-gallery figure:nth-child(2) figcaption { max-width: 18ch; }
   .mode-list .image-inspect { grid-template-columns: minmax(0, .8fr) minmax(0,1.3fr); gap: .4rem; }
-  .mode-list .image-inspect > span:last-child { grid-column: 1 / -1; }
+  .mode-list .image-inspect > span:last-child { grid-column: 1 / -1; font-size: .9375rem; }
   .typing-hero { gap: .6rem; }
   .typing-hero figure { min-height: auto; }
   .typing-hero .lead { margin-bottom: .2rem; }
