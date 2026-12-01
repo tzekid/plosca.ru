@@ -114,14 +114,29 @@ body:has(.atlas) { --page-width: 83rem; }
   --color-ink: light-dark(#292522, #eeeeee);
   --color-ink-muted: light-dark(#625c58, #c6c1bd);
 }
-.overview-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 1.1fr); align-items: start; gap: 1.5rem; margin-top: 2rem; }
-.screen-notes { list-style: none; counter-reset: annotation; margin: 0; padding: 0; }
-.screen-notes li { border-top: 1px solid var(--hairline); padding-block: .7rem; counter-increment: annotation; }
-.screen-notes strong { color: var(--color-brand); }
-.screen-notes strong::before { content: counter(annotation, decimal-leading-zero) '　'; }
+.atlas-hero {
+  display: grid;
+  grid-template-columns: minmax(0, .33fr) minmax(0, .67fr);
+  align-items: center;
+  gap: clamp(2rem, 4vw, 3.625rem);
+}
+.atlas-hero .page-heading { font-size: clamp(3rem, 4.45vw, 4rem); line-height: 1.19; }
+.atlas-hero .lead { margin: .55rem 0 0; color: var(--color-ink-muted); line-height: 1.3; }
+.atlas-hero .origin-story {
+  margin: 1.6875rem 0 0;
+  max-width: 46ch;
+  font-size: clamp(1.0625rem, 1.32vw, 1.1875rem);
+  line-height: 1.58;
+}
+.atlas-hero .image-inspect {
+  border-radius: 5px;
+  border: 1px solid light-dark(rgb(56 48 43 / .13), rgb(255 255 255 / .2));
+  box-shadow: 0 1px 3px rgb(33 26 22 / .07),
+      0 18px 40px -18px light-dark(rgb(25 16 11 / .16), rgb(0 0 0 / .3));
+}
+.atlas-hero img { border-radius: 4px; }
 .atlas .metric-heading { font: 700 1.0625rem/1.4 var(--font-sans); }
-.screen-notes p { margin: .35rem 0 .6rem; font-size: .95rem; }
-.atlas-layout { display: grid; grid-template-columns: minmax(8rem, .215fr) minmax(0, 1fr); align-items: start; gap: clamp(1.4rem, 3vw, 3.2rem); margin-top: var(--hero-story-gap); }
+.atlas-layout { display: grid; grid-template-columns: minmax(8rem, .215fr) minmax(0, 1fr); align-items: start; gap: clamp(1.4rem, 3vw, 3.2rem); margin-top: clamp(2.5rem, 4.52vw, 4.0625rem); }
 .system-notes { border-top: 2px solid var(--color-brand); padding-top: .7rem; }
 .system-notes h2:not(.directory-label) { font-size: 1.35rem; }
 .system-notes dl { margin: 1.35rem 0; }
@@ -149,7 +164,6 @@ body:has(.atlas) { --page-width: 83rem; }
   margin-top: var(--story-exhibit-gap);
 }
 .atlas-story > section > p:not(.fine) { font-size: 1.0625rem; }
-.atlas-story > section > p.origin-story { font-size: clamp(1.125rem, 1.4vw, 1.25rem); }
 .atlas .metrics dt { font-size: clamp(.875rem, 1.12vw, 1rem); font-weight: 700; }
 .atlas .metrics:not(.benchmark) dt { color: var(--color-ink-muted); }
 .benchmark { margin-top: 1rem; }
@@ -260,6 +274,11 @@ body:has(.atlas) { --page-width: 83rem; }
 .practice-grid img { width: 84%; margin-inline: auto; }
 .typer-metrics { grid-template-columns: repeat(3,minmax(0,1fr)); }
 
+@media (max-width: 58rem) {
+  .atlas-hero { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .atlas-hero .origin-story { margin-top: 1.125rem; }
+  .atlas-hero .page-heading { font-size: clamp(2.5rem, 12.3vw, 3rem); }
+}
 @media (max-width: 55rem) {
   .atlas-layout { display: block; }
   .system-notes { display: none; }
@@ -268,17 +287,16 @@ body:has(.atlas) { --page-width: 83rem; }
   .presentation { --story-leading: 1.58; --story-paragraph-gap: 1rem; }
   .presentation .desktop-copy { display: none; }
   .presentation .phone-copy { display: inline; }
-  .card-grid, .overview-grid, .security-grid, .typing-hero, .chart-pairs, .scoring-grid, .practice-grid { display: grid; grid-template-columns: minmax(0,1fr); }
+  .card-grid, .security-grid, .typing-hero, .chart-pairs, .scoring-grid, .practice-grid { display: grid; grid-template-columns: minmax(0,1fr); }
   .featured { display: flex; flex-direction: column-reverse; background: var(--color-paper); border: 1px solid var(--hairline); }
   .featured-media { display: block; padding: .65rem; }
-  .featured-stats, .featured-media small, .screen-notes { display: none; }
+  .featured-stats, .featured-media small { display: none; }
   .featured.gallery-card h2 { font-size: 1.5rem; }
   .featured .project-name::after { display: block; }
   .featured p { font-size: 1.0625rem; line-height: 1.42; }
   .featured .stack { border-top: 1px solid var(--hairline); }
   .featured .card-copy { padding: .8rem 1rem; }
   .card-art { min-height: min(8rem, 41vw); }
-  .overview-grid { margin-top: 1rem; }
   .process-desktop { display: none; }
   .process-mobile { display: block; }
   .report-request { display: block; }

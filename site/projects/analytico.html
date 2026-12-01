@@ -61,11 +61,15 @@
       </div>
     </nav>
     <main id="main-content" class="project-page presentation atlas" tabindex="-1">
-      <header>
-        <h1 class="page-heading">Analytico</h1>
-        <p class="lead">A web analytics system in Zig.</p>
-      </header>
-      <div class="overview-grid">
+      <header class="atlas-hero">
+        <div>
+          <h1 class="page-heading">Analytico</h1>
+          <p class="lead">A web analytics system in Zig.</p>
+          <p class="origin-story">
+            I didn’t understand why Plausible was using over 1 GB of RAM on my server. I bet I could run web
+            analytics for my sites in <strong>under 100 MB</strong>, so I wrote my own and got it there.
+          </p>
+        </div>
         <figure id="product-tour">
           <a
             class="image-inspect"
@@ -83,25 +87,7 @@
             />
           </a>
         </figure>
-        <ol class="screen-notes">
-          <li>
-            <strong>Online now</strong>
-            <p>The live count arrives as server-sent events.</p>
-          </li>
-          <li>
-            <strong>Report period</strong>
-            <p>Dates and filters travel with the report link.</p>
-          </li>
-          <li>
-            <strong>Traffic history</strong>
-            <p>Daily rollups keep historical reads small.</p>
-          </li>
-          <li>
-            <strong>Revenue</strong>
-            <p>Signed events can confirm an order on the server.</p>
-          </li>
-        </ol>
-      </div>
+      </header>
       <div class="atlas-layout">
         <aside class="system-notes">
           <h2>System notes</h2>
@@ -129,13 +115,6 @@
           </dl>
         </aside>
         <div class="atlas-story">
-          <section>
-            <h2>Why I wrote it</h2>
-            <p class="origin-story">
-              I didn’t understand why Plausible was using over 1 GB of RAM on my server. I bet I could run web
-              analytics for my sites in under 100 MB, so I wrote my own and got it there.
-            </p>
-          </section>
           <section>
             <h2>Some performance metrics</h2>
             <h3 class="metric-heading">On my VPS</h3>
