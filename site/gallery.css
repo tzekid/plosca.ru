@@ -46,6 +46,7 @@ body:has(.atlas) { --page-width: 83rem; }
 .presentation-footer a:hover, .presentation .try-typer:hover { text-decoration: underline; }
 
 /* The title link covers the whole card. It is the only keyboard stop. */
+.gallery { --color-ink-muted: light-dark(#625954, #c1bbb6); }
 .gallery > section { margin-top: 1.4rem; }
 .gallery > section + section { margin-top: clamp(2.4rem, 4vw, 4rem); }
 .card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.25rem, 2.4vw, 2.15rem); }
@@ -60,8 +61,8 @@ body:has(.atlas) { --page-width: 83rem; }
 @media (hover: hover) {
   .gallery-card:hover .project-name { color: var(--color-brand); text-decoration: underline; text-decoration-thickness: 1px; }
 }
-.gallery-card p { margin: .6rem 0 1rem; font-size: 1rem; }
-.stack { margin-top: auto; padding-top: .65rem; border-top: 1px solid var(--hairline); color: var(--color-brand); font: 650 .76rem/1.5 var(--font-sans); word-spacing: .12em; }
+.gallery-card p { margin: .6rem 0 1rem; font-size: 1.0625rem; line-height: 1.42; }
+.stack { margin-top: auto; padding-top: .65rem; border-top: 1px solid var(--hairline); color: var(--color-brand); font: 700 .75rem/1.65 var(--font-sans); word-spacing: .12em; }
 .card-art {
   width: 100%;
   min-width: 0;
@@ -85,8 +86,9 @@ body:has(.atlas) { --page-width: 83rem; }
 .card-art strong { display: block; font-size: .84rem; }
 .card-art code { display: block; margin: .65rem 0; color: inherit; font-size: clamp(.85rem, 1.25vw, 1.08rem); }
 .sql-sample > div { display: flex; gap: 29%; padding-top: .3rem; border-top: 1px solid currentColor; }
-.sql-sample span { font-size: .7rem; }
+.sql-sample span { font-size: .75rem; font-weight: 700; }
 .sql-sample b { display: block; font: 400 1.6rem/1.15 var(--font-display); }
+.sql-sample span:first-child b { font: 400 1.5rem/1.25 var(--font-mono); }
 .web-zig .card-art { background: light-dark(#dfe6f3, #26303e); }
 .html-sample img { max-width: 93%; margin-inline: auto; }
 .featured { display: grid; grid-template-columns: 41% 59%; margin-bottom: clamp(1.3rem, 2.5vw, 2.2rem); background: light-dark(#f5f2ee, #262423); border-color: transparent; }
@@ -97,10 +99,11 @@ body:has(.atlas) { --page-width: 83rem; }
 .featured .stack { border: 0; }
 .featured-media { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-content: center; align-items: center; gap: .3rem 1rem; background: light-dark(#efece7, #292827); padding: .5rem .85rem; }
 .featured-media small { font-size: .8rem; color: var(--color-ink-muted); }
-.featured-stats > strong { display: block; margin-bottom: .6rem; }
+.featured-stats > strong { display: block; margin-bottom: .6rem; color: var(--color-ink-muted); font-size: .9375rem; }
+.featured-stats .metrics dt { color: var(--color-ink-muted); font-size: .8125rem; font-weight: 700; }
 .featured-stats .metrics { display: grid; grid-template-columns: 1fr; gap: .65rem; }
 .featured-stats .metrics div { border: 0; padding: 0; }
-.featured-stats .metrics dd { font-size: clamp(1.3rem, 2vw, 1.9rem); color: var(--color-brand); }
+.featured-stats .metrics dd { font-size: clamp(1.3rem, 2vw, 1.5625rem); color: var(--color-brand); }
 
 /* Atlas */
 .atlas {
@@ -246,7 +249,7 @@ body:has(.atlas) { --page-width: 83rem; }
   .featured-stats, .featured-media small, .screen-notes { display: none; }
   .featured.gallery-card h2 { font-size: 1.5rem; }
   .featured .project-name::after { display: block; }
-  .featured p { font-size: 1rem; line-height: 1.52; }
+  .featured p { font-size: 1.0625rem; line-height: 1.42; }
   .featured .stack { border-top: 1px solid var(--hairline); }
   .featured .card-copy { padding: .8rem 1rem; }
   .card-art { min-height: min(8rem, 41vw); }
