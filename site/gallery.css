@@ -194,7 +194,6 @@ body:has(.atlas) { --page-width: 83rem; }
 .footprint :is(td, th) { padding: .4rem .3rem; border-bottom: 1px solid var(--hairline); }
 .footprint thead a { color: inherit; }
 .footprint thead { color: var(--color-ink-muted); font-size: .8125rem; }
-.atlas .native-gallery figcaption, .atlas #product-tour figcaption { font-size: .8125rem; font-weight: 700; }
 .footprint td { font: 400 clamp(.9375rem, 1.25vw, 1.0625rem)/1.4 var(--font-mono); }
 .security-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
 .security-grid p:first-child { margin-block: 0 var(--story-paragraph-gap); font-size: clamp(1.0625rem, 1.3vw, 1.125rem); line-height: var(--story-leading); }
@@ -205,7 +204,6 @@ body:has(.atlas) { --page-width: 83rem; }
 .security-grid img { max-height: 14rem; object-fit: contain; }
 .mode-list { border-block: 1px solid var(--hairline); }
 .mode-list .image-inspect { display: grid; align-items: center; gap: .9rem; grid-template-columns: minmax(4rem, .55fr) minmax(0, 1fr) minmax(0, 2.4fr); padding: .9rem 0; text-decoration: none; color: inherit; }
-.mode-list + .fine { margin-top: .75rem; }
 .mode-list a + a { border-top: 1px solid var(--hairline); }
 .mode-list a:hover strong { text-decoration: underline; }
 .mode-name { color: var(--color-brand); font: 400 1.28rem/1.4 var(--font-display); }
@@ -285,8 +283,7 @@ body:has(.atlas) { --page-width: 83rem; }
   .process-mobile { display: block; }
   .report-request { display: block; }
   .native-gallery { grid-template-columns: minmax(0,1fr); }
-  .native-gallery figure:nth-child(2) { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1fr); align-items: center; gap: .85rem; }
-  .native-gallery figure:nth-child(2) figcaption { max-width: 18ch; font: 400 1rem/1.4375 var(--font-sans); }
+  .native-gallery figure:nth-child(2) { width: 40%; }
   .mode-list .image-inspect { grid-template-columns: minmax(0, .8fr) minmax(0,1.3fr); gap: .4rem; }
   .mode-list .image-inspect > span:last-child { grid-column: 1 / -1; font-size: .9375rem; }
   .typing-hero { gap: .6rem; }
