@@ -754,6 +754,36 @@
         paper.dataset.scale = scale.value;
         paper.scrollTo(0, 0);
     });
+    // Leave vertical scrolling, pinch zoom and enlarged-page panning to the browser.
+    const canSwipe = () => reader.open && !paper.hidden &&
+        (scale.value === "width" || scale.value === "page") &&
+        paper.scrollWidth <= paper.clientWidth + 1 &&
+        (window.visualViewport?.scale ?? 1) <= 1.01;
+    let swipeStart = null;
+    reader.addEventListener("pointerdown", event => {
+        if (event.pointerType === "touch" && !event.isPrimary) swipeStart = null;
+    }, { capture: true, passive: true });
+    paper.addEventListener("pointerdown", event => {
+        if (event.pointerType !== "touch" || !event.isPrimary || !canSwipe()) return;
+        // Don't compete with browser/OS gestures beginning at the viewport edge.
+        if (event.clientX < 24 || event.clientX > document.documentElement.clientWidth - 24) return;
+        swipeStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    }, { passive: true });
+    const cancelSwipe = event => {
+        if (event.pointerId === swipeStart?.id) swipeStart = null;
+    };
+    paper.addEventListener("pointercancel", cancelSwipe, { passive: true });
+    paper.addEventListener("lostpointercapture", cancelSwipe, { passive: true });
+    paper.addEventListener("pointerup", event => {
+        const start = swipeStart;
+        if (event.pointerId !== start?.id) return;
+        swipeStart = null;
+        if (!canSwipe()) return;
+        const dx = event.clientX - start.x;
+        const dy = event.clientY - start.y;
+        if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+        showPage(pageIndex + (dx < 0 ? 1 : -1));
+    }, { passive: true });
     reader.addEventListener("keydown", event => {
         if (paper.hidden || event.target === scale || event.altKey || event.ctrlKey || event.metaKey) return;
         // At enlarged sizes the arrow keys pan the document.

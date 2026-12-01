@@ -1369,6 +1369,10 @@ html:has(#resume-reader[open]) { overflow: hidden; }
   background: white;
   aspect-ratio: 595.5 / 842.25;
 }
+/* Reserve sideways gestures for page turns only when the page fits horizontally. */
+.resume-paper[data-scale="width"], .resume-paper[data-scale="page"] {
+  touch-action: pan-y pinch-zoom;
+}
 .resume-paper[data-scale="page"] img {
   width: auto;
   height: auto;

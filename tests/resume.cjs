@@ -14,7 +14,8 @@ assert.ok(baseURL, "Set PLOSCA_BASE_URL to the site under test");
         assert.ok((await fs.readFile(await download.path())).equals(publishedPDF), "download the full published résumé");
     }
     const browser = process.env.PLOSCA_BROWSER === "chrome"
-        ? await chromium.launch({ channel: "chrome" }) : await webkit.launch();
+        ? await chromium.launch(process.env.PLOSCA_CHROMIUM_PATH
+            ? { executablePath: process.env.PLOSCA_CHROMIUM_PATH } : { channel: "chrome" }) : await webkit.launch();
     try {
         for (const [device, viewport, colorScheme] of [
             [null, { width: 1440, height: 900 }, "dark"],
@@ -99,6 +100,68 @@ assert.ok(baseURL, "Set PLOSCA_BASE_URL to the site under test");
             await press(reader.getByRole("button", { name: "Page 1 Career highlights" }));
             await waitForPage(1);
             if (device) {
+                const cdp = process.env.PLOSCA_BROWSER === "chrome" ? await context.newCDPSession(page) : null;
+                // Chromium uses trusted touch input; WebKit exercises the same gesture handler using PointerEvents.
+                const gesture = async (dx, dy, { cancel = false, twoFingers = false, fromEdge = false } = {}) => {
+                    const box = await paper.boundingBox();
+                    const x = fromEdge ? 16 : Math.round(box.x + box.width / 2);
+                    const y = Math.round(box.y + box.height * .6);
+                    if (cdp && !cancel && !twoFingers && !fromEdge) {
+                        const send = (type, touchPoints) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints });
+                        await send("touchStart", [{ x, y }]);
+                        for (let step = 1; step <= 8; step++) {
+                            await send("touchMove", [{ x: Math.round(x + dx * step / 8), y: Math.round(y + dy * step / 8) }]);
+                        }
+                        // Pause before ending the drag so it does not start an inertial fling.
+                        await new Promise(resolve => setTimeout(resolve, 150));
+                        await send("touchEnd", []);
+                        return;
+                    }
+                    await paper.evaluate((el, { x, y, dx, dy, cancel, twoFingers }) => {
+                        const dispatch = (type, clientX, clientY, id = 1) => el.dispatchEvent(new PointerEvent(type, {
+                            bubbles: true, pointerType: "touch", isPrimary: id === 1,
+                            pointerId: id, clientX, clientY,
+                        }));
+                        dispatch("pointerdown", x, y);
+                        if (twoFingers) dispatch("pointerdown", x + 24, y, 2);
+                        if (cancel) dispatch("pointercancel", x, y);
+                        dispatch("pointerup", x + dx, y + dy);
+                    }, { x, y, dx, dy, cancel, twoFingers });
+                };
+                assert.equal(await paper.evaluate(el => getComputedStyle(el).touchAction), "pan-y pinch-zoom");
+                await gesture(-80, -110);
+                await waitForPage(1);
+                if (cdp) {
+                    // In a short viewport the document overflows, and a real vertical drag scrolls it.
+                    if (await paper.evaluate(el => el.scrollHeight > el.clientHeight + 20)) {
+                        await gesture(0, -100);
+                        await page.waitForFunction(() => document.querySelector(".resume-paper").scrollTop > 0);
+                        await waitForPage(1);
+                    }
+                }
+                await gesture(-30, 0);
+                await waitForPage(1);
+                await gesture(-100, 0, { cancel: true });
+                await waitForPage(1);
+                await gesture(-100, 0, { twoFingers: true });
+                await waitForPage(1);
+                await gesture(100, 0);
+                await waitForPage(1);
+                await gesture(-100, 0);
+                await waitForPage(2);
+                await gesture(100, 0, { fromEdge: true });
+                await waitForPage(2);
+                await gesture(-100, 0);
+                await waitForPage(2);
+                await reader.getByLabel("Page size").selectOption("larger");
+                assert.equal(await paper.evaluate(el => getComputedStyle(el).touchAction), "auto");
+                await gesture(-100, 0);
+                if (cdp) await page.waitForFunction(() => document.querySelector(".resume-paper").scrollLeft > 0);
+                await gesture(100, 0);
+                await waitForPage(2);
+                await reader.getByLabel("Page size").selectOption("page");
+                await gesture(100, 0);
+                await waitForPage(1);
                 await press(reader.getByRole("button", { name: "Next page" }));
                 await waitForPage(2);
                 await press(reader.getByRole("button", { name: "Close preview" }));
