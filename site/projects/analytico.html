@@ -160,9 +160,11 @@
             </p>
             <p>
               The collector, HTTP server, report queries and CLI are written in Zig. I kept it old school and
-              vendored SQLite and the passkey libraries, and embedded the prebuilt web assets. In the end, I got
-              one executable and I get to keep the data in local SQLite files, which makes for easy deployments
-              and fewer headaches.
+              vendored
+              <a class="copy-accent" href="https://www.sqlite.org/about.html"
+                data-previewable data-preview-note="note-analytico-sqlite" aria-describedby="note-analytico-sqlite">SQLite</a>
+              and the passkey libraries, and embedded the prebuilt web assets. In the end, I got one executable
+              and I get to keep the data in local SQLite files, which makes for easy deployments and fewer headaches.
             </p>
             <p>
               Page views and confirmed orders go into the analytics database. Replay recordings are larger
@@ -255,11 +257,16 @@
             <p>
               How could I make this cross-platform? I didn’t need native apps, but it sounded like a fun
               challenge. I wanted to have something native and performant alongside the web version, so I went
-              with SwiftUI for iOS and macOS, ending up supporting two frontends and a backend.
+              with
+              <a class="copy-accent" href="https://developer.apple.com/documentation/swiftui"
+                data-previewable data-preview-note="note-analytico-swiftui" aria-describedby="note-analytico-swiftui">SwiftUI</a>
+              for iOS and macOS, ending up supporting two frontends and a backend.
             </p>
             <p>
-              Thankfully I figured out that I can iterate in Sketch and GPT can translate a design change into
-              both frontends with very little babysitting needed from my side.
+              Thankfully I figured out that I can iterate in
+              <a class="copy-accent" href="https://www.sketch.com/"
+                data-previewable data-preview-note="note-analytico-sketch" aria-describedby="note-analytico-sketch">Sketch</a>
+              and GPT can translate a design change into both frontends with very little babysitting needed from my side.
             </p>
             <div class="native-gallery">
               <figure>
@@ -306,8 +313,10 @@
               235&nbsp;KB and the experience ended up pretty snappy.
             </p>
             <p>
-              Both Apple apps use AnalyticoKit, a shared Swift package that requests the same report and decodes
-              the JSON into Swift values.
+              Both Apple apps use
+              <a class="copy-accent" href="https://github.com/tzekid/analytico/tree/master/clients/apple/Packages/AnalyticoKit"
+                data-previewable data-preview-note="note-analytico-analytico-kit" aria-describedby="note-analytico-analytico-kit">AnalyticoKit</a>,
+              a shared Swift package that requests the same report and decodes the JSON into Swift values.
             </p>
             <table class="footprint" aria-label="Mac and iPhone executable sizes and demo RAM">
               <thead>
@@ -332,7 +341,9 @@
             </table>
             <p>
               The cool thing is, if I wanted Linux and Windows apps, I could reuse the web interface in a system
-              webview and write native bindings where I needed them.
+              <a class="copy-accent" href="https://v2.tauri.app/reference/webview-versions/"
+                data-previewable data-preview-note="note-analytico-webview" aria-describedby="note-analytico-webview">webview</a>
+              and write native bindings where I needed them.
             </p>
           </section>
           <section>
@@ -340,9 +351,11 @@
             <div class="security-grid">
               <div>
                 <p>
-                  This project got me hooked on passkeys. I like how it can auto-prompt you for fingerprint
-                  or faceID and you don't have to worry about username / passwords or password managers.
-                  It’s very convenient.
+                  This project got me hooked on
+                  <a class="copy-accent" href="https://fidoalliance.org/passkeys/"
+                    data-previewable data-preview-note="note-analytico-passkeys" aria-describedby="note-analytico-passkeys">passkeys</a>.
+                  I like how it can auto-prompt you for fingerprint or faceID and you don't have to worry
+                  about username / passwords or password managers. It’s very convenient.
                 </p>
                 <p class="security-note">
                   WebAuthn lets the server verify a signed challenge. The Apple apps sign in through the system
@@ -439,25 +452,103 @@
       data-content-id="analytico"
       data-release="plosca-2026-12-01"
     ></script>
-    <div id="note-analytico-plausible" class="link-preview link-preview--note" role="tooltip" hidden>
+    <div id="note-analytico-plausible" class="link-preview link-preview--note link-preview--source" role="tooltip" hidden>
       <div class="link-preview__surface">
         <p class="link-note__meta">Plausible Analytics</p>
         <p class="link-note__title">Plausible Community Edition</p>
         <p class="link-note__body">An open-source web analytics tool you can run on your own server.</p>
+        <div class="link-note__detail">
+          <p class="link-note__detail-label">In the source</p>
+          <p class="link-note__body">The comparison covers what Cloud manages for you and what you take on with Community Edition: backups, uptime, bot filtering and security updates.</p>
+        </div>
       </div>
     </div>
-    <div id="note-analytico-zig" class="link-preview link-preview--note" role="tooltip" hidden>
+    <div id="note-analytico-zig" class="link-preview link-preview--note link-preview--source" role="tooltip" hidden>
       <div class="link-preview__surface">
         <p class="link-note__meta">Zig documentation</p>
         <p class="link-note__title">Zig language overview</p>
         <p class="link-note__body">A systems language with explicit memory allocation and no garbage collector. Analytico uses it for the server and CLI.</p>
+        <div class="link-note__detail">
+          <p class="link-note__detail-label">In the source</p>
+          <p class="link-note__body">The overview shows how Zig makes allocations and control flow explicit. It also compares Debug, ReleaseSafe, ReleaseFast and ReleaseSmall, with examples of how each handles runtime checks.</p>
+        </div>
       </div>
     </div>
-    <div id="note-analytico-ssr" class="link-preview link-preview--note" role="tooltip" hidden>
+    <div id="note-analytico-sqlite" class="link-preview link-preview--note link-preview--source" role="tooltip" hidden>
+      <div class="link-preview__surface">
+        <p class="link-note__meta">SQLite documentation</p>
+        <p class="link-note__title">About SQLite</p>
+        <p class="link-note__body">SQLite runs inside the application and keeps the database in a local file, so Analytico does not need a separate database server.</p>
+        <div class="link-note__detail">
+          <p class="link-note__detail-label">In the source</p>
+          <p class="link-note__body">The project page covers transactions, public-domain licensing and the portable file format. You can move a database file between systems without an export step.</p>
+        </div>
+      </div>
+    </div>
+    <div id="note-analytico-swiftui" class="link-preview link-preview--note link-preview--source" role="tooltip" hidden>
+      <div class="link-preview__surface">
+        <p class="link-note__meta">Apple Developer</p>
+        <p class="link-note__title">SwiftUI</p>
+        <p class="link-note__body">Apple’s framework for building native interfaces. Analytico uses it for both its Mac and iPhone apps.</p>
+        <div class="link-note__detail">
+          <p class="link-note__detail-label">In the source</p>
+          <p class="link-note__body">Apple’s docs organize the framework around views and layout, state and data flow, navigation, and platform integration. Start with Views to see how reusable pieces compose into a screen.</p>
+        </div>
+      </div>
+    </div>
+    <div id="note-analytico-sketch" class="link-preview link-preview--note link-preview--source" role="tooltip" hidden>
+      <div class="link-preview__surface">
+        <p class="link-note__meta">Sketch</p>
+        <p class="link-note__title">Sketch for Mac</p>
+        <p class="link-note__body">A Mac app for designing and prototyping interfaces. The Analytico mockups started here.</p>
+        <div class="link-note__detail">
+          <p class="link-note__detail-label">In the source</p>
+          <p class="link-note__body">The browser handoff lets developers inspect layers, check spacing, and export individual assets without editing the Sketch document.</p>
+        </div>
+      </div>
+    </div>
+    <div id="note-analytico-ssr" class="link-preview link-preview--note link-preview--source" role="tooltip" hidden>
       <div class="link-preview__surface">
         <p class="link-note__meta">MDN Web Docs</p>
         <p class="link-note__title">Server-side rendering</p>
         <p class="link-note__body">The server assembles the report as HTML. The browser can display it without running JavaScript to build the page.</p>
+        <div class="link-note__detail">
+          <p class="link-note__detail-label">In the source</p>
+          <p class="link-note__body">MDN contrasts HTML made on the server with HTML assembled by JavaScript in the browser. It also separates rendering on each request from generating static pages at build time.</p>
+        </div>
+      </div>
+    </div>
+    <div id="note-analytico-analytico-kit" class="link-preview link-preview--note link-preview--source" role="tooltip" hidden>
+      <div class="link-preview__surface">
+        <p class="link-note__meta">Analytico source code</p>
+        <p class="link-note__title">AnalyticoKit</p>
+        <p class="link-note__body">The shared Swift package behind the Mac and iPhone clients. It handles API requests and turns report data into Swift types.</p>
+        <div class="link-note__detail">
+          <p class="link-note__detail-label">In the source</p>
+          <p class="link-note__body"><code>Client.swift</code> contains the API client and report models. <code>Auth.swift</code> handles sign-in, while <code>Format.swift</code> contains shared display formatting.</p>
+        </div>
+      </div>
+    </div>
+    <div id="note-analytico-webview" class="link-preview link-preview--note link-preview--source" role="tooltip" hidden>
+      <div class="link-preview__surface">
+        <p class="link-note__meta">Tauri documentation</p>
+        <p class="link-note__title">System webviews</p>
+        <p class="link-note__body">A browser engine embedded inside an app window. Tauri uses WebView2 on Windows and WebKitGTK on Linux.</p>
+        <div class="link-note__detail">
+          <p class="link-note__detail-label">In the source</p>
+          <p class="link-note__body">The platform guide lists the engines available on each OS. That matters if you reuse the same interface on Linux and Windows: the browser engine and supported web features can differ.</p>
+        </div>
+      </div>
+    </div>
+    <div id="note-analytico-passkeys" class="link-preview link-preview--note link-preview--source" role="tooltip" hidden>
+      <div class="link-preview__surface">
+        <p class="link-note__meta">FIDO Alliance</p>
+        <p class="link-note__title">Passkeys</p>
+        <p class="link-note__body">A way to sign in without a password. You typically approve the sign-in with your face, fingerprint, or device PIN.</p>
+        <div class="link-note__detail">
+          <p class="link-note__detail-label">In the source</p>
+          <p class="link-note__body">FIDO explains how passkeys replace shared secrets with public-key credentials. A passkey is tied to the site it was created for, which helps stop fake sign-in pages from using it.</p>
+        </div>
       </div>
     </div>
   </body>

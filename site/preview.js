@@ -1,5 +1,6 @@
 (() => {
     const COLD_SHOW_MS = 280;
+    const SOURCE_SHOW_MS = 460;
     const WARM_SHOW_MS = 80;
     const WARM_WINDOW_MS = 600;
     const HIDE_GRACE_MS = 140;
@@ -52,6 +53,7 @@
         delete box.dataset.open;
         delete box.dataset.instant;
         delete box.dataset.placement;
+        delete box.dataset.compact;
         box.style.left = "";
         box.style.top = "";
         box.style.width = "";
@@ -69,6 +71,7 @@
         delete box.dataset.open;
         delete box.dataset.instant;
         delete box.dataset.placement;
+        delete box.dataset.compact;
         box.style.left = "";
         box.style.top = "";
         box.style.width = "";
@@ -215,10 +218,15 @@
             box.hidden = false;
         }
         const boxW = box.offsetWidth;
-        const boxH = box.offsetHeight;
-
         const availBelow = window.innerHeight - margin - (uBottom + gap);
         const availAbove = (uTop - gap) - topInset;
+        delete box.dataset.compact;
+        let boxH = box.offsetHeight;
+        if (box.classList.contains("link-preview--source") && boxH > Math.max(availBelow, availAbove)) {
+            // Keep the source summary readable when the expanded card cannot fit.
+            box.dataset.compact = "true";
+            boxH = box.offsetHeight;
+        }
 
         // If a multi-line link is hovered on an upper line, prefer placing the card above so
         // crossing to the card never passes across lower lines or unrelated paragraph text.
@@ -421,7 +429,9 @@
         clearShowTimer();
         pendingAnchor = anchor;
         const warm = Boolean(activeBox) || (performance.now() - lastClosedAt) < WARM_WINDOW_MS;
-        const delay = warm ? WARM_SHOW_MS : COLD_SHOW_MS;
+        const note = document.getElementById(anchor.dataset.previewNote);
+        const source = note?.classList.contains("link-preview--source");
+        const delay = source ? SOURCE_SHOW_MS : warm ? WARM_SHOW_MS : COLD_SHOW_MS;
         showTimer = window.setTimeout(() => {
             showTimer = null;
             const candidate = pendingAnchor;

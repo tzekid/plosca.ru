@@ -133,7 +133,13 @@ async function visitProjects(browser, options) {
                 for (const [label, href] of [
                     ['Plausible', 'https://plausible.io/self-hosted-web-analytics'],
                     ['Zig', 'https://ziglang.org/learn/overview/'],
+                    ['SQLite', 'https://www.sqlite.org/about.html'],
+                    ['SwiftUI', 'https://developer.apple.com/documentation/swiftui'],
+                    ['Sketch', 'https://www.sketch.com/'],
                     ['server-side rendering', 'https://developer.mozilla.org/en-US/docs/Glossary/SSR'],
+                    ['AnalyticoKit', 'https://github.com/tzekid/analytico/tree/master/clients/apple/Packages/AnalyticoKit'],
+                    ['webview', 'https://v2.tauri.app/reference/webview-versions/'],
+                    ['passkeys', 'https://fidoalliance.org/passkeys/'],
                 ]) {
                     const reference = page.getByRole('link', { name: label, exact: true });
                     assert.equal(await reference.getAttribute('href'), href);
@@ -144,6 +150,7 @@ async function visitProjects(browser, options) {
                     if (!options.hasTouch) {
                         await reference.hover();
                         await note.waitFor({ state: 'visible' });
+                        assert.ok(await note.getByText('In the source', { exact: true }).isVisible());
                         await page.keyboard.press('Escape');
                         await note.waitFor({ state: 'hidden' });
                     }
@@ -207,6 +214,23 @@ async function visitProjects(browser, options) {
             await page.locator('#product-tour a.image-inspect').click();
             assert.ok(page.url().endsWith('/projects/media/analytico-overview.webp'));
             await context.close();
+
+            // A short viewport gets the summary instead of a clipped or scrollable preview.
+            const short = await browser.newContext({ viewport: { width: 390, height: 400 }, reducedMotion: 'reduce' });
+            await short.route('https://analytico.plosca.ru/**', route => route.abort());
+            const shortPage = await short.newPage();
+            await shortPage.goto(base + '/projects/analytico');
+            const sketch = shortPage.getByRole('link', { name: 'Sketch', exact: true });
+            await sketch.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+            await sketch.hover();
+            const note = shortPage.locator('#note-analytico-sketch');
+            await note.waitFor({ state: 'visible' });
+            assert.equal(await note.getAttribute('data-compact'), 'true');
+            const detail = note.getByText('In the source', { exact: true });
+            assert.equal(await detail.isVisible(), false);
+            await shortPage.setViewportSize({ width: 390, height: 720 });
+            await detail.waitFor({ state: 'visible' });
+            await short.close();
 
             // 320px viewport at 200% text size must not overflow horizontally on directory, About, library notes, or inside an open lightbox.
             const zoomed = await browser.newContext({ viewport: { width: 320, height: 568 }, reducedMotion: 'reduce' });
