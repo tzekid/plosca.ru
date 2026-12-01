@@ -102,8 +102,6 @@ body:has(.atlas) { --page-width: calc(55rem + var(--page-gutter) * 2); }
 .featured p { font-size: clamp(1.05rem, 1.5vw, 1.35rem); line-height: 1.4; }
 .featured .stack { border: 0; }
 .featured-media { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-content: center; align-items: center; gap: .3rem 1rem; background: light-dark(#efece7, #292827); padding: .5rem .85rem; }
-.featured-media small { font-size: .8rem; color: var(--color-ink-muted); }
-.featured-stats > strong { display: block; margin-bottom: .6rem; color: var(--color-ink-muted); font-size: .9375rem; }
 .featured-stats .metrics dt { color: var(--color-ink-muted); font-size: .8125rem; font-weight: 700; }
 .featured-stats .metrics { display: grid; grid-template-columns: 1fr; gap: .65rem; }
 .featured-stats .metrics div { border: 0; padding: 0; }
@@ -304,8 +302,9 @@ body:has(.atlas) { --page-width: calc(55rem + var(--page-gutter) * 2); }
   .presentation .phone-copy { display: inline; }
   .card-grid, .security-grid, .typing-hero, .chart-pairs, .scoring-grid, .practice-grid { display: grid; grid-template-columns: minmax(0,1fr); }
   .featured { display: flex; flex-direction: column-reverse; background: var(--color-paper); border: 1px solid var(--hairline); }
-  .featured-media { display: block; padding: .65rem; }
-  .featured-stats, .featured-media small { display: none; }
+  .featured-media { display: block; padding: .3125rem 0; }
+  .featured-media img { width: 78%; margin-inline: auto; }
+  .featured-stats { display: none; }
   .featured.gallery-card h2 { font-size: 1.5rem; }
   .featured .project-name::after { display: block; }
   .featured p { font-size: 1.0625rem; line-height: 1.42; }
