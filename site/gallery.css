@@ -29,6 +29,7 @@ body:has(.atlas) { --page-width: 83rem; }
   font-size: .865rem;
   line-height: 1.48;
 }
+.presentation .phone-copy { display: none; }
 .presentation .lead { font-size: clamp(1.05rem, 1.55vw, 1.3rem); }
 .presentation .image-inspect { display: block; cursor: zoom-in; }
 .presentation a:focus-visible, .presentation summary:focus-visible {
@@ -111,12 +112,13 @@ body:has(.atlas) { --page-width: 83rem; }
 .screen-notes li { border-top: 1px solid var(--hairline); padding-block: .7rem; counter-increment: annotation; }
 .screen-notes strong { color: var(--color-brand); }
 .screen-notes strong::before { content: counter(annotation, decimal-leading-zero) '　'; }
+.atlas .metric-heading { font: 700 1.0625rem/1.4 var(--font-sans); }
 .screen-notes p { margin: .35rem 0 .6rem; font-size: .95rem; }
 .atlas-layout { display: grid; grid-template-columns: minmax(8rem, .215fr) minmax(0, 1fr); align-items: start; gap: clamp(1.4rem, 3vw, 3.2rem); margin-top: 1.75rem; }
 .system-notes { border-top: 2px solid var(--color-brand); padding-top: .7rem; }
 .system-notes h2:not(.directory-label) { font-size: 1.35rem; }
 .system-notes dl { margin: 1.35rem 0; }
-.system-notes dt { color: var(--color-ink-muted); font-size: .81rem; }
+.system-notes dt { font-weight: 700; color: var(--color-ink-muted); font-size: .81rem; }
 .system-notes dd { margin: .2rem 0 1rem; font-weight: 650; font-size: .92rem; }
 .atlas-story > section + section, .typer-story > section {
   margin-top: clamp(1.6rem, 2.8vw, 2.6rem);
@@ -127,6 +129,10 @@ body:has(.atlas) { --page-width: 83rem; }
 .metrics > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: .25rem; padding-top: .55rem; border-top: 1px solid var(--hairline); }
 .metrics dt { font: 600 .9rem/1.4 var(--font-sans); }
 .metrics dd { margin: 0; font: 400 clamp(1.6rem, 2.8vw, 2.3rem)/1.25 var(--font-display); }
+.atlas-story > section > p:not(.fine) { font-size: 1.0625rem; line-height: 1.5; }
+.atlas-story > section > p.origin-story { font-size: clamp(1.125rem, 1.4vw, 1.25rem); }
+.atlas .metrics dt { font-size: clamp(.875rem, 1.12vw, 1rem); font-weight: 700; }
+.atlas .metrics:not(.benchmark) dt { color: var(--color-ink-muted); }
 .benchmark { margin-top: 1rem; }
 .benchmark dd, .typer-metrics dd { color: var(--color-brand); }
 .measurement-notes { margin-top: .55rem; font-size: .93rem; }
@@ -163,11 +169,13 @@ body:has(.atlas) { --page-width: 83rem; }
 .db-file code { font-size: 1em; margin-bottom: .3rem; }
 .native-gallery { display: grid; grid-template-columns: minmax(0, 3.25fr) minmax(0, .96fr); align-items: start; gap: .7rem; }
 .native-gallery a { padding: .35rem; background: light-dark(#e8edef, #2c3336); }
-.report-request { display: block; padding: .7rem 1rem; background: var(--inset); }
+.report-request { display: none; padding: .7rem 1rem; background: var(--inset); }
 .footprint { width: 100%; border-collapse: collapse; margin-top: 1.4rem; text-align: left; }
-.footprint caption { text-align: left; font-weight: 650; margin-bottom: .35rem; }
+.footprint caption { text-align: left; font-size: 1.1875rem; font-weight: 700; margin-bottom: .35rem; }
 .footprint :is(td, th) { padding: .4rem .3rem; border-bottom: 1px solid var(--hairline); }
+.footprint thead a { color: inherit; }
 .footprint thead { color: var(--color-ink-muted); font-size: .8125rem; }
+.atlas .native-gallery figcaption, .atlas #product-tour figcaption { font-size: .8125rem; font-weight: 700; }
 .footprint td { font: 400 clamp(.9375rem, 1.25vw, 1.0625rem)/1.4 var(--font-mono); }
 .security-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
 .security-grid p:first-child { margin-top: 0; font-size: clamp(1.0625rem, 1.3vw, 1.125rem); line-height: 1.45; }
@@ -230,6 +238,8 @@ body:has(.atlas) { --page-width: 83rem; }
   .system-notes { display: none; }
 }
 @media (max-width: 42rem) {
+  .presentation .desktop-copy { display: none; }
+  .presentation .phone-copy { display: inline; }
   .card-grid, .overview-grid, .security-grid, .typing-hero, .chart-pairs, .scoring-grid, .practice-grid { display: grid; grid-template-columns: minmax(0,1fr); }
   .featured { display: flex; flex-direction: column-reverse; background: var(--color-paper); border: 1px solid var(--hairline); }
   .featured-media { display: block; padding: .65rem; }
@@ -243,9 +253,10 @@ body:has(.atlas) { --page-width: 83rem; }
   .overview-grid { margin-top: 1rem; }
   .process-desktop { display: none; }
   .process-mobile { display: block; }
+  .report-request { display: block; }
   .native-gallery { grid-template-columns: minmax(0,1fr); }
   .native-gallery figure:nth-child(2) { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1fr); align-items: center; gap: .85rem; }
-  .native-gallery figure:nth-child(2) figcaption { max-width: 18ch; }
+  .native-gallery figure:nth-child(2) figcaption { max-width: 18ch; font: 400 1rem/1.4375 var(--font-sans); }
   .mode-list .image-inspect { grid-template-columns: minmax(0, .8fr) minmax(0,1.3fr); gap: .4rem; }
   .mode-list .image-inspect > span:last-child { grid-column: 1 / -1; font-size: .9375rem; }
   .typing-hero { gap: .6rem; }

@@ -93,7 +93,11 @@ async function visitProjects(browser, options) {
 
             if (slug === 'analytico') {
                 await page.locator('#measurement-notes summary').click();
-                assert.ok(await page.getByText(/32 clients on the same VM/).last().isVisible());
+                assert.ok(await page.locator('#measurement-notes').getByText(/32 concurrent senders/).isVisible());
+                await page.locator('#measurement-notes summary').click();
+                await page.getByRole('link', { name: 'Demo RAM', exact: true }).click();
+                await page.locator('#apple-measurements').waitFor({ state: 'visible' });
+                assert.ok(await page.locator('.benchmark + p.fine').isVisible(), 'the benchmark caption follows the numbers directly');
                 for (const [mode, file] of [['Lite', 'lite'], ['Session', 'funnel'], ['Full', 'heatmap']]) {
                     await page.locator('.mode-list').getByRole('link', { name: new RegExp('^' + mode) }).click();
                     const report = page.getByRole('dialog');
