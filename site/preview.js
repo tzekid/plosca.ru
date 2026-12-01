@@ -635,8 +635,13 @@
             restoreFocusedIfEligible();
             return;
         }
-        if (activeMode === "focus" && activeAnchor === document.activeElement) {
-            if (!place(activeAnchor, activeBox, "focus")) hide(true);
+        const sourceHasFocus = activeBox.classList.contains("link-preview--source") &&
+            activeBox.contains(document.activeElement);
+        if (sourceHasFocus || (activeMode === "focus" && activeAnchor === document.activeElement)) {
+            if (!place(activeAnchor, activeBox, "focus")) {
+                if (sourceHasFocus) dismissActive(true);
+                else hide(true);
+            }
             return;
         }
         scrollDismissed = true;

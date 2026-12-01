@@ -141,12 +141,13 @@ async function visitProjects(browser, options) {
                     ['webview', 'https://v2.tauri.app/reference/webview-versions/'],
                     ['passkeys', 'https://fidoalliance.org/passkeys/'],
                 ]) {
-                    const reference = page.getByRole('link', { name: label, exact: true });
+                    const reference = page.locator('a.copy-accent').and(page.getByRole('link', { name: label, exact: true }));
                     assert.equal(await reference.getAttribute('href'), href);
-                    const id = await reference.getAttribute('aria-describedby');
-                    assert.equal(await reference.getAttribute('data-preview-note'), id);
+                    const id = await reference.getAttribute('data-preview-note');
+                    assert.equal(await reference.getAttribute('aria-describedby'), id + '-summary');
                     const note = page.locator('#' + id);
-                    assert.equal(await note.getAttribute('role'), 'tooltip');
+                    assert.equal(await note.getAttribute('role'), 'group');
+                    assert.equal(await note.locator('.link-note__title a').getAttribute('href'), href);
                     if (!options.hasTouch) {
                         await reference.hover();
                         await note.waitFor({ state: 'visible' });
@@ -162,9 +163,19 @@ async function visitProjects(browser, options) {
                     await page.waitForFunction(el => document.activeElement === el, await reference.elementHandle());
                     const note = page.locator('#note-analytico-plausible');
                     await note.waitFor({ state: 'visible' });
+                    await page.keyboard.press(browser.browserType().name() === 'webkit' ? 'Alt+Tab' : 'Tab');
+                    const title = note.locator('.link-note__title a');
+                    assert.ok(await title.evaluate(el => el === document.activeElement));
                     await page.keyboard.press('Escape');
                     await note.waitFor({ state: 'hidden' });
+                    assert.ok(await reference.evaluate(el => el === document.activeElement));
                 }
+                const passkey = page.locator('.security-grid a.copy-accent');
+                assert.ok(await passkey.evaluate(el => {
+                    const style = getComputedStyle(el);
+                    return style.padding === '0px' && style.backgroundImage === 'none' &&
+                        style.backgroundColor === 'rgba(0, 0, 0, 0)';
+                }), 'the inline passkeys link must not have the screenshot padding or background');
                 assert.ok(await page.locator('.benchmark + p.fine').isVisible(), 'the benchmark caption follows the numbers directly');
                 for (const [mode, file] of [['Lite', 'lite'], ['Session', 'funnel'], ['Full', 'heatmap']]) {
                     await page.locator('.mode-list').getByRole('link', { name: new RegExp('^' + mode) }).click();

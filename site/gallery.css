@@ -125,6 +125,10 @@ body:has(.atlas) { --page-width: calc(55rem + var(--page-gutter) * 2); }
   :root[data-js] .atlas a.copy-accent:is(:hover, :focus-visible) { text-decoration-style: solid; }
 }
 .link-preview--source { width: min(25rem, calc(100vw - 1.5rem)); }
+.link-preview--source :is(.link-preview__surface, .link-note__meta, .link-note__title, .link-note__body, .link-note__detail, .link-note__detail-label) {
+  display: block;
+}
+.link-preview--source .link-note__title a { color: inherit; }
 .link-note__detail {
   margin-top: .7rem;
   padding-top: .65rem;
@@ -246,7 +250,7 @@ body:has(.atlas) { --page-width: calc(55rem + var(--page-gutter) * 2); }
 .security-note, .mode-list .image-inspect > span:last-child { color: var(--color-ink-muted); font-weight: 400; }
 .security-note { font-size: 1rem; line-height: 1.4375; }
 .mode-list .image-inspect > span:last-child { font-size: 1rem; line-height: 1.375; }
-.security-grid a { padding: 1rem; background: light-dark(#f5f3f1, #292827); }
+.security-grid .image-inspect { padding: 1rem; background: light-dark(#f5f3f1, #292827); }
 .security-grid img { max-height: 14rem; object-fit: contain; }
 .mode-list { border-block: 1px solid var(--hairline); }
 .mode-list .image-inspect { display: grid; align-items: center; gap: .9rem; grid-template-columns: minmax(4rem, .55fr) minmax(0, 1fr) minmax(0, 2.4fr); padding: .9rem 0; text-decoration: none; color: inherit; }
