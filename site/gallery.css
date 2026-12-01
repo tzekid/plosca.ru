@@ -205,7 +205,6 @@ body:has(.atlas) { --page-width: 83rem; }
 .native-gallery a { padding: .35rem; background: light-dark(#e8edef, #2c3336); }
 .report-request { display: none; padding: .7rem 1rem; background: var(--inset); }
 .footprint { width: 100%; border-collapse: collapse; margin-top: 1.4rem; text-align: left; }
-.footprint caption { text-align: left; font-size: 1.1875rem; font-weight: 700; margin-bottom: .35rem; }
 .footprint :is(td, th) { padding: .4rem .3rem; border-bottom: 1px solid var(--hairline); }
 .footprint thead a { color: inherit; }
 .footprint thead { color: var(--color-ink-muted); font-size: .8125rem; }

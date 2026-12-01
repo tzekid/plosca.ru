@@ -195,13 +195,14 @@
               Recent LLMs made that practical for me.
             </p>
             <p>
-              I wrote the collector, HTTP server, report queries and CLI in Zig. I vendor SQLite and the passkey
-              libraries, and embed the prebuilt web assets. I can build offline, deploy one executable and keep
-              the data in local SQLite files.
+              The collector, HTTP server, report queries and CLI are written in Zig. I kept it old school and
+              vendored SQLite and the passkey libraries, and embedded the prebuilt web assets. In the end, I got
+              one executable and I get to keep the data in local SQLite files, which makes for easy deployments
+              and fewer headaches.
             </p>
             <p>
               Page views and confirmed orders go into my analytics database. Replay recordings are larger and
-              expire on their own schedule, so I gave them their own file and write lock.
+              expire on their own schedule, so I gave them their own database.
             </p>
             <figure class="write-diagram">
               <svg
@@ -286,15 +287,15 @@
             </figure>
           </section>
           <section>
-            <h2>The cross-platform question</h2>
+            <h2 id="cross-platform">The cross-platform question</h2>
             <p>
               How could I make this cross-platform? I didn’t need native apps, but it sounded like a fun
-              challenge. I’m a sucker for performance and good UI, so I went with SwiftUI for iOS and macOS
-              alongside the web version.
+              challenge. I wanted to have something native and performant alongside the web version, so I went
+              with SwiftUI for iOS and macOS, ending up supporting two frontends and a backend.
             </p>
             <p>
-              I iterate in Sketch and with the design in front of it, GPT can translate a change into both
-              frontends with very little back-and-forth.
+              Thankfully I figured out that I can iterate in Sketch and GPT can translate a design change into
+              both frontends with very little babysitting needed from my side.
             </p>
             <div class="native-gallery">
               <figure>
@@ -333,15 +334,15 @@
               </figure>
             </div>
             <p>
-              The calculations are kept on the server which also renders HTML for the web.<br />
-              AnalyticoKit is the Swift package for both Apple apps. It requests a report from the API and decodes
+              For the web version, I prefer server-side rendering. Zig sends the report as HTML. With an empty
+              cache, my browser downloaded 236.6 KB in total to open the 30-day Field Notes overview.
+            </p>
+            <p>
+              Both Apple apps use AnalyticoKit, a shared Swift package that requests the same report and decodes
               the JSON into Swift values.
             </p>
             <code class="report-request">GET /api/v1/sites/field-notes/overview?range=30d</code>
-            <table class="footprint">
-              <caption>
-                The Apple apps in numbers
-              </caption>
+            <table class="footprint" aria-label="Mac and iPhone executable sizes and demo RAM">
               <thead>
                 <tr>
                   <th scope="col">Client</th>
