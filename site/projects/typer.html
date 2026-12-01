@@ -176,36 +176,6 @@
           20 October 2026 · Apple M1, 16 GB · headless Chrome 154 · about 150 automated keystrokes per run. Lower
           is faster.
         </p>
-        <details id="measurement-notes" class="measurement-notes">
-          <summary>Measurement notes</summary>
-          <h3>Latency</h3>
-          <p>
-            The v1 comparison comes from monkeytype_super_perf/PLAN.md, section 1. Chrome 154 ran interleaved
-            tests on a 16 GB Apple M1 on 20 October 2026. The measure runs from the OS input timestamp to the
-            next presented frame. Median key-to-paint was 15.3 vs 10.7 ms unthrottled and 27.6 vs 10.3 ms with 4×
-            CPU throttling (Monkeytype vs typer v1). The v1 server’s 7 MB RSS belongs to a separate local test.
-          </p>
-          <h3>One recorded correction</h3>
-          <p>
-            Captured a ten-word run through the local browser app. The first word was life. The saved TYR1 record
-            contains 154 timed input events. Relative to the first inserted letter, z arrived at 133 ms,
-            Backspace at 258 ms and the last e at 491 ms. SQLite recorded one valid result at 103.52 WPM, 98%
-            accuracy and 5.68 seconds. The screenshot is the server’s rendered /results/1.
-          </p>
-          <h3>Production footprint</h3>
-          <p>
-            VPS release e10de35, 1 December 2026. The running Linux executable was 1,375,448 bytes. Five VmRSS
-            readings, half a second apart, were 18,236 KiB (18.7 decimal MB). The public core.8a68a60c11.wasm
-            resource transferred 48,482 bytes with Brotli encoding. The English word list is embedded.
-          </p>
-          <h3>Screen evidence</h3>
-          <p>
-            The test surface, phone and key-map images come from typer/docs/screenshots. These are sample
-            accounts. The replay example and saved-result screen are a separate local run; its input was
-            automated. Architecture sources: src/engine/record.odin, src/engine/stats.odin, src/island and
-            src/server.
-          </p>
-        </details>
       </section>
       <section>
         <h2 id="recorded-run">One run, scored twice</h2>

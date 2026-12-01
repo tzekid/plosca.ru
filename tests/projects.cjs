@@ -58,6 +58,10 @@ async function visitProjects(browser, options) {
             assert.equal(await primary.getAttribute('href'), expectedHref);
             assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${slug} must not overflow horizontally`);
 
+            if (slug === 'analytico' || slug === 'typer') {
+                assert.equal(await page.locator('#measurement-notes, [href="#apple-measurements"]').count(), 0);
+            }
+
             if (slug === 'typer') {
                 const correction = page.locator('.correction');
                 await correction.getByText('Replay the correction', { exact: true }).click();
@@ -116,11 +120,16 @@ async function visitProjects(browser, options) {
                     const box = link.getBoundingClientRect();
                     return box.top >= 0 && box.bottom <= innerHeight && box.height >= 44;
                 }), 'the repository link is tappable in the first viewport');
-                await page.locator('#measurement-notes summary').click();
-                assert.ok(await page.locator('#measurement-notes').getByText(/32 concurrent senders/).isVisible());
-                await page.locator('#measurement-notes summary').click();
-                await page.getByRole('link', { name: 'Demo RAM', exact: true }).click();
-                await page.locator('#apple-measurements').waitFor({ state: 'visible' });
+                const table = page.getByRole('table', { name: 'Mac and iPhone executable sizes and demo RAM' });
+                assert.ok(await table.getByRole('columnheader', { name: 'Demo RAM', exact: true }).isVisible());
+                assert.equal(await table.getByRole('link').count(), 0);
+                if (!isNarrow) {
+                    const prose = await page.locator('#cross-platform + p').boundingBox();
+                    const gallery = await page.locator('.native-gallery').boundingBox();
+                    assert.equal(prose.width, 640);
+                    assert.equal(gallery.width, 880);
+                    assert.equal(prose.x + prose.width / 2, gallery.x + gallery.width / 2);
+                }
                 assert.ok(await page.locator('.benchmark + p.fine').isVisible(), 'the benchmark caption follows the numbers directly');
                 for (const [mode, file] of [['Lite', 'lite'], ['Session', 'funnel'], ['Full', 'heatmap']]) {
                     await page.locator('.mode-list').getByRole('link', { name: new RegExp('^' + mode) }).click();

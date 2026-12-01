@@ -67,7 +67,7 @@
           <p class="lead">A web analytics system in Zig.</p>
           <p class="origin-story">
             I didn’t understand why Plausible was using over 1 GB of RAM on my server. I bet I could run web
-            analytics for my sites in <strong>under 100 MB</strong>, so I wrote my own and got it there.
+            analytics for my sites in <strong>under 100&nbsp;MB</strong>, so I wrote my own and got it there.
           </p>
           <div class="project-actions">
             <a href="https://github.com/tzekid/analytico">View on GitHub<span aria-hidden="true">&nbsp;↗</span></a>
@@ -144,48 +144,6 @@
             <p class="fine">
               Report tour and load test · 7 October 2026 · shared 8-vCPU Linux VM, ReleaseSafe build.
             </p>
-            <details id="measurement-notes" class="measurement-notes">
-              <summary>Measurement notes</summary>
-              <h3>Live Linux service · 1 December 2026</h3>
-              <p>
-                Sampled at 00:23 CET, after about 37 hours of uptime. Five readings of /proc/&lt;pid&gt;/status, two
-                seconds apart, each reported 49,600 KiB VmRSS (50.8 MB). The running executable was 28,186,392 bytes
-                and occupied 28,188,672 allocated bytes on disk (28.2 MB). Both exclude the separate SQLite data files
-                from the executable size. No load test ran on the live service.
-              </p>
-              <h3>Report timing · 7 October 2026</h3>
-              <p>
-                The Field Notes tour read the Server-Timing header while exercising the workspace. With 66,000 page
-                views/month, the median page took 29 ms on the server. Paths improved from 10.2 seconds to 955 ms in
-                that workload. Source: <a
-                href="https://github.com/tzekid/analytico/blob/ad526b0/docs/TOUR.md">docs/TOUR.md, Results</a>.
-              </p>
-              <h3>Collection throughput · 7 October 2026</h3>
-              <p>
-                tests/load.mjs started 32 concurrent senders on the same host as a fresh Analytico test database. For
-                20 seconds, each sender posted a synthetic page_view and page_summary together over loopback HTTP,
-                waited for a successful reply, then repeated. 1,400–1,700 batches/s means 1,400–1,700 simulated page
-                views plus their summaries per second (2,800–3,400 records/s). This was a short write-only run. It
-                does not measure internet latency, distinct people, or sustained production capacity. Source: <a
-                href="https://github.com/tzekid/analytico/blob/ad526b0/README.md#numbers">README.md, Numbers</a>; <a
-                href="https://github.com/tzekid/analytico/blob/ad526b0/tests/load.mjs">test at revision ad526b0</a>.
-              </p>
-              <h3 id="apple-measurements" tabindex="-1">Apple executables and memory · 1 December 2026</h3>
-              <p>
-                Executable file sizes: installed universal macOS binary, 15,520,416 bytes; iPhone arm64 Release
-                binary, 7,209,392 bytes. Memory was measured separately on an Apple M1 with the 30-day Field Notes
-                Overview displayed in optimized local demo builds. Median of five phys_footprint samples, two seconds
-                apart: macOS 50,217,968 bytes; iOS 26.4 simulator 48,384,232 bytes. These are demo-process footprints,
-                not whole-device readings. Linux RSS and Apple physical footprint use different OS accounting. MB uses
-                decimal units throughout.
-              </p>
-              <h3>Client architecture</h3>
-              <p>
-                AnalyticoKit is the local Swift package in clients/apple/Packages/AnalyticoKit. The desktop-wrapper
-                idea is a possible future direction. Tauri architecture reference: <a
-                href="https://v2.tauri.app/concept/architecture/">v2.tauri.app/concept/architecture/</a>.
-              </p>
-            </details>
           </section>
           <section>
             <h2 id="architecture">The tech question</h2>
@@ -334,20 +292,20 @@
               </figure>
             </div>
             <p>
-              For the web version, I prefer server-side rendering. Zig sends the report as HTML. With an empty
-              cache, my browser downloaded 236.6 KB in total to open the 30-day Field Notes overview.
+              For the web version, I prefer server-side rendering where everything is computed on the server so
+              the first frame / page the user sees is complete and Javascript is only sprinkled in where necessary
+              for interactivity — page sizes sit around 235&nbsp;KB.
             </p>
             <p>
               Both Apple apps use AnalyticoKit, a shared Swift package that requests the same report and decodes
               the JSON into Swift values.
             </p>
-            <code class="report-request">GET /api/v1/sites/field-notes/overview?range=30d</code>
             <table class="footprint" aria-label="Mac and iPhone executable sizes and demo RAM">
               <thead>
                 <tr>
                   <th scope="col">Client</th>
                   <th scope="col">Executable</th>
-                  <th scope="col"><a href="#apple-measurements">Demo RAM <span aria-hidden="true">↗</span></a></th>
+                  <th scope="col">Demo RAM</th>
                 </tr>
               </thead>
               <tbody>
