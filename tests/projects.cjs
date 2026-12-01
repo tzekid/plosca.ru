@@ -15,6 +15,22 @@ const PROJECTS = [
     ['web-zig', 'web.zig', 'Source code on GitHub', 'https://github.com/tzekid/web.zig'],
 ];
 
+async function returnToTop(page, touch) {
+    const link = page.getByRole('link', { name: 'Back to top', exact: true });
+    assert.equal(await link.textContent(), '<{ ⇡ }>');
+    assert.equal(await link.getAttribute('href'), '#top');
+    await link.scrollIntoViewIfNeeded();
+    const box = await link.boundingBox();
+    assert.ok(box.width >= 44 && box.height >= 44, 'the footer arrow needs a full tap target');
+    if (touch) {
+        await link.tap();
+    } else {
+        await link.focus();
+        await page.keyboard.press('Enter');
+    }
+    await page.waitForFunction(() => location.hash === '#top' && window.scrollY < 2);
+}
+
 async function visitProjects(browser, options) {
     const context = await browser.newContext({ ...options, reducedMotion: 'reduce' });
     await context.route('https://analytico.plosca.ru/**', route => route.abort());
@@ -34,6 +50,7 @@ async function visitProjects(browser, options) {
 
         // Open Projects directory and walk every project note + return via All projects.
         await page.goto(base + '/projects');
+        await returnToTop(page, options.hasTouch);
         for (const [slug, title, linkName, expectedHref] of PROJECTS) {
             await page.locator(`main .project-name[href="/projects/${slug}"]`).click();
             await page.getByRole('heading', { name: title, exact: true, level: 1 }).waitFor();
@@ -117,6 +134,7 @@ async function visitProjects(browser, options) {
                 assert.ok(footer.targetHeight >= 44, 'keep the whole footer link tappable');
             }
 
+            await returnToTop(page, options.hasTouch);
             await Promise.all([
                 page.waitForURL('**/projects'),
                 page.locator('main .project-footer a[href="/projects"]').click(),
@@ -139,6 +157,8 @@ async function visitProjects(browser, options) {
             // Without JavaScript, published #product-tour anchor works and image links open directly.
             const context = await browser.newContext({ javaScriptEnabled: false });
             const page = await context.newPage();
+            await page.goto(base + '/projects/analytico');
+            await returnToTop(page, false);
             await page.goto(base + '/projects/analytico#product-tour');
             await page.locator('#product-tour a.image-inspect').click();
             assert.ok(page.url().endsWith('/projects/media/analytico-overview.webp'));
