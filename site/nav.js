@@ -82,3 +82,31 @@
     });
     sync();
 })();
+
+// The contents remain a native disclosure at every size and without scripting.
+(() => {
+    const index = document.querySelector(".poem-index");
+    if (!index) return;
+    const details = index.querySelector("details");
+    const desktop = matchMedia("(min-width: 1180px)");
+
+    function fitIndex() {
+        if (!details.open) return;
+        const inset = parseFloat(getComputedStyle(document.documentElement).fontSize);
+        const fits = index.getBoundingClientRect().height + 2 * inset <= document.documentElement.clientHeight;
+        index.toggleAttribute("data-pinned", desktop.matches && fits);
+    }
+
+    if (desktop.matches) details.open = true;
+    desktop.addEventListener("change", () => {
+        index.removeAttribute("data-pinned");
+        details.open = desktop.matches;
+    });
+    if (typeof ResizeObserver === "function") {
+        new ResizeObserver(fitIndex).observe(index);
+        window.addEventListener("resize", () => {
+            if (details.open) fitIndex();
+            else index.removeAttribute("data-pinned");
+        });
+    }
+})();

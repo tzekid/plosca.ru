@@ -1510,7 +1510,7 @@ html:has(#resume-reader[open]) { overflow: hidden; }
   .resume-actions .resume-expand { flex-basis: 100%; }
 }
 
-#TOC {
+nav#TOC {
   border-style: solid;
   border-width: 1px;
   border-color: var(--color-brand-border-soft);
@@ -1524,7 +1524,7 @@ html:has(#resume-reader[open]) { overflow: hidden; }
   overflow: auto;
   overscroll-behavior: contain;
 }
-#TOC::before {
+nav#TOC::before {
   margin-bottom: calc(var(--spacing) * 3);
   display: block;
   font-family: var(--font-sans);
@@ -1594,6 +1594,65 @@ html:has(#resume-reader[open]) { overflow: hidden; }
   font-weight: var(--font-weight-normal);
   color: var(--color-brand);
   opacity: 50%;
+}
+
+/* The anthology uses one index in the margin or in the reading flow. */
+.poem-index {
+  margin-block: 1.25rem 1rem;
+}
+.poem-index summary {
+  box-sizing: border-box;
+  min-height: 44px;
+  padding-block: .6rem;
+  border-block: 1px solid var(--color-rule);
+  color: var(--color-brand-dark);
+  font: normal 1rem/1.5 var(--font-display);
+  cursor: pointer;
+  scroll-margin-block: 1rem;
+}
+.poem-index summary::marker { font-size: .75em; }
+.poem-index ul { list-style: none; margin: 0; padding: 0; }
+.poem-index li { margin: 0; }
+.poem-index details > ul > li { margin-block: .75rem; }
+.poem-index a {
+  display: block;
+  padding: .18rem 0;
+  line-height: 1.4;
+  color: var(--color-ink-soft);
+  font-size: .92rem;
+  text-wrap: balance;
+}
+.poem-index .title-phrase { display: inline-block; max-inline-size: 100%; }
+.poem-index li > ul { padding-inline-start: .65rem; }
+.poem-index details > ul > li > a {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.poem-index :is(a, summary):focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+.prose-page > .contents-return {
+  align-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-ink-muted);
+  font-size: .9rem;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.prose-page :is(h2,h3):target .heading-anchor { opacity: 1; }
+@media (pointer: coarse) {
+  .poem-index a {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding-block: .7rem;
+  }
+}
+@media (hover: hover) {
+  .poem-index a:hover { color: var(--color-brand-dark); text-decoration: underline; }
 }
 
 .resume-entry {
@@ -2126,12 +2185,22 @@ html:has(#resume-reader[open]) { overflow: hidden; }
   main > article:not(.about-page) > * {
     grid-column: 2;
   }
-  main > article:not(.about-page) > #TOC {
+  main > article:not(.about-page) > :is(nav#TOC, .poem-index) {
     grid-column: 1;
     grid-row: 2 / span 100;
     align-self: start;
   }
-  main > article:not(.about-page) #TOC {
+  .prose-page > .poem-index {
+    /* Grow into the outer margin, leaving the verse's 40rem track centered. */
+    justify-self: end;
+    inline-size: max-content;
+    max-inline-size: clamp(100%, calc((100vw - 40rem) / 2 - 3.5rem), 19rem);
+    margin: .875rem -.5rem 0 0;
+  }
+  .poem-index summary { border-top: 0; }
+  .poem-index[data-pinned] { position: sticky; top: 1rem; }
+  .poem-index[data-pinned] ~ .contents-return { display: none; }
+  main > article:not(.about-page) nav#TOC {
     border-style: solid;
     border-width: 0px;
     border-left-style: solid;
@@ -2151,7 +2220,7 @@ html:has(#resume-reader[open]) { overflow: hidden; }
     margin-bottom: 0;
     font-size: 0.78rem;
   }
-  main > article:not(.about-page) #TOC::before {
+  main > article:not(.about-page) nav#TOC::before {
     margin-bottom: calc(var(--spacing) * 4);
     font-size: 0.68rem;
   }
@@ -2267,7 +2336,7 @@ html:has(#resume-reader[open]) { overflow: hidden; }
   code.sourceCode {
     padding: 0.85rem 0.9rem;
   }
-  #TOC {
+  nav#TOC {
     margin-top: 26px;
     margin-bottom: 36px;
     max-height: none;
@@ -2308,7 +2377,7 @@ html:has(#resume-reader[open]) { overflow: hidden; }
   article {
     padding-inline: calc(var(--spacing) * 5);
   }
-  #TOC {
+  nav#TOC {
     padding-inline: calc(var(--spacing) * 4);
     padding-block: calc(var(--spacing) * 4.5);
   }
