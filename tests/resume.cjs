@@ -100,6 +100,46 @@ assert.ok(baseURL, "Set PLOSCA_BASE_URL to the site under test");
                     previous = index;
                 }
             }
+            async function checkSidePager() {
+                const prev = reader.getByRole("button", { name: "Previous page" });
+                const next = reader.getByRole("button", { name: "Next page" });
+                const region = await paper.boundingBox();
+                const left = await prev.boundingBox(), right = await next.boundingBox();
+                assert(left.x + left.width <= region.x && right.x >= region.x + region.width,
+                    "both buttons are outside the entire scrollport");
+                assert(right.width >= 44 && right.height >= 44);
+                assert(Math.abs(right.y + right.height / 2 - region.y - region.height / 2) < 4);
+
+                await page.mouse.click(right.x + right.width / 2, right.y - 12);
+                await waitForPage(1); // The empty gutter is not a page-turn target.
+                const word = paper.getByText("French", { exact: true });
+                await word.scrollIntoViewIfNeeded();
+                assert.deepEqual(await next.boundingBox(), right, "the side control stays put while reading");
+                await word.dblclick();
+                assert.equal(await page.evaluate(() => getSelection().toString().trim()), "French");
+                await word.click({ button: "right" });
+                await waitForPage(1);
+                const box = await word.boundingBox();
+                await page.mouse.move(box.x + 1, box.y + box.height / 2);
+                await page.mouse.down();
+                await page.mouse.move(right.x + right.width / 2, right.y + right.height / 2, { steps: 15 });
+                await page.mouse.up();
+                await waitForPage(1);
+                await next.focus();
+                await page.keyboard.press("Enter");
+                await waitForPage(2);
+                await waitForFocus(prev);
+                await prev.press("Space");
+                await waitForPage(1);
+                await waitForFocus(next);
+
+                await page.setViewportSize({ width: 900, height: 800 });
+                const footer = await reader.locator(".resume-tools").boundingBox();
+                const compact = await next.boundingBox();
+                assert(compact.y >= footer.y && compact.y + compact.height <= footer.y + footer.height);
+                assert.equal(await reader.locator("[data-step]").count(), 2);
+                await page.setViewportSize(viewport);
+            }
             await trigger.scrollIntoViewIfNeeded();
             const scroll = await page.evaluate(() => window.scrollY);
             assert(!requests.some(p => p.startsWith("/resume-pages/") || p === "/resume.pdf"));
@@ -147,6 +187,7 @@ assert.ok(baseURL, "Set PLOSCA_BASE_URL to the site under test");
                 await copyInk([55, 294.5], [55, 193.5], "CAREER HIGHLIGHTS");
                 await reader.getByLabel("Page size").selectOption("width");
                 await copyInk([74.4, 247], [282.8, 263], "• Built AWS imports that match partner records to existing MongoDB accounts and detect duplicates across different file formats.");
+                await checkSidePager();
             }
             await reader.getByLabel("Page size").selectOption("page");
             assert(await paper.evaluate(el => el.scrollWidth <= el.clientWidth + 1 && el.scrollHeight <= el.clientHeight + 1));

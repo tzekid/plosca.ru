@@ -1416,6 +1416,29 @@ html:has(#resume-reader[open]) { overflow: hidden; }
 .resume-pager, .resume-view-tools { display: flex; align-items: center; gap: 0.25rem; }
 .resume-pager output { min-width: 2.65rem; text-align: center; font-variant-numeric: tabular-nums; }
 .resume-pager button:disabled { color: var(--color-ink-muted); opacity: 0.5; cursor: default; }
+/* Move the same buttons outside the scrollport only when both gutters fit. */
+@media (min-width: calc(60rem + 112px)) and (hover: hover) and (pointer: fine) {
+  #resume-reader.reading {
+    width: calc(58rem + 112px);
+    background: var(--color-page-gradient-start);
+  }
+  .resume-paper { margin-inline: 56px; }
+  .resume-pager button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 44px;
+    padding: 0;
+    font-size: 1.8rem;
+    font-weight: 600;
+    border: var(--sheet-border);
+    border-radius: 50%;
+    background: var(--color-preview-bg);
+  }
+  .resume-pager [data-step="-1"] { left: 6px; }
+  .resume-pager [data-step="1"] { right: 6px; }
+  .resume-pager button:disabled { border-color: transparent; background: transparent; }
+}
 .resume-size { position: relative; }
 .resume-size::after {
   content: "";
