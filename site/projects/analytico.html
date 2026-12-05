@@ -97,10 +97,13 @@
           >
             <img
               src="/projects/media/analytico-overview.webp"
+              srcset="/projects/media/analytico-overview-768.webp 768w, /projects/media/analytico-overview.webp 1280w"
+              sizes="(max-width: 42.5rem) calc(100vw - 2.5rem), (max-width: 58rem) 40rem, 33rem"
               alt="30 days of traffic, sources, countries and products for the Field Notes demo shop"
               width="1280"
               height="853"
               loading="eager"
+              fetchpriority="high"
               decoding="async"
             />
           </a>
@@ -465,6 +468,7 @@
                 <a
                   class="image-inspect"
                   href="/projects/media/analytico-signin-full.webp"
+                  data-viewer-size="1620 1140"
                   data-viewer-title="passkey sign-in"
                   aria-label="Enlarge passkey sign-in"
                 >
@@ -491,6 +495,7 @@
               <a
                 class="image-inspect"
                 href="/projects/media/analytico-lite.webp"
+                data-viewer-size="1280 853"
                 data-viewer-title="Lite · demo report"
                 data-viewer-alt="The Lite dashboard shows pages, sources and an overview of aggregate traffic."
               >
@@ -501,6 +506,7 @@
               <a
                 class="image-inspect"
                 href="/projects/media/analytico-funnel.webp"
+                data-viewer-size="1280 729"
                 data-viewer-title="Session · demo report"
                 data-viewer-alt="The Field Notes funnel shows how many demo visits made it from the shop to a purchase."
               >
@@ -514,6 +520,7 @@
               <a
                 class="image-inspect"
                 href="/projects/media/analytico-heatmap.webp"
+                data-viewer-size="1280 853"
                 data-viewer-title="Full · demo report"
                 data-viewer-alt="A click heatmap overlays activity on a page of the Field Notes demo shop."
               >

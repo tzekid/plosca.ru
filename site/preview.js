@@ -670,6 +670,8 @@
     const overview = document.getElementById("resume-preview").content.firstElementChild;
     const paper = reader.querySelector(".resume-paper");
     const image = paper.querySelector("img");
+    const textLayer = paper.querySelector(".resume-text");
+    const textStatus = reader.querySelector(".resume-text-status");
     const tools = reader.querySelector(".resume-tools");
     const scale = tools.querySelector("select");
     const previous = tools.querySelector('[data-step="-1"]');
@@ -697,6 +699,8 @@
     };
 
     function showOverview() {
+        clearPageSelection();
+        textStatus.hidden = true;
         reader.classList.remove("reading");
         paper.hidden = tools.hidden = true;
         reader.querySelector(".resume-sheets").hidden = false;
@@ -707,9 +711,91 @@
         actions.prepend(files);
     }
 
+    // PDF word boxes keep selection aligned even on justified lines and in tables.
+    // Measure in ems once. Container units scale the result with the paper.
+    function pageLines({ width, height, blocks }) {
+        const fragment = document.createDocumentFragment();
+        const measure = document.createElement("canvas").getContext("2d");
+        measure.font = "100px Arial";
+        const space = measure.measureText(" ").width / 100;
+        let list;
+        for (const { kind, box: [left, top, w, h], lines } of blocks) {
+            if (kind === "item" && !list) {
+                list = document.createElement("div");
+                list.setAttribute("role", "list");
+                fragment.append(list);
+            } else if (kind !== "item") list = null;
+            const group = document.createElement("div");
+            group.className = "resume-block";
+            group.style.left = (100 * left / width) + "%";
+            group.style.top = (100 * top / height) + "%";
+            group.style.width = (100 * w / width) + "%";
+            group.style.height = (100 * h / height) + "%";
+            if (kind.startsWith("h")) {
+                group.setAttribute("role", "heading");
+                group.setAttribute("aria-level", kind.slice(1));
+            } else if (list) group.setAttribute("role", "listitem");
+            (list || fragment).append(group);
+
+            // WebKit exposes a single readable item for the positioned words.
+            const paragraph = document.createElement("div");
+            paragraph.setAttribute("role", "text paragraph");
+            group.append(paragraph);
+            for (const [index, run] of lines.entries()) {
+                const line = document.createElement("span");
+                line.className = "resume-line";
+                const size = run.h / 1.36; // Open Sans PDF line box in ems
+                const nextLine = lines[index + 1];
+                const leading = nextLine ? nextLine.y - run.y : run.h;
+                line.style.fontSize = (100 * size / width) + "cqw";
+                line.style.lineHeight = (leading / size);
+                if (run.rotated) line.classList.add("rotated");
+                run.words.forEach(([start, advance, text], i) => {
+                    const span = document.createElement("span");
+                    const next = run.words[i + 1];
+                    span.textContent = text + (next ? " " : "");
+                    const natural = measure.measureText(text).width / 100;
+                    const tracking = (advance / size - natural) / [...text].length;
+                    span.style.letterSpacing = tracking + "em";
+                    if (next) span.style.wordSpacing = ((next[0] - start - advance) / size - space - tracking) + "em";
+                    line.append(span);
+                });
+                if (index === lines.length - 1) line.append("\n");
+                else if (!line.textContent.endsWith("-")) line.append(" ");
+                paragraph.append(line);
+            }
+        }
+        return fragment;
+    }
+
+    const textPages = new Map();
+    async function showText(index) {
+        textLayer.replaceChildren();
+        textStatus.hidden = true;
+        if (!textPages.has(index)) {
+            const load = fetch("/resume-pages/text-" + (index + 1) + ".json").then(async response => {
+                if (!response.ok) throw new Error("Page text unavailable");
+                const content = document.createElement("div");
+                content.append(pageLines(await response.json()));
+                return content;
+            }).catch(() => {
+                textPages.delete(index);
+                return null;
+            });
+            textPages.set(index, load);
+        }
+        const content = await textPages.get(index);
+        if (!reader.open || paper.hidden || index !== pageIndex) return;
+        if (content) {
+            if (content.parentNode !== textLayer) textLayer.replaceChildren(content);
+            image.alt = "";
+        } else textStatus.hidden = false;
+    }
+
     function showPage(index) {
         const cards = reader.querySelectorAll(".resume-sheet");
         if (!cards[index]) return;
+        clearPageSelection();
         const wasReading = !paper.hidden;
         pageIndex = index;
         const card = cards[index];
@@ -730,6 +816,7 @@
         };
         fullPage.src = card.dataset.image;
         image.alt = "Page " + (index + 1) + ". " + card.querySelector("span").textContent + ".";
+        showText(index);
         paper.scrollTo(0, 0);
         tools.querySelector("output").textContent = (index + 1) + " / " + cards.length;
         const active = document.activeElement;
@@ -770,7 +857,15 @@
         paper.scrollTo(0, 0);
     });
     // Leave vertical scrolling, pinch zoom and enlarged-page panning to the browser.
-    const canSwipe = () => reader.open && !paper.hidden &&
+    const selectingPage = () => {
+        const selection = window.getSelection();
+        return selection && !selection.isCollapsed &&
+            (paper.contains(selection.anchorNode) || paper.contains(selection.focusNode));
+    };
+    function clearPageSelection() {
+        if (selectingPage()) window.getSelection().removeAllRanges();
+    }
+    const canSwipe = () => !selectingPage() && reader.open && !paper.hidden &&
         (scale.value === "width" || scale.value === "page") &&
         paper.scrollWidth <= paper.clientWidth + 1 &&
         (window.visualViewport?.scale ?? 1) <= 1.01;
@@ -782,8 +877,21 @@
         if (event.pointerType !== "touch" || !event.isPrimary || !canSwipe()) return;
         // Don't compete with browser/OS gestures beginning at the viewport edge.
         if (event.clientX < 24 || event.clientX > document.documentElement.clientWidth - 24) return;
-        swipeStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
+        swipeStart = { id: event.pointerId, x: event.clientX, y: event.clientY,
+            textStart: !!event.target.closest(".resume-line"), time: event.timeStamp };
     }, { passive: true });
+    // An immediate drag can turn the page from anywhere. A hold on a word
+    // belongs to the native selection UI, even if a handle moves afterwards.
+    paper.addEventListener("pointermove", event => {
+        if (event.pointerId !== swipeStart?.id || !swipeStart.textStart) return;
+        if (event.timeStamp - swipeStart.time > 300) swipeStart = null;
+        else if (Math.abs(event.clientX - swipeStart.x) > 10) swipeStart.textStart = false;
+    }, { passive: true });
+    document.addEventListener("selectionchange", () => {
+        if (swipeStart && selectingPage()) swipeStart = null;
+    });
+    paper.addEventListener("contextmenu", () => { swipeStart = null; });
+    paper.addEventListener("selectstart", () => { swipeStart = null; });
     const cancelSwipe = event => {
         if (event.pointerId === swipeStart?.id) swipeStart = null;
     };
@@ -793,14 +901,14 @@
         const start = swipeStart;
         if (event.pointerId !== start?.id) return;
         swipeStart = null;
-        if (!canSwipe()) return;
+        if (!canSwipe() || (start.textStart && event.timeStamp - start.time > 300)) return;
         const dx = event.clientX - start.x;
         const dy = event.clientY - start.y;
         if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
         showPage(pageIndex + (dx < 0 ? 1 : -1));
     }, { passive: true });
     reader.addEventListener("keydown", event => {
-        if (paper.hidden || event.target === scale || event.altKey || event.ctrlKey || event.metaKey) return;
+        if (paper.hidden || event.target === scale || event.shiftKey || selectingPage() || event.altKey || event.ctrlKey || event.metaKey) return;
         // At enlarged sizes the arrow keys pan the document.
         if (event.target === paper && paper.scrollWidth > paper.clientWidth) return;
         if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
@@ -824,6 +932,7 @@
     });
     reader.addEventListener("close", () => {
         if (reader.open) return;
+        clearPageSelection();
         dismissedPointerAnchor = opener && opener.matches(":hover") ? opener : null;
         dismissedFocusAnchor = opener && keyboardInput ? opener : null;
         hide(true);

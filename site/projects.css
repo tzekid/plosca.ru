@@ -153,6 +153,9 @@ html:has(.project-viewer[open]) {
   color: var(--color-ink);
   background: var(--color-paper);
 }
+.project-viewer.unmeasured {
+  margin-block: min(4vh, 2rem) auto;
+}
 .project-viewer::backdrop {
   background: rgb(15 15 15 / 0.8);
 }
@@ -173,6 +176,28 @@ html:has(.project-viewer[open]) {
   flex-shrink: 1;
   max-width: 100%;
 }
+.viewer-caption { align-items: center; }
+.image-original {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-brand-dark);
+  text-decoration: underline;
+}
+.viewer-body { position: relative; }
+/* A cached image can paint while its conditional request is still in flight. */
+.viewer-status:not(:empty) + .viewer-scroll { position: absolute; inset: 0; }
+.viewer-status {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-height: 74vh;
+  max-height: 74dvh;
+  margin: 0 auto;
+  padding: 1.5rem .75rem;
+  text-align: center;
+}
+.viewer-status:empty { display: none; }
 .project-viewer button {
   font: inherit;
   min-height: 44px;
@@ -182,6 +207,11 @@ html:has(.project-viewer[open]) {
   color: var(--color-ink);
   background: var(--color-panel);
   cursor: pointer;
+}
+.project-viewer button:disabled {
+  color: var(--color-ink-muted);
+  opacity: .55;
+  cursor: default;
 }
 .viewer-scroll {
   overflow: auto;

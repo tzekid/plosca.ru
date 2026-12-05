@@ -207,6 +207,76 @@ async function visitProjects(browser, options) {
     }
 }
 
+async function visitSlowReport(browser) {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, colorScheme: 'dark' });
+    await page.route('https://analytico.plosca.ru/**', route => route.abort());
+    try {
+        await page.goto(base + '/projects/analytico');
+        const hero = page.locator('.atlas-hero .image-inspect');
+        assert.ok((await hero.locator('img').evaluate(i => i.currentSrc)).endsWith('analytico-overview-768.webp'));
+        await hero.click();
+        const heroDialog = page.getByRole('dialog');
+        assert.ok((await heroDialog.getByRole('link', { name: 'Open original' }).getAttribute('href')).endsWith('/analytico-overview.webp'));
+        assert.equal(await heroDialog.locator('img').evaluate(async i => { await i.decode(); return i.naturalWidth; }), 1280);
+        await heroDialog.getByRole('button', { name: 'Close' }).click();
+        const full = page.locator('.mode-list a').last();
+        const lite = page.locator('.mode-list a').first();
+        const dialog = page.getByRole('dialog');
+        const original = dialog.getByRole('link', { name: 'Open original' });
+        const scale = dialog.getByRole('button', { name: 'Actual size' });
+        const reportUrl = await full.getAttribute('href');
+        // A slow success must keep the controls under the visitor’s pointer.
+        const session = page.locator('.mode-list a').nth(1);
+        const firstRequest = new Promise(resolve => page.route('**/analytico-funnel.webp', resolve, { times: 1 }));
+        await session.click();
+        const first = await firstRequest;
+        const close = dialog.getByRole('button', { name: 'Close' });
+        const pendingBox = await close.boundingBox();
+        await first.continue();
+        await dialog.locator('img').evaluate(i => i.decode());
+        await page.waitForFunction(() => !document.querySelector('.image-scale').disabled);
+        assert.ok(Math.abs((await close.boundingBox()).y - pendingBox.y) <= 1, 'Close moves at most one CSS pixel');
+        await close.click();
+
+        const requested = new Promise(resolve => page.route('**' + reportUrl, resolve, { times: 1 }));
+        await full.focus();
+        await page.keyboard.press('Enter');
+        const pending = await requested;
+        assert.equal(await dialog.getByRole('status').innerText(), 'Loading image…');
+        assert.equal(await scale.isDisabled(), true);
+        assert.equal(await original.evaluate(a => a.href), new URL(reportUrl, base).href);
+        await page.keyboard.press('Escape');
+        await dialog.waitFor({ state: 'hidden' });
+        assert.ok(await full.evaluate(a => document.activeElement === a));
+
+        // The slow Full request completes after a different report has opened.
+        await lite.click();
+        await pending.abort();
+        await dialog.locator('img').evaluate(i => i.decode());
+        await page.waitForFunction(() => !document.querySelector('.image-scale').disabled);
+        assert.equal(await dialog.locator('[role="status"]').textContent(), '');
+        await scale.click();
+        assert.ok(await dialog.locator('img').evaluate(i => i.clientWidth === i.naturalWidth));
+        await page.keyboard.press('Escape');
+        await dialog.waitFor({ state: 'hidden' });
+        assert.ok(await lite.evaluate(a => document.activeElement === a));
+
+        await page.route('**' + reportUrl, route => route.fulfill({ status: 503, body: '' }), { times: 1 });
+        await full.click();
+        await dialog.getByText('The image could not be loaded.', { exact: true }).waitFor();
+        assert.equal(await scale.isDisabled(), true);
+        await original.focus();
+        await page.keyboard.press('Enter');
+        await page.waitForURL(new URL(reportUrl, base).href);
+        assert.equal(await page.locator('img').evaluate(async i => {
+            await i.decode();
+            return i.naturalWidth;
+        }), 1280);
+    } finally {
+        await page.context().close();
+    }
+}
+
 (async () => {
     for (const engine of [webkit, chromium]) {
         const browser = await engine.launch(engine === chromium ? { channel: 'chrome' } : {});
@@ -215,6 +285,9 @@ async function visitProjects(browser, options) {
                 await visitProjects(browser, options);
                 console.log('PASS', engine.name(), options.viewport.width, 'gallery, project links, report captures, theme and correction replay');
             }
+
+            await visitSlowReport(browser);
+            console.log('PASS', engine.name(), 'slow report, reopen, failed response and original-image recovery');
 
             // Without JavaScript, published #product-tour anchor works and image links open directly.
             const context = await browser.newContext({ javaScriptEnabled: false });
@@ -265,10 +338,12 @@ async function visitProjects(browser, options) {
                 return {
                     dialogOverflow: dialog.scrollWidth - dialog.clientWidth,
                     dialogRight: box.right,
+                    originalRight: dialog.querySelector('.image-original').getBoundingClientRect().right,
                     dialogBorder: parseFloat(getComputedStyle(dialog).borderTopWidth),
                     buttons,
                 };
             });
+            assert.ok(dialogFit.originalRight <= dialogFit.dialogRight + 0.5);
             assert.equal(dialogFit.dialogOverflow, 0, `${engine.name()} open lightbox must not overflow horizontally at 320px/200% text`);
             assert.ok(dialogFit.dialogBorder >= 1, `${engine.name()} open lightbox must keep its visible border`);
             assert.ok(

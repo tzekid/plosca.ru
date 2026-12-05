@@ -66,6 +66,7 @@ This selects the saved release without deleting either release. Caddy follows
 Caddy only after changing its configuration. Script/documentation changes alone
 do not require republishing unchanged site content.
 
-When replacing `site/resume.pdf`, run `./scripts/render-resume.sh` (Poppler)
-and commit the PDF and the four images in `site/resume-pages/` together.
+When replacing `site/resume.pdf`, run `./scripts/render-resume.sh` (Poppler and Python 3)
+and commit the PDF, four images and two generated text layers in `site/resume-pages/` together.
+Verify the generated files with `./scripts/render-resume.sh --check` using the same Poppler version.
 The page captions live in `site/about.html`.

@@ -1358,29 +1358,61 @@ html:has(#resume-reader[open]) { overflow: hidden; }
   border-block: 1px solid var(--color-preview-rule);
   padding: 0.7rem;
 }
-.resume-paper img {
-  display: block;
-  max-width: none;
+/* The raster and the selectable text share the same content box at every zoom. */
+.resume-paper { container-type: size; }
+.resume-page {
+  position: relative;
   width: 100%;
-  height: auto;
   margin: 0 auto;
   box-sizing: border-box;
   border: var(--sheet-border);
   background: white;
   aspect-ratio: 595.5 / 842.25;
 }
+.resume-page img {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.resume-text {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  container-type: inline-size;
+  color: transparent;
+  font-family: Arial, sans-serif;
+  font-weight: normal;
+  letter-spacing: normal;
+  line-height: 1.36;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+  forced-color-adjust: none;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.resume-block, .resume-block > div { position: absolute; }
+.resume-block > div { inset: 0; font-size: 0; line-height: 0; }
+.resume-text-status { margin: .25rem auto; padding-inline: .75rem; font-size: .9rem; text-align: center; }
+.resume-line {
+  white-space: pre;
+  transform-origin: top left;
+  cursor: text;
+}
+.resume-line:not(:last-child)::after { content: "\a"; }
+.resume-line.rotated { position: absolute; top: 100%; left: 0; transform: rotate(-90deg); }
+.resume-line ::selection { text-shadow: none; color: transparent; background: rgb(64 140 244 / 38%); }
 /* Reserve sideways gestures for page turns only when the page fits horizontally. */
 .resume-paper[data-scale="width"], .resume-paper[data-scale="page"] {
   touch-action: pan-y pinch-zoom;
 }
-.resume-paper[data-scale="page"] img {
-  width: auto;
-  height: auto;
-  max-height: 100%;
-  max-width: 100%;
-}
-.resume-paper[data-scale="large"] img { width: 150%; }
-.resume-paper[data-scale="larger"] img { width: 200%; }
+.resume-paper[data-scale="page"] .resume-page { width: min(100%, 100cqh * 595.5 / 842.25); }
+.resume-paper[data-scale="large"] .resume-page { width: 150%; }
+.resume-paper[data-scale="larger"] .resume-page { width: 200%; }
 .resume-pager, .resume-view-tools { display: flex; align-items: center; gap: 0.25rem; }
 .resume-pager output { min-width: 2.65rem; text-align: center; font-variant-numeric: tabular-nums; }
 .resume-pager button:disabled { color: var(--color-ink-muted); opacity: 0.5; cursor: default; }

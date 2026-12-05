@@ -8,6 +8,7 @@ assert.ok(baseURL, "Set PLOSCA_BASE_URL to the site under test");
 
 (async () => {
     const publishedPDF = await fs.readFile(path.join(__dirname, "../site/resume.pdf"));
+    const pdfHash = require("node:crypto").createHash("sha256").update(publishedPDF).digest("hex");
     async function checkDownload(page, link) {
         const [download] = await Promise.all([page.waitForEvent("download"), link.click()]);
         assert.equal(download.suggestedFilename(), "Mircea-Ilie-Ploscaru-Resume.pdf");
@@ -41,13 +42,64 @@ assert.ok(baseURL, "Set PLOSCA_BASE_URL to the site under test");
             );
             const press = control => device ? control.tap() : control.click();
             const waitForPage = async number => {
-                await reader.getByText(number + " / 2", { exact: true }).waitFor();
+                await reader.locator("output").getByText(number + " / 2", { exact: true }).waitFor();
                 await page.waitForFunction(n => document.querySelector(".resume-paper img").src.endsWith("/page-" + n + ".jpg"), number);
                 await paper.locator("img").evaluate(img => img.decode());
                 assert.match(await paper.locator("img").getAttribute("src"), new RegExp("page-" + number + "\\.jpg$"));
                 assert.equal(await paper.locator("img").evaluate(img => img.naturalWidth), 1800);
                 assert.equal(await reader.getByRole("link", { name: "Open PDF" }).getAttribute("href"), baseURL + "/resume.pdf#page=" + number);
             };
+            // Coordinates measured on the PDF, independent of the selectable overlay.
+            async function copyInk(start, end, expected) {
+                await paper.evaluate((region, [a, b]) => {
+                    const image = region.querySelector("img").getBoundingClientRect();
+                    const view = region.getBoundingClientRect();
+                    region.scrollBy(image.x + (a[0] + b[0]) / 2 * image.width / 596 - view.x - view.width / 2,
+                        image.y + (a[1] + b[1]) / 2 * image.height / 843 - view.y - view.height / 2);
+                }, [start, end]);
+                const box = await paper.locator("img").boundingBox();
+                const point = ([x, y]) => [box.x + x * box.width / 596, box.y + y * box.height / 843];
+                await page.mouse.move(...point(start));
+                await page.mouse.down();
+                await page.mouse.move(...point(end), { steps: 15 });
+                await page.mouse.up();
+                const selected = await page.evaluate(() => getSelection().toString());
+                assert.equal(selected, expected);
+                const modifier = process.platform === "darwin" ? "Meta" : "Control";
+                await page.keyboard.press(modifier + "+c");
+                const paste = await reader.evaluateHandle(el => el.appendChild(document.createElement("textarea")));
+                await paste.focus();
+                await page.keyboard.press(modifier + "+v");
+                assert.equal(await paste.inputValue(), expected);
+                await paste.evaluate(el => el.remove());
+            }
+            async function checkSourcePage(number) {
+                const layer = await (await context.request.get(baseURL + "/resume-pages/text-" + number + ".json")).json();
+                assert.equal(layer.pdfSha256, pdfHash, "selection and download must come from the same PDF");
+                await paper.getByRole("heading", { name: "Mircea Ilie Ploscaru" }).waitFor();
+                const allText = await paper.evaluate(region => {
+                    const range = document.createRange(), selection = getSelection();
+                    range.selectNodeContents(region.querySelector(".resume-text"));
+                    selection.removeAllRanges();
+                    selection.addRange(range);
+                    const text = selection.toString();
+                    selection.removeAllRanges();
+                    return text;
+                });
+                const words = layer.blocks.flatMap(block => block.lines.flatMap(line => line.words.map(word => word[2])));
+                const compact = text => text.replace(/\s/g, "");
+                assert.equal(compact(allText), compact(words.join("")), "each PDF word is selectable exactly once in order");
+                const headings = await paper.getByRole("heading").allTextContents();
+                assert.equal(headings.filter(text => text.trim() === "Mircea Ilie Ploscaru").length, 1);
+                const order = number === 1 ? ["CAREER HIGHLIGHTS", "Senior Full-Stack Developer"] :
+                    ["PROJECTS", "Railway measurement", "SKILLS", "Technical skills", "Education & training"];
+                let previous = -1;
+                for (const prefix of order) {
+                    const index = headings.findIndex(text => text.startsWith(prefix));
+                    assert(index > previous, "heading order: " + prefix);
+                    previous = index;
+                }
+            }
             await trigger.scrollIntoViewIfNeeded();
             const scroll = await page.evaluate(() => window.scrollY);
             assert(!requests.some(p => p.startsWith("/resume-pages/") || p === "/resume.pdf"));
@@ -58,17 +110,24 @@ assert.ok(baseURL, "Set PLOSCA_BASE_URL to the site under test");
                 await hover.waitFor({ state: "hidden" });
                 await trigger.hover();
                 await hover.locator(".resume-sheet img").last().evaluate(img => img.decode());
-                assert(!requests.some(p => p.includes("/page-") || p === "/resume.pdf"));
+                assert(!requests.some(p => p.includes("/page-") || p.includes("/text-") || p === "/resume.pdf"));
                 await checkDownload(page, hover.getByRole("link", { name: "Download", exact: true }));
                 await press(hover.getByRole("button", { name: "Page 2 Projects & skills" }));
             } else {
                 await press(trigger);
                 await reader.getByRole("button", { name: "Page 2 Projects & skills" }).waitFor();
-                assert(!requests.some(p => p.includes("/page-") || p === "/resume.pdf"));
+                assert(!requests.some(p => p.includes("/page-") || p.includes("/text-") || p === "/resume.pdf"));
                 await checkDownload(page, reader.getByRole("link", { name: "Download", exact: true }));
                 await press(reader.getByRole("button", { name: "Page 2 Projects & skills" }));
             }
             await waitForPage(2);
+            if (!device) {
+                await checkSourcePage(2);
+                await copyInk([74.4, 540], [476, 555], "• Analytico. Developed a self-hosted analytics service in Zig and SQLite. Its web dashboard and native iOS and macOS apps show live traffic, referral sources and conversions.");
+                await reader.getByLabel("Page size").selectOption("page");
+                await copyInk([545, 313], [179, 330], "third-level financial-sector");
+                await copyInk([429.2, 749], [165.7, 766], "(no degree)\nAI literacy training");
+            }
             assert(await reader.getByRole("button", { name: "Next page" }).isDisabled());
             await reader.getByLabel("Page size").selectOption("larger");
             assert(await paper.evaluate(el => el.scrollWidth >= el.clientWidth * 1.8));
@@ -82,6 +141,13 @@ assert.ok(baseURL, "Set PLOSCA_BASE_URL to the site under test");
             await waitForPage(1);
             assert(await paper.evaluate(el => el.scrollTop === 0 && el.scrollLeft === 0));
             assert(await reader.getByRole("button", { name: "Previous page" }).isDisabled());
+            if (!device) {
+                await checkSourcePage(1);
+                await copyInk([281.3, 434], [308, 434], "shop");
+                await copyInk([55, 294.5], [55, 193.5], "CAREER HIGHLIGHTS");
+                await reader.getByLabel("Page size").selectOption("width");
+                await copyInk([74.4, 247], [282.8, 263], "• Built AWS imports that match partner records to existing MongoDB accounts and detect duplicates across different file formats.");
+            }
             await reader.getByLabel("Page size").selectOption("page");
             assert(await paper.evaluate(el => el.scrollWidth <= el.clientWidth + 1 && el.scrollHeight <= el.clientHeight + 1));
             if (device) {
@@ -102,10 +168,21 @@ assert.ok(baseURL, "Set PLOSCA_BASE_URL to the site under test");
             if (device) {
                 const cdp = process.env.PLOSCA_BROWSER === "chrome" ? await context.newCDPSession(page) : null;
                 // Chromium uses trusted touch input; WebKit exercises the same gesture handler using PointerEvents.
-                const gesture = async (dx, dy, { cancel = false, twoFingers = false, fromEdge = false } = {}) => {
+                const gesture = async (dx, dy, { cancel = false, twoFingers = false, fromEdge = false, fromText = false } = {}) => {
                     const box = await paper.boundingBox();
-                    const x = fromEdge ? 16 : Math.round(box.x + box.width / 2);
-                    const y = Math.round(box.y + box.height * .6);
+                    const word = fromText && await paper.locator(".resume-line span").first().boundingBox();
+                    const x = word ? Math.round(word.x + word.width / 2) : fromEdge ? 16 : Math.round(box.x + box.width / 2);
+                    const y = word ? Math.round(word.y + word.height / 2) : await paper.evaluate((el, x) => {
+                        const rect = el.getBoundingClientRect();
+                        for (let y = Math.round(rect.top + rect.height * .55); y < rect.bottom - 10; y++) {
+                            const blank = offset => {
+                                const hit = document.elementFromPoint(x, y + offset);
+                                return el.contains(hit) && !hit.closest(".resume-line");
+                            };
+                            if (blank(-2) && blank(0) && blank(2)) return y;
+                        }
+                        throw new Error("No visible whitespace for swipe");
+                    }, x);
                     if (cdp && !cancel && !twoFingers && !fromEdge) {
                         const send = (type, touchPoints) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints });
                         await send("touchStart", [{ x, y }]);
@@ -118,7 +195,8 @@ assert.ok(baseURL, "Set PLOSCA_BASE_URL to the site under test");
                         return;
                     }
                     await paper.evaluate((el, { x, y, dx, dy, cancel, twoFingers }) => {
-                        const dispatch = (type, clientX, clientY, id = 1) => el.dispatchEvent(new PointerEvent(type, {
+                        const target = document.elementFromPoint(x, y);
+                        const dispatch = (type, clientX, clientY, id = 1) => target.dispatchEvent(new PointerEvent(type, {
                             bubbles: true, pointerType: "touch", isPrimary: id === 1,
                             pointerId: id, clientX, clientY,
                         }));
@@ -129,6 +207,20 @@ assert.ok(baseURL, "Set PLOSCA_BASE_URL to the site under test");
                     }, { x, y, dx, dy, cancel, twoFingers });
                 };
                 assert.equal(await paper.evaluate(el => getComputedStyle(el).touchAction), "pan-y pinch-zoom");
+                await paper.locator(".resume-line span").first().waitFor();
+                await gesture(-90, 0, { fromText: true });
+                await waitForPage(2);
+                await gesture(90, 0);
+                await waitForPage(1);
+                await paper.locator(".resume-line").first().evaluate(line => {
+                    const range = document.createRange();
+                    range.selectNodeContents(line);
+                    getSelection().removeAllRanges();
+                    getSelection().addRange(range);
+                });
+                await gesture(-90, 0);
+                await waitForPage(1);
+                await page.evaluate(() => getSelection().removeAllRanges());
                 await gesture(-80, -110);
                 await waitForPage(1);
                 if (cdp) {

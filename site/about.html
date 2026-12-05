@@ -655,7 +655,10 @@
   </aside>
 </template>
 <dialog id="resume-reader" class="resume-preview" aria-label="Résumé preview">
-  <div class="resume-paper" role="region" aria-label="Document page" tabindex="0" hidden><img alt=""></div>
+  <div class="resume-paper" role="region" aria-label="Document page" tabindex="0" hidden>
+    <div class="resume-page"><img alt="" draggable="false"><div class="resume-text"></div></div>
+  </div>
+  <p class="resume-text-status" role="status" hidden>Text selection is unavailable. Use Open PDF to copy text.</p>
   <footer class="resume-bar resume-tools" hidden>
     <div class="resume-pager" role="group" aria-label="Page navigation">
       <button type="button" data-step="-1" aria-label="Previous page">‹</button>
