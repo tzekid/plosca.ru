@@ -66,10 +66,8 @@
     var next = theme === "dark" ? "light" : "dark";
 
     buttons.forEach(function (button) {
-      var glyph = button.querySelector("[aria-hidden='true']");
       button.setAttribute("aria-label", "Switch to " + next + " theme");
       button.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
-      if (glyph) glyph.textContent = theme === "dark" ? "<{ ◑ }>" : "<{ ◐ }>";
     });
   }
 

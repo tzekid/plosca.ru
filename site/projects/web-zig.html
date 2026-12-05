@@ -54,9 +54,9 @@
         <i></i>
         <i></i>
       </label>
-      <div class="logo"><a href="/" aria-label="Home">&lt;{ x }&gt;</a></div>
+      <div class="logo"><a href="/" aria-label="Home"><span aria-hidden="true">&lt;{ x }&gt;</span></a></div>
       <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
-        <span aria-hidden="true">&lt;{ ◐ }&gt;</span>
+        <span aria-hidden="true">&lt;{ <span class="theme-disc"></span> }&gt;</span>
       </button>
       <div class="nav-wrapper" id="primary-navigation">
         <ul>
@@ -82,7 +82,7 @@
         written:
       </p>
 
-      <pre class="project-code" tabindex="0" aria-label="Zig HTML escaping example"><code><span class="tok-kw">var</span> storage: [256]u8 = undefined;
+      <pre class="project-code" role="region" aria-label="Zig HTML escaping example"><code><span class="tok-kw">var</span> storage: [256]u8 = undefined;
 <span class="tok-kw">var</span> writer: std.Io.Writer = .fixed(&amp;storage);
 <span class="tok-kw">try</span> web_html.documentStart(&amp;writer, .{ .title = <span class="tok-string">&quot;Page&quot;</span> });
 <span class="tok-kw">try</span> writer.writeAll(<span class="tok-string">&quot;&lt;main&gt;&quot;</span>);

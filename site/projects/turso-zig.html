@@ -45,9 +45,9 @@
         <i></i>
         <i></i>
       </label>
-      <div class="logo"><a href="/" aria-label="Home">&lt;{ x }&gt;</a></div>
+      <div class="logo"><a href="/" aria-label="Home"><span aria-hidden="true">&lt;{ x }&gt;</span></a></div>
       <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
-        <span aria-hidden="true">&lt;{ ◐ }&gt;</span>
+        <span aria-hidden="true">&lt;{ <span class="theme-disc"></span> }&gt;</span>
       </button>
       <div class="nav-wrapper" id="primary-navigation">
         <ul>
@@ -70,7 +70,7 @@
       </p>
       <p>With a connection open, this prints <code>Ada</code>:</p>
 
-      <pre class="project-code" tabindex="0" aria-label="Zig query example"><code><span class="tok-kw">var</span> rows = <span class="tok-kw">try</span> connection.queryParams(<span class="tok-string">&quot;SELECT ?1&quot;</span>, .{<span class="tok-string">&quot;Ada&quot;</span>}, .{});
+      <pre class="project-code" role="region" aria-label="Zig query example"><code><span class="tok-kw">var</span> rows = <span class="tok-kw">try</span> connection.queryParams(<span class="tok-string">&quot;SELECT ?1&quot;</span>, .{<span class="tok-string">&quot;Ada&quot;</span>}, .{});
 <span class="tok-kw">defer</span> rows.deinit();
 
 <span class="tok-kw">while</span> (<span class="tok-kw">try</span> rows.next()) |row| {

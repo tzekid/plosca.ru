@@ -333,7 +333,7 @@ I wake up,\
 My left arm stings,\
 I feel a gap.
 
-## Part II - A shore
+### Part II - A shore
 
 My thoughts float on the sea I once called consciousness. Round the unconsciousness' old tree I roam inside the boat of me. The ego is surplus and, as I notice, alas, to impede it's growing I begin rowing. I observe the meagre foliage, oh just the sheer knowledge; and I had frowned when I realized they were lonely bits of that which I had once known.
 
@@ -343,7 +343,7 @@ Disappointed I leave my boat and go exploring with a dryness in my throat and a 
 
 The land looks dry and the hatchlings fly away all too shy from the unearthly machine. Oh how they spy and now low they lay from the overwhelming grey of the loud and obnoxious turbine. They wander off and linger soft on the high loft as the machine cites a scoff: \`You are pink and I shall throw black ink for time will sink along the dreams and thoughts that fled with whims and knots in the sky of none.\`
 
-## Part III - From thoughts astray
+### Part III - From thoughts astray
 
 Compromising a triad sleigh\
 Of symbiotic wings away\
@@ -397,7 +397,7 @@ Learn to be better, hence seldom sorry.
 
 ## Misc
 
-## Wisdom
+### Wisdom
 
 I feel like having the task\
 To just go around and ask -\
@@ -446,7 +446,7 @@ Sharing something I adore\
 I gave you my thoughts to read and explore\
 In hopes wisdom you’ll never ignore.
 
-## A glimpse of the underground
+### A glimpse of the underground
 
 Traveling on the unknown\
 Lands long overthrown\
@@ -482,7 +482,7 @@ By the lackey overthrown\
 And while he's showing you the path\
 You decide the aftermath.
 
-## To the day on we march
+### To the day on we march
 
 To the day on we march -\
 We, soulless creatures\
@@ -493,7 +493,7 @@ Will be thrown in the ether\
 To make the path free\
 For us to simply be.
 
-## Melancholic Love
+### Melancholic Love
 
 We travel though the lands of greed,\
 Astonished by the ones we meet -\
@@ -516,7 +516,7 @@ Who we are,\
 We will fight\
 And we will always be together.
 
-## My Valentine
+### My Valentine
 
 On the fourteenth my dear,\
 Would you like to hear,\
@@ -529,7 +529,7 @@ Please touch me with your divine\
 And answer:\
 Would you like to be my valentine ?
 
-## Waking up
+### Waking up
 
 A whisper of light\
 Shines from the forest\
@@ -542,7 +542,7 @@ None lost in thought -\
 Their human whims got sleepy\
 And only sleep they sought.
 
-## Reminiscensce of habit
+### Reminiscensce of habit
 
 I need pain •\
 I need some action •\

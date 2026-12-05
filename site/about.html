@@ -77,9 +77,9 @@
                     <i></i>
                     <i></i>
                 </label>
-                <div class="logo"><a href="/" aria-label="Home">&lt;{ x }&gt;</a></div>
+                <div class="logo"><a href="/" aria-label="Home"><span aria-hidden="true">&lt;{ x }&gt;</span></a></div>
                 <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
-                    <span aria-hidden="true">&lt;{ ◐ }&gt;</span>
+                    <span aria-hidden="true">&lt;{ <span class="theme-disc"></span> }&gt;</span>
                 </button>
                 <div class="nav-wrapper" id="primary-navigation">
                     <ul>
@@ -661,9 +661,13 @@
   <p class="resume-text-status" role="status" hidden>Text selection is unavailable. Use Open PDF to copy text.</p>
   <footer class="resume-bar resume-tools" hidden>
     <div class="resume-pager" role="group" aria-label="Page navigation">
-      <button type="button" data-step="-1" aria-label="Previous page">‹</button>
+      <button type="button" data-step="-1" aria-label="Previous page">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m11 3-6 5 6 5"/></svg>
+      </button>
       <output aria-live="polite" aria-atomic="true"></output>
-      <button type="button" data-step="1" aria-label="Next page">›</button>
+      <button type="button" data-step="1" aria-label="Next page">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m5 3 6 5-6 5"/></svg>
+      </button>
     </div>
     <div class="resume-view-tools">
       <label class="resume-size"><select aria-label="Page size">

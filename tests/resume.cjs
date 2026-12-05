@@ -161,6 +161,15 @@ assert.ok(baseURL, "Set PLOSCA_BASE_URL to the site under test");
                 await press(reader.getByRole("button", { name: "Page 2 Projects & skills" }));
             }
             await waitForPage(2);
+            for (const arrow of await reader.locator(".resume-pager button").all()) {
+                const offset = await arrow.evaluate(button => {
+                    const box = button.getBoundingClientRect();
+                    const ink = button.querySelector("path").getBoundingClientRect();
+                    return Math.max(Math.abs(ink.x + ink.width / 2 - box.x - box.width / 2),
+                        Math.abs(ink.y + ink.height / 2 - box.y - box.height / 2));
+                });
+                assert(offset <= .5, "the drawn chevron must be centered inside its button");
+            }
             if (!device) {
                 await checkSourcePage(2);
                 await copyInk([74.4, 540], [476, 555], "• Analytico. Developed a self-hosted analytics service in Zig and SQLite. Its web dashboard and native iOS and macOS apps show live traffic, referral sources and conversions.");

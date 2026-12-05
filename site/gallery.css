@@ -292,6 +292,8 @@ body:has(.atlas) { --page-width: calc(55rem + var(--page-gutter) * 2); }
 .replay-word span { border-left: 2px solid var(--color-brand); color: var(--color-ink-muted); }
 .key-strip { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: .25rem; }
 .key-strip kbd { text-align: center; padding: .25rem 0; border: 1px solid var(--hairline); background: var(--color-paper); font: 500 1rem/1.4 var(--font-mono); }
+.key-strip kbd:has(svg) { display: grid; place-items: center; }
+.key-strip svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
 .key-strip .used { background: var(--color-brand); color: var(--color-paper); border-color: var(--color-brand); }
 .correction details { margin-top: .35rem; }
 .correction fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }

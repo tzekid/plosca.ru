@@ -6,7 +6,7 @@ const base = process.env.PLOSCA_BASE_URL;
 assert.ok(base, 'Set PLOSCA_BASE_URL');
 
 const PROJECTS = [
-    ['analytico', 'Analytico', 'Source code and setup on GitHub', 'https://github.com/tzekid/analytico'],
+    ['analytico', 'Analytico', 'github.com/tzekid/analytico (source code and setup)', 'https://github.com/tzekid/analytico'],
     ['typer', 'typer', 'typer.plosca.ru (take a typing test)', 'https://typer.plosca.ru'],
     ['xvid', 'xvid', 'Open xvid', 'https://xvid.plosca.ru/'],
     ['cloudio', 'Cloudio', 'Source code on GitHub', 'https://github.com/tzekid/cloudio'],
@@ -69,7 +69,9 @@ async function visitProjects(browser, options) {
                     await correction.getByRole('radio', { name: label }).check();
                     const stage = correction.locator('.replay-state:visible');
                     assert.equal(await stage.locator('small').innerText(), time + ' ms after the first letter');
-                    assert.equal(await stage.locator('kbd.used').innerText(), key);
+                    const activeKey = stage.locator('kbd.used');
+                    if (key === '⌫') assert(await activeKey.locator('svg').isVisible());
+                    else assert.equal(await activeKey.innerText(), key);
                 }
                 // Follow the selected theme even when it differs from the browser's preference.
                 await page.getByRole('button', { name: 'Switch to dark theme' }).click();

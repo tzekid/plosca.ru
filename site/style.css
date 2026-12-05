@@ -212,10 +212,20 @@ img {
   outline-offset: 4px;
   outline-color: var(--color-brand);
 }
-.theme-toggle span {
+.theme-toggle > span {
   display: block;
   transform: translateY(-1px);
 }
+.theme-disc {
+  display: inline-block;
+  box-sizing: border-box;
+  width: .75em;
+  height: .75em;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+}
+.theme-toggle[aria-pressed="true"] .theme-disc { transform: rotate(180deg); }
 .logo a, .logo a:hover, .logo a:active {
   font-family: var(--font-display);
   font-size: 1.45rem;
@@ -623,7 +633,7 @@ article:not(.about-page) p a:not(.up-btn) { text-decoration: underline; text-und
   }
 }
 @media (pointer: coarse) {
-  .logo a { display: inline-flex; align-items: center; min-height: 44px; }
+  .logo a, .nav ul li a { display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; }
   .theme-toggle { min-height: 44px; box-sizing: border-box; }
   .home-contact a, .section-bar a, .software-title, .software-dest, .writing-title {
     display: inline-flex;
@@ -768,6 +778,9 @@ article h3 {
   transition-property: color, opacity;
   transition-timing-function: var(--default-transition-timing-function);
   transition-duration: 160ms;
+}
+@media (hover: none) {
+  .heading-anchor { opacity: 1; min-width: 24px; min-height: 24px; justify-content: center; }
 }
 .heading-anchor:focus-visible {
   opacity: 0.72;
@@ -1058,7 +1071,7 @@ code span.ex {
   color: var(--syntax-extension);
   font-weight: bold;
 }
-article a[href^="http"]:not(.heading-anchor)::after {
+article a[href^="http"]:not(.heading-anchor, .archive-url)::after {
   content: "↗\FE0E" / "";
   margin-left: 0.16em;
   font-size: 0.72em;
@@ -1405,7 +1418,7 @@ html:has(#resume-reader[open]) { overflow: hidden; }
 }
 .resume-line:not(:last-child)::after { content: "\a"; }
 .resume-line.rotated { position: absolute; top: 100%; left: 0; transform: rotate(-90deg); }
-.resume-line ::selection { text-shadow: none; color: transparent; background: rgb(64 140 244 / 38%); }
+.resume-text ::selection { text-shadow: none; color: transparent; background: rgb(64 140 244 / 38%); }
 /* Reserve sideways gestures for page turns only when the page fits horizontally. */
 .resume-paper[data-scale="width"], .resume-paper[data-scale="page"] {
   touch-action: pan-y pinch-zoom;
@@ -1414,6 +1427,8 @@ html:has(#resume-reader[open]) { overflow: hidden; }
 .resume-paper[data-scale="large"] .resume-page { width: 150%; }
 .resume-paper[data-scale="larger"] .resume-page { width: 200%; }
 .resume-pager, .resume-view-tools { display: flex; align-items: center; gap: 0.25rem; }
+.resume-pager button { display: grid; place-items: center; padding: 0; }
+.resume-pager svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .resume-pager output { min-width: 2.65rem; text-align: center; font-variant-numeric: tabular-nums; }
 .resume-pager button:disabled { color: var(--color-ink-muted); opacity: 0.5; cursor: default; }
 /* Move the same buttons outside the scrollport only when both gutters fit. */
@@ -1428,9 +1443,6 @@ html:has(#resume-reader[open]) { overflow: hidden; }
     top: 50%;
     transform: translateY(-50%);
     height: 44px;
-    padding: 0;
-    font-size: 1.8rem;
-    font-weight: 600;
     border: var(--sheet-border);
     border-radius: 50%;
     background: var(--color-preview-bg);
@@ -1456,7 +1468,7 @@ html:has(#resume-reader[open]) { overflow: hidden; }
   appearance: none;
   height: 44px;
   padding-right: 1.7rem;
-  border-color: var(--color-preview-border);
+  border-color: var(--color-ink-muted);
   background-color: var(--color-preview-bg);
 }
 @media (hover: hover) {
@@ -2127,7 +2139,8 @@ html:has(#resume-reader[open]) { overflow: hidden; }
     border-color: var(--color-brand-border-soft);
     background-color: transparent;
     padding-top: var(--spacing);
-    padding-right: 0;
+    padding-right: .5rem;
+    scrollbar-width: thin;
     padding-bottom: calc(var(--spacing) * 3);
     padding-left: calc(var(--spacing) * 4);
     position: sticky;

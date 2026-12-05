@@ -56,9 +56,9 @@
         <i></i>
         <i></i>
       </label>
-      <div class="logo"><a href="/" aria-label="Home">&lt;{ x }&gt;</a></div>
+      <div class="logo"><a href="/" aria-label="Home"><span aria-hidden="true">&lt;{ x }&gt;</span></a></div>
       <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
-        <span aria-hidden="true">&lt;{ ◐ }&gt;</span>
+        <span aria-hidden="true">&lt;{ <span class="theme-disc"></span> }&gt;</span>
       </button>
       <div class="nav-wrapper" id="primary-navigation">
         <ul>
@@ -193,7 +193,7 @@
             <div class="replay-preview">
               <div class="replay-word" aria-hidden="true">l<em>z</em><span>fe</span></div>
               <div class="key-strip" aria-hidden="true">
-                <kbd>l</kbd><kbd class="used">z</kbd><kbd>⌫</kbd><kbd>i</kbd><kbd>f</kbd><kbd>e</kbd>
+                <kbd>l</kbd><kbd class="used">z</kbd><kbd><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true" focusable="false"><path d="M7 2h11v10H7L2 7z M9 5l4 4m0-4-4 4"/></svg></kbd><kbd>i</kbd><kbd>f</kbd><kbd>e</kbd>
               </div>
             </div>
             <details>
@@ -208,7 +208,7 @@
                   <small>133 ms after the first letter</small>
                   <div class="replay-word" aria-hidden="true">l<em>z</em><span>fe</span></div>
                   <div class="key-strip" aria-hidden="true">
-                    <kbd>l</kbd><kbd class="used">z</kbd><kbd>⌫</kbd><kbd>i</kbd><kbd>f</kbd><kbd>e</kbd>
+                    <kbd>l</kbd><kbd class="used">z</kbd><kbd><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true" focusable="false"><path d="M7 2h11v10H7L2 7z M9 5l4 4m0-4-4 4"/></svg></kbd><kbd>i</kbd><kbd>f</kbd><kbd>e</kbd>
                   </div>
                   <p id="mistype-description">The second key was z. The word needs an i.</p>
                 </div>
@@ -216,7 +216,7 @@
                   <small>258 ms after the first letter</small>
                   <div class="replay-word" aria-hidden="true">l<span>ife</span></div>
                   <div class="key-strip" aria-hidden="true">
-                    <kbd>l</kbd><kbd>z</kbd><kbd class="used">⌫</kbd><kbd>i</kbd><kbd>f</kbd><kbd>e</kbd>
+                    <kbd>l</kbd><kbd>z</kbd><kbd class="used"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true" focusable="false"><path d="M7 2h11v10H7L2 7z M9 5l4 4m0-4-4 4"/></svg></kbd><kbd>i</kbd><kbd>f</kbd><kbd>e</kbd>
                   </div>
                   <p id="backspace-description">Backspace removed the z. The correction stays in the saved run.</p>
                 </div>
@@ -224,7 +224,7 @@
                   <small>491 ms after the first letter</small>
                   <div class="replay-word" aria-hidden="true">life<span></span></div>
                   <div class="key-strip" aria-hidden="true">
-                    <kbd>l</kbd><kbd>z</kbd><kbd>⌫</kbd><kbd>i</kbd><kbd>f</kbd><kbd class="used">e</kbd>
+                    <kbd>l</kbd><kbd>z</kbd><kbd><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true" focusable="false"><path d="M7 2h11v10H7L2 7z M9 5l4 4m0-4-4 4"/></svg></kbd><kbd>i</kbd><kbd>f</kbd><kbd class="used">e</kbd>
                   </div>
                   <p id="correct-description">
                     The next three letters were i, f and e. The word is correct. The earlier mistake still counts
@@ -344,7 +344,7 @@
         </p>
         <div>
           <a href="/projects"><span aria-hidden="true">←&nbsp;</span> All projects</a>
-          <a href="https://github.com/tzekid/typer" aria-label="Source code on GitHub">github.com/tzekid/typer</a>
+          <a href="https://github.com/tzekid/typer" aria-label="github.com/tzekid/typer (source code)">github.com/tzekid/typer</a>
         </div>
       </footer>
       <a class="up-btn" href="#top">
