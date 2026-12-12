@@ -54,7 +54,7 @@ async function runDesktopJourneys(browser, engineName) {
             assert.equal(await page.locator('#connect a[href*="github"][data-previewable]').count(), 0, "GitHub must not have a hover preview");
             assert.equal(await page.locator('#link-preview[role="status"]').count(), 0, "/about preview mount must not use role=status");
 
-            // Homepage: Hello World excerpt only; Prose has no preview; zero internal scroll, zero embedded links.
+            // Homepage: Hello World excerpt only; Prose has no preview; no internal scroll, title follows the same link.
             await page.goto(baseURL + "/");
             assert.equal(await page.locator('a[href="/prose"][data-previewable]').count(), 0, "Prose link must not have a hover preview");
             assert.equal(await page.locator('[role="status"]').count(), 0, "Homepage must not mount role=status");
@@ -62,7 +62,7 @@ async function runDesktopJourneys(browser, engineName) {
             const hwNoteId = await hw.getAttribute("aria-describedby");
             assert.equal(hwNoteId, "note-hello-world");
             const hwNote = page.locator(`#${hwNoteId}`);
-            assert.equal(await hwNote.getAttribute("role"), "tooltip");
+            assert.equal(await hwNote.getAttribute("role"), "group");
             await hw.scrollIntoViewIfNeeded();
             // Escape during the cold-hover delay must cancel the queued note without popping up afterward.
             await page.mouse.move(10, 10);
@@ -81,7 +81,7 @@ async function runDesktopJourneys(browser, engineName) {
             const coldElapsed = Date.now() - coldStart;
             assert.ok(coldElapsed >= 220, `First hover after load must use cold delay (opened in ${coldElapsed}ms)`);
             await assertNoOverlap(page, hw, hwNote);
-            assert.equal(await hwNote.locator("a, button").count(), 0, "Ordinary note must have no nested links or close button");
+            assert.equal(await hwNote.locator(".link-note__title a").getAttribute("href"), await hw.getAttribute("href"));
             assert.notEqual(await hwNote.locator(".link-preview__surface").evaluate(el => getComputedStyle(el).boxShadow), "none", "Editorial note surface must render its elevation shadow");
             assert.equal(await hwNote.evaluate(el => {
                 const surface = el.querySelector(".link-preview__surface");
@@ -495,6 +495,28 @@ async function runDesktopJourneys(browser, engineName) {
         await citation.dispatchEvent("pointerover", { pointerType: "touch", bubbles: true, clientX: 80, clientY: 120 });
         await page.waitForTimeout(360);
         assert.equal(await note.isVisible(), false, "Touch pointer must not trigger hover notes");
+        // A separate control reveals the source. It must not consume the
+        // first tap on the link, change the scroll position or lose focus.
+        for (const [path, id] of [["/hello_world", "pandoc"], ["/", "xvid"], ["/projects/analytico", "analytico-sqlite"]]) {
+            await page.goto(baseURL + path);
+            const original = page.locator(`a[data-preview-note="note-${id}"]`);
+            const toggle = page.locator(`a[data-preview-note="note-${id}"] + .note-toggle`);
+            await original.evaluate(el => el.scrollIntoView({ block: "center" }));
+            const before = await page.evaluate(() => scrollY);
+            await toggle.tap();
+            const sheet = page.getByRole("dialog", { name: "Link preview" });
+            await sheet.waitFor();
+            assert.equal(await sheet.locator(".link-note__title a").getAttribute("href"), await original.getAttribute("href"));
+            assert(await sheet.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+            await sheet.getByRole("button", { name: "Close preview" }).tap();
+            assert(!await sheet.isVisible());
+            assert(Math.abs(await page.evaluate(() => scrollY) - before) < 3);
+            if (id === "xvid") {
+                await original.tap();
+                await page.waitForURL("**/projects/xvid");
+            }
+        }
+        await page.goto(baseURL + "/hello_world");
         // Hybrid mouse pointer on a touch-capable viewport — MUST open cleanly if space allows.
         await page.setViewportSize({ width: 1024, height: 768 });
         await citation.scrollIntoViewIfNeeded();

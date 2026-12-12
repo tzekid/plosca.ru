@@ -218,10 +218,54 @@
             box.hidden = false;
         }
         const boxW = box.offsetWidth;
-        const availBelow = window.innerHeight - margin - (uBottom + gap);
+        const bottom = document.querySelector(".privacy-notice:not([hidden])")?.getBoundingClientRect().top || window.innerHeight;
+        const availBelow = bottom - margin - (uBottom + gap);
         const availAbove = (uTop - gap) - topInset;
         delete box.dataset.compact;
         let boxH = box.offsetHeight;
+        // On wide article pages, use empty paper beside the paragraph.
+        // Never put a note on top of a figure, a neighbouring column, or
+        // the visitor's privacy controls. Leave pointer travel unobstructed.
+        if (box.classList.contains("link-preview--source")) {
+            const para = anchor.closest("p, li");
+            const col = para?.getBoundingClientRect();
+            const maxTop = bottom - margin - boxH;
+            if (col && maxTop >= topInset) {
+                const focus = pickFocusRect(rects, "bottom", mode);
+                const mid = (focus.top + focus.bottom) / 2;
+                const sides = [col.left - boxW - 20, col.right + 20];
+                if (focus.left - col.left > col.right - focus.right) sides.reverse();
+                const obstacles = document.querySelectorAll("main figure, main .process-desktop, main table, main [data-exhibit], main .project-actions");
+                for (const x of sides) {
+                    if (x < margin || x + boxW > innerWidth - margin) continue;
+                    let min = topInset;
+                    let max = maxTop;
+                    for (const el of obstacles) {
+                        const r = el.getBoundingClientRect();
+                        if (!r.width || x >= r.right || x + boxW <= r.left) continue;
+                        if (r.top > mid) max = Math.min(max, r.top - boxH - margin);
+                        else min = Math.max(min, r.bottom + margin);
+                    }
+                    if (min > max || min > mid || max + boxH < mid) continue;
+                    const y = Math.round(clamp(mid - 46, min, max));
+                    const left = x < col.left;
+                    box.dataset.placement = left ? "left" : "right";
+                    box.style.left = Math.round(x) + "px";
+                    box.style.top = y + "px";
+                    box.style.setProperty("--caret-y", clamp(mid - y, 18, boxH - 18) + "px");
+                    box.style.visibility = "";
+                    activeCorridor = {
+                        left: left ? x + boxW - 6 : focus.right - 6,
+                        right: left ? focus.left + 6 : x + 6,
+                        top: Math.min(focus.top, y + 12) - 6,
+                        bottom: Math.max(focus.bottom, y + boxH - 12) + 6,
+                    };
+                    return true;
+                }
+            }
+        }
+
+
         if (box.classList.contains("link-preview--source") && boxH > Math.max(availBelow, availAbove)) {
             // Keep the source summary readable when the expanded card cannot fit.
             box.dataset.compact = "true";
@@ -662,6 +706,63 @@
         selectingInside = false;
         hide(true);
     });
+
+    // A real link still opens its destination in one tap. On touch screens
+    // the adjacent information button offers the same note without leaving.
+    const references = document.querySelectorAll("a[data-preview-note]");
+    if (references.length) {
+        const sheet = document.createElement("dialog");
+        sheet.className = "note-sheet";
+        sheet.autofocus = true;
+        sheet.setAttribute("aria-label", "Link preview");
+        sheet.innerHTML = '<button type="button" aria-label="Close preview">×</button><div></div>';
+        document.body.append(sheet);
+        sheet.querySelector("button").onclick = () => sheet.close();
+        sheet.addEventListener("click", event => {
+            if (event.target !== sheet) return;
+            const r = sheet.getBoundingClientRect();
+            if (event.clientY < r.top || event.clientY > r.bottom || event.clientX < r.left || event.clientX > r.right) sheet.close();
+        });
+        for (const link of references) {
+            const note = document.getElementById(link.dataset.previewNote);
+            if (!note) continue;
+            const title = note.querySelector(".link-note__title");
+            if (!title.querySelector("a")) {
+                const source = document.createElement("a");
+                source.setAttribute("href", link.getAttribute("href"));
+                source.textContent = title.textContent;
+                // Older essay notes sit after the article. The same link is
+                // already reachable in the text at the correct tab position.
+                if (!link.parentElement.contains(note)) source.tabIndex = -1;
+                title.replaceChildren(source);
+                note.setAttribute("role", "group");
+                note.setAttribute("aria-label", title.textContent);
+            }
+            const toggle = document.createElement("button");
+            toggle.type = "button";
+            toggle.className = "note-toggle";
+            toggle.setAttribute("aria-label", "Preview " + link.textContent.trim());
+            toggle.setAttribute("aria-haspopup", "dialog");
+            toggle.innerHTML = '<svg aria-hidden="true" width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="9" cy="9" r="7.5"/><path d="M7.4 8.3H9V13M7.4 13h3.2"/><circle cx="9" cy="5.4" r="1" stroke="none" fill="currentColor"/></svg>';
+            if (link.closest("p")) {
+                const pair = document.createElement("span");
+                pair.className = "note-pair";
+                link.before(pair);
+                pair.append(link, toggle);
+            } else link.after(toggle);
+            toggle.onclick = () => {
+                hide(true);
+                const content = note.querySelector(".link-preview__surface").cloneNode(true);
+                for (const element of content.querySelectorAll("[id]")) element.removeAttribute("id");
+                content.querySelector("a").removeAttribute("tabindex");
+                sheet.querySelector("div").replaceChildren(content);
+                sheet.showModal();
+                sheet.scrollTop = 0;
+            };
+        }
+    }
+
+
 
     const reader = document.getElementById("resume-reader");
     if (!reader) return;

@@ -1142,7 +1142,7 @@ article a[href$=".pdf"]:not(.btn-primary, .btn-secondary, .btn-outline, [downloa
   position: relative;
   border: 1px solid var(--note-border);
   border-top: 2px solid var(--color-brand);
-  border-radius: var(--radius-sm);
+  border-radius: .6rem;
   background: var(--note-bg);
   box-shadow:
     0 10px 26px var(--note-shadow-far),
@@ -1232,6 +1232,129 @@ article a[href$=".pdf"]:not(.btn-primary, .btn-secondary, .btn-outline, [downloa
     text-decoration-style: solid;
   }
 }
+/* Reader notes. The destination itself is always an ordinary link. */
+:root[data-js] .project-page a[data-preview-note] {
+  text-decoration: underline dotted;
+  text-underline-offset: .21em;
+}
+:root[data-js] .project-page a[data-preview-note]:is(:focus-visible, :hover) {
+  text-decoration-style: solid;
+}
+.note-toggle { display: none; }
+@media (any-pointer: coarse), (hover: none) {
+  .note-pair { display: inline-block; max-width: 100%; }
+  .note-toggle {
+    vertical-align: middle;
+    display: inline-grid;
+    place-items: center;
+    width: 1.65rem;
+    height: 1.65rem;
+    min-width: 25px;
+    min-height: 25px;
+    margin: -.17em 0 -.1em;
+    padding: 0;
+    border: 0;
+    color: var(--color-brand);
+    background: transparent;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .note-toggle:active { background: var(--color-inline-code-bg); }
+  .writing-copy .note-toggle { align-self: center; margin-inline-start: -.75rem; }
+  article a[data-preview-note][href^="http"]::after { display: none; }
+}
+.note-sheet {
+  width: min(28rem, calc(100vw - 1.25rem));
+  max-width: none;
+  padding: 1.25rem;
+  margin: auto auto max(.65rem, env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: var(--color-ink);
+  background: var(--color-preview-bg);
+  border: 1px solid var(--color-preview-border);
+  border-radius: .9rem;
+  outline: none;
+}
+html:has(.note-sheet[open]) { overflow: hidden; }
+.note-sheet::backdrop { background: rgb(0 0 0 / 40%); }
+.note-sheet > button {
+  position: absolute;
+  z-index: 1;
+  right: .3rem;
+  top: .3rem;
+  color: var(--color-brand);
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: 0;
+  border-radius: .45rem;
+  cursor: pointer;
+  font: 500 1.45rem var(--font-sans);
+}
+.note-toggle:focus-visible, .note-sheet button:focus-visible { outline: 2px solid currentColor; }
+.note-sheet .link-preview__surface {
+  display: block;
+  background: none;
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+  opacity: 1;
+  transform: none;
+}
+.note-sheet .link-note__meta { padding-right: 2rem; }
+.note-sheet .link-note__body { font-size: 1rem; }
+.note-sheet .link-note__title { font-size: 1.14rem; }
+.note-sheet .link-preview__surface::after,
+.link-preview:is([data-placement=left], [data-placement=right])::before { display: none; }
+.link-preview[data-placement=left] .link-preview__surface::after,
+.link-preview[data-placement=right] .link-preview__surface::after {
+  border-top: 1px solid var(--note-border);
+  border-right: 1px solid var(--note-border);
+  margin: 0;
+  top: calc(var(--caret-y) - 5px);
+  left: auto;
+  right: -6px;
+}
+.link-preview[data-placement=right] .link-preview__surface::after {
+  right: auto;
+  left: -6px;
+  transform: rotate(225deg);
+}
+.link-note__title a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .19em;
+}
+.link-note__title a:hover { text-decoration-color: currentColor; }
+.link-note__title a::after { content: " ↗" / ""; font: .9em var(--font-sans); }
+.link-note__title a[href^="/"]::after { content: " →" / ""; }
+:is(.note-sheet, .link-preview--source) :is(.link-preview__surface, .link-note__meta, .link-note__title, .link-note__body, .link-note__detail) {
+  display: block;
+  text-align: left;
+}
+.link-note__detail {
+  padding: .6rem .75rem;
+  margin-top: .75rem;
+  background: var(--color-inline-code-bg);
+  color: var(--color-ink);
+  border-radius: .35rem;
+  font: 500 .9rem/1.5 var(--font-sans);
+  overflow-wrap: anywhere;
+}
+.link-note__detail code { font: .86rem/1.55 var(--font-mono); }
+.link-note__detail-label { display: block; font-size: .85rem; font-weight: 650; }
+.link-preview--source[data-compact] .link-note__detail { display: none; }
+.link-preview__surface .link-note__meta { margin: 0 0 .4rem; }
+.link-preview__surface .link-note__title { margin: 0 0 .65rem; }
+.link-preview__surface .link-note__body { margin: 0; }
+@media print { .note-toggle, .note-sheet[open], .link-preview { display: none; } }
+
+
 .resume-preview {
   --sheet-border: 1px solid var(--color-preview-border);
   box-sizing: border-box;
@@ -2706,3 +2829,16 @@ body:has(#nav:checked, dialog[open]) :is(.privacy-notice, .privacy-foot) { visib
 @media print {
   .privacy-foot, .privacy-notice:not([hidden]), .privacy-settings[open] { display: none; }
 }
+
+.software-head .note-toggle { margin-inline: -1rem auto; align-self: center; }
+.link-note__sample {
+  margin-top: .9rem;
+  padding: .8rem 1rem;
+  background: var(--color-inline-code-bg);
+  border-radius: .4rem;
+  text-align: center;
+  font: 1.15rem/1.35 var(--font-mono);
+}
+.link-note__sample mark { background: light-dark(#f7c7bc, #803626); color: var(--color-ink); }
+.link-note__sample:has(img) { padding: 0; overflow: hidden; }
+.link-note__sample img { display: block; width: 100%; margin: 0; }

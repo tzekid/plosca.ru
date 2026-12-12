@@ -105,28 +105,28 @@
                 <ul class="software-grid">
                     <li class="software-card">
                         <div class="software-head">
-                            <a class="software-title" href="/projects/analytico">Analytico</a>
+                            <a class="software-title" href="/projects/analytico" data-previewable data-preview-note="note-analytico" aria-describedby="note-analytico">Analytico</a>
                             <a class="software-dest" href="https://github.com/tzekid/analytico">GitHub</a>
                         </div>
                         <p class="software-summary">I use Analytico to see how people find this site and what they read.</p>
                     </li>
                     <li class="software-card">
                         <div class="software-head">
-                            <a class="software-title" href="/projects/typer">typer</a>
+                            <a class="software-title" href="/projects/typer" data-previewable data-preview-note="note-typer" aria-describedby="note-typer">typer</a>
                             <a class="software-dest" href="https://typer.plosca.ru">Try typer</a>
                         </div>
                         <p class="software-summary">A typing test in Odin with Monkeytype’s rules and server-verified leaderboards.</p>
                     </li>
                     <li class="software-card">
                         <div class="software-head">
-                            <a class="software-title" href="/projects/xvid">xvid</a>
+                            <a class="software-title" href="/projects/xvid" data-previewable data-preview-note="note-xvid" aria-describedby="note-xvid">xvid</a>
                             <a class="software-dest" href="https://xvid.plosca.ru/">Open xvid</a>
                         </div>
                         <p class="software-summary">Paste a public X or Instagram link to save its original photos or videos.</p>
                     </li>
                     <li class="software-card">
                         <div class="software-head">
-                            <a class="software-title" href="/projects/cloudio">Cloudio</a>
+                            <a class="software-title" href="/projects/cloudio" data-previewable data-preview-note="note-cloudio" aria-describedby="note-cloudio">Cloudio</a>
                             <a class="software-dest" href="https://github.com/tzekid/cloudio">GitHub</a>
                         </div>
                         <p class="software-summary">A small Zig control panel for DNS, Caddy routes and containers on my VPS.</p>
@@ -156,7 +156,39 @@
         <div class="link-preview__surface">
             <p class="link-note__meta">Essay · 1 January 2019</p>
             <p class="link-note__title">Hello World</p>
-            <p class="link-note__body">“The main goals of this website were to put myself out there and learn to write for an audience.”</p>
+            <p class="link-note__body">In 2019, a handful of shell scripts turned my Markdown into this site. Passing text straight from one command to the next cut the build from over ten seconds to about one.</p>
+        </div>
+    </div>
+    <div id="note-analytico" class="link-preview link-preview--note link-preview--excerpt" hidden>
+        <div class="link-preview__surface">
+            <p class="link-note__meta">Analytico · Web analytics</p>
+            <p class="link-note__title">Where did the visitors come from?</p>
+            <p class="link-note__body">For a while, my analytics counted visits from ChatGPT as social media traffic. See if you can spot why.</p>
+            <div class="link-note__sample">chatgp<mark>t.co</mark>m</div>
+        </div>
+    </div>
+    <div id="note-typer" class="link-preview link-preview--note link-preview--excerpt" hidden>
+        <div class="link-preview__surface">
+            <p class="link-note__meta">typer · Typing test</p>
+            <p class="link-note__title">Ten words right. Why 98%?</p>
+            <p class="link-note__body">The second letter was wrong. Backspace fixed the word, but the typing test remembered the mistake.</p>
+            <div class="link-note__sample">l<mark>z</mark> → l → life</div>
+        </div>
+    </div>
+    <div id="note-xvid" class="link-preview link-preview--note link-preview--excerpt" hidden>
+        <div class="link-preview__surface">
+            <p class="link-note__meta">xvid · iPhone and web</p>
+            <p class="link-note__title">From a post to Photos</p>
+            <p class="link-note__body">On my phone I can save the original without copying a link, opening a browser or sending the video through my server.</p>
+            <div class="link-note__sample"><img loading="lazy" src="/projects/media/xvid-share-card.webp" width="925" height="327" alt="Xvid in the iPhone share sheet"></div>
+        </div>
+    </div>
+    <div id="note-cloudio" class="link-preview link-preview--note link-preview--excerpt" hidden>
+        <div class="link-preview__surface">
+            <p class="link-note__meta">Cloudio · Server administration</p>
+            <p class="link-note__title">When two edits collide</p>
+            <p class="link-note__body">What happens if I change a file by hand while the control panel is still open? Cloudio checks again before writing and leaves my edit alone.</p>
+            <div class="link-note__sample">Port 8081 → 8090</div>
         </div>
     </div>
 </body>
