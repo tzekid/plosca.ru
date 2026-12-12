@@ -1,0 +1,168 @@
+/* Same type and page edges as the portfolio, with a shorter reading
+   measure. Let the examples use the extra width on larger screens. */
+body:has(.essay) { --page-width: calc(57rem + var(--page-gutter) * 2); }
+.essay {
+  --column: 40rem;
+  --figure-paper: light-dark(#f5f4f1, #242423);
+  --accent-ink: light-dark(#285973, #9bcee8);
+  --good-ink: light-dark(#19684d, #8bd6b6);
+  --figure-edge: light-dark(#dad6d1, #4a4643);
+  --color-ink-muted: light-dark(#635a55, #bdb8b4);
+  container: essay / inline-size;
+}
+.essay .page-heading { font-size: clamp(2.85rem, 5vw, 4.1rem); }
+.essay h2:not(.directory-label) { text-wrap: balance; margin-bottom: 1.15rem; }
+.essay p { font: 450 1.065rem/1.68 var(--font-sans); max-width: var(--column); margin: 0 0 1.05rem; }
+.essay p:last-child { margin-bottom: 0; }
+.essay .fine, .essay figcaption { font-size: .89rem; line-height: 1.5; margin-top: .65rem; }
+.essay .opener { font-size: clamp(1.18rem, 2vw, 1.42rem); line-height: 1.48; margin: 1rem 0; text-wrap: pretty; }
+.essay .project-actions { margin-top: 1.45rem; gap: .45rem 1.25rem; }
+.essay .project-actions a { font-weight: 600; }
+.essay .project-actions .btn-primary { min-height: 46px; padding-inline: 1.15rem; }
+.essay .image-inspect.inline-image { display: inline; cursor: zoom-in; }
+.essay-lead { display: grid; align-items: center; gap: clamp(1.6rem, 4vw, 3.25rem); grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr); }
+.essay .chapter, .essay .project-footer { width: min(100%, var(--column)); margin-inline: auto; }
+.essay .chapter { margin-top: clamp(2.6rem, 5.2vw, 4.15rem); }
+.essay .chapter + .chapter { padding-top: clamp(1.85rem, 3vw, 2.45rem); border-top: 1px solid var(--hairline); }
+.essay .wide { width: 100cqi; margin-inline-start: calc((100% - 100cqi) / 2); }
+.essay .exhibit { margin-block: 1.6rem; }
+.essay .project-footer { margin-top: 3rem; }
+.essay :is(figure, fieldset, section, div) { min-width: 0; }
+.essay :is(h2, h3, figure, section) { scroll-margin-block-start: 1.25rem; }
+@container essay (max-width: 46rem) {
+  .essay-lead { grid-template-columns: 1fr; max-width: var(--column); margin-inline: auto; }
+  .essay .page-heading { font-size: clamp(2rem, 11vw, 3.5rem); }
+  .essay .project-actions { margin-top: 1rem; }
+  .essay .wide { max-width: 100%; margin-inline: auto; }
+  .essay p:not(.opener, .fine) { font-size: 1.02rem; }
+}
+
+/* Native controls remain usable offline, with a keyboard and without JS. */
+.switch {
+  display: flex;
+  flex-wrap: wrap;
+  border: 0;
+  border-radius: .65rem;
+  background: var(--figure-paper);
+  padding: .2rem;
+  gap: .2rem;
+  margin: 0;
+}
+.switch legend { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
+.switch label { flex: 1 1 auto; position: relative; display: flex; min-width: 0; }
+.switch input { position: absolute; width: 100%; height: 100%; inset: 0; margin: 0; cursor: pointer; opacity: 0; }
+.switch span {
+  flex: 1;
+  display: grid;
+  place-content: center;
+  min-height: 44px;
+  padding: .25rem .75rem;
+  font: 600 .97rem/1.25 var(--font-sans);
+  border-radius: .45rem;
+  color: var(--color-ink-soft);
+  border: 1px solid transparent;
+  text-align: center;
+}
+.switch input:checked + span {
+  background: var(--color-panel);
+  border-color: var(--figure-edge);
+  color: var(--color-brand);
+  font-weight: 700;
+  box-shadow: 0 1px 3px #0001;
+}
+.switch input:focus-visible + span { outline: 2px solid var(--color-brand); outline-offset: -2px; }
+@media (hover: hover) {
+  .switch label:hover span { color: var(--color-brand); }
+}
+@media (forced-colors: active) {
+  .switch input:checked + span { border: 2px solid Highlight; text-decoration: underline; }
+}
+@media print {
+  .switch label:not(:has(:checked)) { display: none; }
+}
+
+/* xvid — two windows into the real share and save screens. */
+.share-photos {
+  background: light-dark(#eae6f2, #282434);
+  border-radius: 1rem;
+  padding: 8%;
+  display: grid;
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+.share-photos .image-inspect {
+  display: block;
+  overflow: hidden;
+  border-radius: 5% / 10%;
+  width: 93%;
+  border: 1px solid light-dark(#d5d1dc,#47414e);
+  box-shadow: 0 3px 4px #18122608, 0 14px 28px -16px #21163561;
+}
+.capture-share { aspect-ratio: 1.72; }
+.capture-share img { transform: translateY(-8.6%); }
+.capture-saved { aspect-ratio: 3.06; justify-self: end; }
+.capture-saved img { transform: translateY(-32.8%); }
+.transfer { padding: clamp(.85rem, 2.5vw, 1.45rem); border: 1px solid var(--figure-edge); border-radius: .75rem; }
+.transfer-inputs { display: flex; justify-content: space-between; gap: .6rem; flex-wrap: wrap; }
+.transfer :is(.for-web,.for-ig,.web-x,.web-ig,.phone-ig),
+.transfer:has([value="web"]:checked) :is(.for-phone,.phone-x),
+.transfer:has([value="ig"]:checked) :is(.for-x,.phone-x) { display: none; }
+.transfer:has([value="web"]:checked) .for-web,
+.transfer:has([value="ig"]:checked) .for-ig,
+.transfer:has([value="web"]:checked):has([value="x"]:checked) .web-x,
+.transfer:has([value="web"]:checked):has([value="ig"]:checked) .web-ig,
+.transfer:has([value="phone"]:checked):has([value="ig"]:checked) .phone-ig { display: block; }
+.route-map {
+  position: relative;
+  height: 12.25rem;
+  margin: 1.65rem 0 .45rem;
+  font: 650 1.05rem/1.25 var(--font-sans);
+}
+.route-map > div { position: absolute; text-align: center; transform: translate(-50%, -50%); }
+.route-map .origin, .route-map .destination { top: 77%; width: 25%; }
+.route-map .origin { left: 12.5%; }
+.route-map .destination { left: 87.5%; }
+.route-map .relay { left: 50%; top: 14%; width: 33%; color: var(--color-ink-muted); }
+.route-map .relay .for-phone { display: block; }
+.route-map .relay small { font-size: .84rem; font-weight: 500; margin-top: .2rem; }
+.route-map svg { width: 100%; height: 100%; color: var(--color-brand); overflow: visible; }
+.route-map :is(.straight, .via) {
+  stroke: currentColor;
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+  marker-end: url(#file-end);
+}
+.route-map .via { stroke: var(--figure-edge); stroke-dasharray: 4 5; stroke-width: 1.5; marker-end: none; }
+.file-label {
+  position: absolute;
+  left: 50%;
+  top: 77%;
+  color: var(--color-brand);
+  background: var(--color-paper);
+  padding: 0 .65rem;
+  transform: translate(-50%, -50%);
+  font: 400 1rem/1.4 var(--font-display);
+}
+.transfer:has([value=web]:checked) .relay { color: var(--accent-ink); }
+.transfer:has([value=web]:checked) .via { stroke: var(--accent-ink); }
+.transfer:has([value=web]:checked):has([value=ig]:checked) .via { stroke: var(--color-brand); stroke-width: 3; stroke-dasharray: none; marker-end: url(#file-end); }
+.transfer:has([value=web]:checked):has([value=ig]:checked) :is(.file-label,.straight) { display: none; }
+.transfer:has([value=web]:checked):has([value=ig]:checked) .relay { color: var(--color-brand); }
+.essay .route-result p { font-size: 1rem; margin: 0; }
+.route-result { padding-top: 1rem; border-top: 1px solid var(--hairline); min-height: 6rem; }
+@container essay (max-width: 32rem) {
+  .transfer-inputs .switch { flex: 1 1 100%; }
+  .switch label { flex-basis: 0; }
+  .switch span { padding-inline: .35rem; }
+  .route-map { font-size: .91rem; height: 9.25rem; margin-top: 1.4rem; }
+  .route-map :is(.origin, .destination) { width: 32%; }
+  .route-map .relay { width: 44%; background: var(--color-paper); z-index: 1; }
+  .route-map .relay small { font-size: .8rem; }
+  .file-label { font-size: .9rem; padding-inline: .2rem; }
+  .route-map .straight { d: path("M200 123H445"); }
+  .route-result { min-height: 8.6rem; }
+}
+
+@container essay (max-width: 17rem) {
+  .route-map { display: none; }
+  .switch label { flex-basis: 100%; }
+}

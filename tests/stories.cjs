@@ -1,0 +1,94 @@
+// Follow each interactive example as a reader, including the native controls without JavaScript.
+const { chromium, webkit, devices } = require("playwright");
+const assert = require("node:assert/strict");
+const base = process.env.PLOSCA_BASE_URL;
+assert(base, "Set PLOSCA_BASE_URL");
+
+async function visit(browser, options, js) {
+    const context = await browser.newContext({ ...options, javaScriptEnabled: js });
+    await context.route("https://analytico.plosca.ru/**", route => route.abort());
+    const page = await context.newPage();
+    page.setDefaultTimeout(12000);
+    const errors = [];
+    page.on("pageerror", e => errors.push(e.message));
+    page.on("response", r => { if (r.status() >= 400) errors.push(r.status() + " " + r.url()); });
+    const hit = el => options.hasTouch ? el.tap() : el.click();
+    async function choose(name, value) {
+        const input = page.locator(`input[name="${name}"][value="${value}"]`);
+        if (!await input.isChecked()) await hit(input);
+        assert(await input.isChecked());
+    }
+    const fit = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+    const open = async slug => {
+        await page.goto(base + "/projects/" + slug);
+        await page.evaluate(() => document.fonts.ready);
+        assert(await fit(), slug + " fits screen");
+        assert.equal(await page.locator("main h1").count(), 1);
+    };
+    async function inspectNotes() {
+        if (!js) return;
+        const refs = page.locator("a[data-preview-note]");
+        assert(await refs.count() >= 2);
+        for (const ref of await refs.all()) {
+            const id = await ref.getAttribute("data-preview-note");
+            await ref.evaluate(el => el.scrollIntoView({block:"center", behavior:"instant"}));
+            const note = options.hasTouch ? page.locator(".note-sheet") : page.locator("#" + id);
+            if (options.hasTouch) {
+                const toggle = page.locator(`[data-preview-note="${id}"] + .note-toggle`);
+                await toggle.tap();
+            } else await ref.hover();
+            await note.waitFor({state:"visible"});
+            await note.locator(".link-note__title a").waitFor();
+            assert.equal(await note.locator(".link-note__title a").getAttribute("href"), await ref.getAttribute("href"));
+            assert(await note.evaluate(el => {
+                const b = el.getBoundingClientRect();
+                return b.top >= -1 && b.bottom <= innerHeight+1 && b.left >= -1 && b.right <= innerWidth+1;
+            }), id + " stays on screen");
+            if (options.hasTouch) await note.getByRole("button", {name:"Close preview"}).tap();
+            else {
+                await note.locator(".link-note__title a").hover();
+                await page.keyboard.press("Escape");
+            }
+            await note.waitFor({state:"hidden"});
+        }
+    }
+
+    try {
+        await open("xvid");
+        for (const [platform, source, headline, server] of [
+            ["phone", "x", "X → iPhone.", "Unused"],
+            ["web", "x", "X → browser.", "Finds the link"],
+            ["web", "ig", "Instagram → my server → browser.", "Handles the file"],
+            ["phone", "ig", "Instagram → iPhone.", "Unused"]
+        ]) {
+            await choose("client", platform);
+            await choose("provider", source);
+            assert.equal(await page.locator(".transfer .route-result p:visible strong").innerText(), headline);
+            assert.equal(await page.locator(".relay small:visible").innerText(), server);
+        }
+        if (js) {
+            for (const name of ["saved", "share"]) {
+                const screen = page.locator(".capture-" + name);
+                await hit(screen);
+                const image = page.locator(".viewer-scroll img");
+                await image.evaluate(el => el.decode());
+                assert((await image.getAttribute("src")).endsWith("xvid-" + name + (options.colorScheme === "dark" ? "-dark" : "") + ".webp"));
+                await hit(page.locator(".image-close"));
+            }
+            await inspectNotes();
+        }
+        assert.deepEqual(errors, []);
+        console.log("PASS", browser.browserType().name(), options.viewport.width, js ? "with scripts" : "native controls");
+    } finally { await context.close(); }
+}
+
+(async () => {
+    for (const engine of [chromium, webkit]) {
+        const browser = await engine.launch(engine === chromium ? {channel:"chrome"} : {});
+        try {
+            await visit(browser, {viewport:{width:1440,height:900},colorScheme:"light"}, true);
+            await visit(browser, {...devices["iPhone 13"],viewport:{width:390,height:844},colorScheme:"dark"}, true);
+            await visit(browser, {...devices["iPhone 13"],viewport:{width:320,height:640},colorScheme:"light"}, false);
+        } finally { await browser.close(); }
+    }
+})().catch(err => { console.error(err); process.exitCode = 1; });

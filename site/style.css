@@ -1241,7 +1241,7 @@ article a[href$=".pdf"]:not(.btn-primary, .btn-secondary, .btn-outline, [downloa
   text-decoration-style: solid;
 }
 .note-toggle { display: none; }
-@media (any-pointer: coarse), (hover: none) {
+@media (any-pointer: coarse), (hover: none), (max-width: 34rem) {
   .note-pair { display: inline-block; max-width: 100%; }
   .note-toggle {
     vertical-align: middle;
@@ -1306,7 +1306,7 @@ html:has(.note-sheet[open]) { overflow: hidden; }
 }
 .note-sheet .link-note__meta { padding-right: 2rem; }
 .note-sheet .link-note__body { font-size: 1rem; }
-.note-sheet .link-note__title { font-size: 1.14rem; }
+.note-sheet .link-note__title { font-size: 1.14rem; text-wrap: balance; }
 .note-sheet .link-preview__surface::after,
 .link-preview:is([data-placement=left], [data-placement=right])::before { display: none; }
 .link-preview[data-placement=left] .link-preview__surface::after,
@@ -1331,8 +1331,8 @@ html:has(.note-sheet[open]) { overflow: hidden; }
   text-underline-offset: .19em;
 }
 .link-note__title a:hover { text-decoration-color: currentColor; }
-.link-note__title a::after { content: " ↗" / ""; font: .9em var(--font-sans); }
-.link-note__title a[href^="/"]::after { content: " →" / ""; }
+.link-note__title a::after { content: "\a0↗" / ""; font: .9em var(--font-sans); }
+.link-note__title a[href^="/"]::after { content: "\a0→" / ""; }
 :is(.note-sheet, .link-preview--source) :is(.link-preview__surface, .link-note__meta, .link-note__title, .link-note__body, .link-note__detail) {
   display: block;
   text-align: left;

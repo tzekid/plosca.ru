@@ -4,28 +4,19 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>xvid | Mircea Ilie Ploscaru</title>
-    <meta
-      name="description"
-      content="Saves original photos and videos from public X and Instagram posts on the web or iPhone."
-    />
+    <meta name="description" content="How an iPhone share extension saves videos in three taps, and when the file goes through my server." />
     <link rel="canonical" href="https://plosca.ru/projects/xvid" />
     <meta name="author" content="Mircea Ilie Ploscaru" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Mircea Ilie Ploscaru" />
-    <meta property="og:title" content="xvid | Mircea Ilie Ploscaru" />
-    <meta
-      property="og:description"
-      content="Saves original photos and videos from public X and Instagram posts on the web or iPhone."
-    />
+    <meta property="og:title" content="xvid — From a tweet to Photos in three taps | Mircea Ilie Ploscaru" />
+    <meta property="og:description" content="How an iPhone share extension saves videos in three taps, and when the file goes through my server." />
     <meta property="og:url" content="https://plosca.ru/projects/xvid" />
-    <meta property="og:image" content="https://plosca.ru/og-card.png" />
+    <meta property="og:image" content="https://plosca.ru/projects/media/xvid-share-card.webp" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="xvid | Mircea Ilie Ploscaru" />
-    <meta
-      name="twitter:description"
-      content="Saves original photos and videos from public X and Instagram posts on the web or iPhone."
-    />
-    <meta name="twitter:image" content="https://plosca.ru/og-card.png" />
+    <meta name="twitter:title" content="xvid — From a tweet to Photos in three taps | Mircea Ilie Ploscaru" />
+    <meta name="twitter:description" content="How an iPhone share extension saves videos in three taps, and when the file goes through my server." />
+    <meta name="twitter:image" content="https://plosca.ru/projects/media/xvid-share-card.webp" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
@@ -37,6 +28,10 @@
     <script defer src="/nav.js"></script>
     <link rel="stylesheet" href="/style.css" />
     <link rel="stylesheet" href="/projects.css" />
+    <link rel="stylesheet" href="/gallery.css" />
+    <link rel="stylesheet" href="/stories.css" />
+    <script defer src="/preview.js"></script>
+    <script defer src="/projects.js"></script>
   </head>
   <body id="top">
     <a class="skip-to-content" href="#main-content">Skip to content</a>
@@ -67,36 +62,128 @@
         </ul>
       </div>
     </nav>
-    <main id="main-content" class="project-page project-note" tabindex="-1">
-      <header class="project-header">
-        <h1 class="page-heading">xvid</h1>
-        <div class="project-actions">
-          <a class="btn-primary" href="https://xvid.plosca.ru/">Open xvid</a>
-          <a href="https://github.com/tzekid/xvid">Source code on GitHub</a>
+    <main id="main-content" class="project-page presentation essay xvid-story" tabindex="-1">
+      <header class="essay-lead">
+        <div>
+          <h1 class="page-heading">xvid</h1>
+          <p class="opener">I built a website to save videos from Twitter. Then I wrote an iPhone extension so I could skip the website.</p>
+          <p>It takes me three taps. I choose Xvid from the share menu, go back to what I was reading and find the video in Photos.</p>
+          <div class="project-actions">
+            <a href="https://xvid.plosca.ru/" class="btn-primary">Open xvid</a>
+            <a href="https://github.com/tzekid/xvid/blob/5082ef25792fbd47d4e4228232978de196b4916a/ios/README.md">Build for iPhone ↗</a>
+          </div>
+          <p class="fine">The web version is public. I use a development build on my iPhone.</p>
         </div>
+        <figure>
+          <div class="share-photos">
+            <a href="/projects/media/xvid-share.webp" class="image-inspect capture-share" aria-label="Enlarge the iPhone share menu" data-viewer-title="the iPhone share menu" data-use-picture>
+              <picture>
+                <source data-dark media="(prefers-color-scheme: dark)" srcset="/projects/media/xvid-share-dark.webp" data-full="/projects/media/xvid-share-dark.webp" />
+                <img src="/projects/media/xvid-share.webp" data-full="/projects/media/xvid-share.webp" alt="Sharing a link from x.com with the Xvid extension" width="804" height="1748" />
+              </picture>
+            </a>
+            <a href="/projects/media/xvid-saved.webp" class="image-inspect capture-saved" aria-label="Enlarge the saved download" data-viewer-title="the saved download" data-use-picture>
+              <picture>
+                <source data-dark media="(prefers-color-scheme: dark)" srcset="/projects/media/xvid-saved-dark.webp" data-full="/projects/media/xvid-saved-dark.webp" />
+                <img src="/projects/media/xvid-saved.webp" data-full="/projects/media/xvid-saved.webp" alt="Xvid reports that the 1080p video was saved to Photos" width="804" height="1748" />
+              </picture>
+            </a>
+          </div>
+          <figcaption>The share menu and a completed save. Both screenshots are from the iPhone simulator, using a test link and a sample video.</figcaption>
+        </figure>
       </header>
 
-      <p>
-        I wanted a simple way to save photos and videos from public X and Instagram posts without
-        re-encoding them. Paste a post link to get the best available version, or pick a smaller resolution
-        the provider already offers.
-      </p>
-      <p>
-        A small Zig resolver finds the media URLs. For X posts, your browser downloads the file straight
-        from X’s CDN without passing through my server. For Instagram, the server fetches the selected photo
-        or video and serves it from a temporary page.
-      </p>
-      <p>
-        There is also an iPhone development build (SwiftUI app and Share Extension) that compiles the same
-        Zig resolver so the phone can resolve and download posts directly without a server.
-        <a href="https://github.com/tzekid/xvid/blob/5082ef25792fbd47d4e4228232978de196b4916a/ios/README.md"
-          >iPhone build notes</a
-        >.
-      </p>
+      <section class="chapter">
+        <h2>Why it feels instant</h2>
+        <p>Copying a link, opening a browser, finding the right tab, pasting the link and tapping Download sounds pretty trivial. It is. I just didn’t want to do it every time I liked a video.</p>
+        <p>The important bit was figuring out when I could <a href="https://github.com/tzekid/xvid/blob/5082ef25792fbd47d4e4228232978de196b4916a/ios/Share/ShareViewController.swift#L8-L24" class="copy-accent" data-previewable data-preview-note="note-xvid-share"
+          aria-describedby="note-xvid-share-summary">close the share menu</a><span id="note-xvid-share" class="link-preview link-preview--note link-preview--source"
+          role="group" aria-labelledby="note-xvid-share-title" hidden>
+          <span class="link-preview__surface">
+            <span class="link-note__meta">Swift · Share extension</span>
+            <span class="link-note__title"><a id="note-xvid-share-title" href="https://github.com/tzekid/xvid/blob/5082ef25792fbd47d4e4228232978de196b4916a/ios/Share/ShareViewController.swift#L8-L24">When does the menu disappear?</a></span>
+            <span class="link-note__body" id="note-xvid-share-summary">The extension tells iOS it’s done as soon as the download is queued. If the transfer fails, I can see what went wrong in Downloads and try it again.</span>
+            <span class="link-note__detail"><code>onQueued → completeRequest</code></span>
+          </span>
+        </span>. As soon as iOS agrees to download the file, the extension is done. The video can take a while to arrive. My part is over.</p>
+        <p>For a single video there’s nothing to choose. If you share an Instagram post with six photos, xvid asks which one you want.</p>
+      </section>
 
+      <section class="chapter">
+        <h2>Does the video go through my server?</h2>
+        <p>On my phone, the answer is always no. On the website it depends on where the post came from. Try changing either one below.</p>
+        <div class="exhibit transfer" data-exhibit>
+          <div class="transfer-inputs">
+            <fieldset class="switch"><legend>Save with</legend>
+            <label><input type="radio" name="client" value="phone" checked /><span>iPhone</span></label>
+            <label><input type="radio" name="client" value="web" /><span>Website</span></label>
+          </fieldset>
+            <fieldset class="switch"><legend>Post from</legend>
+            <label><input type="radio" name="provider" value="x" checked /><span>X</span></label>
+            <label><input type="radio" name="provider" value="ig" /><span>Instagram</span></label>
+          </fieldset>
+          </div>
+          <div class="route-map" aria-hidden="true">
+            <div class="origin"><span class="for-x">X</span><span class="for-ig">Instagram</span></div>
+            <div class="relay">My server<small class="for-phone">Unused</small><small class="web-x">Finds the link</small><small class="web-ig">Handles the file</small></div>
+            <div class="destination"><span class="for-phone">iPhone</span><span class="for-web">Browser</span></div>
+            <svg viewBox="0 0 640 160" preserveAspectRatio="none" fill="none">
+              <defs>
+                <marker id="file-end" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 8 4 0 8Z" fill="currentColor"/></marker>
+              </defs>
+              <path class="via" d="M81 91V36Q81 22 95 22H215 M425 22H545Q559 22 559 36V91"/>
+              <path class="straight" d="M166 123H473"/>
+            </svg>
+            <span class="file-label">Video</span>
+          </div>
+          <div class="route-result" aria-live="polite">
+            <p class="phone-x"><strong>X → iPhone.</strong> The phone finds the best available version and downloads it directly from X. My server could be switched off.</p>
+            <p class="phone-ig"><strong>Instagram → iPhone.</strong> After you pick an item, the phone gets the original directly from Instagram. The post link stays off my server too.</p>
+            <p class="web-x"><strong>X → browser.</strong> The website finds the download link for you. The video itself goes straight from X to your browser.</p>
+            <p class="web-ig"><strong>Instagram → my server → browser.</strong> My server fetches the item you chose and gives you a temporary page to save it from.</p>
+          </div>
+        </div>
+        <p>I keep the file as it comes. If you want a smaller one, turn on <a href="/projects/media/xvid-home.webp" class="image-inspect inline-image" data-viewer-title="Choose resolution" data-viewer-size="858 546" data-viewer-alt="The web form with a Choose resolution switch">Choose resolution</a> on the website. You can pick from the sizes the post already offers, without waiting for someone to compress the video again.</p>
+      </section>
+
+      <section class="chapter">
+        <h2>Finding the right file</h2>
+        <p>A link to a tweet points to the post. What I actually need is the address of the video inside it, and there might be half a dozen versions of the same video.</p>
+        <p>Both builds use the same <a href="https://github.com/tzekid/xvid/blob/5082ef25792fbd47d4e4228232978de196b4916a/src/native.zig#L14-L77" class="copy-accent" data-previewable data-preview-note="note-xvid-resolver"
+          aria-describedby="note-xvid-resolver-summary">Zig code</a><span id="note-xvid-resolver" class="link-preview link-preview--note link-preview--source"
+          role="group" aria-labelledby="note-xvid-resolver-title" hidden>
+          <span class="link-preview__surface">
+            <span class="link-note__meta">Source · native.zig</span>
+            <span class="link-note__title"><a id="note-xvid-resolver-title" href="https://github.com/tzekid/xvid/blob/5082ef25792fbd47d4e4228232978de196b4916a/src/native.zig#L14-L77">One step at a time</a></span>
+            <span class="link-note__body" id="note-xvid-resolver-summary">Zig can ask for more information, return a list of files or explain why it couldn’t find one. That makes it possible to test a post with a saved response.</span>
+            <span class="link-note__detail"><code>xvid_step → request<br>xvid_receive → next step</code></span>
+          </span>
+        </span> to find the media in a post. On the iPhone, Zig tells Swift what to request. Swift makes the request with <a href="https://github.com/tzekid/xvid/blob/5082ef25792fbd47d4e4228232978de196b4916a/ios/Shared/Resolver.swift#L57-L95">URLSession</a> and hands the reply back to Zig. They keep doing this until there’s a list of files or an error.</p>
+        <p>That’s also how I can test this without depending on somebody keeping a tweet up forever. The <a href="https://github.com/tzekid/xvid/blob/5082ef25792fbd47d4e4228232978de196b4916a/ios/Tests/ResolverTests.swift#L111-L134" class="copy-accent" data-previewable data-preview-note="note-xvid-test"
+          aria-describedby="note-xvid-test-summary">test post</a><span id="note-xvid-test" class="link-preview link-preview--note link-preview--source"
+          role="group" aria-labelledby="note-xvid-test-title" hidden>
+          <span class="link-preview__surface">
+            <span class="link-note__meta">iPhone test · Example data</span>
+            <span class="link-note__title"><a id="note-xvid-test-title" href="https://github.com/tzekid/xvid/blob/5082ef25792fbd47d4e4228232978de196b4916a/ios/Tests/ResolverTests.swift#L111-L134">Two files, one test video</a></span>
+            <span class="link-note__body" id="note-xvid-test-summary">The test uses a saved response for a post with two versions of the same video. It runs the actual selection and Photos import on a simulator.</span>
+            <span class="link-note__detail"><code>640 × 360<br><strong>1920 × 1080 &nbsp;✓</strong></code></span>
+          </span>
+        </span> offers two resolutions. The phone picks the higher one, checks the file and saves it to Photos.</p>
+        <p>There’s a slightly annoying catch. The post can still be there when the address of the video has already expired. The phone will <a href="https://github.com/tzekid/xvid/blob/5082ef25792fbd47d4e4228232978de196b4916a/ios/Shared/Transfers.swift#L252-L268" class="copy-accent" data-previewable data-preview-note="note-xvid-refresh"
+          aria-describedby="note-xvid-refresh-summary">look it up once more</a><span id="note-xvid-refresh" class="link-preview link-preview--note link-preview--source"
+          role="group" aria-labelledby="note-xvid-refresh-title" hidden>
+          <span class="link-preview__surface">
+            <span class="link-note__meta">Swift · Download retry</span>
+            <span class="link-note__title"><a id="note-xvid-refresh-title" href="https://github.com/tzekid/xvid/blob/5082ef25792fbd47d4e4228232978de196b4916a/ios/Shared/Transfers.swift#L252-L268">What if the post changed?</a></span>
+            <span class="link-note__body" id="note-xvid-refresh-summary">A retry looks for the same item by ID and media type. If the photo you chose has disappeared, the download fails instead of saving the next one in the list.</span>
+            <span class="link-note__detail"><code>same ID + same type → retry</code></span>
+          </span>
+        </span>. On a post with several photos, picking whichever one happens to be third again would be a pretty good way to download the wrong one.</p>
+        <p>xvid only asks for permission to add to Photos. If you’d rather decline, that works too. Under Downloads, tap <strong>Export original</strong> and choose where the file should go.</p>
+      </section>
       <footer class="project-footer">
+        <a href="/projects">← All projects</a>
         <a href="https://github.com/tzekid/xvid">Source code on GitHub</a>
-        <a href="/projects">All projects</a>
       </footer>
       <a class="up-btn" href="#top">
         <span aria-hidden="true">&lt;{ ⇡ }&gt;</span>
@@ -110,7 +197,7 @@
       data-site="f180dfe3-2081-4cd5-b4b2-1999d5fae1b3"
       data-page-type="project"
       data-content-id="xvid"
-      data-release="plosca-2026-11-30"
+      data-release="plosca-2026-12-13"
     ></script>
   </body>
 </html>
