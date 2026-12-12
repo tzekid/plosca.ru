@@ -2833,12 +2833,9 @@ body:has(#nav:checked, dialog[open]) :is(.privacy-notice, .privacy-foot) { visib
 .software-head .note-toggle { margin-inline: -1rem auto; align-self: center; }
 .link-note__sample {
   margin-top: .9rem;
-  padding: .8rem 1rem;
-  background: var(--color-inline-code-bg);
+  overflow: hidden;
+  border: 1px solid var(--color-brand-border-soft);
   border-radius: .4rem;
-  text-align: center;
-  font: 1.15rem/1.35 var(--font-mono);
 }
-.link-note__sample mark { background: light-dark(#f7c7bc, #803626); color: var(--color-ink); }
-.link-note__sample:has(img) { padding: 0; overflow: hidden; }
 .link-note__sample img { display: block; width: 100%; margin: 0; }
+.link-preview[data-compact] .link-note__sample { display: none; }

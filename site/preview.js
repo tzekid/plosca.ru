@@ -266,7 +266,7 @@
         }
 
 
-        if (box.classList.contains("link-preview--source") && boxH > Math.max(availBelow, availAbove)) {
+        if (isNoteBox(box) && boxH > Math.max(availBelow, availAbove)) {
             // Keep the source summary readable when the expanded card cannot fit.
             box.dataset.compact = "true";
             boxH = box.offsetHeight;
