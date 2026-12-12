@@ -57,7 +57,7 @@
             <div class="privacy-copy">
                 <p>I built <a href="/projects/analytico">Analytico</a> to see what gets read here and where people get stuck. It runs on my own server. No ads or marketing.</p>
                 <h3>Either way</h3>
-                <p>I count visits and see where people came from, how far they scroll and how quickly pages load. My server counts visitors afresh each day.</p>
+                <p>The visitor counter starts at zero every day. If you read three articles in a row, that usually counts as three page views and one visitor. I also see where people came from, how far they scroll and how fast the pages load.</p>
                 <h3>If you say yes</h3>
                 <p>I save an ID in this browser for up to 13 months to recognise return visits. I can play back clicks and scrolling. Your browser hides all text and anything you type before sending the recording. I keep recordings for up to 90 days.</p>
                 <p>Your browser saves your choice. You can change it anytime under Privacy settings at the bottom of the page. Questions? <a href="mailto:mircea@plosca.ru">Email me</a>.</p>

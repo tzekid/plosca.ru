@@ -19,7 +19,7 @@ async function journey(browser, options, signal = "") {
     await context.route("https://analytico.plosca.ru/**", async route => {
         const request = route.request();
         const { pathname, search } = new URL(request.url());
-        const call = { pathname, records: pathname === "/e" ? request.postDataJSON().records : [] };
+        const call = { pathname, withdrawing, records: pathname === "/e" ? request.postDataJSON().records : [] };
         calls.push(call);
         try {
             const response = await route.fetch({
@@ -27,7 +27,7 @@ async function journey(browser, options, signal = "") {
             });
             // A final buffered chunk from the other tab can arrive after
             // withdrawal. The collector must refuse that old session.
-            const revoked = withdrawing && pathname === "/r" && response.status() === 403 &&
+            const revoked = (call.withdrawing || withdrawing) && pathname === "/r" && response.status() === 403 &&
                 (await response.json()).error === "unknown_session";
             if (!response.ok() && !revoked) errors.push(pathname + " returned " + response.status());
             if (pathname === "/e") call.decision = await response.json();
@@ -78,6 +78,7 @@ async function journey(browser, options, signal = "") {
         await hit(notice.getByText("Details"));
         await dialog.waitFor();
         assert.match(await dialog.innerText(), /90 days/);
+        assert.match(await dialog.innerText(), /three page views and one visitor/);
         await page.keyboard.press("Escape");
         assert(await notice.isVisible());
         await hit(notice.getByText("No, thanks"));
