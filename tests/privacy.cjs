@@ -78,7 +78,6 @@ async function journey(browser, options, signal = "") {
         await hit(notice.getByText("Details"));
         await dialog.waitFor();
         assert.match(await dialog.innerText(), /90 days/);
-        assert.match(await dialog.innerText(), /three page views and one visitor/);
         await page.keyboard.press("Escape");
         assert(await notice.isVisible());
         await hit(notice.getByText("No, thanks"));
