@@ -70,3 +70,16 @@ When replacing `site/resume.pdf`, run `./scripts/render-resume.sh` (Poppler and 
 and commit the PDF, four images and two generated text layers in `site/resume-pages/` together.
 Verify the generated files with `./scripts/render-resume.sh --check` using the same Poppler version.
 The page captions live in `site/about.html`.
+
+## Analytics choices
+
+Analytico must be in Full mode with **Ask everyone** and its built-in banner
+disabled. The collector keeps visits at the Lite level until an explicit
+grant. The site provides its own prompt and Privacy settings control.
+Keep the retention text in `site/privacy.js` in sync with the service.
+
+Run `tests/privacy.cjs` with `PLOSCA_BASE_URL` set to the site under test and
+`PLOSCA_TEST_COLLECTOR` set to a disposable Analytico instance on
+`http://127.0.0.1:<port>`. In that instance use the same public site ID and
+tracker build, allow the test origin and enable replay at 100%. The test
+routes both scripts and all events to the isolated collector.

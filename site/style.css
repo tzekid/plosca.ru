@@ -2468,3 +2468,123 @@ nav#TOC::before {
     text-decoration-line: none;
   }
 }
+
+/* Analytics choices use the same controls in the short notice and the reader's settings. */
+html { scroll-padding-bottom: var(--privacy-inset, 0px); }
+.privacy-notice, .privacy-settings {
+  color: var(--color-ink);
+  background: var(--color-preview-bg);
+  border: 1px solid var(--color-preview-border);
+  border-radius: .75rem;
+  box-shadow: 0 6px 32px var(--color-preview-shadow);
+  font: 500 .925rem/1.5 var(--font-sans);
+  box-sizing: border-box;
+}
+.privacy-notice:not([hidden]) {
+  position: fixed;
+  z-index: 35;
+  inset: auto 0 max(.875rem, env(safe-area-inset-bottom));
+  width: min(55rem, 100% - 1.5rem);
+  margin-inline: auto;
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  max-height: 80dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.privacy-notice p, .privacy-settings p { margin: 0; color: var(--color-ink-soft); }
+.privacy-notice h2, .privacy-settings h2, .privacy-settings h3 {
+  font: 400 1.125rem/1.4 var(--font-display);
+  margin: 0 0 .25rem;
+}
+.privacy-notice button, .privacy-settings button, .privacy-foot button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  color: var(--color-brand);
+  font: inherit;
+}
+.privacy-notice button:focus-visible, .privacy-settings button:focus-visible,
+.privacy-foot button:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 3px;
+}
+.privacy-more, .privacy-settings a, .privacy-foot button {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.privacy-notice header { display: flex; align-items: baseline; gap: .85rem; justify-content: space-between; }
+.privacy-notice .privacy-more { min-height: 36px; margin-block: -.35rem; }
+@media (max-width: 43rem) {
+  .privacy-notice h2 { font-size: 1.02rem; text-wrap: balance; }
+  .privacy-notice p { font-size: .9rem; line-height: 1.45; }
+}
+.privacy-actions:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .625rem;
+}
+.privacy-notice .privacy-actions { flex: 0 0 16rem; }
+.privacy-actions button {
+  min-height: 44px;
+  padding: .5rem .3rem;
+  font-weight: 650;
+  font-size: .96rem;
+  border: 1px solid var(--color-brand);
+  border-radius: .42rem;
+}
+.privacy-actions button:is(:hover, :focus-visible) {
+  color: var(--color-paper);
+  background: var(--color-brand);
+}
+.privacy-settings[open] {
+  display: flex;
+  flex-direction: column;
+  width: min(30rem, 100% - 1.5rem);
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  font-size: 1rem;
+}
+.privacy-settings:focus { outline: none; }
+.privacy-settings::backdrop { background: rgb(0 0 0 / 46%); }
+.privacy-settings header, .privacy-settings footer {
+  flex: none;
+  padding: .6rem 1.25rem;
+  background: var(--color-preview-header-bg);
+}
+.privacy-settings header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--color-preview-rule);
+}
+.privacy-settings h2 { font-size: 1.35rem; margin: 0; }
+.privacy-settings .privacy-close { font-size: 1.5rem; width: 44px; height: 44px; margin-right: -.65rem; }
+.privacy-copy { padding: 1.25rem; overflow: auto; overscroll-behavior: contain; }
+.privacy-copy h3, .privacy-copy p + p { margin-top: 1rem; }
+.privacy-copy p:last-child { font-size: .91rem; }
+.privacy-settings footer { padding-block: .9rem 1.15rem; border-top: 1px solid var(--color-preview-rule); }
+.privacy-status { font-size: .91rem; }
+.privacy-settings .privacy-actions { margin-top: .65rem; }
+.privacy-foot {
+  text-align: center;
+  padding: 0 1rem calc(max(1rem, env(safe-area-inset-bottom)) + var(--privacy-inset, 0px));
+}
+.privacy-foot button { min-height: 44px; color: var(--color-ink-muted); font: 500 .85rem/1.5 var(--font-sans); }
+html:has(.privacy-settings[open]) { overflow: hidden; }
+body:has(#nav:checked, dialog[open]) :is(.privacy-notice, .privacy-foot) { visibility: hidden; }
+@media (max-width: 43rem) {
+  .privacy-notice:not([hidden]) { display: block; padding: .875rem 1rem 1rem; }
+  .privacy-notice .privacy-actions { margin-top: .75rem; }
+}
+@media (max-height: 28rem) {
+  .privacy-notice:not([hidden]) { max-height: 50dvh; padding: .65rem 1rem; }
+  .privacy-settings[open] { display: block; overflow: auto; }
+}
+@media print {
+  .privacy-foot, .privacy-notice:not([hidden]), .privacy-settings[open] { display: none; }
+}
