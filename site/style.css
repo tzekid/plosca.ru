@@ -1243,7 +1243,7 @@ article a[href$=".pdf"]:not(.btn-primary, .btn-secondary, .btn-outline, [downloa
   max-height: calc(100dvh - 2rem);
   border: var(--sheet-border);
   border-top: 2px solid var(--color-brand);
-  border-radius: var(--radius-sm);
+  border-radius: .6rem;
   padding: 0;
 }
 .link-preview.resume-preview {
@@ -1253,12 +1253,12 @@ article a[href$=".pdf"]:not(.btn-primary, .btn-secondary, .btn-outline, [downloa
     0 0 0 1px color-mix(in oklab, var(--color-preview-bg) 82%, transparent);
 }
 .link-preview.resume-preview > .resume-bar:first-child {
-  border-top-left-radius: calc(var(--radius-sm) - 2px);
-  border-top-right-radius: calc(var(--radius-sm) - 2px);
+  border-top-left-radius: calc(.6rem - 2px);
+  border-top-right-radius: calc(.6rem - 2px);
 }
 .link-preview.resume-preview > .resume-actions {
-  border-bottom-left-radius: calc(var(--radius-sm) - 1px);
-  border-bottom-right-radius: calc(var(--radius-sm) - 1px);
+  border-bottom-left-radius: calc(.6rem - 1px);
+  border-bottom-right-radius: calc(.6rem - 1px);
 }
 #resume-reader {
   overflow: hidden;
@@ -1341,10 +1341,13 @@ html:has(#resume-reader[open]) { overflow: hidden; }
   flex-direction: column;
   gap: 0.15rem;
   min-width: 0;
-  padding: 0.2rem;
+  padding: .45rem;
   color: var(--color-ink);
   text-align: left;
+  border: var(--sheet-border);
+  border-radius: .4rem;
 }
+.resume-preview .resume-sheet span { font-weight: 600; }
 .resume-sheet img {
   box-sizing: border-box;
   display: block;
@@ -1356,7 +1359,7 @@ html:has(#resume-reader[open]) { overflow: hidden; }
   margin: 0 auto 0.4rem;
   border: var(--sheet-border);
 }
-.resume-sheet small { text-transform: uppercase; letter-spacing: 0.06em; }
+
 .resume-actions, .resume-tools { background: var(--color-preview-footer-bg); }
 .resume-preview .resume-expand {
   color: var(--color-paper);
@@ -1466,9 +1469,11 @@ html:has(#resume-reader[open]) { overflow: hidden; }
 }
 .resume-tools select {
   appearance: none;
-  height: 44px;
+  width: 7.6rem;
   padding-right: 1.7rem;
-  border-color: var(--color-ink-muted);
+  color: var(--color-ink);
+  border-color: var(--color-brand-border);
+  border-radius: .45rem;
   background-color: var(--color-preview-bg);
 }
 @media (hover: hover) {
@@ -1494,6 +1499,9 @@ html:has(#resume-reader[open]) { overflow: hidden; }
   .resume-paper { padding: 0.25rem; }
   .resume-sheets { gap: 0.5rem; padding: 0.6rem; }
   .resume-tools, .resume-view-tools, .resume-pager { gap: 0.1rem; }
+  .resume-preview .resume-sheet { padding: .35rem; }
+  .resume-preview .resume-sheet span { font-size: .9rem; }
+  .resume-pager button { min-width: 44px; }
   .resume-tools select { padding-left: 0.4rem; }
   .resume-tools .resume-both { padding-inline: 0.4rem; }
 }
@@ -1505,9 +1513,119 @@ html:has(#resume-reader[open]) { overflow: hidden; }
   .resume-actions { gap: .15rem; }
 }
 @media (max-width: 22rem) {
-  #resume-reader.reading .resume-file-format { display: none; }
-  #resume-reader.reading .resume-files a { font-size: .9rem; padding-inline: .3rem; }
+  #resume-reader.reading .resume-files a { font-size: .9em; padding-inline: .25em; }
   .resume-actions .resume-expand { flex-basis: 100%; }
+}
+
+/* One continuous reading column on small screens. Page positions come
+   from the same PDF text as the selectable original layout. */
+.resume-paper[data-scale="text"] {
+  padding: 0;
+  touch-action: pan-y pinch-zoom;
+  background: var(--color-paper);
+}
+.resume-flow {
+  max-width: 39rem;
+  margin-inline: auto;
+  font: 500 1.06rem/1.6 var(--font-sans);
+  overflow-wrap: anywhere;
+  padding-inline: clamp(1.15rem, 5vw, 2.5rem);
+}
+.resume-flow section {
+  padding-block: clamp(1.35rem, 5vw, 2.5rem);
+  display: flow-root;
+}
+.resume-flow section + section { border-top: 1px solid var(--color-brand-border); }
+.resume-portrait {
+  float: right;
+  width: 3.8rem;
+  height: 3.8rem;
+  border-radius: 50%;
+  margin: 0 0 .45rem .8rem;
+  background: white url("/resume-pages/thumb-1.jpg") 88.8% 4.2% / 416% auto no-repeat;
+  border: 1px solid var(--color-brand-border-soft);
+}
+.resume-flow h1, .resume-flow h3 {
+  font: 400 1.48rem/1.35 var(--font-display);
+  margin: 0;
+  text-wrap: balance;
+}
+.resume-flow h1 + p {
+  margin: .35rem 0 1.25rem;
+  font-size: .96rem;
+  font-weight: 650;
+  color: var(--color-brand);
+}
+.resume-flow h2 {
+  clear: both;
+  margin: 1.8rem 0 0;
+  font: 700 .82rem/1.45 var(--font-sans);
+  color: var(--color-brand);
+  letter-spacing: .07em;
+}
+.resume-flow h3 {
+  margin: 1.5rem 0 .4rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--color-brand-border-soft);
+  font-size: 1.16rem;
+}
+.resume-flow h2 + h3 { margin-top: .55rem; padding: 0; border-top: 0; }
+.resume-flow p { margin: .7rem 0; }
+.resume-flow p strong { display: block; }
+.resume-flow p:has(+ ul) { margin-top: .35rem; font-size: .94rem; color: var(--color-ink-muted); }
+.resume-flow ul { padding-inline-start: 1.18em; }
+.resume-flow li + li { margin-top: .6rem; }
+.resume-flow li::marker { color: var(--color-brand); }
+.resume-flow a { text-decoration: underline; text-underline-offset: .18em; }
+.resume-flow section > p:last-child {
+  text-align: center;
+  font-size: .875rem;
+  color: var(--color-ink-muted);
+  margin: 1.5rem auto 0;
+}
+.resume-tools .resume-both {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  justify-content: center;
+}
+#resume-reader { container: resume / inline-size; }
+#resume-reader.reading .resume-paper.pointer-focus { outline: none; }
+#resume-reader.reading .resume-paper:focus-visible { outline-offset: -3px; }
+.resume-actions .resume-files { flex: 1; justify-content: space-between; }
+.link-preview .resume-files { flex: 0 1 auto; }
+#resume-reader.reading .resume-files a[download] { font-weight: 650; }
+.resume-files a[target] { color: var(--color-ink-soft); }
+.resume-tools .resume-both { min-width: 44px; }
+@container resume (max-width: 24rem) {
+  .resume-tools .resume-both span { display: none; }
+  .resume-flow h1 { font-size: 1.22rem; letter-spacing: -.025em; }
+  .resume-portrait { width: 3.35rem; height: 3.35rem; }
+}
+@container resume (max-width: 20rem) {
+  .resume-heading, .resume-pager output { font-size: .9rem; }
+  .resume-heading strong { font-size: 1.05rem; }
+  .resume-files a[target] > span + span { display: none; }
+  .resume-flow h1 + p { text-wrap: balance; }
+  .resume-bar { padding-inline: .5rem; gap: .2rem; }
+  .resume-tools .resume-size select { width: 6.85em; font-size: .95em; }
+  .resume-pager output { min-width: 2rem; }
+}
+/* With enlarged text, let the document grow and keep room to read it. */
+@container resume (max-width: 18rem) {
+  .resume-heading, .resume-portrait { display: none; }
+  .resume-files a { padding-inline: .25em; }
+  .resume-preview .resume-close { font-size: 1.4em; padding: 0; }
+  .resume-bar { padding-block: .2rem; font-size: min(1rem, 6cqw); }
+  .resume-tools { flex-wrap: nowrap; padding-inline: 3px; }
+  .resume-tools .resume-pager output { min-width: 2em; font-size: .85em; }
+  .resume-tools .resume-size select { padding: .2em 1.4em .2em .35em; min-height: 44px; height: auto; }
+  .resume-size::after { right: .6em; width: .32em; height: .32em; }
+  .resume-tools .resume-both { padding-inline: .15em; }
+  .resume-flow { padding-inline: .6rem; }
+  .resume-flow h1 { font-size: 1.14rem; }
+  .resume-sheets { grid-template-columns: 1fr; }
+  .resume-sheets .resume-sheet { text-align: center; }
 }
 
 nav#TOC {

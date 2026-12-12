@@ -686,22 +686,23 @@
         if (!opener) return;
         if (!reader.querySelector(".resume-sheets")) {
             const clone = overview.cloneNode(true);
+            clone.querySelector(".resume-expand").remove();
+            for (const img of clone.querySelectorAll("img")) img.loading = "lazy";
             reader.prepend(...clone.children);
         }
         hide(true);
         dismissedPointerAnchor = opener.matches(":hover") ? opener : null;
         dismissedFocusAnchor = opener;
+        scale.value = matchMedia("(max-width: 52rem)").matches ? "text" : "width";
         showOverview();
         reader.showModal();
-        const first = keyboardInput ? reader.querySelector(".resume-sheet") : reader.querySelector(".resume-heading");
-        if (!keyboardInput) first.tabIndex = -1;
-        first.focus({ preventScroll: true });
     };
 
     function showOverview() {
         clearPageSelection();
         textStatus.hidden = true;
         reader.classList.remove("reading");
+        renderId++;
         paper.hidden = tools.hidden = true;
         reader.querySelector(".resume-sheets").hidden = false;
         const actions = reader.querySelector(".resume-actions");
@@ -768,64 +769,156 @@
         return fragment;
     }
 
-    const textPages = new Map();
-    async function showText(index) {
-        textLayer.replaceChildren();
-        textStatus.hidden = true;
-        if (!textPages.has(index)) {
-            const load = fetch("/resume-pages/text-" + (index + 1) + ".json").then(async response => {
+    // The text view and the precise PDF overlay share one extraction.
+    const pages = new Map();
+    function pageData(index) {
+        if (!pages.has(index)) {
+            pages.set(index, fetch("/resume-pages/text-" + (index + 1) + ".json").then(response => {
                 if (!response.ok) throw new Error("Page text unavailable");
-                const content = document.createElement("div");
-                content.append(pageLines(await response.json()));
-                return content;
+                return response.json();
             }).catch(() => {
-                textPages.delete(index);
+                pages.delete(index);
                 return null;
-            });
-            textPages.set(index, load);
+            }));
         }
-        const content = await textPages.get(index);
-        if (!reader.open || paper.hidden || index !== pageIndex) return;
-        if (content) {
-            if (content.parentNode !== textLayer) textLayer.replaceChildren(content);
-            image.alt = "";
-        } else textStatus.hidden = false;
+        return pages.get(index);
     }
 
-    function showPage(index) {
-        const cards = reader.querySelectorAll(".resume-sheet");
-        if (!cards[index]) return;
-        clearPageSelection();
-        const wasReading = !paper.hidden;
+    function reflow(data, index) {
+        const section = document.createElement("section");
+        section.setAttribute("aria-label", "Page " + (index + 1));
+        if (!index) {
+            const portrait = document.createElement("span");
+            portrait.className = "resume-portrait";
+            section.append(portrait);
+        }
+        let list;
+        for (const { kind, lines } of data.blocks) {
+            const text = lines.map(line => line.words.map(word => word[2]).join(" ")).join("\n")
+                .replace(/-\n/g, "-").replace(/\n/g, " ");
+            const item = kind === "item";
+            const node = document.createElement(item ? "li" : kind);
+            if (item && !list) {
+                list = document.createElement("ul");
+                section.append(list);
+            }
+            if (!item) list = null;
+            (list || section).append(node);
+            node.textContent = text.replace(/^• /, "");
+            if (kind !== "p") continue;
+            // Keep the PDF's two-column skills rows legible in a single column.
+            const words = lines[0].words;
+            const split = words.findIndex(([x], i) => i && x - words[i - 1][0] - words[i - 1][1] > lines[0].h / 2);
+            if (split > 0 && !text.includes(":") && lines.length === 1) {
+                const label = document.createElement("strong");
+                label.textContent = words.slice(0, split).map(word => word[2]).join(" ");
+                node.replaceChildren(label, " " + text.slice(label.textContent.length + 1));
+            } else if (text.startsWith("Contact:") || text.startsWith("Portfolio:")) {
+                node.replaceChildren();
+                for (const part of text.split(/(github\.com\/\w+|[\w.+-]+@[\w.-]+|\+[\d ]+\d)/)) {
+                    if (!/^(github\.com\/|\+)|@/.test(part)) { node.append(part); continue; }
+                    const link = document.createElement("a");
+                    link.textContent = part;
+                    link.href = part.includes("@") ? "mailto:" + part : part.startsWith("+")
+                        ? "tel:" + part.replaceAll(" ", "") : "https://" + part;
+                    node.append(link);
+                }
+            }
+        }
+        return section;
+    }
+
+    function setCurrent(index) {
         pageIndex = index;
-        const card = cards[index];
-        const files = reader.querySelector(".resume-files");
-        reader.querySelector(".resume-close").before(files);
-        if (opener) files.querySelector("a[target]").href = opener.href + "#page=" + (index + 1);
-        reader.querySelector(".resume-sheets").hidden = true;
-        reader.querySelector(".resume-actions").hidden = true;
-        paper.hidden = tools.hidden = false;
-        reader.classList.add("reading");
-        if (!wasReading) scale.value = "width";
-        paper.dataset.scale = scale.value;
-        // The selected thumbnail is already available even on a slow connection.
-        image.src = card.querySelector("img").src;
-        const fullPage = new Image();
-        fullPage.onload = () => {
-            if (reader.open && pageIndex === index) image.src = fullPage.src;
-        };
-        fullPage.src = card.dataset.image;
-        image.alt = "Page " + (index + 1) + ". " + card.querySelector("span").textContent + ".";
-        showText(index);
-        paper.scrollTo(0, 0);
+        const cards = reader.querySelectorAll(".resume-sheet");
+        const pdf = reader.querySelector(".resume-files a[target]");
+        pdf.href = opener.href + "#page=" + (index + 1);
         tools.querySelector("output").textContent = (index + 1) + " / " + cards.length;
         const active = document.activeElement;
         previous.disabled = index === 0;
         next.disabled = index === cards.length - 1;
-        if (!wasReading) paper.focus({ preventScroll: true });
-        else if (active === next && next.disabled) previous.focus({ preventScroll: true });
+        if (active === next && next.disabled) previous.focus({ preventScroll: true });
         else if (active === previous && previous.disabled) next.focus({ preventScroll: true });
     }
+
+    const flow = paper.querySelector(".resume-flow");
+    const sheet = paper.querySelector(".resume-page");
+    let renderId = 0;
+    async function showPage(index) {
+        const card = reader.querySelectorAll(".resume-sheet")[index];
+        if (!card) return;
+        const current = ++renderId;
+        const isCurrent = () => reader.open && !paper.hidden && current === renderId;
+        clearPageSelection();
+        const wasReading = !paper.hidden;
+        reader.querySelector(".resume-close").before(reader.querySelector(".resume-files"));
+        reader.querySelector(".resume-sheets").hidden = true;
+        reader.querySelector(".resume-actions").hidden = true;
+        paper.hidden = tools.hidden = false;
+        reader.classList.add("reading");
+        const reading = scale.value === "text";
+        paper.dataset.scale = scale.value;
+        sheet.hidden = reading;
+        flow.hidden = !reading;
+        textStatus.hidden = true;
+        setCurrent(index);
+        if (!wasReading) {
+            paper.classList.toggle("pointer-focus", !keyboardInput);
+            paper.focus({ preventScroll: true });
+        }
+
+        if (reading) {
+            if (!flow.children.length) {
+                flow.textContent = "Loading résumé…";
+                const data = await Promise.all([pageData(0), pageData(1)]);
+                if (!isCurrent()) return;
+                if (data.includes(null)) {
+                    scale.value = "width";
+                    await showPage(index);
+                    textStatus.textContent = "Text view is unavailable. Showing the original page instead.";
+                    textStatus.hidden = false;
+                    return;
+                }
+                flow.replaceChildren(...data.map(reflow));
+            }
+            const top = flow.children[index].getBoundingClientRect().top - flow.getBoundingClientRect().top;
+            paper.scrollTo(0, top);
+            return;
+        }
+
+        paper.scrollTo(0, 0);
+        textLayer.replaceChildren();
+        image.alt = "Page " + (index + 1) + ". " + card.querySelector("span").textContent + ".";
+        image.src = card.querySelector("img").src;
+        const fullPage = new Image();
+        fullPage.onload = () => { if (isCurrent()) image.src = fullPage.src; };
+        fullPage.onerror = () => {
+            if (!isCurrent()) return;
+            textStatus.textContent = "The full page couldn’t load. Try Text view or open the PDF.";
+            textStatus.hidden = false;
+        };
+        fullPage.src = card.dataset.image;
+        const data = await pageData(index);
+        if (!isCurrent()) return;
+        if (data) {
+            textLayer.replaceChildren(pageLines(data));
+            image.alt = "";
+        } else {
+            textStatus.textContent = "Text selection is unavailable. Open the PDF to copy text.";
+            textStatus.hidden = false;
+        }
+    }
+
+    paper.addEventListener("blur", () => paper.classList.remove("pointer-focus"));
+    paper.addEventListener("keydown", () => paper.classList.remove("pointer-focus"));
+
+    paper.addEventListener("scroll", () => {
+        if (flow.hidden || !flow.children[1] || !reader.open || paper.hidden) return;
+        const breakAt = paper.getBoundingClientRect().top + paper.clientHeight / 3;
+        const index = flow.children[1].getBoundingClientRect().top <= breakAt ? 1 : 0;
+        if (index !== pageIndex) setCurrent(index);
+    }, { passive: true });
+
 
     for (const trigger of triggers) {
         trigger.setAttribute("aria-haspopup", "dialog");
@@ -834,6 +927,7 @@
             if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
             event.preventDefault();
             openReader(trigger);
+            showPage(0);
         });
     }
     document.addEventListener("click", event => {
@@ -853,8 +947,12 @@
         }
     });
     scale.addEventListener("change", () => {
-        paper.dataset.scale = scale.value;
-        paper.scrollTo(0, 0);
+        if (paper.dataset.scale === "text" || scale.value === "text") {
+            showPage(pageIndex);
+        } else {
+            paper.dataset.scale = scale.value;
+            paper.scrollTo(0, 0);
+        }
     });
     // Leave vertical scrolling, pinch zoom and enlarged-page panning to the browser.
     const selectingPage = () => {
@@ -866,7 +964,7 @@
         if (selectingPage()) window.getSelection().removeAllRanges();
     }
     const canSwipe = () => !selectingPage() && reader.open && !paper.hidden &&
-        (scale.value === "width" || scale.value === "page") &&
+        (scale.value === "text" || scale.value === "width" || scale.value === "page") &&
         paper.scrollWidth <= paper.clientWidth + 1 &&
         (window.visualViewport?.scale ?? 1) <= 1.01;
     let swipeStart = null;
@@ -878,7 +976,7 @@
         // Don't compete with browser/OS gestures beginning at the viewport edge.
         if (event.clientX < 24 || event.clientX > document.documentElement.clientWidth - 24) return;
         swipeStart = { id: event.pointerId, x: event.clientX, y: event.clientY,
-            textStart: !!event.target.closest(".resume-line"), time: event.timeStamp };
+            textStart: !!event.target.closest(".resume-line, .resume-flow"), time: event.timeStamp };
     }, { passive: true });
     // An immediate drag can turn the page from anywhere. A hold on a word
     // belongs to the native selection UI, even if a handle moves afterwards.
@@ -932,6 +1030,7 @@
     });
     reader.addEventListener("close", () => {
         if (reader.open) return;
+        renderId++;
         clearPageSelection();
         dismissedPointerAnchor = opener && opener.matches(":hover") ? opener : null;
         dismissedFocusAnchor = opener && keyboardInput ? opener : null;

@@ -155,10 +155,34 @@ assert.ok(baseURL, "Set PLOSCA_BASE_URL to the site under test");
                 await press(hover.getByRole("button", { name: "Page 2 Projects & skills" }));
             } else {
                 await press(trigger);
-                await reader.getByRole("button", { name: "Page 2 Projects & skills" }).waitFor();
-                assert(!requests.some(p => p.includes("/page-") || p.includes("/text-") || p === "/resume.pdf"));
+                const flow = paper.locator(".resume-flow");
+                const sections = flow.locator("section");
+                await sections.nth(1).waitFor();
+                assert.equal(await reader.getByLabel("Page view").inputValue(), "text");
+                assert(!requests.some(p => p.includes("/page-") || p === "/resume.pdf"), "no full-page images needed to read the text");
+                for (const index of [0, 1]) {
+                    const data = await (await context.request.get(baseURL + "/resume-pages/text-" + (index + 1) + ".json")).json();
+                    const words = data.blocks.flatMap(b => b.lines.flatMap(l => l.words.map(w => w[2])));
+                    const compact = s => s.replace(/[\s•]/g, "");
+                    assert.equal(compact(await sections.nth(index).innerText()), compact(words.join("")));
+                    assert.equal(data.pdfSha256, pdfHash);
+                }
+                assert.equal(await flow.locator("p strong").count(), 6, "skill labels remain distinct");
+                assert.equal(await flow.locator("a[href^='mailto:'],a[href^='tel:'],a[href^='https://github.com']").count(), 3);
+                assert(await paper.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+                assert(await flow.locator("li").first().evaluate(el => parseFloat(getComputedStyle(el).fontSize) >= 16));
+                await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
+                assert(await reader.evaluate(el => el.scrollWidth <= el.clientWidth + 1), "reader controls fit at 200% text");
+                assert(await paper.evaluate(el => el.scrollWidth <= el.clientWidth + 1 && el.clientHeight > 90), "enlarged text stays readable");
+                await page.evaluate(() => { document.documentElement.style.fontSize = ""; });
                 await checkDownload(page, reader.getByRole("link", { name: "Download", exact: true }));
-                await press(reader.getByRole("button", { name: "Page 2 Projects & skills" }));
+                await paper.evaluate(el => el.scrollTop = el.scrollHeight);
+                await reader.locator("output").getByText("2 / 2").waitFor();
+                assert.equal(await reader.getByRole("link", { name: "Open PDF" }).getAttribute("href"), baseURL + "/resume.pdf#page=2");
+                await press(reader.getByRole("button", { name: "Previous page" }));
+                assert.equal(await paper.evaluate(el => el.scrollTop), 0);
+                await press(reader.getByRole("button", { name: "Next page" }));
+                await reader.getByLabel("Page view").selectOption("width");
             }
             await waitForPage(2);
             for (const arrow of await reader.locator(".resume-pager button").all()) {
@@ -173,12 +197,12 @@ assert.ok(baseURL, "Set PLOSCA_BASE_URL to the site under test");
             if (!device) {
                 await checkSourcePage(2);
                 await copyInk([74.4, 540], [476, 555], "• Analytico. Developed a self-hosted analytics service in Zig and SQLite. Its web dashboard and native iOS and macOS apps show live traffic, referral sources and conversions.");
-                await reader.getByLabel("Page size").selectOption("page");
+                await reader.getByLabel("Page view").selectOption("page");
                 await copyInk([545, 313], [179, 330], "third-level financial-sector");
                 await copyInk([429.2, 749], [165.7, 766], "(no degree)\nAI literacy training");
             }
             assert(await reader.getByRole("button", { name: "Next page" }).isDisabled());
-            await reader.getByLabel("Page size").selectOption("larger");
+            await reader.getByLabel("Page view").selectOption("larger");
             assert(await paper.evaluate(el => el.scrollWidth >= el.clientWidth * 1.8));
             await paper.evaluate(el => el.scrollTo(el.scrollWidth, el.scrollHeight));
             assert(await paper.evaluate(el => el.scrollTop > 0 && el.scrollLeft > 0));
@@ -194,11 +218,11 @@ assert.ok(baseURL, "Set PLOSCA_BASE_URL to the site under test");
                 await checkSourcePage(1);
                 await copyInk([281.3, 434], [308, 434], "shop");
                 await copyInk([55, 294.5], [55, 193.5], "CAREER HIGHLIGHTS");
-                await reader.getByLabel("Page size").selectOption("width");
+                await reader.getByLabel("Page view").selectOption("width");
                 await copyInk([74.4, 247], [282.8, 263], "• Built AWS imports that match partner records to existing MongoDB accounts and detect duplicates across different file formats.");
                 await checkSidePager();
             }
-            await reader.getByLabel("Page size").selectOption("page");
+            await reader.getByLabel("Page view").selectOption("page");
             assert(await paper.evaluate(el => el.scrollWidth <= el.clientWidth + 1 && el.scrollHeight <= el.clientHeight + 1));
             if (device) {
                 const closeBox = await reader.getByRole("button", { name: "Close preview" }).boundingBox();
@@ -295,13 +319,13 @@ assert.ok(baseURL, "Set PLOSCA_BASE_URL to the site under test");
                 await waitForPage(2);
                 await gesture(-100, 0);
                 await waitForPage(2);
-                await reader.getByLabel("Page size").selectOption("larger");
+                await reader.getByLabel("Page view").selectOption("larger");
                 assert.equal(await paper.evaluate(el => getComputedStyle(el).touchAction), "auto");
                 await gesture(-100, 0);
                 if (cdp) await page.waitForFunction(() => document.querySelector(".resume-paper").scrollLeft > 0);
                 await gesture(100, 0);
                 await waitForPage(2);
-                await reader.getByLabel("Page size").selectOption("page");
+                await reader.getByLabel("Page view").selectOption("page");
                 await gesture(100, 0);
                 await waitForPage(1);
                 await press(reader.getByRole("button", { name: "Next page" }));
@@ -317,7 +341,6 @@ assert.ok(baseURL, "Set PLOSCA_BASE_URL to the site under test");
             assert(Math.abs(await page.evaluate(() => window.scrollY) - scroll) <= 2);
             if (!device) {
                 await page.keyboard.press("Enter");
-                await reader.getByRole("button", { name: "Expand preview" }).press("Enter");
                 await waitForPage(1);
                 await page.keyboard.press("Escape");
             }
@@ -325,13 +348,17 @@ assert.ok(baseURL, "Set PLOSCA_BASE_URL to the site under test");
             await reader.waitFor();
             await reader.locator(".resume-heading").click();
             assert.ok(await reader.isVisible(), "clicks inside the frame keep the preview open");
-            if (device) await page.touchscreen.tap(3, 3);
+            if (device) {
+                await press(reader.getByRole("button", { name: "Both pages" }));
+                await reader.locator(".resume-sheet").first().waitFor();
+                await page.touchscreen.tap(3, 3);
+            }
             else await page.mouse.click(3, 3);
             await reader.waitFor({ state: "hidden" });
             await waitForFocus(connect);
             if (!device) {
                 await trigger.click();
-                await reader.getByRole("button", { name: "Expand preview" }).click();
+                await waitForPage(1);
                 const frame = await reader.boundingBox();
                 await page.mouse.move(frame.x + 12, frame.y + 12);
                 await page.mouse.down();
@@ -358,6 +385,17 @@ assert.ok(baseURL, "Set PLOSCA_BASE_URL to the site under test");
             await context.close();
             console.log("PASS résumé overview and reader at " + viewport.width + "×" + viewport.height);
         }
+        // A missing transcript must not strand someone in a blank reader.
+        const missing = await browser.newContext({ ...devices["iPhone 13"] });
+        await missing.route("https://analytico.plosca.ru/**", route => route.abort());
+        await missing.route("**/resume-pages/text-2.json", route => route.abort());
+        const recovered = await missing.newPage();
+        await recovered.goto(baseURL + "/about");
+        await recovered.locator(".resume-entry [data-previewable]").tap();
+        await recovered.locator(".resume-text-status").waitFor();
+        assert.equal(await recovered.getByLabel("Page view").inputValue(), "width");
+        await recovered.locator(".resume-page img").evaluate(img => img.decode());
+        await missing.close();
         const plain = await browser.newContext({ javaScriptEnabled: false, acceptDownloads: true });
         const page = await plain.newPage();
         await page.goto(baseURL + "/about");

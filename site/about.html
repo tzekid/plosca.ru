@@ -651,12 +651,13 @@
         <a href="/resume.pdf" target="_blank" rel="noopener" aria-label="Open PDF"><span>Open<span class="resume-file-format"> PDF</span></span> <span aria-hidden="true">↗</span></a>
         <a href="/resume.pdf" download="Mircea-Ilie-Ploscaru-Resume.pdf">Download</a>
       </div>
-      <button type="button" class="resume-expand" data-page="1">Expand preview</button>
+      <button type="button" class="resume-expand" data-page="1">Read résumé</button>
     </footer>
   </aside>
 </template>
 <dialog id="resume-reader" class="resume-preview" aria-label="Résumé preview">
   <div class="resume-paper" role="region" aria-label="Document page" tabindex="0" hidden>
+    <div class="resume-flow" hidden></div>
     <div class="resume-page"><img alt="" draggable="false"><div class="resume-text"></div></div>
   </div>
   <p class="resume-text-status" role="status" hidden>Text selection is unavailable. Use Open PDF to copy text.</p>
@@ -671,11 +672,14 @@
       </button>
     </div>
     <div class="resume-view-tools">
-      <label class="resume-size"><select aria-label="Page size">
+      <label class="resume-size"><select aria-label="Page view">
+        <option value="text">Text view</option>
+        <optgroup label="Original layout">
         <option value="width">Fit width</option><option value="page">Fit page</option>
         <option value="large">Zoom 150%</option><option value="larger">Zoom 200%</option>
+        </optgroup>
       </select></label>
-      <button type="button" class="resume-both">Both pages</button>
+      <button type="button" class="resume-both" aria-label="Both pages"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" aria-hidden="true"><rect x="1" y="3" width="7" height="12" rx="1"/><rect x="10" y="3" width="7" height="12" rx="1"/></svg><span>Pages</span></button>
     </div>
   </footer>
 </dialog>
