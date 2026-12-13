@@ -105,11 +105,12 @@
             <div class="query-output" aria-live="polite" aria-atomic="true">
               <dl>
                 <div><dt>Current row</dt><dd><span class="first">Ada</span><span class="second">Grace</span><span class="end">None</span></dd></div>
-                <div><dt>Copy of row 1</dt><dd>Ada</dd></div>
+                <div><dt>Borrowed from row 1</dt><dd><span class="first">Ada</span><span class="expired">Expired</span></dd></div>
+                <div><dt>Copied from row 1</dt><dd>Ada</dd></div>
               </dl>
-              <p class="first">I make a copy of Ada’s name before moving on.</p>
-              <p class="second">The query has moved on to Grace. The copy of Ada’s name is still available.</p>
-              <p class="end">The query is finished. I can use Ada’s name until I free the copy.</p>
+              <p class="first">Both values read “Ada”. Only the copy has its own memory.</p>
+              <p class="second">Asking for Grace’s row ends the borrow. I can still read Ada’s name from my copy.</p>
+              <p class="end">The query is finished. I can keep the copy until I free it.</p>
             </div>
           </div>
           <figcaption>Two fictional guests in an in-memory database. The example uses Zig 0.17.1 and Turso SDK Kit 0.8.4.</figcaption>
@@ -128,39 +129,39 @@
             <span class="link-note__body" id="note-turso-life-summary">A borrowed value is a view into memory that belongs to something else. Here the query owns the text, and the view is valid only while the result is on that row.</span>
           </span>
         </span>. I can use it until I ask for the next row. If I want to keep it, I have to make a copy while it’s still there.</p>
-        <pre class="project-code" aria-label="Reading and copying the first name"><code>const first = (try rows.next()).?;
-const name =
-    try first.get([]const u8, 0);
-var saved =
-    try first.toOwned(allocator, 0);
-defer saved.deinit(allocator);</code></pre>
-        <p>Here <code>name</code> points into the current row. <code>saved</code> has its own memory. Even a call to <code>next()</code> that finds no more rows ends the borrow.</p>
+        <pre class="project-code" aria-label="Reading and copying the first name"><code><span class="tok-kw">const</span> first = (<span class="tok-kw">try</span> rows.<span class="tok-call">next</span>()).?;
+<span class="tok-kw">const</span> name =
+    <span class="tok-kw">try</span> first.<span class="tok-call">get</span>([]<span class="tok-kw">const</span> <span class="tok-kw">u8</span>, <span class="tok-string">0</span>);
+<span class="tok-kw">var</span> saved =
+    <span class="tok-kw">try</span> first.<span class="tok-call">toOwned</span>(allocator, <span class="tok-string">0</span>);
+<span class="tok-kw">defer</span> saved.<span class="tok-call">deinit</span>(allocator);</code></pre>
+        <p>The subtle bit is the last call to <code>next()</code>. Even if there’s no next row, I can’t use <code>name</code> after that call. I can still use <code>saved</code>.</p>
         <details class="sample-source">
           <summary>Full example in Zig</summary>
-          <pre class="project-code"><code>const std = @import("std");
-const turso = @import("turso");
+          <pre class="project-code"><code><span class="tok-kw">const</span> std = <span class="tok-kw">@import</span>(<span class="tok-string">"std"</span>);
+<span class="tok-kw">const</span> turso = <span class="tok-kw">@import</span>(<span class="tok-string">"turso"</span>);
 
-pub fn main() !void {
-    const allocator = std.heap.page_allocator;
-    var db = try turso.Database.open(allocator, .{ .path = ":memory:" });
-    defer db.deinit();
-    var connection = try db.connect(.{});
-    defer connection.deinit();
-    var rows = try connection.query(
-        "SELECT 'Ada' AS name UNION ALL SELECT 'Grace'",
+<span class="tok-kw">pub</span> <span class="tok-kw">fn</span> <span class="tok-call">main</span>() !<span class="tok-kw">void</span> {
+    <span class="tok-kw">const</span> allocator = std.heap.page_allocator;
+    <span class="tok-kw">var</span> db = <span class="tok-kw">try</span> turso.Database.<span class="tok-call">open</span>(allocator, .{ .path = <span class="tok-string">":memory:"</span> });
+    <span class="tok-kw">defer</span> db.<span class="tok-call">deinit</span>();
+    <span class="tok-kw">var</span> connection = <span class="tok-kw">try</span> db.<span class="tok-call">connect</span>(.{});
+    <span class="tok-kw">defer</span> connection.<span class="tok-call">deinit</span>();
+    <span class="tok-kw">var</span> rows = <span class="tok-kw">try</span> connection.<span class="tok-call">query</span>(
+        <span class="tok-string">"SELECT 'Ada' AS name UNION ALL SELECT 'Grace'"</span>,
         &amp;.{}, .{},
     );
-    defer rows.deinit();
+    <span class="tok-kw">defer</span> rows.<span class="tok-call">deinit</span>();
 
-    const first = (try rows.next()).?;
-    const name = try first.get([]const u8, 0);
-    var saved = try first.toOwned(allocator, 0);
-    defer saved.deinit(allocator);
-    std.debug.print("Row 1: {s} / saved: {s}\n", .{name, saved.text});
-    const second = (try rows.next()).?;
-    std.debug.print("Row 2: {s} / saved: {s}\n", .{try second.get([]const u8, 0), saved.text});
-    std.debug.assert(try rows.next() == null);
-    std.debug.print("Done / saved: {s}\n", .{saved.text});
+    <span class="tok-kw">const</span> first = (<span class="tok-kw">try</span> rows.<span class="tok-call">next</span>()).?;
+    <span class="tok-kw">const</span> name = <span class="tok-kw">try</span> first.<span class="tok-call">get</span>([]<span class="tok-kw">const</span> <span class="tok-kw">u8</span>, <span class="tok-string">0</span>);
+    <span class="tok-kw">var</span> saved = <span class="tok-kw">try</span> first.<span class="tok-call">toOwned</span>(allocator, <span class="tok-string">0</span>);
+    <span class="tok-kw">defer</span> saved.<span class="tok-call">deinit</span>(allocator);
+    std.debug.<span class="tok-call">print</span>(<span class="tok-string">"Row 1: {s} / saved: {s}\n"</span>, .{name, saved.text});
+    <span class="tok-kw">const</span> second = (<span class="tok-kw">try</span> rows.<span class="tok-call">next</span>()).?;
+    std.debug.<span class="tok-call">print</span>(<span class="tok-string">"Row 2: {s} / saved: {s}\n"</span>, .{<span class="tok-kw">try</span> second.<span class="tok-call">get</span>([]<span class="tok-kw">const</span> <span class="tok-kw">u8</span>, <span class="tok-string">0</span>), saved.text});
+    std.debug.<span class="tok-call">assert</span>(<span class="tok-kw">try</span> rows.<span class="tok-call">next</span>() == <span class="tok-kw">null</span>);
+    std.debug.<span class="tok-call">print</span>(<span class="tok-string">"Done / saved: {s}\n"</span>, .{saved.text});
 }</code></pre>
           <p class="fine">I ran this in a fresh copy of the library, replacing <code>examples/basic.zig</code> and running <code>zig build example-basic</code>.</p>
         </details>

@@ -136,7 +136,7 @@ async function visit(browser, options, js) {
         await open("turso-zig");
         for (const [step, current] of [["first", "Ada"], ["second", "Grace"], ["end", "None"]]) {
             await choose("row", step);
-            assert.deepEqual(await page.locator(".query-output dd").allInnerTexts(), [current, "Ada"]);
+            assert.deepEqual(await page.locator(".query-output dd").allInnerTexts(), [current, step === "first" ? "Ada" : "Expired", "Ada"]);
         }
         await hit(page.locator(".sample-source summary"));
         assert.match(await page.locator(".sample-source pre").innerText(), /first\.toOwned/);
@@ -146,17 +146,47 @@ async function visit(browser, options, js) {
 
         await open("web-zig");
         await hit(page.locator(".response-view summary"));
-        for (const [step, bytes] of [["direct", 275], ["inside", 40], ["direct", 275]]) {
+        for (const [step, bytes] of [["direct", 279], ["inside", 41], ["direct", 279]]) {
             await choose("response", step);
             const html = await page.locator(".response-view pre code:visible").textContent();
             assert.equal(Buffer.byteLength(html), bytes);
-            assert(html.includes("<main><h1>Rhythm &amp; Blues</h1></main>"));
+            assert(html.includes("<main><h1>Dinner &amp; drinks</h1></main>"));
             assert.equal(html.includes("<nav>"), step === "direct");
             assert(await fit());
         }
+        const input = page.getByLabel("Event title", {exact: true});
+        if (js) {
+            // Ordered pairs from the actual web.zig renderer, including multibyte text.
+            for (const [title, escaped] of [
+                ["Jazz at O'Brien’s", "Jazz at O&#39;Brien’s"],
+                ["Table <3", "Table &lt;3"],
+                ["Afterwork in Köln", "Afterwork in Köln"],
+                ['The "Late" Show', "The &quot;Late&quot; Show"],
+                ["Anna & Ben", "Anna &amp; Ben"],
+                ["Δεύτερη μέρα", "Δεύτερη μέρα"],
+                ["Comics > cartoons", "Comics &gt; cartoons"],
+            ]) {
+                await input.fill(title);
+                assert.equal(await page.locator(".title-result [data-title]").textContent(), title);
+                assert.equal(await page.locator(".title-result code").textContent(), "<h1>" + escaped + "</h1>");
+                for (const step of ["direct", "inside"]) {
+                    await choose("response", step);
+                    const body = await page.locator(".response-view pre code:visible").textContent();
+                    assert(body.includes("<h1>" + escaped + "</h1>"));
+                    assert.equal(await page.locator(".response-view [data-size]:visible").innerText(), String(Buffer.byteLength(body)));
+                }
+            }
+            await input.fill("a".repeat(60));
+            assert(await fit());
+            await hit(page.getByRole("button", {name: "Reset", exact: true}));
+            assert.equal(await input.inputValue(), "Dinner & drinks");
+        } else {
+            assert(!await input.isVisible());
+            assert.equal(await page.locator(".title-result code").textContent(), "<h1>Dinner &amp; drinks</h1>");
+        }
         await hit(page.locator(".response-view summary"));
-        await hit(page.locator(".chapter .sample-source summary"));
-        assert.match(await page.locator(".chapter .sample-source pre").innerText(), /html\.text\(w, title\)/);
+        await hit(page.locator(".chapter > .sample-source summary"));
+        assert.match(await page.locator(".chapter > .sample-source pre").innerText(), /html\.text\(w, title\)/);
         assert(await fit());
         await inspectNotes();
 
