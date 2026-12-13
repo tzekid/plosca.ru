@@ -145,7 +145,14 @@ async function journey(browser, options, signal = "") {
         await visit(page, "/");
         assert(!await notice.isVisible());
     } finally {
-        await context.close();
+        // Keep the disposable collector route alive through tab closure. A
+        // close beacon can still be using its response when the page exits.
+        try {
+            await Promise.all(context.pages().map(tab => tab.close()));
+            await context.unrouteAll({ behavior: "wait" });
+        } finally {
+            await context.close();
+        }
         assert.deepEqual(errors, []);
     }
 }
