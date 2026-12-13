@@ -100,10 +100,9 @@
           aria-describedby="note-xvid-share-summary">close the share menu</a><span id="note-xvid-share" class="link-preview link-preview--note link-preview--source"
           role="group" aria-labelledby="note-xvid-share-title" hidden>
           <span class="link-preview__surface">
-            <span class="link-note__meta">Swift · Share extension</span>
+            <span class="link-note__meta">GitHub · ShareViewController.swift</span>
             <span class="link-note__title"><a id="note-xvid-share-title" href="https://github.com/tzekid/xvid/blob/5082ef25792fbd47d4e4228232978de196b4916a/ios/Share/ShareViewController.swift#L8-L24">Handing the download to iOS</a></span>
-            <span class="link-note__body" id="note-xvid-share-summary">The extension tells iOS it’s done as soon as the download is queued. If the transfer fails, I can see what went wrong in Downloads and try it again.</span>
-            <span class="link-note__detail"><code>onQueued → completeRequest</code></span>
+            <span class="link-note__body" id="note-xvid-share-summary">The share extension is the part of xvid that appears inside another app’s Share menu. It dismisses the menu once iOS has accepted the download.</span>
           </span>
         </span> as soon as the download starts. iOS takes care of the rest in the background. If something goes wrong, I can retry the download from the app.</p>
         <p>I only get a picker when there’s a choice to make, like an Instagram post with several photos.</p>
@@ -148,21 +147,53 @@
 
       <section class="chapter">
         <h2>Finding the right file</h2>
-        <p>Both builds use the same <a href="https://github.com/tzekid/xvid/blob/5082ef25792fbd47d4e4228232978de196b4916a/src/native.zig#L14-L77" class="copy-accent" data-previewable data-preview-note="note-xvid-resolver"
-          aria-describedby="note-xvid-resolver-summary">Zig code</a><span id="note-xvid-resolver" class="link-preview link-preview--note link-preview--source"
+        <p>I wrote the code that <a href="https://github.com/tzekid/xvid/blob/5082ef25792fbd47d4e4228232978de196b4916a/src/native.zig#L14-L77" class="copy-accent" data-previewable data-preview-note="note-xvid-resolver"
+          aria-describedby="note-xvid-resolver-summary">finds the files</a><span id="note-xvid-resolver" class="link-preview link-preview--note link-preview--source"
           role="group" aria-labelledby="note-xvid-resolver-title" hidden>
           <span class="link-preview__surface">
-            <span class="link-note__meta">Source · native.zig</span>
-            <span class="link-note__title"><a id="note-xvid-resolver-title" href="https://github.com/tzekid/xvid/blob/5082ef25792fbd47d4e4228232978de196b4916a/src/native.zig#L14-L77">The shared Zig resolver</a></span>
-            <span class="link-note__body" id="note-xvid-resolver-summary">Zig can ask for more information, return a list of files or explain why it couldn’t find one. That makes it possible to test a post with a saved response.</span>
-            <span class="link-note__detail"><code>xvid_step → request<br>xvid_receive → next step</code></span>
+            <span class="link-note__meta">GitHub · native.zig</span>
+            <span class="link-note__title"><a id="note-xvid-resolver-title" href="https://github.com/tzekid/xvid/blob/5082ef25792fbd47d4e4228232978de196b4916a/src/native.zig#L14-L77">Media lookup in xvid</a></span>
+            <span class="link-note__body" id="note-xvid-resolver-summary">This is the interface between the iPhone app and the code it shares with the website. Given a post, it returns either a request for more information, a list of files or an error.</span>
           </span>
-        </span> to find the media in a post. On the iPhone, Zig tells Swift what to request. Swift makes the request with <a href="https://github.com/tzekid/xvid/blob/5082ef25792fbd47d4e4228232978de196b4916a/ios/Shared/Resolver.swift#L57-L95">URLSession</a> and hands the reply back to Zig. They keep doing this until there’s a list of files or an error.</p>
-        <p>I can also feed it a saved reply from X when testing. The <a href="https://github.com/tzekid/xvid/blob/5082ef25792fbd47d4e4228232978de196b4916a/ios/Tests/ResolverTests.swift#L111-L134" class="copy-accent" data-previewable data-preview-note="note-xvid-test"
+        </span> in <a href="https://ziglang.org/" class="copy-accent" data-previewable data-preview-note="note-xvid-zig"
+          aria-describedby="note-xvid-zig-summary">Zig</a><span id="note-xvid-zig" class="link-preview link-preview--note link-preview--source"
+          role="group" aria-labelledby="note-xvid-zig-title" hidden>
+          <span class="link-preview__surface">
+            <span class="link-note__meta">ziglang.org</span>
+            <span class="link-note__title"><a id="note-xvid-zig-title" href="https://ziglang.org/">Zig</a></span>
+            <span class="link-note__body" id="note-xvid-zig-summary">Zig is a programming language for building software that needs close control over memory and performance. It can also compile C code and use existing C libraries.</span>
+          </span>
+        </span> so I could use it on both my server and my phone.</p>
+        <p>On the iPhone I let <a href="https://www.swift.org/" class="copy-accent" data-previewable data-preview-note="note-xvid-swift"
+          aria-describedby="note-xvid-swift-summary">Swift</a><span id="note-xvid-swift" class="link-preview link-preview--note link-preview--source"
+          role="group" aria-labelledby="note-xvid-swift-title" hidden>
+          <span class="link-preview__surface">
+            <span class="link-note__meta">swift.org</span>
+            <span class="link-note__title"><a id="note-xvid-swift-title" href="https://www.swift.org/">Swift</a></span>
+            <span class="link-note__body" id="note-xvid-swift-summary">Swift is an open-source programming language created at Apple. It’s widely used for iPhone and Mac apps and can also run on servers.</span>
+          </span>
+        </span> handle the networking. Whenever Zig needs more information about a post, Swift makes a request with <a href="https://developer.apple.com/documentation/foundation/urlsession" class="copy-accent" data-previewable data-preview-note="note-xvid-session"
+          aria-describedby="note-xvid-session-summary">URLSession</a><span id="note-xvid-session" class="link-preview link-preview--note link-preview--source"
+          role="group" aria-labelledby="note-xvid-session-title" hidden>
+          <span class="link-preview__surface">
+            <span class="link-note__meta">Apple Developer · Foundation</span>
+            <span class="link-note__title"><a id="note-xvid-session-title" href="https://developer.apple.com/documentation/foundation/urlsession">URLSession</a></span>
+            <span class="link-note__body" id="note-xvid-session-summary">URLSession is the part of Apple’s networking library that apps use to send requests, upload files and download data. It can continue a transfer in the background.</span>
+          </span>
+        </span> and <a href="https://github.com/tzekid/xvid/blob/5082ef25792fbd47d4e4228232978de196b4916a/ios/Shared/Resolver.swift#L57-L91" class="copy-accent" data-previewable data-preview-note="note-xvid-transport"
+          aria-describedby="note-xvid-transport-summary">passes the reply back</a><span id="note-xvid-transport" class="link-preview link-preview--note link-preview--source"
+          role="group" aria-labelledby="note-xvid-transport-title" hidden>
+          <span class="link-preview__surface">
+            <span class="link-note__meta">GitHub · Resolver.swift</span>
+            <span class="link-note__title"><a id="note-xvid-transport-title" href="https://github.com/tzekid/xvid/blob/5082ef25792fbd47d4e4228232978de196b4916a/ios/Shared/Resolver.swift#L57-L91">The iPhone side of a lookup</a></span>
+            <span class="link-note__body" id="note-xvid-transport-summary">The iPhone app sends each request, then gives the response to the shared code. It can also use a recorded response in a test without contacting X or Instagram.</span>
+          </span>
+        </span> to Zig.</p>
+        <p>That also means I can test the whole thing with a saved reply from X. The <a href="https://github.com/tzekid/xvid/blob/5082ef25792fbd47d4e4228232978de196b4916a/ios/Tests/ResolverTests.swift#L111-L134" class="copy-accent" data-previewable data-preview-note="note-xvid-test"
           aria-describedby="note-xvid-test-summary">test post</a><span id="note-xvid-test" class="link-preview link-preview--note link-preview--source"
           role="group" aria-labelledby="note-xvid-test-title" hidden>
           <span class="link-preview__surface">
-            <span class="link-note__meta">iPhone test · Example data</span>
+            <span class="link-note__meta">GitHub · ResolverTests.swift</span>
             <span class="link-note__title"><a id="note-xvid-test-title" href="https://github.com/tzekid/xvid/blob/5082ef25792fbd47d4e4228232978de196b4916a/ios/Tests/ResolverTests.swift#L111-L134">Two files, one test video</a></span>
             <span class="link-note__body" id="note-xvid-test-summary">The test uses a saved response for a post with two versions of the same video. It runs the actual selection and Photos import on a simulator.</span>
             <span class="link-note__detail"><code>640 × 360<br><strong>1920 × 1080 &nbsp;✓</strong></code></span>
@@ -172,10 +203,9 @@
           aria-describedby="note-xvid-refresh-summary">look it up once more</a><span id="note-xvid-refresh" class="link-preview link-preview--note link-preview--source"
           role="group" aria-labelledby="note-xvid-refresh-title" hidden>
           <span class="link-preview__surface">
-            <span class="link-note__meta">Swift · Download retry</span>
+            <span class="link-note__meta">GitHub · Transfers.swift</span>
             <span class="link-note__title"><a id="note-xvid-refresh-title" href="https://github.com/tzekid/xvid/blob/5082ef25792fbd47d4e4228232978de196b4916a/ios/Shared/Transfers.swift#L252-L268">Retrying an expired download</a></span>
-            <span class="link-note__body" id="note-xvid-refresh-summary">On a 403, 404 or 410 response, xvid asks for fresh addresses once. If the photo you chose is gone, it stops there.</span>
-            <span class="link-note__detail"><code>same ID + same type → retry</code></span>
+            <span class="link-note__body" id="note-xvid-refresh-summary">If the original download link has expired, xvid requests a new one for the same item. The app checks both the ID and the file type before retrying.</span>
           </span>
         </span>. I check the ID and type of the original item so a change in the order of the photos doesn’t give me the wrong one.</p>
         <p>I only ask for permission to add files to Photos. If you decline, the file stays in Downloads and you can use <strong>Export original</strong> to save it elsewhere.</p>

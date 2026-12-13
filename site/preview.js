@@ -747,10 +747,15 @@
             if (link.closest("p")) {
                 const pair = document.createElement("span");
                 pair.className = "note-pair";
-                const suffix = link.nextElementSibling;
+                // Keep possessives and punctuation with the word, ahead of the button.
+                const following = link.nextSibling === note ? note.nextSibling : link.nextSibling;
+                const suffix = following?.nodeType === Node.TEXT_NODE && following.data.match(/^(?:’s|™)?[.,!?;:]*/)[0];
                 link.before(pair);
                 pair.append(link);
-                if (suffix?.matches(".note-suffix")) pair.append(suffix);
+                if (suffix) {
+                    pair.append(suffix);
+                    following.deleteData(0, suffix.length);
+                }
                 pair.append(toggle);
             } else link.after(toggle);
             toggle.onclick = () => {

@@ -164,7 +164,10 @@ async function visitProjects(browser, options) {
                 if (!options.hasTouch) {
                     const reference = page.getByRole('link', { name: 'Plausible', exact: true });
                     await page.getByRole('link', { name: 'View on GitHub', exact: true }).focus();
-                    await page.keyboard.press(browser.browserType().name() === 'webkit' ? 'Shift+Alt+Tab' : 'Shift+Tab');
+                    const previousKey = browser.browserType().name() === 'webkit' ? 'Shift+Alt+Tab' : 'Shift+Tab';
+                    await page.keyboard.press(previousKey);
+                    assert(await page.locator('a[data-preview-note="note-analytico-zig"]').evaluate(el => el === document.activeElement));
+                    await page.keyboard.press(previousKey);
                     await page.waitForFunction(el => document.activeElement === el, await reference.elementHandle());
                     const note = page.locator('#note-analytico-plausible');
                     await note.waitFor({ state: 'visible' });

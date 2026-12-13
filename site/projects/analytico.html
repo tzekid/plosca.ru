@@ -72,9 +72,17 @@
           <span class="link-preview__surface">
             <span class="link-note__meta">plausible.io</span>
             <span class="link-note__title"><a id="note-analytico-plausible-title" href="https://plausible.io/">Plausible Analytics</a></span>
-            <span class="link-note__body" id="note-analytico-plausible-summary">Plausible is an open-source web analytics tool. It shows where visitors come from and which pages they read without using cookies. You can run it on your own server or use Plausible’s hosted service.</span>
+            <span class="link-note__body" id="note-analytico-plausible-summary">Plausible is an open-source web analytics tool. It counts visits without cookies and shows how people find a site and which pages they read. You can run it on your own server or use Plausible’s hosted service.</span>
           </span>
-        </span> using over a gigabyte of RAM on my server, so I wrote my own web analytics tool in Zig.</p>
+        </span> using over a gigabyte of RAM on my server, so I wrote my own web analytics tool in <a href="https://ziglang.org/" class="copy-accent" data-previewable data-preview-note="note-analytico-zig"
+          aria-describedby="note-analytico-zig-summary">Zig</a><span id="note-analytico-zig" class="link-preview link-preview--note link-preview--source"
+          role="group" aria-labelledby="note-analytico-zig-title" hidden>
+          <span class="link-preview__surface">
+            <span class="link-note__meta">ziglang.org</span>
+            <span class="link-note__title"><a id="note-analytico-zig-title" href="https://ziglang.org/">Zig</a></span>
+            <span class="link-note__body" id="note-analytico-zig-summary">Zig is a programming language for building software that needs close control over memory and performance. It can also compile C code and use existing C libraries.</span>
+          </span>
+        </span>.</p>
           <p>I use it on this site to see how people find me, which projects they look at and whether anyone actually reads what I write.</p>
           <div class="project-actions">
             <a href="https://github.com/tzekid/analytico">View on GitHub<span aria-hidden="true">&nbsp;↗</span></a>
@@ -166,15 +174,7 @@
 
       <section class="chapter" id="architecture">
         <h2>One program, two databases</h2>
-        <p>I like <a href="https://ziglang.org/" class="copy-accent" data-previewable data-preview-note="note-analytico-zig"
-          aria-describedby="note-analytico-zig-summary">Zig</a><span id="note-analytico-zig" class="link-preview link-preview--note link-preview--source"
-          role="group" aria-labelledby="note-analytico-zig-title" hidden>
-          <span class="link-preview__surface">
-            <span class="link-note__meta">ziglang.org</span>
-            <span class="link-note__title"><a id="note-analytico-zig-title" href="https://ziglang.org/">Zig</a></span>
-            <span class="link-note__body" id="note-analytico-zig-summary">Zig is a programming language for building software that needs close control over memory and performance. It can also compile C code and use existing C libraries.</span>
-          </span>
-        </span> for how much control I have over where the memory goes. I kept it old school and bundled the web assets, the sign-in libraries and <a href="https://www.sqlite.org/about.html" class="copy-accent" data-previewable data-preview-note="note-analytico-sqlite"
+        <p>I like Zig for how much control I have over where the memory goes. I kept it old school and bundled the web assets, the sign-in libraries and <a href="https://www.sqlite.org/about.html" class="copy-accent" data-previewable data-preview-note="note-analytico-sqlite"
           aria-describedby="note-analytico-sqlite-summary">SQLite</a><span id="note-analytico-sqlite" class="link-preview link-preview--note link-preview--source"
           role="group" aria-labelledby="note-analytico-sqlite-title" hidden>
           <span class="link-preview__surface">
@@ -290,7 +290,15 @@
             <tr><th scope="row">Campaigns</th><td>1.2 s</td><td>208 ms</td></tr>
           </tbody>
         </table>
-        <p class="fine">Server time in the <a href="https://github.com/tzekid/analytico/blob/99b8f13755e175c95aab6011e8b4979cc30e4132/docs/TOUR.md#what-it-found">demo shop tests</a> at 66,000 page views a month. Shared Linux VM with eight virtual CPUs, ReleaseSafe build, 7 October 2026.</p>
+        <p class="fine">Server time in the <a href="https://github.com/tzekid/analytico/blob/99b8f13755e175c95aab6011e8b4979cc30e4132/docs/TOUR.md#what-it-found" class="copy-accent" data-previewable data-preview-note="note-analytico-tour"
+          aria-describedby="note-analytico-tour-summary">demo shop tests</a><span id="note-analytico-tour" class="link-preview link-preview--note link-preview--source"
+          role="group" aria-labelledby="note-analytico-tour-title" hidden>
+          <span class="link-preview__surface">
+            <span class="link-note__meta">GitHub · Analytico</span>
+            <span class="link-note__title"><a id="note-analytico-tour-title" href="https://github.com/tzekid/analytico/blob/99b8f13755e175c95aab6011e8b4979cc30e4132/docs/TOUR.md#what-it-found">Field Notes test results</a></span>
+            <span class="link-note__body" id="note-analytico-tour-summary">The test uses a fictional shop to measure how long each report takes to load. It documents the data, the queries that slowed down as the shop grew and the fixes.</span>
+          </span>
+        </span> at 66,000 page views a month. Shared Linux VM with eight virtual CPUs, ReleaseSafe build, 7 October 2026.</p>
         <p>The median across the pages I tested was 29 ms on the server. With 2.5 million page views a month, the Campaigns report still took two seconds. To keep the reports quick, I use daily totals for older data, then add the latest visits since those totals were calculated.</p>
         <p>In a separate <a href="https://github.com/tzekid/analytico/blob/99b8f13755e175c95aab6011e8b4979cc30e4132/tests/load.mjs#L52-L89" class="copy-accent" data-previewable data-preview-note="note-analytico-load"
           aria-describedby="note-analytico-load-summary">load test</a><span id="note-analytico-load" class="link-preview link-preview--note link-preview--source"

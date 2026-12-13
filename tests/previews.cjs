@@ -504,6 +504,9 @@ async function runDesktopJourneys(browser, engineName) {
             const original = page.locator(`a[data-preview-note="note-${id}"]`);
             const toggle = page.locator(`a[data-preview-note="note-${id}"] ~ .note-toggle`);
             await original.evaluate(el => el.scrollIntoView({ block: "center" }));
+            if (id === "pandoc") {
+                assert.equal(await original.evaluate(el => el.parentNode.innerText.trim()), "Pandoc’s");
+            }
             const before = await page.evaluate(() => scrollY);
             await toggle.tap();
             const sheet = page.getByRole("dialog", { name: "Link preview" });
