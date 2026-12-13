@@ -93,7 +93,7 @@ body:has(.presentation) { --page-width: 77.5rem; }
 .sql-sample b { display: block; font: 400 1.6rem/1.15 var(--font-display); }
 .sql-sample span:first-child b { font: 400 1.5rem/1.25 var(--font-mono); }
 .web-zig .card-art { background: light-dark(#dfe6f3, #26303e); }
-.html-sample img { max-width: 93%; margin-inline: auto; }
+.html-sample span { display: block; padding-block-start: .55rem; border-top: 1px solid currentColor; font: 400 clamp(1.14rem, 2vw, 1.65rem)/1.4 var(--font-display); }
 .featured { display: grid; grid-template-columns: 41% 59%; margin-bottom: clamp(1.3rem, 2.5vw, 2.2rem); background: light-dark(#f5f2ee, #262423); border-color: transparent; }
 .featured .card-copy { padding: clamp(1rem, 2vw, 2rem); }
 .featured.gallery-card h2 { font-size: clamp(1.8rem, 3vw, 2.65rem); }

@@ -1,6 +1,6 @@
 /* Same type and page edges as the portfolio, with a shorter reading
    measure. Let the examples use the extra width on larger screens. */
-body:has(.essay) { --page-width: calc(57rem + var(--page-gutter) * 2); }
+body:has(.presentation.essay) { --page-width: calc(57rem + var(--page-gutter) * 2); }
 .essay {
   --column: 40rem;
   --figure-paper: light-dark(#f5f4f1, #242423);
@@ -10,7 +10,7 @@ body:has(.essay) { --page-width: calc(57rem + var(--page-gutter) * 2); }
   --color-ink-muted: light-dark(#635a55, #bdb8b4);
   container: essay / inline-size;
 }
-.essay .page-heading { font-size: clamp(2.85rem, 5vw, 4.1rem); }
+.presentation.essay .page-heading { font-size: clamp(2.85rem, 5vw, 4.1rem); }
 .essay h2:not(.directory-label) { text-wrap: balance; margin-bottom: 1.15rem; }
 .essay p { font: 450 1.065rem/1.68 var(--font-sans); max-width: var(--column); margin: 0 0 1.05rem; }
 .essay p:last-child { margin-bottom: 0; }
@@ -31,7 +31,7 @@ body:has(.essay) { --page-width: calc(57rem + var(--page-gutter) * 2); }
 .essay :is(h2, h3, figure, section) { scroll-margin-block-start: 1.25rem; }
 @container essay (max-width: 46rem) {
   .essay-lead { grid-template-columns: 1fr; max-width: var(--column); margin-inline: auto; }
-  .essay .page-heading { font-size: clamp(2rem, 11vw, 3.5rem); }
+  .presentation.essay .page-heading { font-size: clamp(2rem, 11vw, 3.5rem); }
   .essay .project-actions { margin-top: 1rem; }
   .essay .wide { max-width: 100%; margin-inline: auto; }
   .essay p:not(.opener, .fine) { font-size: 1.02rem; }
@@ -348,4 +348,107 @@ body:has(.essay) { --page-width: calc(57rem + var(--page-gutter) * 2); }
   .latency-row strong { display: block; }
   .typer-metrics > div { display: grid; }
   .typer-metrics dt { max-width: none; }
+}
+
+/* Library notes keep the standard site heading. The example sits beside
+   the introduction or directly below it when the text needs more room. */
+.library-note { --hairline: var(--figure-edge); }
+.library-lead {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+}
+.library-lead .project-actions { margin-top: .65rem; }
+.library-note h2:not(.directory-label) {
+  font-size: clamp(1.45rem, 2.45vw, 2rem);
+  margin-top: 0;
+  color: var(--color-ink);
+}
+.library-view { margin: 0; text-align: left; }
+.library-view figcaption { color: var(--color-ink-muted); margin-inline: .15rem; }
+.library-demo {
+  padding: clamp(1rem, 3vw, 1.6rem);
+  border-radius: .75rem;
+  background: var(--figure-paper);
+}
+.library-demo > strong { display: block; font-size: 1.09rem; font-weight: 650; }
+.library-demo .switch { background: var(--tint); margin-block: 1.05rem 1.25rem; }
+.library-demo p { font-size: 1rem; line-height: 1.55; margin: 0; }
+.query-view { --tint: light-dark(#dce9e4, #2d4039); }
+.response-view { --tint: light-dark(#dce5ef, #2b3c4a); }
+.query-output dl {
+  margin: 0 0 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 0;
+  border-block: 1px solid var(--figure-edge);
+  border-radius: 0;
+  padding: 1.15rem 0;
+  background: none;
+}
+.query-output dl > div + div { border-left: 1px solid var(--figure-edge); padding-left: 1.4rem; }
+.query-output dt { margin: 0; font: 550 .94rem/1.4 var(--font-sans); color: var(--color-ink-muted); }
+.query-output dd { margin: .4rem 0 0; font: 400 clamp(1.35rem, 4.5cqi, 2.3rem)/1.3 var(--font-display); color: var(--good-ink); }
+.query-output dl > div:first-child dd { color: var(--color-ink); }
+.query-view :is(.first,.second,.end), .response-view .inside,
+.response-view:has([value="inside"]:checked) .direct { display: none; }
+.query-view:has([value="first"]:checked) .first,
+.query-view:has([value="second"]:checked) .second,
+.query-view:has([value="end"]:checked) .end { display: block; }
+.response-view:has([value="inside"]:checked) .inside { display: inline; }
+.response-view:has([value="inside"]:checked) p.inside { display: block; }
+.music-page { margin: 0 0 1.15rem; border: 1px solid var(--figure-edge); border-radius: .5rem; overflow: hidden; }
+.music-page > div {
+  padding: .8rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .45rem;
+  background: var(--color-panel);
+  color: var(--accent-ink);
+}
+.music-page > div:first-child { border-bottom: 1px solid var(--figure-edge); font-weight: 650; }
+.music-page > div:last-child span { font: 400 clamp(1.08rem, 3.5cqi, 1.5rem)/1.5 var(--font-display); }
+.music-page small { font-size: .89rem; font-weight: 550; }
+.response-view:has([value="inside"]:checked) .music-page > div:first-child { background: var(--tint); }
+.sample-source { margin-top: .85rem; min-width: 0; }
+.sample-source summary {
+  width: fit-content;
+  max-width: 100%;
+  color: var(--color-brand);
+  cursor: pointer;
+  font-weight: 650;
+  padding-block: .6rem;
+  min-height: 44px;
+}
+.sample-source summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.library-note .project-code {
+  margin: 1.2rem 0;
+  font-size: clamp(.85rem, 2.35cqi, .96rem);
+  background: var(--figure-paper);
+  color: var(--color-ink);
+  border: 1px solid var(--figure-edge);
+  border-radius: .5rem;
+  padding: clamp(.7rem, 2vw, 1.15rem);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.library-note .sample-source .project-code { margin: .4rem 0 .95rem; }
+.library-demo .sample-source .project-code { background: var(--color-panel); }
+@container essay (max-width: 52rem) {
+  .library-lead { grid-template-columns: 1fr; gap: 1.5rem; max-width: var(--column); margin-inline: auto; }
+}
+@container essay (max-width: 27rem) {
+  .query-output dl > div + div { padding-left: .75rem; }
+  .query-output dl > div:first-child { padding-right: .55rem; }
+  .query-output dt { font-size: .87rem; }
+  .library-demo .switch span { font-size: .9rem; }
+  .music-page > div { padding-inline: .7rem; }
+}
+@container essay (max-width: 20rem) {
+  .query-output dl { grid-template-columns: 1fr; gap: .8rem; }
+  .query-output dl > div + div { border: 0; padding: 0; }
+  .library-demo .switch label { flex-basis: 100%; }
 }

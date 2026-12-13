@@ -4,18 +4,18 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>turso.zig | Mircea Ilie Ploscaru</title>
-    <meta name="description" content="An unofficial Zig binding for embedded Turso databases." />
+    <meta name="description" content="A Zig library for using Turso in an application. Follow a two-row query to see when a name needs a copy." />
     <link rel="canonical" href="https://plosca.ru/projects/turso-zig" />
     <meta name="author" content="Mircea Ilie Ploscaru" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Mircea Ilie Ploscaru" />
-    <meta property="og:title" content="turso.zig | Mircea Ilie Ploscaru" />
-    <meta property="og:description" content="An unofficial Zig binding for embedded Turso databases." />
+    <meta property="og:title" content="turso.zig — Reading a guest list | Mircea Ilie Ploscaru" />
+    <meta property="og:description" content="A Zig library for using Turso in an application. Follow a two-row query to see when a name needs a copy." />
     <meta property="og:url" content="https://plosca.ru/projects/turso-zig" />
     <meta property="og:image" content="https://plosca.ru/og-card.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="turso.zig | Mircea Ilie Ploscaru" />
-    <meta name="twitter:description" content="An unofficial Zig binding for embedded Turso databases." />
+    <meta name="twitter:title" content="turso.zig — Reading a guest list | Mircea Ilie Ploscaru" />
+    <meta name="twitter:description" content="A Zig library for using Turso in an application. Follow a two-row query to see when a name needs a copy." />
     <meta name="twitter:image" content="https://plosca.ru/og-card.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -28,6 +28,8 @@
     <script defer src="/nav.js"></script>
     <link rel="stylesheet" href="/style.css" />
     <link rel="stylesheet" href="/projects.css" />
+    <link rel="stylesheet" href="/stories.css" />
+    <script defer src="/preview.js"></script>
   </head>
   <body id="top">
     <a class="skip-to-content" href="#main-content">Skip to content</a>
@@ -58,33 +60,129 @@
         </ul>
       </div>
     </nav>
-    <main id="main-content" class="project-page project-note" tabindex="-1">
-      <header class="project-header">
-        <h1 class="page-heading">turso.zig</h1>
-      </header>
+    <main id="main-content" class="project-page project-note essay library-note" tabindex="-1">
+      <div class="library-lead">
+        <header>
+          <h1 class="page-heading">turso.zig</h1>
+          <p class="opener">I wrote this library so I could use <a href="https://github.com/tursodatabase/turso" class="copy-accent" data-previewable data-preview-note="note-turso-engine"
+          aria-describedby="note-turso-engine-summary">Turso</a><span id="note-turso-engine" class="link-preview link-preview--note link-preview--source"
+          role="group" aria-labelledby="note-turso-engine-title" hidden>
+          <span class="link-preview__surface">
+            <span class="link-note__meta">GitHub · tursodatabase</span>
+            <span class="link-note__title"><a id="note-turso-engine-title" href="https://github.com/tursodatabase/turso">Turso Database</a></span>
+            <span class="link-note__body" id="note-turso-engine-summary">Turso is an open-source database engine written in Rust. It runs inside an application, stores data locally and aims to be compatible with SQLite.</span>
+          </span>
+        </span> in a <a href="https://ziglang.org/" class="copy-accent" data-previewable data-preview-note="note-turso-zig"
+          aria-describedby="note-turso-zig-summary">Zig</a><span id="note-turso-zig" class="link-preview link-preview--note link-preview--source"
+          role="group" aria-labelledby="note-turso-zig-title" hidden>
+          <span class="link-preview__surface">
+            <span class="link-note__meta">ziglang.org</span>
+            <span class="link-note__title"><a id="note-turso-zig-title" href="https://ziglang.org/">Zig</a></span>
+            <span class="link-note__body" id="note-turso-zig-summary">Zig is a programming language for building software that needs close control over memory and performance. It can also compile C code and use existing C libraries.</span>
+          </span>
+        </span> application without running a separate database server.</p>
+          <p>In <a href="/projects/sparkdate" class="copy-accent" data-previewable data-preview-note="note-turso-spark"
+          aria-describedby="note-turso-spark-summary">SparkDate</a><span id="note-turso-spark" class="link-preview link-preview--note link-preview--source"
+          role="group" aria-labelledby="note-turso-spark-title" hidden>
+          <span class="link-preview__surface">
+            <span class="link-note__meta">Project · Frankfurt</span>
+            <span class="link-note__title"><a id="note-turso-spark-title" href="/projects/sparkdate">SparkDate</a></span>
+            <span class="link-note__body" id="note-turso-spark-summary">A web app for in-person speed dating. It handles tickets, tells each guest where to sit for the next round and shows mutual matches after the event.</span>
+          </span>
+        </span>, the guest list, seating plan and private choices all live in a file on the same machine that serves the site.</p>
+          <div class="project-actions">
+            <a href="https://github.com/tzekid/turso.zig">Source and runnable examples on GitHub</a>
+          </div>
+        </header>
+        <figure class="library-view query-view">
+          <div class="library-demo">
+            <strong>Reading a guest list</strong>
+            <fieldset class="switch"><legend>Position in the query</legend>
+            <label><input type="radio" name="row" value="first" /><span>Row 1</span></label>
+            <label><input type="radio" name="row" value="second" checked /><span>Row 2</span></label>
+            <label><input type="radio" name="row" value="end" /><span>Finished</span></label>
+          </fieldset>
+            <div class="query-output" aria-live="polite" aria-atomic="true">
+              <dl>
+                <div><dt>Current row</dt><dd><span class="first">Ada</span><span class="second">Grace</span><span class="end">None</span></dd></div>
+                <div><dt>Copy of row 1</dt><dd>Ada</dd></div>
+              </dl>
+              <p class="first">I make a copy of Ada’s name before moving on.</p>
+              <p class="second">The query has moved on to Grace. The copy of Ada’s name is still available.</p>
+              <p class="end">The query is finished. I can use Ada’s name until I free the copy.</p>
+            </div>
+          </div>
+          <figcaption>Two fictional guests in an in-memory database. The example uses Zig 0.17.1 and Turso SDK Kit 0.8.4.</figcaption>
+        </figure>
+      </div>
 
-      <p>
-        I wanted to use Turso from Zig, so I wrote the binding. It opens a local database file, or an
-        in-memory database for a test, and exposes Turso’s raw C declarations when you need to drop down a
-        level.
-      </p>
-      <p>With a connection open, this prints <code>Ada</code>:</p>
+      <section class="chapter">
+        <h2>Keeping a name</h2>
+        <p>If I’m printing a guest list, I only need one name at a time. If I’m putting together a seating plan, I’ll still need the first name by the time I get to the last one.</p>
+        <p>By default the text I read from a row is <a href="https://github.com/tzekid/turso.zig/blob/a5cef5d5f2c6a63e6855622be2532c2c6a15fb28/README.md#ownership-basics" class="copy-accent" data-previewable data-preview-note="note-turso-life"
+          aria-describedby="note-turso-life-summary">borrowed</a><span id="note-turso-life" class="link-preview link-preview--note link-preview--source"
+          role="group" aria-labelledby="note-turso-life-title" hidden>
+          <span class="link-preview__surface">
+            <span class="link-note__meta">GitHub · turso.zig</span>
+            <span class="link-note__title"><a id="note-turso-life-title" href="https://github.com/tzekid/turso.zig/blob/a5cef5d5f2c6a63e6855622be2532c2c6a15fb28/README.md#ownership-basics">Borrowed values</a></span>
+            <span class="link-note__body" id="note-turso-life-summary">A borrowed value is a view into memory that belongs to something else. Here the query owns the text, and the view is valid only while the result is on that row.</span>
+          </span>
+        </span>. I can use it until I ask for the next row. If I want to keep it, I have to make a copy while it’s still there.</p>
+        <pre class="project-code" aria-label="Reading and copying the first name"><code>const first = (try rows.next()).?;
+const name =
+    try first.get([]const u8, 0);
+var saved =
+    try first.toOwned(allocator, 0);
+defer saved.deinit(allocator);</code></pre>
+        <p>Here <code>name</code> points into the current row. <code>saved</code> has its own memory. Even a call to <code>next()</code> that finds no more rows ends the borrow.</p>
+        <details class="sample-source">
+          <summary>Full example in Zig</summary>
+          <pre class="project-code"><code>const std = @import("std");
+const turso = @import("turso");
 
-      <pre class="project-code" role="region" aria-label="Zig query example"><code><span class="tok-kw">var</span> rows = <span class="tok-kw">try</span> connection.queryParams(<span class="tok-string">&quot;SELECT ?1&quot;</span>, .{<span class="tok-string">&quot;Ada&quot;</span>}, .{});
-<span class="tok-kw">defer</span> rows.deinit();
+pub fn main() !void {
+    const allocator = std.heap.page_allocator;
+    var db = try turso.Database.open(allocator, .{ .path = ":memory:" });
+    defer db.deinit();
+    var connection = try db.connect(.{});
+    defer connection.deinit();
+    var rows = try connection.query(
+        "SELECT 'Ada' AS name UNION ALL SELECT 'Grace'",
+        &amp;.{}, .{},
+    );
+    defer rows.deinit();
 
-<span class="tok-kw">while</span> (<span class="tok-kw">try</span> rows.next()) |row| {
-    std.debug.print(<span class="tok-string">&quot;{s}\n&quot;</span>, .{<span class="tok-kw">try</span> row.get([]<span class="tok-kw">const</span> u8, 0)});
+    const first = (try rows.next()).?;
+    const name = try first.get([]const u8, 0);
+    var saved = try first.toOwned(allocator, 0);
+    defer saved.deinit(allocator);
+    std.debug.print("Row 1: {s} / saved: {s}\n", .{name, saved.text});
+    const second = (try rows.next()).?;
+    std.debug.print("Row 2: {s} / saved: {s}\n", .{try second.get([]const u8, 0), saved.text});
+    std.debug.assert(try rows.next() == null);
+    std.debug.print("Done / saved: {s}\n", .{saved.text});
 }</code></pre>
+          <p class="fine">I ran this in a fresh copy of the library, replacing <code>examples/basic.zig</code> and running <code>zig build example-basic</code>.</p>
+        </details>
+      </section>
 
-      <p>
-        Text and blobs belong to the current row. If you need a value after advancing the query, copy it
-        with <code>row.toOwned</code> first.
-      </p>
-
+      <section class="chapter">
+        <h2>Where the binding stops</h2>
+        <p>Turso is written in Rust. I use its public C interface, which lets me keep Rust’s internal data structures out of the binding. I translate the return codes into Zig errors and let the caller decide where to allocate memory.</p>
+        <p>There’s a limit to what I can do through that interface. For instance, I can’t interrupt a query that’s already running. I keep a <a href="https://github.com/tzekid/turso.zig#sdk-kit-coverage" class="copy-accent" data-previewable data-preview-note="note-turso-coverage"
+          aria-describedby="note-turso-coverage-summary">list of what’s covered</a><span id="note-turso-coverage" class="link-preview link-preview--note link-preview--source"
+          role="group" aria-labelledby="note-turso-coverage-title" hidden>
+          <span class="link-preview__surface">
+            <span class="link-note__meta">GitHub · turso.zig</span>
+            <span class="link-note__title"><a id="note-turso-coverage-title" href="https://github.com/tzekid/turso.zig#sdk-kit-coverage">Turso SDK Kit coverage</a></span>
+            <span class="link-note__body" id="note-turso-coverage-summary">The table compares the functions available in Turso’s C interface with those the Zig library exposes directly. It also lists the current limits of the Zig API.</span>
+          </span>
+        </span> alongside the examples.</p>
+        <p class="fine">This is an unofficial binding. SparkDate uses an earlier version.</p>
+      </section>
       <footer class="project-footer">
-        <a href="https://github.com/tzekid/turso.zig">Source and runnable examples on GitHub</a>
-        <a href="/projects">All projects</a>
+        <a href="/projects"><span aria-hidden="true">←&nbsp;</span> All projects</a>
+        <a href="https://github.com/tzekid/turso.zig">github.com/tzekid/turso.zig</a>
       </footer>
       <a class="up-btn" href="#top">
         <span aria-hidden="true">&lt;{ ⇡ }&gt;</span>
@@ -98,7 +196,7 @@
       data-site="f180dfe3-2081-4cd5-b4b2-1999d5fae1b3"
       data-page-type="project"
       data-content-id="turso-zig"
-      data-release="plosca-2026-11-30"
+      data-release="plosca-2026-12-13"
     ></script>
   </body>
 </html>

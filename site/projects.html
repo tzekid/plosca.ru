@@ -176,8 +176,8 @@
             <div class="card-copy">
               <h3><a class="project-name" href="/projects/cloudio">Cloudio</a></h3>
               <p>
-                I use Cloudio to manage my projects, Hostinger servers and Cloudflare DNS in one place. I can see
-                what’s running and check where a domain points.
+                I built Cloudio to see where a domain points and which service answers on the other end.
+                I’m not using it at the moment.
               </p>
               <div class="stack">ZIG · CADDY · DOCKER · CLOUDFLARE</div>
             </div>
@@ -200,8 +200,8 @@
             <div class="card-copy">
               <h3><a class="project-name" href="/projects/turso-zig">turso.zig</a></h3>
               <p>
-                I wanted Turso to feel natural to use in Zig. I wrapped its C API and use agents and automated
-                checks to keep the binding up to date.
+                I wrote a Zig library for working with Turso databases. SparkDate uses it for everything
+                from guest lists to private matches.
               </p>
               <div class="stack">ZIG · SQL · RUST · C ABI</div>
             </div>
@@ -209,22 +209,16 @@
           <div class="gallery-card web-zig">
             <div class="card-art" aria-hidden="true">
               <div class="html-sample">
-                <strong>Cloudio / page title</strong><code>web_html.text(out, active.title())</code
-                ><img
-                  src="/projects/media/web-zig-title.webp"
-                  alt=""
-                  width="524"
-                  height="79"
-                  loading="lazy"
-                  decoding="async"
-                />
+                <strong>HTML output</strong>
+                <code>&lt;h1&gt;Rhythm &amp;amp; Blues&lt;/h1&gt;</code>
+                <span>Rhythm &amp; Blues</span>
               </div>
             </div>
             <div class="card-copy">
               <h3><a class="project-name" href="/projects/web-zig">web.zig</a></h3>
               <p>
-                I kept rewriting the same HTTP and HTML helpers for small Zig sites, so I pulled them into a
-                library. Cloudio uses its HTML writer to build the pages I use to manage my server.
+                I kept writing the same code to serve web pages in Zig. I put it in a set of small libraries
+                so I can use just the parts I need.
               </p>
               <div class="stack">ZIG · HTTP · SERVER-RENDERED HTML</div>
             </div>

@@ -118,6 +118,33 @@ async function visit(browser, options, js) {
         } else {
             assert(!await player.isVisible());
         }
+        await open("turso-zig");
+        for (const [step, current] of [["first", "Ada"], ["second", "Grace"], ["end", "None"]]) {
+            await choose("row", step);
+            assert.deepEqual(await page.locator(".query-output dd").allInnerTexts(), [current, "Ada"]);
+        }
+        await hit(page.locator(".sample-source summary"));
+        assert.match(await page.locator(".sample-source pre").innerText(), /first\.toOwned/);
+        assert(await fit());
+        await hit(page.locator(".sample-source summary"));
+        await inspectNotes();
+
+        await open("web-zig");
+        await hit(page.locator(".response-view summary"));
+        for (const [step, bytes] of [["direct", 275], ["inside", 40], ["direct", 275]]) {
+            await choose("response", step);
+            const html = await page.locator(".response-view pre code:visible").textContent();
+            assert.equal(Buffer.byteLength(html), bytes);
+            assert(html.includes("<main><h1>Rhythm &amp; Blues</h1></main>"));
+            assert.equal(html.includes("<nav>"), step === "direct");
+            assert(await fit());
+        }
+        await hit(page.locator(".response-view summary"));
+        await hit(page.locator(".chapter .sample-source summary"));
+        assert.match(await page.locator(".chapter .sample-source pre").innerText(), /html\.text\(w, title\)/);
+        assert(await fit());
+        await inspectNotes();
+
         assert.deepEqual(errors, []);
         console.log("PASS", browser.browserType().name(), options.viewport.width, js ? "with scripts" : "native controls");
     } finally { await context.close(); }
