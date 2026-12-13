@@ -778,8 +778,7 @@
     let opener;
     const overview = document.getElementById("resume-preview").content.firstElementChild;
     const paper = reader.querySelector(".resume-paper");
-    const image = paper.querySelector("img");
-    const textLayer = paper.querySelector(".resume-text");
+    const originals = [...paper.querySelectorAll(".resume-page")];
     const textStatus = reader.querySelector(".resume-text-status");
     const tools = reader.querySelector(".resume-tools");
     const scale = tools.querySelector("select");
@@ -939,6 +938,7 @@
 
     function setCurrent(index) {
         pageIndex = index;
+        originals.forEach((sheet, i) => sheet.toggleAttribute("data-current", i === index));
         const cards = reader.querySelectorAll(".resume-sheet");
         const pdf = reader.querySelector(".resume-files a[target]");
         pdf.href = opener.href + "#page=" + (index + 1);
@@ -951,7 +951,46 @@
     }
 
     const flow = paper.querySelector(".resume-flow");
-    const sheet = paper.querySelector(".resume-page");
+    // The original pages have independent image and text layers. Turning a
+    // page is a scroll, so a late download can never replace the other page.
+    function loadOriginal(index) {
+        const sheet = originals[index];
+        const card = reader.querySelectorAll(".resume-sheet")[index];
+        const image = sheet.querySelector("img");
+        const layer = sheet.querySelector(".resume-text");
+        if (!image.hasAttribute("src")) {
+            image.alt = "Page " + (index + 1) + ". " + card.querySelector("span").textContent + ".";
+            image.src = card.querySelector("img").src;
+        }
+        if (!sheet.dataset.image) {
+            sheet.dataset.image = "loading";
+            const full = new Image();
+            full.fetchPriority = index === pageIndex ? "high" : "low";
+            full.onload = () => {
+                image.src = full.src;
+                sheet.dataset.image = "ready";
+            };
+            full.onerror = () => {
+                delete sheet.dataset.image;
+                pageWarning(sheet, "The full page couldn’t load. Try Text view or open the PDF.");
+            };
+            full.src = card.dataset.image;
+        }
+        if (!layer.hasChildNodes()) {
+            pageData(index).then(data => {
+                if (!data) return pageWarning(sheet, "Text selection is unavailable. Open the PDF to copy text.");
+                if (!layer.hasChildNodes()) layer.append(pageLines(data));
+                image.alt = "";
+            });
+        }
+    }
+
+    function pageWarning(sheet, message) {
+        if (!reader.open || paper.hidden || sheet.hidden) return;
+        textStatus.textContent = message;
+        textStatus.hidden = false;
+    }
+
     let renderId = 0;
     async function showPage(index) {
         const card = reader.querySelectorAll(".resume-sheet")[index];
@@ -967,7 +1006,9 @@
         reader.classList.add("reading");
         const reading = scale.value === "text";
         paper.dataset.scale = scale.value;
-        sheet.hidden = reading;
+        originals.forEach((sheet, i) => {
+            sheet.hidden = reading || (scale.value === "page" && i !== index);
+        });
         flow.hidden = !reading;
         textStatus.hidden = true;
         setCurrent(index);
@@ -995,36 +1036,22 @@
             return;
         }
 
-        paper.scrollTo(0, 0);
-        textLayer.replaceChildren();
-        image.alt = "Page " + (index + 1) + ". " + card.querySelector("span").textContent + ".";
-        image.src = card.querySelector("img").src;
-        const fullPage = new Image();
-        fullPage.onload = () => { if (isCurrent()) image.src = fullPage.src; };
-        fullPage.onerror = () => {
-            if (!isCurrent()) return;
-            textStatus.textContent = "The full page couldn’t load. Try Text view or open the PDF.";
-            textStatus.hidden = false;
-        };
-        fullPage.src = card.dataset.image;
-        const data = await pageData(index);
-        if (!isCurrent()) return;
-        if (data) {
-            textLayer.replaceChildren(pageLines(data));
-            image.alt = "";
-        } else {
-            textStatus.textContent = "Text selection is unavailable. Open the PDF to copy text.";
-            textStatus.hidden = false;
-        }
+        loadOriginal(index);
+        if (scale.value !== "page") loadOriginal(1 - index);
+        const first = scale.value === "page" ? originals[index] : originals[0];
+        paper.scrollTo(0, originals[index].getBoundingClientRect().top - first.getBoundingClientRect().top);
     }
 
     paper.addEventListener("blur", () => paper.classList.remove("pointer-focus"));
     paper.addEventListener("keydown", () => paper.classList.remove("pointer-focus"));
 
     paper.addEventListener("scroll", () => {
-        if (flow.hidden || !flow.children[1] || !reader.open || paper.hidden) return;
+        if (!reader.open || paper.hidden || scale.value === "page") return;
+        const second = flow.hidden ? originals[1] : flow.children[1];
+        if (!second) return;
         const breakAt = paper.getBoundingClientRect().top + paper.clientHeight / 3;
-        const index = flow.children[1].getBoundingClientRect().top <= breakAt ? 1 : 0;
+        const atEnd = paper.scrollTop > 0 && paper.scrollTop + paper.clientHeight >= paper.scrollHeight - 1;
+        const index = atEnd || second.getBoundingClientRect().top <= breakAt ? 1 : 0;
         if (index !== pageIndex) setCurrent(index);
     }, { passive: true });
 
@@ -1055,14 +1082,7 @@
             reader.querySelectorAll(".resume-sheet")[pageIndex].focus({ preventScroll: true });
         }
     });
-    scale.addEventListener("change", () => {
-        if (paper.dataset.scale === "text" || scale.value === "text") {
-            showPage(pageIndex);
-        } else {
-            paper.dataset.scale = scale.value;
-            paper.scrollTo(0, 0);
-        }
-    });
+    scale.addEventListener("change", () => showPage(pageIndex));
     // Leave vertical scrolling, pinch zoom and enlarged-page panning to the browser.
     const selectingPage = () => {
         const selection = window.getSelection();

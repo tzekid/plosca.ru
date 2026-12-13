@@ -41,23 +41,24 @@ assert.ok(baseURL, "Set PLOSCA_BASE_URL to the site under test");
                 el => el === document.activeElement, await control.elementHandle(),
             );
             const press = control => device ? control.tap() : control.click();
+            const currentSheet = paper.locator(".resume-page[data-current]");
             const waitForPage = async number => {
                 await reader.locator("output").getByText(number + " / 2", { exact: true }).waitFor();
-                await page.waitForFunction(n => document.querySelector(".resume-paper img").src.endsWith("/page-" + n + ".jpg"), number);
-                await paper.locator("img").evaluate(img => img.decode());
-                assert.match(await paper.locator("img").getAttribute("src"), new RegExp("page-" + number + "\\.jpg$"));
-                assert.equal(await paper.locator("img").evaluate(img => img.naturalWidth), 1800);
+                await page.waitForFunction(n => document.querySelector(".resume-page[data-current] img").src.endsWith("/page-" + n + ".jpg"), number);
+                await currentSheet.locator("img").evaluate(img => img.decode());
+                assert.match(await currentSheet.locator("img").getAttribute("src"), new RegExp("page-" + number + "\\.jpg$"));
+                assert.equal(await currentSheet.locator("img").evaluate(img => img.naturalWidth), 1800);
                 assert.equal(await reader.getByRole("link", { name: "Open PDF" }).getAttribute("href"), baseURL + "/resume.pdf#page=" + number);
             };
             // Coordinates measured on the PDF, independent of the selectable overlay.
             async function copyInk(start, end, expected) {
                 await paper.evaluate((region, [a, b]) => {
-                    const image = region.querySelector("img").getBoundingClientRect();
+                    const image = region.querySelector(".resume-page[data-current] img").getBoundingClientRect();
                     const view = region.getBoundingClientRect();
                     region.scrollBy(image.x + (a[0] + b[0]) / 2 * image.width / 596 - view.x - view.width / 2,
                         image.y + (a[1] + b[1]) / 2 * image.height / 843 - view.y - view.height / 2);
                 }, [start, end]);
-                const box = await paper.locator("img").boundingBox();
+                const box = await currentSheet.locator("img").boundingBox();
                 const point = ([x, y]) => [box.x + x * box.width / 596, box.y + y * box.height / 843];
                 await page.mouse.move(...point(start));
                 await page.mouse.down();
@@ -76,8 +77,8 @@ assert.ok(baseURL, "Set PLOSCA_BASE_URL to the site under test");
             async function checkSourcePage(number) {
                 const layer = await (await context.request.get(baseURL + "/resume-pages/text-" + number + ".json")).json();
                 assert.equal(layer.pdfSha256, pdfHash, "selection and download must come from the same PDF");
-                await paper.getByRole("heading", { name: "Mircea Ilie Ploscaru" }).waitFor();
-                const allText = await paper.evaluate(region => {
+                await currentSheet.getByRole("heading", { name: "Mircea Ilie Ploscaru" }).waitFor();
+                const allText = await currentSheet.evaluate(region => {
                     const range = document.createRange(), selection = getSelection();
                     range.selectNodeContents(region.querySelector(".resume-text"));
                     selection.removeAllRanges();
@@ -89,7 +90,7 @@ assert.ok(baseURL, "Set PLOSCA_BASE_URL to the site under test");
                 const words = layer.blocks.flatMap(block => block.lines.flatMap(line => line.words.map(word => word[2])));
                 const compact = text => text.replace(/\s/g, "");
                 assert.equal(compact(allText), compact(words.join("")), "each PDF word is selectable exactly once in order");
-                const headings = await paper.getByRole("heading").allTextContents();
+                const headings = await currentSheet.getByRole("heading").allTextContents();
                 assert.equal(headings.filter(text => text.trim() === "Mircea Ilie Ploscaru").length, 1);
                 const order = number === 1 ? ["CAREER HIGHLIGHTS", "Senior Full-Stack Developer"] :
                     ["PROJECTS", "Railway measurement", "SKILLS", "Technical skills", "Education & training"];
@@ -112,7 +113,7 @@ assert.ok(baseURL, "Set PLOSCA_BASE_URL to the site under test");
 
                 await page.mouse.click(right.x + right.width / 2, right.y - 12);
                 await waitForPage(1); // The empty gutter is not a page-turn target.
-                const word = paper.getByText("French", { exact: true });
+                const word = currentSheet.getByText("French", { exact: true });
                 await word.scrollIntoViewIfNeeded();
                 assert.deepEqual(await next.boundingBox(), right, "the side control stays put while reading");
                 await word.dblclick();
@@ -185,6 +186,16 @@ assert.ok(baseURL, "Set PLOSCA_BASE_URL to the site under test");
                 await reader.getByLabel("Page view").selectOption("width");
             }
             await waitForPage(2);
+            assert.equal(await paper.locator(".resume-page:visible").count(), 2);
+            if (!device) {
+                // Starting on Page 2, read back and cross the page boundary
+                // without the arrows. The PDF action follows the visible page.
+                await paper.evaluate(el => el.scrollTo(0, 0));
+                await waitForPage(1);
+                await paper.hover();
+                await page.mouse.wheel(0, 1600);
+                await waitForPage(2);
+            }
             for (const arrow of await reader.locator(".resume-pager button").all()) {
                 const offset = await arrow.evaluate(button => {
                     const box = button.getBoundingClientRect();
@@ -394,7 +405,7 @@ assert.ok(baseURL, "Set PLOSCA_BASE_URL to the site under test");
         await recovered.locator(".resume-entry [data-previewable]").tap();
         await recovered.locator(".resume-text-status").waitFor();
         assert.equal(await recovered.getByLabel("Page view").inputValue(), "width");
-        await recovered.locator(".resume-page img").evaluate(img => img.decode());
+        await recovered.locator(".resume-page[data-current] img").evaluate(img => img.decode());
         await missing.close();
         const plain = await browser.newContext({ javaScriptEnabled: false, acceptDownloads: true });
         const page = await plain.newPage();
