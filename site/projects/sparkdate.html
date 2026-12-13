@@ -65,15 +65,21 @@
     <main id="main-content" class="project-page presentation essay spark-story" tabindex="-1">
       <header class="spark-intro">
         <h1 class="page-heading">SparkDate</h1>
-        <p class="opener">I wanted to learn how to run a business. In 2026 a partner and I hosted speed-dating evenings in Frankfurt.</p>
+        <p class="opener">I wanted to learn how to run a business, so a partner and I hosted speed-dating evenings in Frankfurt.</p>
         <p>I wrote the web app we used for tickets and seating. Guests used it to say, in private, who they’d like to see again.</p>
         <div class="project-actions">
           <a class="btn-primary" href="https://sparkdate.love/">Visit SparkDate</a>
           <a href="https://sparkdate.love/de/" lang="de">Auf Deutsch ↗</a>
+          <span class="spark-status">Waitlist open · No dates listed on 13 December 2026</span>
         </div>
       </header>
 
       <figure class="spark-sites wide">
+        <fieldset class="switch">
+          <legend>Choose a SparkDate screenshot</legend>
+          <label><input type="radio" name="site-view" value="desktop" checked /><span>Desktop · English</span></label>
+          <label><input type="radio" name="site-view" value="phone" /><span>Phone · German</span></label>
+        </fieldset>
         <div>
           <a class="image-inspect" href="/projects/media/sparkdate-home.webp" data-viewer-title="SparkDate in English" aria-label="Enlarge the English homepage">
             <img src="/projects/media/sparkdate-home.webp" alt="The English SparkDate homepage with a couple silhouetted against the city skyline at sunset" width="1920" height="1190" />
@@ -82,7 +88,7 @@
             <img src="/projects/media/sparkdate-de.webp" alt="The German version on a phone, with the headline Wir bringen passende Menschen zusammen" width="585" height="1211" />
           </a>
         </div>
-        <figcaption>The English homepage and its German mobile version. Tap either image to enlarge it.</figcaption>
+        <figcaption>The public homepage in English and German. Open an image to see it at full size.</figcaption>
       </figure>
 
       <section class="chapter" id="rounds">
@@ -143,7 +149,7 @@
             <span class="link-note__title"><a id="note-spark-stripe-title" href="https://stripe.com/payments">Stripe Payments</a></span>
             <span class="link-note__body" id="note-spark-stripe-summary">Stripe is a payment service that lets businesses accept cards, digital wallets and other payment methods on a website or in an app.</span>
           </span>
-        </span> handles ticket payments. SparkDate keeps track of the places.</p>
+        </span> handles payments when guests book. SparkDate keeps track of the places.</p>
         <p>One of my tests starts with two people trying to book the last place at exactly the same time. Either person can get it, but the test only passes if one booking is confirmed and the other person ends up on the waiting list.</p>
         <p>I put the availability check and the registration in the same database transaction. The second request has to wait for the first to finish before it can count the remaining places.</p>
       </section>

@@ -168,16 +168,20 @@ async function visit(browser, options, js) {
         await choose("round", "after");
         assert.equal(await page.locator(".seating .after > div strong").innerText(), "Clara");
         assert.equal(await page.locator(".seating li:visible").count(), 0);
-        if (js) {
-            for (const [i, file] of ["home", "de"].entries()) {
-                await hit(page.locator(".spark-sites .image-inspect").nth(i));
+        for (const [i, file] of ["home", "de"].entries()) {
+            if (options.hasTouch) await choose("site-view", i ? "phone" : "desktop");
+            const opener = page.locator(".spark-sites .image-inspect").nth(i);
+            assert(await opener.isVisible());
+            assert((await opener.boundingBox()).width > 175);
+            if (js) {
+                await hit(opener);
                 const img = page.locator(".viewer-scroll img");
                 await img.evaluate(el => el.decode());
                 assert((await img.getAttribute("src")).endsWith("sparkdate-" + file + ".webp"));
                 await hit(page.locator(".image-close"));
             }
-            await inspectNotes();
         }
+        await inspectNotes();
 
         await open("cloudio");
         await inspectNotes();
