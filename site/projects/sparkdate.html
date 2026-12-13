@@ -4,18 +4,18 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>SparkDate | Mircea Ilie Ploscaru</title>
-    <meta name="description" content="Software for in-person speed-dating events in Frankfurt." />
+    <meta name="description" content="A web app for the speed-dating evenings we hosted in Frankfurt. Follow three rounds from one guest’s point of view." />
     <link rel="canonical" href="https://plosca.ru/projects/sparkdate" />
     <meta name="author" content="Mircea Ilie Ploscaru" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Mircea Ilie Ploscaru" />
-    <meta property="og:title" content="SparkDate | Mircea Ilie Ploscaru" />
-    <meta property="og:description" content="Software for in-person speed-dating events in Frankfurt." />
+    <meta property="og:title" content="SparkDate — Speed dating in Frankfurt | Mircea Ilie Ploscaru" />
+    <meta property="og:description" content="A web app for the speed-dating evenings we hosted in Frankfurt. Follow three rounds from one guest’s point of view." />
     <meta property="og:url" content="https://plosca.ru/projects/sparkdate" />
     <meta property="og:image" content="https://plosca.ru/projects/media/sparkdate-home.webp" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="SparkDate | Mircea Ilie Ploscaru" />
-    <meta name="twitter:description" content="Software for in-person speed-dating events in Frankfurt." />
+    <meta name="twitter:title" content="SparkDate — Speed dating in Frankfurt | Mircea Ilie Ploscaru" />
+    <meta name="twitter:description" content="A web app for the speed-dating evenings we hosted in Frankfurt. Follow three rounds from one guest’s point of view." />
     <meta name="twitter:image" content="https://plosca.ru/projects/media/sparkdate-home.webp" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -26,9 +26,12 @@
     <link rel="preload" as="font" type="font/woff2" href="/6xKtdSZaM9iE8KbpRA_hK1QN.woff2" crossorigin />
     <script src="/theme.js"></script>
     <script defer src="/nav.js"></script>
-    <script defer src="/projects.js"></script>
     <link rel="stylesheet" href="/style.css" />
     <link rel="stylesheet" href="/projects.css" />
+    <link rel="stylesheet" href="/gallery.css" />
+    <link rel="stylesheet" href="/stories.css" />
+    <script defer src="/preview.js"></script>
+    <script defer src="/projects.js"></script>
   </head>
   <body id="top">
     <a class="skip-to-content" href="#main-content">Skip to content</a>
@@ -59,46 +62,124 @@
         </ul>
       </div>
     </nav>
-    <main id="main-content" class="project-page project-note" tabindex="-1">
-      <header class="project-header">
+    <main id="main-content" class="project-page presentation essay spark-story" tabindex="-1">
+      <header class="spark-intro">
         <h1 class="page-heading">SparkDate</h1>
+        <p class="opener">I wanted to learn how to run a business. In 2026 a partner and I hosted speed-dating evenings in Frankfurt.</p>
+        <p>I wrote the web app we used for tickets and seating. Guests used it to say, in private, who they’d like to see again.</p>
         <div class="project-actions">
           <a class="btn-primary" href="https://sparkdate.love/">Visit SparkDate</a>
+          <a href="https://sparkdate.love/de/" lang="de">Auf Deutsch ↗</a>
         </div>
       </header>
 
-      <p>
-        I built SparkDate for in-person speed dating in Frankfurt. Instead of patching together separate
-        ticketing, spreadsheet pairing and email tools, I wrote one web app for the whole evening.
-      </p>
-
-      <figure class="project-figure">
-        <a
-          class="image-inspect"
-          href="/projects/media/sparkdate-home.webp"
-          data-viewer-title="SparkDate homepage"
-          aria-label="Enlarge SparkDate homepage screenshot"
-        >
-          <img
-            src="/projects/media/sparkdate-home.webp"
-            width="1280"
-            height="616"
-            alt="SparkDate homepage poster for speed dating in Frankfurt"
-            loading="eager"
-            decoding="async"
-          />
-        </a>
+      <figure class="spark-sites wide">
+        <div>
+          <a class="image-inspect" href="/projects/media/sparkdate-home.webp" data-viewer-title="SparkDate in English" aria-label="Enlarge the English homepage">
+            <img src="/projects/media/sparkdate-home.webp" alt="The English SparkDate homepage with a couple silhouetted against the city skyline at sunset" width="1920" height="1190" />
+          </a>
+          <a class="image-inspect" href="/projects/media/sparkdate-de.webp" data-viewer-title="SparkDate auf Deutsch" aria-label="Enlarge the German homepage on a phone">
+            <img src="/projects/media/sparkdate-de.webp" alt="The German version on a phone, with the headline Wir bringen passende Menschen zusammen" width="585" height="1211" />
+          </a>
+        </div>
+        <figcaption>The English homepage and its German mobile version. Tap either image to enlarge it.</figcaption>
       </figure>
 
-      <p>
-        Guests book a spot through Stripe, get paired for each six-minute date and enter a private choice
-        after each round. After the event, SparkDate reveals a match only when both people picked each
-        other.
-      </p>
+      <section class="chapter" id="rounds">
+        <h2>At the tables</h2>
+        <p>Each conversation in the current format lasts seven minutes. Between rounds you check your next table on your phone and choose <strong>Spark</strong>, <strong>Maybe</strong> or <strong>No spark</strong> for the person you just met.</p>
+        <p>Ben starts at table one and meets Anna, Lea and Clara over the course of three rounds.</p>
+        <figure class="evening exhibit">
+          <div class="rounds">
+            <fieldset class="switch"><legend>Ben’s evening</legend>
+            <label><input type="radio" name="round" value="one" checked /><span>Round 1</span></label>
+            <label><input type="radio" name="round" value="two" /><span>Round 2</span></label>
+            <label><input type="radio" name="round" value="three" /><span>Round 3</span></label>
+            <label><input type="radio" name="round" value="after" /><span>Matches</span></label>
+          </fieldset>
+            <div class="seating" aria-live="polite" aria-atomic="true">
+              <div class="one">
+                <ul>
+                  <li><span>Table 1</span><span>Anna</span><span><strong>Ben</strong></span></li>
+                  <li><span>Table 2</span><span>Clara</span><span>David</span></li>
+                  <li><span>Table 3</span><span>Lea</span><span>Jonas</span></li>
+                </ul>
+                <p>Ben chooses <strong>Spark</strong> for Anna.</p>
+              </div>
+              <div class="two">
+                <ul>
+                  <li><span>Table 1</span><span>Anna</span><span>David</span></li>
+                  <li><span>Table 2</span><span>Clara</span><span>Jonas</span></li>
+                  <li><span>Table 3</span><span>Lea</span><span><strong>Ben</strong></span></li>
+                </ul>
+                <p>Ben chooses <strong>Maybe</strong> for Lea.</p>
+              </div>
+              <div class="three">
+                <ul>
+                  <li><span>Table 1</span><span>Anna</span><span>Jonas</span></li>
+                  <li><span>Table 2</span><span>Clara</span><span><strong>Ben</strong></span></li>
+                  <li><span>Table 3</span><span>Lea</span><span>David</span></li>
+                </ul>
+                <p>Ben chooses <strong>Spark</strong> for Clara.</p>
+              </div>
+              <div class="after">
+                <div><span>Ben’s matches after the event</span><strong>Clara</strong></div>
+                <p>Clara also chose <strong>Spark</strong>. Ben doesn’t see Anna’s or Lea’s answers.</p>
+              </div>
+            </div>
+          </div>
+          <figcaption>A sample evening from Ben’s point of view. The names and choices are fictional.</figcaption>
+        </figure>
+        <p>You can only choose someone you sat with that evening. SparkDate waits until the event is over before it shows any matches. If you both pick Spark, you’ll find each other in your accounts afterwards. One-sided choices stay private.</p>
+      </section>
 
+      <section class="chapter" id="tickets">
+        <h2>The last place</h2>
+        <p><a href="https://stripe.com/payments" class="copy-accent" data-previewable data-preview-note="note-spark-stripe"
+          aria-describedby="note-spark-stripe-summary">Stripe</a><span id="note-spark-stripe" class="link-preview link-preview--note link-preview--source"
+          role="group" aria-labelledby="note-spark-stripe-title" hidden>
+          <span class="link-preview__surface">
+            <span class="link-note__meta">stripe.com</span>
+            <span class="link-note__title"><a id="note-spark-stripe-title" href="https://stripe.com/payments">Stripe Payments</a></span>
+            <span class="link-note__body" id="note-spark-stripe-summary">Stripe is a payment service that lets businesses accept cards, digital wallets and other payment methods on a website or in an app.</span>
+          </span>
+        </span> handles ticket payments. SparkDate keeps track of the places.</p>
+        <p>One of my tests starts with two people trying to book the last place at exactly the same time. Either person can get it, but the test only passes if one booking is confirmed and the other person ends up on the waiting list.</p>
+        <p>I put the availability check and the registration in the same database transaction. The second request has to wait for the first to finish before it can count the remaining places.</p>
+      </section>
+
+      <section class="chapter">
+        <h2>What runs on the server</h2>
+        <p>The current app is written in <a href="https://ziglang.org/" class="copy-accent" data-previewable data-preview-note="note-spark-zig"
+          aria-describedby="note-spark-zig-summary">Zig</a><span id="note-spark-zig" class="link-preview link-preview--note link-preview--source"
+          role="group" aria-labelledby="note-spark-zig-title" hidden>
+          <span class="link-preview__surface">
+            <span class="link-note__meta">ziglang.org</span>
+            <span class="link-note__title"><a id="note-spark-zig-title" href="https://ziglang.org/">Zig</a></span>
+            <span class="link-note__body" id="note-spark-zig-summary">Zig is a programming language for building software that needs close control over memory and performance. It can also compile C code and use existing C libraries.</span>
+          </span>
+        </span> and uses two of my libraries. I use <a href="/projects/turso-zig" class="copy-accent" data-previewable data-preview-note="note-spark-turso"
+          aria-describedby="note-spark-turso-summary">turso.zig</a><span id="note-spark-turso" class="link-preview link-preview--note link-preview--source"
+          role="group" aria-labelledby="note-spark-turso-title" hidden>
+          <span class="link-preview__surface">
+            <span class="link-note__meta">Library · Databases</span>
+            <span class="link-note__title"><a id="note-spark-turso-title" href="/projects/turso-zig">turso.zig</a></span>
+            <span class="link-note__body" id="note-spark-turso-summary">A library I wrote for using Turso, an embedded database, from Zig. An application can store its data in a file on the same machine without running a separate database server.</span>
+          </span>
+        </span> to store the event data in a local Turso database and the HTML writer from <a href="/projects/web-zig" class="copy-accent" data-previewable data-preview-note="note-spark-web"
+          aria-describedby="note-spark-web-summary">web.zig</a><span id="note-spark-web" class="link-preview link-preview--note link-preview--source"
+          role="group" aria-labelledby="note-spark-web-title" hidden>
+          <span class="link-preview__surface">
+            <span class="link-note__meta">Library · Websites</span>
+            <span class="link-note__title"><a id="note-spark-web-title" href="/projects/web-zig">web.zig</a></span>
+            <span class="link-note__body" id="note-spark-web-summary">A set of small Zig libraries for building websites. The HTML writer handles characters like ampersands and quotation marks so names and other text appear as entered.</span>
+          </span>
+        </span> to render the pages.</p>
+        <p>The three choices after a date are ordinary HTML forms. They work even with JavaScript turned off.</p>
+      </section>
       <footer class="project-footer">
-        <a href="https://sparkdate.love/">sparkdate.love</a>
-        <a href="/projects">All projects</a>
+        <a href="/projects"><span aria-hidden="true">←&nbsp;</span> All projects</a>
+        <a href="https://sparkdate.love/">sparkdate.love ↗</a>
       </footer>
       <a class="up-btn" href="#top">
         <span aria-hidden="true">&lt;{ ⇡ }&gt;</span>
@@ -112,7 +193,7 @@
       data-site="f180dfe3-2081-4cd5-b4b2-1999d5fae1b3"
       data-page-type="project"
       data-content-id="sparkdate"
-      data-release="plosca-2026-11-30"
+      data-release="plosca-2026-12-13"
     ></script>
   </body>
 </html>

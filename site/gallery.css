@@ -78,7 +78,7 @@ body:has(.presentation) { --page-width: 77.5rem; }
 .card-art img { width: auto; max-width: 96%; max-height: 100%; object-fit: contain; }
 .card-art picture img { width: 96%; margin: auto; }
 .sparkdate .card-art { background: light-dark(#f6dbe7, #382a32); }
-.sparkdate .card-art img { width: 71%; }
+.sparkdate .card-art img { width: 100%; max-width: 100%; }
 .xvid .card-art { background: light-dark(#eae4f0, #302d37); }
 .xvid .card-art img { width: 87%; }
 .cloudio .card-art { background: light-dark(#dce8ee, #27343b); }

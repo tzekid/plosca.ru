@@ -452,3 +452,74 @@ body:has(.presentation.essay) { --page-width: calc(57rem + var(--page-gutter) * 
   .query-output dl > div + div { border: 0; padding: 0; }
   .library-demo .switch label { flex-basis: 100%; }
 }
+
+/* SparkDate */
+.spark-intro .opener { max-width: 46rem; }
+@container essay (min-width: 44rem) {
+  .spark-intro {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0 1.25rem;
+  }
+  .spark-intro p { grid-column: 1 / -1; }
+  .spark-intro .project-actions { grid-column: 2; grid-row: 1; margin: 0; }
+}
+.spark-story .spark-sites { margin-block: 1.65rem; }
+.spark-sites > div { display: grid; grid-template-columns: minmax(0, 3.34fr) minmax(0, 1fr); align-items: center; gap: 2%; }
+.spark-sites a { border-radius: .45rem; overflow: hidden; box-shadow: 0 0 0 1px var(--figure-edge), 0 14px 28px -17px #20112e68; }
+.spark-sites a + a { border-radius: 6% / 3%; }
+.spark-story .spark-sites figcaption { margin-top: .9rem; }
+.rounds {
+  --rose: light-dark(#913457, #ffbad1);
+  --rose-paper: light-dark(#f5dfe6, #50303f);
+  background: light-dark(#fcf5f7, #292125);
+  padding: clamp(.85rem, 3vw, 1.5rem);
+  border-radius: .75rem;
+}
+.rounds .switch { background: var(--rose-paper); }
+.rounds .switch input:checked + span { color: var(--rose); }
+.seating { padding-top: .9rem; }
+.seating > div { display: none; }
+.rounds:has([value="one"]:checked) .one,
+.rounds:has([value="two"]:checked) .two,
+.rounds:has([value="three"]:checked) .three,
+.rounds:has([value="after"]:checked) .after { display: block; }
+.seating ul { padding: 0; margin: 0; list-style: none; }
+.seating li {
+  margin: 0;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 28% 36% 36%;
+  min-height: 3.35rem;
+  font: 400 clamp(1rem, 3cqi, 1.2rem)/1.45 var(--font-display);
+  border-bottom: 1px solid var(--figure-edge);
+}
+.seating li span:first-child { font: 550 .92rem var(--font-sans); color: var(--color-ink-muted); }
+.seating strong { color: var(--rose); font-weight: 650; }
+.seating li strong { display: inline-block; font-weight: 400; background: var(--rose-paper); border-radius: .35rem; padding: .18rem .45rem; margin-left: -.45rem; }
+.seating .after > div {
+  display: grid;
+  place-content: center;
+  gap: .7rem;
+  min-height: 10.05rem;
+  border-bottom: 1px solid var(--figure-edge);
+  text-align: center;
+}
+.seating .after > div strong { font: 400 2.2rem/1.3 var(--font-display); }
+.seating p { margin: 1rem 0 0; min-height: 3.5em; }
+@container essay (max-width: 33rem) {
+  .rounds .switch span { padding-inline: .15rem; font-size: .86rem; }
+  .seating li { grid-template-columns: 31% 35% 34%; }
+  .seating p { min-height: 5.2em; }
+}
+@container essay (max-width: 22rem) {
+  .rounds .switch label { flex-basis: 44%; }
+}
+@container essay (max-width: 17rem) {
+  .spark-sites > div { gap: .75rem; grid-template-columns: 1fr; }
+  .spark-sites a + a { width: 65%; justify-self: center; }
+  .rounds .switch label { flex-basis: 100%; }
+  .seating li { display: flex; flex-wrap: wrap; column-gap: .65rem; padding-block: .6rem; }
+  .seating li span:first-child { width: 100%; }
+  .seating p { min-height: 0; }
+}

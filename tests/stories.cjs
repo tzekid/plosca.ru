@@ -145,6 +145,38 @@ async function visit(browser, options, js) {
         assert(await fit());
         await inspectNotes();
 
+        await open("sparkdate");
+        assert.equal(await page.locator(".spark-intro [lang=de]").getAttribute("href"), "https://sparkdate.love/de/");
+        const pairs = new Set();
+        for (const [round, table] of [["one", 1], ["two", 3], ["three", 2]]) {
+            await choose("round", round);
+            const rows = page.locator(".seating li:visible");
+            assert.equal(await rows.count(), 3);
+            assert.equal(await rows.nth(table - 1).locator("strong").innerText(), "Ben");
+            const guests = new Set();
+            for (const row of await rows.all()) {
+                const [, a, b] = await row.locator("span").allInnerTexts();
+                guests.add(a).add(b);
+                pairs.add(a + "/" + b);
+            }
+            assert.equal(guests.size, 6);
+            assert(await fit());
+        }
+        assert.equal(pairs.size, 9);
+        await choose("round", "after");
+        assert.equal(await page.locator(".seating .after > div strong").innerText(), "Clara");
+        assert.equal(await page.locator(".seating li:visible").count(), 0);
+        if (js) {
+            for (const [i, file] of ["home", "de"].entries()) {
+                await hit(page.locator(".spark-sites .image-inspect").nth(i));
+                const img = page.locator(".viewer-scroll img");
+                await img.evaluate(el => el.decode());
+                assert((await img.getAttribute("src")).endsWith("sparkdate-" + file + ".webp"));
+                await hit(page.locator(".image-close"));
+            }
+            await inspectNotes();
+        }
+
         assert.deepEqual(errors, []);
         console.log("PASS", browser.browserType().name(), options.viewport.width, js ? "with scripts" : "native controls");
     } finally { await context.close(); }
