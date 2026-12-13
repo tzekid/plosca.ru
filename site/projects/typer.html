@@ -76,7 +76,7 @@
             <span class="link-note__body" id="note-typer-monkeytype-summary">Monkeytype is a free, open-source typing test. You can practise with words or quotes in different languages and track your speed and accuracy over time.</span>
           </span>
         </span> felt a bit sluggish on my laptop.</p>
-          <p>I liked the word lists and the way Monkeytype scored my tests, so I kept both. The part I wanted to play around with was the delay between pressing a key and seeing the letter on the screen.</p>
+          <p>I kept the word lists and scoring rules. What I wanted to play around with was the delay between pressing a key and seeing the letter appear.</p>
           <div class="project-actions">
             <a class="btn-primary" href="https://typer.plosca.ru" aria-label="Try typer at typer.plosca.ru">Try typer</a>
             <a href="https://github.com/tzekid/typer">View on GitHub ↗</a>
@@ -130,37 +130,66 @@
       <section class="chapter" id="latency">
         <h2>From keypress to screen</h2>
         <p>I alternated between typer v1 and monkeytype.com on the same laptop. The difference was 4.6 milliseconds. When I slowed the CPU down in Chrome, it grew to 17.3 milliseconds.</p>
-        <figure class="latency exhibit">
+        <figure class="latency exhibit wide">
           <fieldset class="switch"><legend>Chrome CPU speed</legend>
             <label><input type="radio" name="cpu" value="normal" checked /><span>Normal speed</span></label>
             <label><input type="radio" name="cpu" value="slow" /><span>4× slowdown</span></label>
           </fieldset>
-          <div class="latency-data" aria-live="polite" aria-atomic="true">
-            <div class="latency-row own">
-              <span>typer v1</span>
-              <strong><span class="normal">10.7</span><span class="slow">10.3</span> ms</strong>
-              <svg viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true">
-                <path class="track" d="M0 9H300" />
-                <path class="normal" d="M0 9H107" />
-                <path class="slow" d="M0 9H103" />
-                <path class="refresh" d="M166.67 0V18" />
-              </svg>
+          <div class="latency-pair" aria-live="polite" aria-atomic="true">
+            <div class="latency-data normal">
+              <h3>Normal speed</h3>
+              <div class="latency-row own">
+                <span>typer v1</span>
+                <strong>10.7 ms</strong>
+                <svg viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="track" d="M0 9H300" />
+                  <path d="M0 9H107" />
+                  <path class="refresh" d="M166.67 0V18" />
+                </svg>
+              </div>
+              <div class="latency-row other">
+                <span>Monkeytype</span>
+                <strong>15.3 ms</strong>
+                <svg viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="track" d="M0 9H300" />
+                  <path d="M0 9H153" />
+                  <path class="refresh" d="M166.67 0V18" />
+                </svg>
+              </div>
             </div>
-            <div class="latency-row other">
-              <span>Monkeytype</span>
-              <strong><span class="normal">15.3</span><span class="slow">27.6</span> ms</strong>
-              <svg viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true">
-                <path class="track" d="M0 9H300" />
-                <path class="normal" d="M0 9H153" />
-                <path class="slow" d="M0 9H276" />
-                <path class="refresh" d="M166.67 0V18" />
-              </svg>
+            <div class="latency-data slow">
+              <h3>4× CPU slowdown</h3>
+              <div class="latency-row own">
+                <span>typer v1</span>
+                <strong>10.3 ms</strong>
+                <svg viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="track" d="M0 9H300" />
+                  <path d="M0 9H103" />
+                  <path class="refresh" d="M166.67 0V18" />
+                </svg>
+              </div>
+              <div class="latency-row other">
+                <span>Monkeytype</span>
+                <strong>27.6 ms</strong>
+                <svg viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="track" d="M0 9H300" />
+                  <path d="M0 9H276" />
+                  <path class="refresh" d="M166.67 0V18" />
+                </svg>
+              </div>
             </div>
-            <p class="fine">The dotted line marks 16.7 ms, the time between two screen refreshes at 60 Hz.</p>
           </div>
-          <figcaption>Median time from a keypress to the first frame showing the letter. About 150 automated keystrokes per run on an Apple M1 with 16 GB of RAM, using headless Chrome 154 on 20 October 2026.</figcaption>
+          <figcaption>Median time from a keypress to the first frame showing the letter. The dotted line marks 16.7 ms, one refresh at 60 Hz. About 150 automated keystrokes per run on an Apple M1 with 16 GB of RAM in headless Chrome 154, 20 October 2026.</figcaption>
         </figure>
-        <p>I draw the text on a canvas. Each time I press a key I only need to <a href="https://github.com/tzekid/typer/blob/e10de3535ecf3c047ff75f5504777ad05c11c4b9/src/island/island.odin#L755-L825" class="copy-accent" data-previewable data-preview-note="note-typer-draw"
+        <p>I draw the text on a <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/canvas" class="copy-accent" data-previewable data-preview-note="note-typer-canvas"
+          aria-describedby="note-typer-canvas-summary">canvas</a><span id="note-typer-canvas" class="link-preview link-preview--note link-preview--source"
+          role="group" aria-labelledby="note-typer-canvas-title" hidden>
+          <span class="link-preview__surface">
+            <span class="link-note__meta">MDN Web Docs</span>
+            <span class="link-note__title"><a id="note-typer-canvas-title" href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/canvas">HTML canvas</a></span>
+            <span class="link-note__body" id="note-typer-canvas-summary">A canvas is an area of a web page where a program can draw text, images and graphics. The program can update a small part of the drawing at a time.</span>
+          </span>
+        </span>. Each time I press a key I only need to <a href="https://github.com/tzekid/typer/blob/e10de3535ecf3c047ff75f5504777ad05c11c4b9/src/island/island.odin#L755-L825" class="copy-accent" data-previewable data-preview-note="note-typer-draw"
           aria-describedby="note-typer-draw-summary">redraw the words that changed</a><span id="note-typer-draw" class="link-preview link-preview--note link-preview--source"
           role="group" aria-labelledby="note-typer-draw-title" hidden>
           <span class="link-preview__surface">
@@ -206,7 +235,9 @@
             <div class="run-text" aria-hidden="true"><span></span><em></em><span></span></div>
             <div class="run-controls">
               <button type="button" class="run-play">Play</button>
-              <input aria-label="Keystroke in the recorded test" type="range" min="0" value="0" />
+              <div class="run-track">
+                <input aria-label="Keystroke in the recorded test" type="range" min="0" value="0" />
+              </div>
               <span class="run-clock" aria-hidden="true">0.00 s</span>
             </div>
           </div>
@@ -216,7 +247,7 @@
               <img src="/projects/media/typer-run-light.webp" data-full="/projects/media/typer-run-light.webp" alt="The server scored the test at 84 words per minute and 98% accuracy. The chart marks one error between one and two seconds." width="2000" height="672" loading="lazy" decoding="async" />
             </picture>
           </a>
-          <figcaption>An automated ten-word test on a local copy of typer. The browser and the server both got 84 words per minute and 98% accuracy.</figcaption>
+          <figcaption>An automated ten-word test on a local copy of typer. The browser and the server both got 84 words per minute and 98% accuracy. Open the graph for a closer look.</figcaption>
         </figure>
         <p>The <a href="/projects/media/typer-run.tyr" download data-record>2,235-byte recording</a> contains 130 input events. It tells me the script typed an <em>i</em> in “hold” and deleted it 511 milliseconds later. That mistake is the red cross on the graph and counts towards <a href="https://github.com/tzekid/typer/blob/e10de3535ecf3c047ff75f5504777ad05c11c4b9/src/engine/stats.odin#L238-L254" class="copy-accent" data-previewable data-preview-note="note-typer-acc"
           aria-describedby="note-typer-acc-summary">accuracy</a><span id="note-typer-acc" class="link-preview link-preview--note link-preview--source"
@@ -241,7 +272,7 @@
           </a>
           <figcaption>In this sample profile, <em>m</em> was missed 19 times in 252 attempts. Open the full report to see the words and letter pairs as well.</figcaption>
         </figure>
-        <p>There’s no registration. When I finish my first test the server gives my browser a random name. I can change it and use a private link to take my history with me to another device.</p>
+        <p>After your first test you get a random name. You can change it and use a private link to take your history with you to another device.</p>
       </section>
 
       <section class="chapter" id="footprint">

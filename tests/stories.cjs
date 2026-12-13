@@ -87,9 +87,11 @@ async function visit(browser, options, js) {
         if (js) await inspectNotes();
 
         await open("typer");
+        const both = options.viewport.width > 800;
+        assert.equal(await page.locator(".latency .switch").isVisible(), !both);
         for (const [setting, own, other] of [["normal", "10.7", "15.3"], ["slow", "10.3", "27.6"]]) {
-            await choose("cpu", setting);
-            const values = await page.locator(".latency-row strong").allInnerTexts();
+            if (!both) await choose("cpu", setting);
+            const values = await page.locator(".latency-data." + setting + ":visible .latency-row strong").allInnerTexts();
             assert.deepEqual(values, [own + " ms", other + " ms"]);
         }
         const player = page.locator(".run-player");
@@ -177,6 +179,8 @@ async function visit(browser, options, js) {
             await inspectNotes();
         }
 
+        await open("cloudio");
+        await inspectNotes();
         assert.deepEqual(errors, []);
         console.log("PASS", browser.browserType().name(), options.viewport.width, js ? "with scripts" : "native controls");
     } finally { await context.close(); }

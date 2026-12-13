@@ -46,6 +46,8 @@
         let timer;
         const end = frames.length - 1;
         slider.max = String(end);
+        const mistake = frames.findIndex(frame => !target.startsWith(frame.input));
+        slider.parentElement.style.setProperty("--mistake", String(mistake / end));
         function pause() {
             clearTimeout(timer);
             timer = undefined;
