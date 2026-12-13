@@ -84,7 +84,7 @@
                 With free time on my hands these holidays I’ve decided that it
                 was about time to revamp my website. Learning to use an off the
                 shelf
-                <a href="https://www.staticgen.com/" data-previewable data-preview-note="note-staticgen" aria-describedby="note-staticgen">static site generator</a>
+                <a href="https://jamstack.org/generators/" data-previewable data-preview-note="note-staticgen" aria-describedby="note-staticgen">static site generator</a>
                 looked daunting, so I’ve decided to
                 <a href="https://en.wikipedia.org/wiki/Reinventing_the_wheel"
                      data-previewable data-preview-note="note-reinvent" aria-describedby="note-reinvent">build my own</a
@@ -108,7 +108,7 @@
                      data-previewable data-preview-note="note-kiss" aria-describedby="note-kiss">K.I.S.S.</a
                 >
                 and mainly use
-                <a href="https://pandoc.org/demos.html" data-previewable data-preview-note="note-pandoc" aria-describedby="note-pandoc"><code>pandoc</code>’s</a> markdown to html generation as a starting point. And it was
+                <a href="https://pandoc.org/" data-previewable data-preview-note="note-pandoc" aria-describedby="note-pandoc">Pandoc</a><span class="note-suffix">’s</span> markdown to html generation as a starting point. And it was
                 awesome.
             </p>
             <p>
@@ -203,51 +203,51 @@
     <script defer src="https://analytico.plosca.ru/t/full-rum.71b0e4113ce6.js" data-site="f180dfe3-2081-4cd5-b4b2-1999d5fae1b3" data-page-type="article" data-content-id="hello-world" data-release="plosca-2026-11-29"></script>
     <div id="note-staticgen" class="link-preview link-preview--note" role="tooltip" hidden>
         <div class="link-preview__surface">
-            <p class="link-note__meta">Jamstack · Directory</p>
-            <p class="link-note__title">What a generator does</p>
-            <p class="link-note__body">Write a page once in Markdown. A generator adds the menu and the rest of the layout, then saves an HTML file ready to serve.</p>
+            <p class="link-note__meta">Jamstack</p>
+            <p class="link-note__title">Static site generators</p>
+            <p class="link-note__body">A static site generator combines text, templates and images into a set of ready-to-serve web pages. This directory lists generators by programming language and template engine.</p>
         </div>
     </div>
     <div id="note-reinvent" class="link-preview link-preview--note" role="tooltip" hidden>
         <div class="link-preview__surface">
-            <p class="link-note__meta">Wikipedia · Reinventing the wheel</p>
-            <p class="link-note__title">What I ended up building</p>
-            <p class="link-note__body">Pandoc did the hard part. I still wrote scripts for the menu, the checkboxes and all the little things I wanted to look a certain way.</p>
+            <p class="link-note__meta">Wikipedia</p>
+            <p class="link-note__title">Reinventing the wheel</p>
+            <p class="link-note__body">Reinventing the wheel means building something from scratch when a working solution already exists.</p>
         </div>
     </div>
     <div id="note-kiss" class="link-preview link-preview--note" role="tooltip" hidden>
         <div class="link-preview__surface">
-            <p class="link-note__meta">Wikipedia · KISS</p>
-            <p class="link-note__title">Keep it simple, stupid</p>
-            <p class="link-note__body">One tool converted the article. A few shell scripts handled the rest. The server just needed to send you the finished file.</p>
+            <p class="link-note__meta">Wikipedia</p>
+            <p class="link-note__title">KISS principle</p>
+            <p class="link-note__body">Short for “keep it simple, stupid”. A design principle that favours the simplest solution that meets the requirements.</p>
         </div>
     </div>
     <div id="note-pandoc" class="link-preview link-preview--note" role="tooltip" hidden>
         <div class="link-preview__surface">
-            <p class="link-note__meta">Pandoc · Worked examples</p>
-            <p class="link-note__title">From Markdown to a web page</p>
-            <p class="link-note__body">Try <code>pandoc -s --toc post.md -o post.html</code>. The first flag makes a complete page. The second builds a table of contents from its headings.</p>
+            <p class="link-note__meta">pandoc.org</p>
+            <p class="link-note__title">Pandoc</p>
+            <p class="link-note__body">Pandoc is a free, open-source tool for converting documents between formats such as Markdown, HTML and Word. It can also produce PDFs and e-books.</p>
         </div>
     </div>
     <div id="note-streams" class="link-preview link-preview--note" role="tooltip" hidden>
         <div class="link-preview__surface">
-            <p class="link-note__meta">Luke Smith · Video</p>
-            <p class="link-note__title">What the pipe does</p>
-            <p class="link-note__body">The <code>|</code> in the script below feeds one command’s output straight into the next. With that change, building this site went from over ten seconds to about one.</p>
+            <p class="link-note__meta">YouTube · Luke Smith</p>
+            <p class="link-note__title">Shell streams</p>
+            <p class="link-note__body">A video about how Unix programs pass text to each other. A pipe connects the output of one command to the input of the next.</p>
         </div>
     </div>
     <div id="note-entr" class="link-preview link-preview--note" role="tooltip" hidden>
         <div class="link-preview__surface">
-            <p class="link-note__meta">entr · Manual</p>
-            <p class="link-note__title">What happens when I save?</p>
-            <p class="link-note__body">The list on the left of <code>|</code> tells <code>entr</code> which files to watch. Saving any one of them runs the build again.</p>
+            <p class="link-note__meta">eradman.com · Manual</p>
+            <p class="link-note__title">entr</p>
+            <p class="link-note__body">A command-line tool that runs a command whenever one of the files it watches changes. It can rebuild a site or rerun tests as soon as you save a file.</p>
         </div>
     </div>
     <div id="note-wc" class="link-preview link-preview--note" role="tooltip" hidden>
         <div class="link-preview__surface">
-            <p class="link-note__meta">Wikipedia · Word count</p>
-            <p class="link-note__title">How long will this take to read?</p>
-            <p class="link-note__body">Say <code>wc -w</code> counts 600 words. At 200 words a minute that’s a three-minute read. It gets less useful when half the article is code.</p>
+            <p class="link-note__meta">Wikipedia · Unix</p>
+            <p class="link-note__title">wc</p>
+            <p class="link-note__body">A Unix utility that counts lines, words and bytes in a file or a stream of text. Its name is short for “word count”.</p>
         </div>
     </div>
 </body>

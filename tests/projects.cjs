@@ -133,13 +133,13 @@ async function visitProjects(browser, options) {
                     assert.equal(prose.x + prose.width / 2, gallery.x + gallery.width / 2);
                 }
                 for (const [label, href] of [
-                    ['Plausible', 'https://github.com/plausible/community-edition/blob/v3.0.1/compose.yml'],
+                    ['Plausible', 'https://plausible.io/'],
                     ['order number', 'https://github.com/tzekid/analytico/blob/99b8f13755e175c95aab6011e8b4979cc30e4132/src/web/customers.zig#L29-L50'],
                     ['work on the whole group', 'https://github.com/tzekid/analytico/commit/3d129a0985b835d3803fe54ea1563e2a421e0deb'],
                     ['load test', 'https://github.com/tzekid/analytico/blob/99b8f13755e175c95aab6011e8b4979cc30e4132/tests/load.mjs#L52-L89'],
-                    ['Zig', 'https://ziglang.org/learn/overview/'],
-                    ['SQLite', 'https://www.sqlite.org/wal.html#concurrency'],
-                    ['SwiftUI', 'https://github.com/tzekid/analytico/tree/master/clients/apple'],
+                    ['Zig', 'https://ziglang.org/'],
+                    ['SQLite', 'https://www.sqlite.org/about.html'],
+                    ['SwiftUI', 'https://developer.apple.com/documentation/swiftui'],
                     ['Sketch', 'https://www.sketch.com/'],
                     ['server-side rendering', 'https://developer.mozilla.org/en-US/docs/Glossary/SSR'],
                     ['AnalyticoKit', 'https://github.com/tzekid/analytico/tree/master/clients/apple/Packages/AnalyticoKit'],
@@ -155,7 +155,7 @@ async function visitProjects(browser, options) {
                     if (!options.hasTouch) {
                         await reference.hover();
                         await note.waitFor({ state: 'visible' });
-                        assert.ok(await note.locator(".link-note__detail").isVisible(), label + " has a concrete example");
+                        assert.ok(await note.locator(".link-note__meta").isVisible(), label + " names its source");
                         assert.ok((await note.locator(".link-note__body").innerText()).length > 30);
                         await page.keyboard.press('Escape');
                         await note.waitFor({ state: 'hidden' });
@@ -309,10 +309,10 @@ async function visitSlowReport(browser) {
             await short.route('https://analytico.plosca.ru/**', route => route.abort());
             const shortPage = await short.newPage();
             await shortPage.goto(base + '/projects/analytico');
-            const sketch = shortPage.getByRole('link', { name: 'Sketch', exact: true });
-            await sketch.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
-            await sketch.hover();
-            const note = shortPage.locator('#note-analytico-sketch');
+            const order = shortPage.getByRole('link', { name: 'order number', exact: true });
+            await order.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+            await order.hover();
+            const note = shortPage.locator('#note-analytico-order');
             await note.waitFor({ state: 'visible' });
             assert.equal(await note.getAttribute('data-compact'), 'true');
             const detail = note.locator('.link-note__detail');

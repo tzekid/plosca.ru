@@ -1233,11 +1233,12 @@ article a[href$=".pdf"]:not(.btn-primary, .btn-secondary, .btn-outline, [downloa
   }
 }
 /* Reader notes. The destination itself is always an ordinary link. */
-:root[data-js] .project-page a[data-preview-note] {
+article a[data-preview-note][href^="http"]::after { display: none; }
+:root[data-js] :is(.project-page, article) a[data-preview-note] {
   text-decoration: underline dotted;
   text-underline-offset: .21em;
 }
-:root[data-js] .project-page a[data-preview-note]:is(:focus-visible, :hover) {
+:root[data-js] :is(.project-page, article) a[data-preview-note]:is(:focus-visible, :hover) {
   text-decoration-style: solid;
 }
 .note-toggle { display: none; }
@@ -1261,7 +1262,6 @@ article a[href$=".pdf"]:not(.btn-primary, .btn-secondary, .btn-outline, [downloa
   }
   .note-toggle:active { background: var(--color-inline-code-bg); }
   .writing-copy .note-toggle { align-self: center; margin-inline-start: -.75rem; }
-  article a[data-preview-note][href^="http"]::after { display: none; }
 }
 .note-sheet {
   width: min(28rem, calc(100vw - 1.25rem));
@@ -1280,6 +1280,17 @@ article a[href$=".pdf"]:not(.btn-primary, .btn-secondary, .btn-outline, [downloa
 }
 html:has(.note-sheet[open]) { overflow: hidden; }
 .note-sheet::backdrop { background: rgb(0 0 0 / 40%); }
+@media (max-width: 34rem) {
+  .note-sheet {
+    width: 100%;
+    margin: auto 0 0;
+    border-radius: 1rem 1rem 0 0;
+    padding-bottom: max(1.35rem, env(safe-area-inset-bottom));
+  }
+}
+@media (max-height: 28rem) {
+  .link-preview--note[data-compact] .link-preview__surface { padding: .6rem .85rem; }
+}
 .note-sheet > button {
   position: absolute;
   z-index: 1;
@@ -1331,8 +1342,25 @@ html:has(.note-sheet[open]) { overflow: hidden; }
   text-underline-offset: .19em;
 }
 .link-note__title a:hover { text-decoration-color: currentColor; }
-.link-note__title a::after { content: "\a0↗" / ""; font: .9em var(--font-sans); }
-.link-note__title a[href^="/"]::after { content: "\a0→" / ""; }
+.link-note__title a::after {
+  content: "" / "";
+  display: inline-block;
+  vertical-align: .04em;
+  margin-left: .35em;
+  width: .66em;
+  height: .66em;
+  background: linear-gradient(-45deg, transparent 44%, currentColor 45% 55%, transparent 56%);
+  border-block-start: 1.5px solid;
+  border-inline-end: 1.5px solid;
+  box-sizing: border-box;
+}
+.link-note__title a[href^="/"]::after {
+  height: .47em;
+  width: .47em;
+  transform: rotate(45deg);
+  background: none;
+  vertical-align: .09em;
+}
 :is(.note-sheet, .link-preview--source) :is(.link-preview__surface, .link-note__meta, .link-note__title, .link-note__body, .link-note__detail) {
   display: block;
   text-align: left;

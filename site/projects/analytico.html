@@ -66,14 +66,13 @@
       <header class="essay-lead atlas-hero">
         <div>
           <h1 class="page-heading">Analytico</h1>
-          <p class="opener">I got annoyed at <a href="https://github.com/plausible/community-edition/blob/v3.0.1/compose.yml" class="copy-accent" data-previewable data-preview-note="note-analytico-plausible"
+          <p class="opener">I got annoyed at <a href="https://plausible.io/" class="copy-accent" data-previewable data-preview-note="note-analytico-plausible"
           aria-describedby="note-analytico-plausible-summary">Plausible</a><span id="note-analytico-plausible" class="link-preview link-preview--note link-preview--source"
           role="group" aria-labelledby="note-analytico-plausible-title" hidden>
           <span class="link-preview__surface">
-            <span class="link-note__meta">Plausible · Community Edition</span>
-            <span class="link-note__title"><a id="note-analytico-plausible-title" href="https://github.com/plausible/community-edition/blob/v3.0.1/compose.yml">Running Plausible yourself</a></span>
-            <span class="link-note__body" id="note-analytico-plausible-summary">I ran Plausible on my own server. Its standard setup includes PostgreSQL and ClickHouse alongside the app.</span>
-            <span class="link-note__detail">The gigabyte was what I saw on my installation. Your numbers will depend on the setup and the traffic.</span>
+            <span class="link-note__meta">plausible.io</span>
+            <span class="link-note__title"><a id="note-analytico-plausible-title" href="https://plausible.io/">Plausible Analytics</a></span>
+            <span class="link-note__body" id="note-analytico-plausible-summary">Plausible is an open-source web analytics tool. It shows where visitors come from and which pages they read without using cookies. You can run it on your own server or use Plausible’s hosted service.</span>
           </span>
         </span> using over a gigabyte of RAM on my server, so I wrote my own web analytics tool in Zig.</p>
           <p>I use it on this site to see how people find me, which projects they look at and whether anyone actually reads what I write.</p>
@@ -130,9 +129,9 @@
           aria-describedby="note-analytico-order-summary">order number</a><span id="note-analytico-order" class="link-preview link-preview--note link-preview--source"
           role="group" aria-labelledby="note-analytico-order-title" hidden>
           <span class="link-preview__surface">
-            <span class="link-note__meta">Source · Revenue reports</span>
-            <span class="link-note__title"><a id="note-analytico-order-title" href="https://github.com/tzekid/analytico/blob/99b8f13755e175c95aab6011e8b4979cc30e4132/src/web/customers.zig#L29-L50">One purchase, two messages</a></span>
-            <span class="link-note__body" id="note-analytico-order-summary">The browser often knows which visit led to the purchase. The shop knows how much the customer paid. Analytico uses the order number to keep both pieces of information.</span>
+            <span class="link-note__meta">GitHub · customers.zig</span>
+            <span class="link-note__title"><a id="note-analytico-order-title" href="https://github.com/tzekid/analytico/blob/99b8f13755e175c95aab6011e8b4979cc30e4132/src/web/customers.zig#L29-L50">Matching purchases</a></span>
+            <span class="link-note__body" id="note-analytico-order-summary">An order number links the price confirmed by the shop to the visit recorded by the browser.</span>
             <span class="link-note__detail">Browser &nbsp; · &nbsp; Order 42, newsletter<br>Shop &nbsp; · &nbsp; Order 42, €35<br><strong>One order &nbsp; · &nbsp; €35 from the newsletter</strong></span>
           </span>
         </span>. I take the amount from the shop and can still credit the newsletter that brought the customer there in the first place.</p>
@@ -167,23 +166,21 @@
 
       <section class="chapter" id="architecture">
         <h2>One program, two databases</h2>
-        <p>I like <a href="https://ziglang.org/learn/overview/" class="copy-accent" data-previewable data-preview-note="note-analytico-zig"
+        <p>I like <a href="https://ziglang.org/" class="copy-accent" data-previewable data-preview-note="note-analytico-zig"
           aria-describedby="note-analytico-zig-summary">Zig</a><span id="note-analytico-zig" class="link-preview link-preview--note link-preview--source"
           role="group" aria-labelledby="note-analytico-zig-title" hidden>
           <span class="link-preview__surface">
-            <span class="link-note__meta">Zig · Language overview</span>
-            <span class="link-note__title"><a id="note-analytico-zig-title" href="https://ziglang.org/learn/overview/">Memory allocation in Zig</a></span>
-            <span class="link-note__body" id="note-analytico-zig-summary">Functions that need extra memory can take an allocator as an argument. For a web request I can keep temporary work together and release it in one go.</span>
-            <span class="link-note__detail">Analytico builds the collector, web server and command-line tools into the same executable.</span>
+            <span class="link-note__meta">ziglang.org</span>
+            <span class="link-note__title"><a id="note-analytico-zig-title" href="https://ziglang.org/">Zig</a></span>
+            <span class="link-note__body" id="note-analytico-zig-summary">Zig is a programming language for building software that needs close control over memory and performance. It can also compile C code and use existing C libraries.</span>
           </span>
-        </span> for how much control I have over where the memory goes. I kept it old school and bundled the web assets, the sign-in libraries and <a href="https://www.sqlite.org/wal.html#concurrency" class="copy-accent" data-previewable data-preview-note="note-analytico-sqlite"
+        </span> for how much control I have over where the memory goes. I kept it old school and bundled the web assets, the sign-in libraries and <a href="https://www.sqlite.org/about.html" class="copy-accent" data-previewable data-preview-note="note-analytico-sqlite"
           aria-describedby="note-analytico-sqlite-summary">SQLite</a><span id="note-analytico-sqlite" class="link-preview link-preview--note link-preview--source"
           role="group" aria-labelledby="note-analytico-sqlite-title" hidden>
           <span class="link-preview__surface">
-            <span class="link-note__meta">SQLite · Write-ahead logging</span>
-            <span class="link-note__title"><a id="note-analytico-sqlite-title" href="https://www.sqlite.org/wal.html#concurrency">Why use two files?</a></span>
-            <span class="link-note__body" id="note-analytico-sqlite-summary">Readers can keep reading while a change is being written. Within one database the writers still take turns.</span>
-            <span class="link-note__detail"><strong>Page views + orders</strong> &nbsp; · &nbsp; One writer<br><strong>Recordings</strong> &nbsp; · &nbsp; A separate writer</span>
+            <span class="link-note__meta">sqlite.org</span>
+            <span class="link-note__title"><a id="note-analytico-sqlite-title" href="https://www.sqlite.org/about.html">SQLite</a></span>
+            <span class="link-note__body" id="note-analytico-sqlite-summary">SQLite is a database engine that runs inside an application. It stores a whole database in a single file, so there’s no separate database server to install or manage.</span>
           </span>
         </span> into a single executable. Deploying a new version is pretty straightforward.</p>
         <p>Recordings are much larger than page views and I want to be able to throw them away sooner. With a separate database I can save an order while a recording is still being written.</p>
@@ -278,9 +275,9 @@
           aria-describedby="note-analytico-people-summary">work on the whole group</a><span id="note-analytico-people" class="link-preview link-preview--note link-preview--source"
           role="group" aria-labelledby="note-analytico-people-title" hidden>
           <span class="link-preview__surface">
-            <span class="link-note__meta">Code change · 7 October 2026</span>
-            <span class="link-note__title"><a id="note-analytico-people-title" href="https://github.com/tzekid/analytico/commit/3d129a0985b835d3803fe54ea1563e2a421e0deb">The People query</a></span>
-            <span class="link-note__body" id="note-analytico-people-summary">The query picks the 2,000 most recently active people in the period, groups their devices and calculates each measure with an indexed join.</span>
+            <span class="link-note__meta">GitHub · 7 October 2026</span>
+            <span class="link-note__title"><a id="note-analytico-people-title" href="https://github.com/tzekid/analytico/commit/3d129a0985b835d3803fe54ea1563e2a421e0deb">Analytico report fixes</a></span>
+            <span class="link-note__body" id="note-analytico-people-summary">This change groups the most recently active visitors first, then calculates revenue, visits and errors for the group. It also fixes orders that were counted twice.</span>
             <span class="link-note__detail"><strong>People report</strong> &nbsp; · &nbsp; Over 2 minutes to 904 ms</span>
           </span>
         </span>. It came down to just under a second.</p>
@@ -299,9 +296,9 @@
           aria-describedby="note-analytico-load-summary">load test</a><span id="note-analytico-load" class="link-preview link-preview--note link-preview--source"
           role="group" aria-labelledby="note-analytico-load-title" hidden>
           <span class="link-preview__surface">
-            <span class="link-note__meta">Test source · Local HTTP</span>
-            <span class="link-note__title"><a id="note-analytico-load-title" href="https://github.com/tzekid/analytico/blob/99b8f13755e175c95aab6011e8b4979cc30e4132/tests/load.mjs#L52-L89">What counts as one batch?</a></span>
-            <span class="link-note__body" id="note-analytico-load-summary">Each client sends a page view and its summary together, waits for the reply, then sends the next pair. The test starts with a fresh database on the same machine.</span>
+            <span class="link-note__meta">GitHub · load.mjs</span>
+            <span class="link-note__title"><a id="note-analytico-load-title" href="https://github.com/tzekid/analytico/blob/99b8f13755e175c95aab6011e8b4979cc30e4132/tests/load.mjs#L52-L89">Analytico load test</a></span>
+            <span class="link-note__body" id="note-analytico-load-summary">The test measures how many visits the server can save while 32 clients send data at the same time. Each batch contains a page view and a summary.</span>
             <span class="link-note__detail">32 clients &nbsp; · &nbsp; 20 seconds<br>Median response time &nbsp; · &nbsp; 17–21 ms</span>
           </span>
         </span>, the same machine accepted between 1,400 and 1,700 batches a second.</p>
@@ -309,23 +306,21 @@
 
       <section class="chapter">
         <h2 id="cross-platform">On the web, Mac and iPhone</h2>
-        <p>I didn’t need native apps, but it sounded like a fun challenge. I use <a href="https://github.com/tzekid/analytico/tree/master/clients/apple" class="copy-accent" data-previewable data-preview-note="note-analytico-swiftui"
+        <p>I didn’t need native apps, but it sounded like a fun challenge. I use <a href="https://developer.apple.com/documentation/swiftui" class="copy-accent" data-previewable data-preview-note="note-analytico-swiftui"
           aria-describedby="note-analytico-swiftui-summary">SwiftUI</a><span id="note-analytico-swiftui" class="link-preview link-preview--note link-preview--source"
           role="group" aria-labelledby="note-analytico-swiftui-title" hidden>
           <span class="link-preview__surface">
-            <span class="link-note__meta">Apple apps · Source</span>
-            <span class="link-note__title"><a id="note-analytico-swiftui-title" href="https://github.com/tzekid/analytico/tree/master/clients/apple">One interface for Mac and iPhone</a></span>
-            <span class="link-note__body" id="note-analytico-swiftui-summary">The wide Mac window has room for a sidebar and all four totals in one row. On the phone, the same totals fit two to a row with navigation at the bottom.</span>
-            <span class="link-note__detail">The two screenshots show the same 30 days of demo traffic.</span>
+            <span class="link-note__meta">Apple Developer</span>
+            <span class="link-note__title"><a id="note-analytico-swiftui-title" href="https://developer.apple.com/documentation/swiftui">SwiftUI</a></span>
+            <span class="link-note__body" id="note-analytico-swiftui-summary">SwiftUI is Apple’s framework for building app interfaces in Swift. It provides controls, layouts and animations for the iPhone, iPad, Mac, Apple Watch and other Apple devices.</span>
           </span>
         </span> for both, and I work out the layout in <a href="https://www.sketch.com/" class="copy-accent" data-previewable data-preview-note="note-analytico-sketch"
           aria-describedby="note-analytico-sketch-summary">Sketch</a><span id="note-analytico-sketch" class="link-preview link-preview--note link-preview--source"
           role="group" aria-labelledby="note-analytico-sketch-title" hidden>
           <span class="link-preview__surface">
-            <span class="link-note__meta">Design · Sketch</span>
-            <span class="link-note__title"><a id="note-analytico-sketch-title" href="https://www.sketch.com/">From a mockup to the apps</a></span>
-            <span class="link-note__body" id="note-analytico-sketch-summary">I iterate on the same report at desktop and phone sizes in Sketch.</span>
-            <span class="link-note__detail">On the phone, the graph uses fewer date labels so the plot can keep its full width.</span>
+            <span class="link-note__meta">sketch.com</span>
+            <span class="link-note__title"><a id="note-analytico-sketch-title" href="https://www.sketch.com/">Sketch</a></span>
+            <span class="link-note__body" id="note-analytico-sketch-summary">Sketch is a design app for Mac. Designers use it to draw interfaces, build interactive prototypes and share designs with developers.</span>
           </span>
         </span> before using GPT to help carry the changes over to the web and Apple apps.</p>
         <div class="native-gallery wide">
@@ -369,19 +364,17 @@
           aria-describedby="note-analytico-ssr-summary">server-side rendering</a><span id="note-analytico-ssr" class="link-preview link-preview--note link-preview--source"
           role="group" aria-labelledby="note-analytico-ssr-title" hidden>
           <span class="link-preview__surface">
-            <span class="link-note__meta">Web · HTML</span>
-            <span class="link-note__title"><a id="note-analytico-ssr-title" href="https://developer.mozilla.org/en-US/docs/Glossary/SSR">The first page of a report</a></span>
-            <span class="link-note__body" id="note-analytico-ssr-summary">The server sends the figures and the chart in the HTML. The browser can show the report immediately, even with JavaScript off.</span>
-            <span class="link-note__detail">JavaScript adds things like the crosshair you move along the chart.</span>
+            <span class="link-note__meta">MDN Web Docs</span>
+            <span class="link-note__title"><a id="note-analytico-ssr-title" href="https://developer.mozilla.org/en-US/docs/Glossary/SSR">Server-side rendering</a></span>
+            <span class="link-note__body" id="note-analytico-ssr-summary">With server-side rendering, the server builds a page’s HTML before sending it to the browser. The browser can show the content as soon as it arrives.</span>
           </span>
         </span> on the web. Both Apple apps use <a href="https://github.com/tzekid/analytico/tree/master/clients/apple/Packages/AnalyticoKit" class="copy-accent" data-previewable data-preview-note="note-analytico-analytico-kit"
           aria-describedby="note-analytico-analytico-kit-summary">AnalyticoKit</a><span id="note-analytico-analytico-kit" class="link-preview link-preview--note link-preview--source"
           role="group" aria-labelledby="note-analytico-analytico-kit-title" hidden>
           <span class="link-preview__surface">
-            <span class="link-note__meta">Shared Swift package</span>
-            <span class="link-note__title"><a id="note-analytico-analytico-kit-title" href="https://github.com/tzekid/analytico/tree/master/clients/apple/Packages/AnalyticoKit">From the server to Swift</a></span>
-            <span class="link-note__body" id="note-analytico-analytico-kit-summary">The server calls the field <code>page_views</code>. Both apps use the same Swift code to turn that into today’s page count.</span>
-            <span class="link-note__detail"><code>case pageViews = "page_views"</code></span>
+            <span class="link-note__meta">GitHub · tzekid/analytico</span>
+            <span class="link-note__title"><a id="note-analytico-analytico-kit-title" href="https://github.com/tzekid/analytico/tree/master/clients/apple/Packages/AnalyticoKit">AnalyticoKit</a></span>
+            <span class="link-note__body" id="note-analytico-analytico-kit-summary">AnalyticoKit is a Swift library shared by the Mac and iPhone apps. It handles sign-in, requests reports and translates responses into data both apps can use.</span>
           </span>
         </span> to fetch and read the same reports as JSON.</p>
         <table class="footprint" aria-label="Mac and iPhone executable sizes and demo RAM">
@@ -413,10 +406,9 @@
           aria-describedby="note-analytico-passkeys-summary">passkeys</a><span id="note-analytico-passkeys" class="link-preview link-preview--note link-preview--source"
           role="group" aria-labelledby="note-analytico-passkeys-title" hidden>
           <span class="link-preview__surface">
-            <span class="link-note__meta">FIDO Alliance · Passkeys</span>
-            <span class="link-note__title"><a id="note-analytico-passkeys-title" href="https://fidoalliance.org/passkeys/">What reaches the server</a></span>
-            <span class="link-note__body" id="note-analytico-passkeys-summary">Face ID or Touch ID approves the sign-in on your device. Analytico gets a signed response it can verify, without receiving your face or fingerprint.</span>
-            <span class="link-note__detail">You can also use a device PIN or a security key.</span>
+            <span class="link-note__meta">FIDO Alliance</span>
+            <span class="link-note__title"><a id="note-analytico-passkeys-title" href="https://fidoalliance.org/passkeys/">Passkeys</a></span>
+            <span class="link-note__body" id="note-analytico-passkeys-summary">A passkey lets you sign in to a website or app without a password. You unlock it with your fingerprint, face or device PIN. Your fingerprint and face data stay on your device.</span>
           </span>
         </span>. I particularly like being able to sign in with Touch ID on my Mac or Face ID on my phone.</p>
             <p>The apps use the system browser to sign in, store their tokens in Keychain and let me revoke access for an individual device.</p>

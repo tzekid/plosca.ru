@@ -418,8 +418,10 @@ async function runDesktopJourneys(browser, engineName) {
         await tabCtx.close();
     }
 
-    // Natural 640x900 wrap on "static site generator": hover line 1 -> opens above with uninterrupted 920ms bridge pause & clickable line 2.
-    const wrapCtx = await browser.newContext({ viewport: { width: 640, height: 900 } });
+    // Natural two-line wrap on "static site generator": hover line 1 -> opens above with uninterrupted 920ms bridge pause & clickable line 2.
+    // The two engines break text at different widths with the site fonts.
+    const width = engineName === "webkit" ? 670 : 630;
+    const wrapCtx = await browser.newContext({ viewport: { width, height: 900 } });
     await wrapCtx.route("https://analytico.plosca.ru/**", route => route.abort());
     try {
         const page = await wrapCtx.newPage();
@@ -432,7 +434,7 @@ async function runDesktopJourneys(browser, engineName) {
                 left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height,
             }))
         );
-        assert.ok(rects.length >= 2, `Expected natural wrap at 640x900, got ${rects.length} rects`);
+        assert.ok(rects.length >= 2, `Expected natural wrap at ${width}x900, got ${rects.length} rects`);
         const line1 = rects[0];
         const line2 = rects[rects.length - 1];
         await page.mouse.move(line1.left + line1.width / 2, line1.top + line1.height / 2);
@@ -449,7 +451,7 @@ async function runDesktopJourneys(browser, engineName) {
         });
         await page.mouse.click(line2.left + line2.width / 2, line2.top + line2.height / 2);
         assert.equal(await page.evaluate(() => window._natWrapLine2Clicked), true, "Clicking wrapped line 2 must still activate link");
-        console.log(`PASS ${engineName} 640x900 natural wrap opens above line 1, survives 920ms bridge pause, and keeps line 2 clickable`);
+        console.log(`PASS ${engineName} ${width}x900 natural wrap opens above line 1, survives 920ms bridge pause, and keeps line 2 clickable`);
     } finally {
         await wrapCtx.close();
     }
@@ -497,10 +499,10 @@ async function runDesktopJourneys(browser, engineName) {
         assert.equal(await note.isVisible(), false, "Touch pointer must not trigger hover notes");
         // A separate control reveals the source. It must not consume the
         // first tap on the link, change the scroll position or lose focus.
-        for (const [path, id] of [["/hello_world", "pandoc"], ["/", "xvid"], ["/projects/analytico", "analytico-sqlite"]]) {
+        for (const [path, id] of [["/hello_world", "pandoc"], ["/projects/analytico", "analytico-plausible"], ["/", "xvid"], ["/projects/analytico", "analytico-sqlite"]]) {
             await page.goto(baseURL + path);
             const original = page.locator(`a[data-preview-note="note-${id}"]`);
-            const toggle = page.locator(`a[data-preview-note="note-${id}"] + .note-toggle`);
+            const toggle = page.locator(`a[data-preview-note="note-${id}"] ~ .note-toggle`);
             await original.evaluate(el => el.scrollIntoView({ block: "center" }));
             const before = await page.evaluate(() => scrollY);
             await toggle.tap();
@@ -508,6 +510,12 @@ async function runDesktopJourneys(browser, engineName) {
             await sheet.waitFor();
             assert.equal(await sheet.locator(".link-note__title a").getAttribute("href"), await original.getAttribute("href"));
             assert(await sheet.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+            if (id === "pandoc" || id === "analytico-plausible") {
+                const pandoc = id === "pandoc";
+                assert.equal(await original.getAttribute("href"), pandoc ? "https://pandoc.org/" : "https://plausible.io/");
+                assert.match(await sheet.locator(".link-note__body").innerText(), pandoc ? /converting documents/ : /web analytics tool/);
+                assert.equal(await sheet.locator("code, .link-note__detail").count(), 0);
+            }
             await sheet.getByRole("button", { name: "Close preview" }).tap();
             assert(!await sheet.isVisible());
             assert(Math.abs(await page.evaluate(() => scrollY) - before) < 3);

@@ -747,8 +747,11 @@
             if (link.closest("p")) {
                 const pair = document.createElement("span");
                 pair.className = "note-pair";
+                const suffix = link.nextElementSibling;
                 link.before(pair);
-                pair.append(link, toggle);
+                pair.append(link);
+                if (suffix?.matches(".note-suffix")) pair.append(suffix);
+                pair.append(toggle);
             } else link.after(toggle);
             toggle.onclick = () => {
                 hide(true);
