@@ -360,9 +360,17 @@ img {
 }
 .home-role { font: 400 clamp(1.05rem, 1.6vw, 1.35rem)/1.45 var(--font-display); margin: 0 0 1rem; }
 .home-role span, .home-interest { font: 400 1.02rem/1.55 var(--font-sans); color: var(--color-ink-soft); }
-.home-interest { margin: 0; }
-.home-contact { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; align-items: baseline; justify-content: center; margin-top: 1.3rem; }
+.home-interest { max-width: 25rem; margin: 0 auto; text-wrap: balance; }
+.home-contact, .home-contact span {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(.65rem, 3vw, 1rem);
+  align-items: baseline;
+  justify-content: center;
+}
+.home-contact { margin-top: 1.3rem; }
 .home-contact a {
+  min-height: 24px;
   text-decoration-line: underline;
   text-decoration-color: currentColor;
   text-decoration-thickness: 1px;
@@ -410,7 +418,12 @@ img {
 .work-index li { display: grid; }
 .work-index a, .software-title, .writing-title { font: 400 1.16rem/1.45 var(--font-display); }
 .work-index a { display: grid; align-content: center; min-height: 44px; padding: .25rem 0; text-decoration: none; }
-.work-index .work-name { font: inherit; color: var(--color-brand); text-decoration-thickness: 1px; text-underline-offset: .22em; }
+.work-index .work-name {
+  font: inherit;
+  color: var(--color-brand);
+  text-decoration: underline 1px var(--color-brand-border);
+  text-underline-offset: .2em;
+}
 .work-index .work-employer, .writing-entry time { font-family: var(--font-sans); font-size: .9rem; line-height: 1.55; color: var(--color-ink-muted); }
 
 .software-grid {
@@ -472,10 +485,7 @@ img {
   text-decoration-thickness: 1px;
   text-underline-offset: .22em;
 }
-.writing-premise {
-  font: 400 .96rem/1.5 var(--font-sans);
-  color: var(--color-ink-soft);
-}
+.software-summary a { text-decoration: underline; text-underline-offset: .16em; }
 .writing-entry time { white-space: nowrap; }
 .about-page > #title-block-header { max-width: 44rem; }
 .section-head-split {
@@ -583,7 +593,6 @@ img {
 .timeline-panel .timeline-project p:not(.timeline-project-stack) { font-size: 1rem; line-height: 1.65; }
 .timeline-project[id]:target {
   padding: .8rem .9rem .9rem 1.15rem;
-  scroll-margin-top: 0;
   background: var(--color-paper);
 }
 
@@ -609,14 +618,21 @@ img {
   text-decoration: none;
 }
 .project-permalink:hover, .project-permalink:focus-visible { color: var(--color-brand-dark); text-decoration: underline; }
-@media (pointer: coarse) { .project-permalink { min-width: 44px; min-height: 44px; } }
+@media (pointer: coarse) {
+  .timeline-project { --permalink-size: 44px; }
+  .project-permalink { min-width: var(--permalink-size); min-height: var(--permalink-size); }
+  /* The touch target sets the baseline of the adjacent project heading. */
+  .timeline-project:not(:target, :focus)::before {
+    top: calc((max(var(--permalink-size), 1.35em) - var(--project-dot)) / 2);
+  }
+}
 .context-role { display: block; }
 article:not(.about-page) p a:not(.up-btn) { text-decoration: underline; text-underline-offset: .18em; }
 .experience-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .35rem 1rem; }
 .experience-heading button { font: inherit; font-size: .94rem; color: var(--color-brand-dark); background: transparent; border: 0; padding: .45rem .2rem; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
 .experience-heading button:focus-visible { outline: 2px solid var(--color-brand-dark); outline-offset: 2px; }
 .work-index .work-description { font: 400 .96rem/1.5 var(--font-sans); color: var(--color-ink); }
-.work-index .work-employer { margin-top: .15rem; }
+.work-index .work-employer { margin-top: .15rem; text-wrap: balance; }
 @media (pointer: coarse) { .experience-heading button { min-height: 44px; } }
 
 /* A whole job row is one link. Only its title carries the interactive underline. */
@@ -624,8 +640,8 @@ article:not(.about-page) p a:not(.up-btn) { text-decoration: underline; text-und
   text-decoration-thickness: 1px;
   text-underline-offset: .22em;
 }
-:is(.section-bar, .software-head, .writing-entry) a:focus-visible,
-.work-index a:focus-visible .work-name { text-decoration-line: underline; }
+:is(.section-bar, .software-head, .writing-entry) a:focus-visible { text-decoration-line: underline; }
+.work-index a:focus-visible .work-name { text-decoration-color: currentColor; }
 @media (min-width: 741px) {
   .software-card:nth-child(n + 3) {
     padding-top: 1.35rem;
@@ -660,6 +676,10 @@ article:not(.about-page) p a:not(.up-btn) { text-decoration: underline; text-und
   color: var(--color-brand);
   text-wrap: balance;
   overflow-wrap: anywhere;
+}
+:is(.article-with-summary, .prose-page) .title {
+  font: 400 clamp(2.4rem, 4.4vw, 3.65rem)/1.15 var(--font-display);
+  letter-spacing: -.025em;
 }
 .title {
   margin-inline: auto;
@@ -1268,11 +1288,8 @@ article a[data-preview-note][href^="http"]::after { display: none; }
     vertical-align: middle;
     display: inline-grid;
     place-items: center;
-    width: 1.65rem;
-    height: 1.65rem;
-    min-width: 25px;
-    min-height: 25px;
-    margin: -.17em 0 -.1em;
+    width: 44px;
+    height: 44px;
     padding: 0;
     border: 0;
     color: var(--color-brand);
@@ -1280,10 +1297,17 @@ article a[data-preview-note][href^="http"]::after { display: none; }
     border-radius: 50%;
     cursor: pointer;
   }
-  .note-pair .note-toggle { color: color-mix(in srgb, var(--color-ink-muted) 70%, var(--color-brand)); }
+  /* Leave the adjacent link and the lines above and below independently tappable. */
+  .note-pair .note-toggle {
+    width: max(34px, 2em);
+    height: max(28px, 1.55em);
+    margin-block: -.18em -.1em;
+    color: color-mix(in srgb, var(--color-ink-muted) 70%, var(--color-brand));
+  }
   .note-pair .note-toggle svg { width: .96rem; height: .96rem; max-width: 20px; max-height: 20px; }
   .note-toggle:active { background: var(--color-inline-code-bg); color: var(--color-brand); }
-  .writing-copy .note-toggle { align-self: center; margin-inline-start: -.75rem; }
+  .software-head .note-toggle { margin-inline: -1rem auto; align-self: center; }
+  .writing-copy .note-toggle { align-self: center; margin-inline-start: -.9rem; }
 }
 .note-sheet {
   width: min(28rem, calc(100vw - 1.25rem));
@@ -1925,6 +1949,7 @@ nav#TOC::before {
   outline: 2px solid var(--color-brand);
   outline-offset: 2px;
 }
+.prose-page :is(h2,h3) { text-wrap: balance; }
 .prose-page > .contents-return {
   align-self: start;
   display: inline-flex;
@@ -2318,13 +2343,13 @@ nav#TOC::before {
     --timeline-header-padding: 1.25rem;
     --timeline-content-start: 2.25rem;
     --timeline-axis: 1.125rem;
-    --timeline-marker-band: 1.5rem;
   }
   .timeline-summary {
     min-height: 0;
     grid-template-columns: 2.25rem minmax(0, 1fr) 1.25rem;
-    /* The marker owns the gap, independent of either text row's height. */
-    grid-template-rows: auto var(--timeline-marker-band) auto;
+    /* The node and chevron share the first line of even a wrapped title. */
+    line-height: 1.35;
+    grid-template-rows: auto 1lh auto;
     padding-right: 0.75rem;
   }
   .timeline-summary::before {
@@ -2333,22 +2358,21 @@ nav#TOC::before {
   }
   .timeline-item:first-child .timeline-summary::before {
     grid-row: 2 / 4;
-    margin-top: calc(var(--timeline-marker-band) / 2);
+    margin-top: .5lh;
     background: var(--color-brand);
   }
   .timeline-item:last-child .timeline-summary::before {
     grid-row: 1 / 3;
-    margin-bottom: calc(var(--timeline-marker-band) / 2);
+    margin-bottom: .5lh;
     background: var(--color-brand);
   }
   .timeline-meta {
     display: flex;
     grid-column: 2 / 4;
     grid-row: 1;
-    flex-wrap: wrap;
-    align-items: baseline;
-    column-gap: calc(var(--spacing) * 3);
-    row-gap: var(--spacing);
+    flex-direction: column;
+    gap: .15rem;
+    margin-bottom: .5rem;
   }
   .timeline-node {
     grid-column: 1;
@@ -2356,15 +2380,16 @@ nav#TOC::before {
   }
   .timeline-title {
     grid-column: 2;
-    grid-row: 3;
+    grid-row: 2 / 4;
+    align-self: start;
   }
   .timeline-chevron {
     grid-column: 3;
-    grid-row: 3;
+    grid-row: 2;
     justify-self: center;
   }
   .timeline-panel-inner {
-    padding-right: 0.25rem;
+    padding-right: 1rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -2555,6 +2580,9 @@ nav#TOC::before {
     padding: 4rem 1rem;
     margin: auto;
   }
+  @media (max-height: 22rem) and (min-width: 28rem) {
+    .nav-wrapper ul { padding-block: .5rem; gap: .25rem; }
+  }
   .nav-wrapper ul li {
     margin: 0;
     text-align: center;
@@ -2700,8 +2728,8 @@ nav#TOC::before {
     color: var(--color-brand-hover);
     text-decoration-line: underline;
   }
-  :is(.section-bar, .software-head, .writing-entry) a:hover,
-  .work-index a:hover .work-name { text-decoration-line: underline; }
+  :is(.section-bar, .software-head, .writing-entry) a:hover { text-decoration-line: underline; }
+  .work-index a:hover .work-name { text-decoration-color: currentColor; }
   .work-index a:hover { text-decoration-line: none; }
   .section-more:hover,
   .software-dest:hover { color: var(--color-brand-hover); }
@@ -2810,8 +2838,8 @@ nav#TOC::before {
   text-decoration: underline;
   text-underline-offset: .2em;
 }
-.privacy-notice header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .65rem; justify-content: space-between; }
-.privacy-notice .privacy-more { min-height: 36px; margin-block: -.35rem; }
+.privacy-notice header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem 1rem; }
+.privacy-notice .privacy-more { min-height: 44px; margin-block: -.6rem; }
 .privacy-actions:not([hidden]) {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.25rem), 1fr));
@@ -2842,7 +2870,7 @@ nav#TOC::before {
   font-size: 1rem;
 }
 .privacy-settings:focus { outline: none; }
-.privacy-settings::backdrop { background: rgb(0 0 0 / 46%); }
+.privacy-settings::backdrop { background: light-dark(rgb(0 0 0 / 46%), rgb(0 0 0 / 70%)); }
 .privacy-settings header, .privacy-settings footer {
   flex: none;
   padding: .6rem 1.25rem;
@@ -2856,7 +2884,13 @@ nav#TOC::before {
 }
 .privacy-settings h2 { font-size: 1.35rem; margin: 0; }
 .privacy-settings .privacy-close { font-size: 1.5rem; width: 44px; height: 44px; margin-right: -.65rem; }
-.privacy-copy { padding: 1.25rem; overflow: auto; overscroll-behavior: contain; }
+.privacy-copy {
+  padding: 1.25rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  /* The fade stays within the padding at the end of the scroll. */
+  mask-image: linear-gradient(black calc(100% - 1rem), transparent);
+}
 .privacy-copy h3, .privacy-copy details, .privacy-copy p + p, .privacy-copy details + p { margin-top: .9rem; }
 .privacy-copy details summary { color: var(--color-brand); font-weight: 600; cursor: pointer; }
 .privacy-copy details[open] summary { margin-bottom: .6rem; }
@@ -2871,23 +2905,16 @@ nav#TOC::before {
 }
 .privacy-foot button { min-height: 44px; color: var(--color-ink-muted); font: 500 .85rem/1.5 var(--font-sans); }
 html:has(.privacy-settings[open]) { overflow: hidden; }
-.home-identity .privacy-notice:not([hidden]) {
-  width: min(100%, 24rem);
-  display: block;
-  margin: 1.6rem auto 0;
-  padding: .875rem 1rem 1rem;
-}
-.home-identity .privacy-actions { margin-top: .75rem; }
+.home-index > .privacy-notice:not([hidden]) { margin-block: 0; }
 @media (max-width: 49rem) {
   .privacy-notice:not([hidden]) { display: block; padding: .875rem 1rem 1rem; }
   .privacy-notice .privacy-actions { margin-top: .75rem; }
   .privacy-notice #privacy-question { font-size: 1.02rem; text-wrap: balance; }
   .privacy-notice:not([hidden]) p { font-size: .9rem; line-height: 1.45; }
-  .home-identity .privacy-notice:not([hidden]) { margin-top: 1.15rem; }
 }
 @media (max-width: 22rem) {
-  .home-identity .privacy-notice:not([hidden]), .privacy-notice:not([hidden]) { padding-inline: .7rem; }
-  .privacy-notice header { gap: .25rem; }
+  .privacy-notice:not([hidden]) { padding-inline: .7rem; }
+  .privacy-notice header { gap: .25rem .65rem; }
   .privacy-notice #privacy-question { font-size: 1rem; }
   .privacy-actions button { padding-inline: .25rem; }
 }
@@ -2904,7 +2931,6 @@ html:has(.privacy-settings[open]) { overflow: hidden; }
   .privacy-foot, .privacy-notice:not([hidden]), .privacy-settings[open] { display: none; }
 }
 
-.software-head .note-toggle { margin-inline: -1rem auto; align-self: center; }
 .link-note__sample {
   margin-top: .9rem;
   overflow: hidden;

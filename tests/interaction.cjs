@@ -74,16 +74,24 @@ assert.ok(baseURL, 'Set PLOSCA_BASE_URL to the site under test');
         const job = page.locator('.work-index a').first();
         const name = job.locator('.work-name');
         const underline = async (locator, expected) => assert.equal((await styles(locator)).decoration, expected);
-        await underline(name, 'none');
+        // Job titles look clickable even without a mouse. Hover/focus strengthens the rule.
+        const strongRule = () => name.evaluate(el => {
+            const style = getComputedStyle(el);
+            return style.textDecorationColor === style.color;
+        });
+        await underline(name, 'underline');
+        assert.equal(await strongRule(), false);
         await underline(page.locator('.home-contact a').first(), 'underline');
         await job.locator('.work-employer').hover();
         await underline(name, 'underline');
+        assert.equal(await strongRule(), true);
         await underline(job, 'none');
         await underline(job.locator('.work-description'), 'none');
         await underline(job.locator('.work-employer'), 'none');
         await page.mouse.move(0, 0);
         await page.keyboard.press('Tab');
         await job.focus();
+        assert.equal(await strongRule(), true);
         await underline(name, 'underline');
         for (const selector of ['.directory-experience h2 a', '.directory-projects h2 a', '.software-title', '.writing-title']) {
             const link = page.locator(selector).first();

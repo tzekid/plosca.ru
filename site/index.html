@@ -7,18 +7,36 @@
     <title>Mircea Ilie Ploscaru</title>
     <link rel="canonical" href="https://plosca.ru/" />
     <meta name="author" content="Mircea Ilie Ploscaru" />
-    <meta name="description" content="Mircea Ilie Ploscaru, senior full-stack engineer and data engineer in Frankfurt." />
+    <meta name="description" content="I’m a full-stack and data engineer in Frankfurt. I work on an insurance portal at committance AG." />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Mircea Ilie Ploscaru" />
     <meta property="og:title" content="Mircea Ilie Ploscaru" />
-    <meta property="og:description" content="Senior full-stack engineer and data engineer in Frankfurt." />
+    <meta property="og:description" content="I’m a full-stack and data engineer in Frankfurt. I work on an insurance portal at committance AG." />
     <meta property="og:url" content="https://plosca.ru/" />
     <meta property="og:image" content="https://plosca.ru/og-card.png" />
+    <meta property="og:image:alt" content="Mircea Ilie Ploscaru, Senior Full-Stack Engineer and Data Engineer in Frankfurt" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Mircea Ilie Ploscaru" />
-    <meta name="twitter:description" content="Senior full-stack engineer and data engineer in Frankfurt." />
+    <meta name="twitter:description" content="I’m a full-stack and data engineer in Frankfurt. I work on an insurance portal at committance AG." />
     <meta name="twitter:image" content="https://plosca.ru/og-card.png" />
+    <meta name="twitter:image:alt" content="Mircea Ilie Ploscaru, Senior Full-Stack Engineer and Data Engineer in Frankfurt" />
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": "https://plosca.ru/",
+        "mainEntity": {
+            "@type": "Person",
+            "@id": "https://plosca.ru/#mircea",
+            "name": "Mircea Ilie Ploscaru",
+            "url": "https://plosca.ru/",
+            "jobTitle": ["Senior Full-Stack Engineer", "Data Engineer"],
+            "sameAs": ["https://github.com/tzekid"]
+        }
+    }
+    </script>
 
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -61,10 +79,16 @@
         <div class="home-index">
             <div class="home-top">
                 <header class="home-identity">
-                    <h1>Mircea Ilie<br>Ploscaru</h1>
-                    <p class="home-role">Senior Full-Stack Engineer<br><span>Data Engineer · Frankfurt</span></p>
+                    <h1>Mircea Ilie <br>Ploscaru</h1>
+                    <p class="home-role">Senior Full-Stack Engineer <br><span>Data Engineer · Frankfurt</span></p>
                     <p class="home-interest">Interested in psychology and tech.</p>
-                    <div class="home-contact"><a href="/about">About</a><a href="https://github.com/tzekid">GitHub</a><a href="mailto:mircea@plosca.ru">Email</a></div>
+                    <div class="home-contact">
+                        <a href="mailto:mircea@plosca.ru">mircea@plosca.ru</a>
+                        <span>
+                            <a href="/resume.pdf">Résumé (PDF)</a>
+                            <a href="https://github.com/tzekid">GitHub</a>
+                        </span>
+                    </div>
                 </header>
                 <section class="directory-experience" aria-labelledby="home-experience">
                     <div class="section-bar">
@@ -75,21 +99,21 @@
                         <li>
                             <a href="/about#insurance-broker-platform">
                                 <span class="work-name">Insurance broker portal</span>
-                                <span class="work-description">I own broker registration from invitation to sign-in, using Next.js, NestJS and Cognito with OIDC. I connected customer referrals to consultation and purchase services. I also built AWS imports that match partner records to MongoDB accounts and flag duplicates.</span>
-                                <span class="work-employer">Senior Full-Stack Engineer · committance AG · July 2026–present</span>
+                                <span class="work-description">I built the registration flow for brokers, from the invitation email to their first sign-in. If a partner sends us the same file twice, my importer flags the duplicates.</span>
+                                <span class="work-employer">Senior Full-Stack Engineer · committance&nbsp;AG · July&nbsp;2026–present</span>
                             </a>
                         </li>
                         <li>
                             <a href="/about#battery-tests">
-                                <span class="work-name">Air-cargo container sensor validation</span>
-                                <span class="work-description">I was the sole engineer on the first version. I wrote a Go importer that can safely reprocess container sensor files and translated technicians’ checks into versioned Python rules on Azure Databricks. The rules recommend which batteries need a runtime test, and the logs show which rule produced each recommendation. Technicians use it daily in production.</span>
-                                <span class="work-employer">Data Engineer · committance AG · 2025–2026</span>
+                                <span class="work-name">Battery checks for air cargo</span>
+                                <span class="work-description">Technicians use my software every day to decide which batteries need a runtime test. The log shows which rule led to each recommendation. I built the first version on my own.</span>
+                                <span class="work-employer">Data Engineer · committance&nbsp;AG · 2025–2026</span>
                             </a>
                         </li>
                         <li>
-                            <a href="/about#bi-platform">
-                                <span class="work-name">Business intelligence platform</span>
-                                <span class="work-description">A colleague and I started the BI team with PostgreSQL on one server. I built data pipelines on Azure and scheduled them with Prefect. For over two years I maintained the FastAPI service that Finance, Controlling and Treasury used to pull company data into Excel.</span>
+                            <a href="/about#company-data-api">
+                                <span class="work-name">Data platform at Northern Data</span>
+                                <span class="work-description">A colleague and I started the BI team with one server running PostgreSQL, Python and cron. I built the data pipelines on Azure and wrote the API that Finance used to pull figures into Excel. I maintained that API for over two years.</span>
                                 <span class="work-employer">Northern Data AG · 2021–2025</span>
                             </a>
                         </li>
@@ -106,30 +130,28 @@
                     <li class="software-card">
                         <div class="software-head">
                             <a class="software-title" href="/projects/analytico" data-previewable data-preview-note="note-analytico" aria-describedby="note-analytico">Analytico</a>
-                            <a class="software-dest" href="https://github.com/tzekid/analytico">GitHub</a>
                         </div>
-                        <p class="software-summary">I use Analytico to see how people find this site and what they read.</p>
+                        <p class="software-summary">A lightweight web analytics engine I wrote and use to see how people find this site.</p>
                     </li>
                     <li class="software-card">
                         <div class="software-head">
                             <a class="software-title" href="/projects/typer" data-previewable data-preview-note="note-typer" aria-describedby="note-typer">typer</a>
                             <a class="software-dest" href="https://typer.plosca.ru">Try typer</a>
                         </div>
-                        <p class="software-summary">A typing test in Odin with Monkeytype’s rules and server-verified leaderboards.</p>
+                        <p class="software-summary">Monkeytype felt slow, so I made a clone in Odin with better performance and way smaller resource footprint.</p>
                     </li>
                     <li class="software-card">
                         <div class="software-head">
-                            <a class="software-title" href="/projects/xvid" data-previewable data-preview-note="note-xvid" aria-describedby="note-xvid">xvid</a>
-                            <a class="software-dest" href="https://xvid.plosca.ru/">Open xvid</a>
+                            <a class="software-title" href="/projects/tongue" data-previewable data-preview-note="note-tongue" aria-describedby="note-tongue">Tongue</a>
+                            <a class="software-dest" href="https://tongue.plosca.ru/">Web demo</a>
                         </div>
-                        <p class="software-summary">Paste a public X or Instagram link to save its original photos or videos.</p>
+                        <p class="software-summary">Duolingo clone I made for me and my girlfriend.</p>
                     </li>
                     <li class="software-card">
                         <div class="software-head">
-                            <a class="software-title" href="/projects/cloudio" data-previewable data-preview-note="note-cloudio" aria-describedby="note-cloudio">Cloudio</a>
-                            <a class="software-dest" href="https://github.com/tzekid/cloudio">GitHub</a>
+                            <a class="software-title" href="/projects/sparkdate" data-previewable data-preview-note="note-sparkdate" aria-describedby="note-sparkdate">SparkDate</a>
                         </div>
-                        <p class="software-summary">A small Zig control panel for DNS, Caddy routes and containers on my VPS.</p>
+                        <p class="software-summary">Event sign-up platform for a speed-dating business me and a friend used to run. Not active any more though.</p>
                     </li>
                 </ul>
             </section>
@@ -137,14 +159,12 @@
             <section class="directory-writing" aria-labelledby="home-writing">
                 <div class="section-bar">
                     <h2 id="home-writing">Writing</h2>
-                    <a class="section-more" href="/prose">Prose</a>
                 </div>
                 <div class="writing-entry">
                     <div class="writing-copy">
                         <a class="writing-title" href="/hello_world" data-previewable data-preview-note="note-hello-world" aria-describedby="note-hello-world">Hello World</a>
-                        <span class="writing-premise">Building the first version of this site with pandoc and bash</span>
+                        <time datetime="2019-01-01">1 January 2019</time>
                     </div>
-                    <time datetime="2019-01-01">1 January 2019</time>
                 </div>
             </section>
         </div>
@@ -163,7 +183,7 @@
         <div class="link-preview__surface">
             <p class="link-note__meta">Self-hosted analytics · Web, Mac and iPhone</p>
             <p class="link-note__title">Analytico</p>
-            <p class="link-note__body">I got annoyed at how much RAM Plausible was using on my server, so I wrote my own analytics tool in Zig. It’s what I use on this site.</p>
+            <p class="link-note__body">Plausible was using over a gigabyte of RAM on my server. Last time I checked, Analytico was using 55.3 MB.</p>
             <div class="link-note__sample"><img loading="lazy" src="/projects/media/analytico-overview-768.webp" width="768" height="512" alt="The Analytico dashboard with sample traffic for Field Notes"></div>
         </div>
     </div>
@@ -171,7 +191,7 @@
         <div class="link-preview__surface">
             <p class="link-note__meta">Typing test · Odin and WebAssembly</p>
             <p class="link-note__title">typer</p>
-            <p class="link-note__body">I liked Monkeytype’s word lists and scoring, but it felt sluggish on my laptop. I wrote typer in Odin to see how quickly I could get a letter onto the screen.</p>
+            <p class="link-note__body">You can finish a test even if you lose your connection. When you’re back online, the server replays your keystrokes to check the score.</p>
             <div class="link-note__sample">
                 <picture>
                     <source media="(prefers-color-scheme: dark)" srcset="/projects/media/typer-card-dark.webp">
@@ -180,25 +200,20 @@
             </div>
         </div>
     </div>
-    <div id="note-xvid" class="link-preview link-preview--note link-preview--excerpt" hidden>
+    <div id="note-tongue" class="link-preview link-preview--note link-preview--excerpt" hidden>
         <div class="link-preview__surface">
-            <p class="link-note__meta">iPhone extension and web app</p>
-            <p class="link-note__title">xvid</p>
-            <p class="link-note__body">I built xvid to save videos from Twitter. On my iPhone it takes me three taps and I don’t have to leave the app I’m in.</p>
-            <div class="link-note__sample share-sample">
-                <picture>
-                    <source media="(prefers-color-scheme: dark)" srcset="/projects/media/xvid-share-dark.webp">
-                    <img loading="lazy" src="/projects/media/xvid-share.webp" width="804" height="1748" alt="Xvid in the iPhone share sheet">
-                </picture>
-            </div>
+            <p class="link-note__meta">Language lessons · iOS development build</p>
+            <p class="link-note__title">Tongue</p>
+            <p class="link-note__body">You ring the bell, Irina answers, and you still don’t know if you’ve got the right flat. There are two Irinas in the building.</p>
+            <div class="link-note__sample"><img loading="lazy" src="/projects/media/tongue-door.webp" width="1220" height="686" alt="The door in the Romanian lesson"></div>
         </div>
     </div>
-    <div id="note-cloudio" class="link-preview link-preview--note link-preview--excerpt" hidden>
+    <div id="note-sparkdate" class="link-preview link-preview--note link-preview--excerpt" hidden>
         <div class="link-preview__surface">
-            <p class="link-note__meta">Server administration · Inactive</p>
-            <p class="link-note__title">Cloudio</p>
-            <p class="link-note__body">I built Cloudio so I could see where a domain points and which service handles it, all on the same screen. I’m not using it at the moment.</p>
-            <div class="link-note__sample"><img loading="lazy" src="/projects/media/cloudio-card.webp" width="617" height="328" alt="Cloudio showing when it last checked each service"></div>
+            <p class="link-note__meta">Speed dating in Frankfurt · Zig and Stripe</p>
+            <p class="link-note__title">SparkDate</p>
+            <p class="link-note__body">You had seven minutes together. Then you checked your phone to see which table to go to next.</p>
+            <div class="link-note__sample"><img loading="lazy" src="/projects/media/sparkdate-card.webp" width="1120" height="373" alt="SparkDate event screens"></div>
         </div>
     </div>
 </body>

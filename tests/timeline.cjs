@@ -33,25 +33,39 @@ assert.ok(baseURL, 'Set PLOSCA_BASE_URL to the site under test');
                 const geometry = async () => page.evaluate(() => [...document.querySelectorAll('.timeline-summary')].map(summary => {
                     const node = summary.querySelector('.timeline-node').getBoundingClientRect();
                     const meta = summary.querySelector('.timeline-meta').getBoundingClientRect();
-                    const title = summary.querySelector('.timeline-title').getBoundingClientRect();
+                    const titleEl = summary.querySelector('.timeline-title');
+                    const title = titleEl.getBoundingClientRect();
                     const header = summary.getBoundingClientRect();
                     return {
                         nodeX: node.x + node.width / 2, nodeY: node.y + node.height / 2,
                         offset: node.y + node.height / 2 - header.y,
                         width: node.width, height: node.height,
-                        gapY: (meta.bottom + title.top) / 2,
+                        firstLineY: title.top + parseFloat(getComputedStyle(titleEl).lineHeight) / 2,
                         gapX: (meta.right + title.left) / 2,
-                        metaBottom: meta.bottom, titleTop: title.top,
+                        metaBottom: meta.bottom, titleLeft: title.left,
                     };
                 }));
                 const check = async label => {
                     const rows = await geometry();
                     for (const [i, row] of rows.entries()) {
-                        const delta = width <= 700 ? row.nodeY - row.gapY : row.nodeX - row.gapX;
-                        assert.ok(Math.abs(delta) < 0.6, `${colorScheme} ${width}px ${label}, entry ${i + 1}: marker misses the metadata/title gap by ${delta}px`);
+                        const delta = width <= 700 ? row.nodeY - row.firstLineY : row.nodeX - row.gapX;
+                        assert.ok(Math.abs(delta) < 0.6, `${colorScheme} ${width}px ${label}, entry ${i + 1}: marker misses ${width <= 700 ? 'first title line' : 'column centre'} by ${delta}px`);
                         if (width <= 700) {
                             assert.ok(row.nodeY - row.height / 2 >= row.metaBottom, 'marker must stay below metadata');
-                            assert.ok(row.nodeY + row.height / 2 <= row.titleTop, 'marker must stay above the title');
+                            assert.ok(row.nodeX + row.width / 2 <= row.titleLeft, 'marker must stay left of the title');
+                        }
+                    }
+                    if (width <= 700) {
+                        const dots = await page.locator('.timeline-item[open] .timeline-project').evaluateAll(projects => projects.map(project => {
+                            const dot = getComputedStyle(project, '::before');
+                            const y = project.getBoundingClientRect().top + parseFloat(dot.top) + parseFloat(dot.height) / 2;
+                            const range = document.createRange();
+                            range.selectNodeContents(project.querySelector('h3').firstChild);
+                            const first = range.getClientRects()[0];
+                            return { id: project.id, delta: y - (first.top + first.height / 2) };
+                        }));
+                        for (const { id, delta } of dots) {
+                            assert.ok(Math.abs(delta) < 2, `${width}px ${id}: dot misses the first heading line by ${delta}px`);
                         }
                     }
                     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, 'timeline must fit the viewport');

@@ -14,8 +14,8 @@ assert.ok(base, 'Set PLOSCA_BASE_URL');
                 const page = await context.newPage();
                 for (const [name, id] of [
                     ['Insurance broker portal', 'insurance-broker-platform'],
-                    ['Air-cargo container sensor validation', 'battery-tests'],
-                    ['Business intelligence platform', 'bi-platform'],
+                    ['Battery checks for air cargo', 'battery-tests'],
+                    ['Data platform at Northern Data', 'company-data-api'],
                 ]) {
                     await page.goto(base + '/');
                     await page.getByRole('link', {name: new RegExp('^' + name)}).click();
@@ -24,16 +24,55 @@ assert.ok(base, 'Set PLOSCA_BASE_URL');
                     assert.ok(await project.evaluate(el => {
                         const box = el.getBoundingClientRect();
                         const context = el.querySelector('.project-context');
-                        return el.closest('details').open && box.bottom > 0 && box.top < innerHeight &&
+                        return el.closest('details').open && box.top >= 12 && box.top < innerHeight &&
                             context.getBoundingClientRect().height > 0 && context.innerText.includes('·');
                     }));
                 }
                 await page.goto(base + '/');
-                // Verify both case-study and direct-tool/source sibling links on Projects
-                assert.equal(await page.locator('.software-card a[href="/projects/typer"]').count(), 1);
-                assert.equal(await page.locator('.software-card a[href="https://typer.plosca.ru"]').count(), 1);
-                assert.equal(await page.locator('.software-card a[href="/projects/xvid"]').count(), 1);
-                assert.equal(await page.locator('.software-card a[href="https://xvid.plosca.ru/"]').count(), 1);
+                const contact = page.locator('.home-contact');
+                assert.equal((await page.locator('h1').textContent()).trim(), 'Mircea Ilie Ploscaru');
+                assert.ok(await contact.locator('a').evaluateAll(links => {
+                    const rects = links.map(el => el.getBoundingClientRect());
+                    return rects.length === 3 && rects.every(r => r.height >= 24) &&
+                        Math.abs(rects[1].top - rects[2].top) < 1;
+                }), 'Keep the résumé and GitHub together, with room to select each link');
+                assert.equal(await contact.locator('a[href^="mailto:"]').innerText(), 'mircea@plosca.ru');
+                assert.equal(await contact.locator('a[href="/resume.pdf"]').count(), 1);
+                for (const [slug, dest] of [
+                    ['typer', 'https://typer.plosca.ru'],
+                    ['tongue', 'https://tongue.plosca.ru/'],
+                ]) {
+                    const card = page.locator(`.software-card:has(a[href="/projects/${slug}"])`);
+                    assert.equal(await card.locator('.software-dest').getAttribute('href'), dest);
+                }
+                assert.equal(await page.locator('.home-interest').innerText(), 'Interested in psychology and tech.');
+                // Project titles lead to the articles. The summaries are plain text.
+                for (const slug of ['analytico', 'typer', 'tongue', 'sparkdate']) {
+                    const path = `/projects/${slug}`;
+                    await page.locator(`.software-title[href="${path}"]`).click();
+                    await page.waitForURL(base + path);
+                    assert.equal((await page.locator('main h1').innerText()).trim().toLowerCase(), slug);
+                    await page.goto(base + '/');
+                }
+                // Previously shared fragment links should still land in view.
+                for (const [slug, section] of [['analytico', 'orders'], ['typer', 'latency'], ['sparkdate', 'rounds']]) {
+                    await page.goto(`${base}/projects/${slug}#${section}`);
+                    await page.locator(`#${section} h2`).waitFor({state: 'visible'});
+                    await page.waitForFunction(id => {
+                        const y = document.getElementById(id).getBoundingClientRect().top;
+                        return y >= -1 && y < innerHeight;
+                    }, section);
+                }
+                await page.goto(base + '/');
+                const writing = page.getByRole('region', {name: 'Writing', exact: true});
+                const article = writing.getByRole('link');
+                assert.equal(await article.count(), 1);
+                assert.equal(await article.innerText(), 'Hello World');
+                assert.equal(await article.getAttribute('href'), '/hello_world');
+                assert.equal(await writing.locator('time').getAttribute('datetime'), '2019-01-01');
+                await article.click();
+                await page.waitForURL('**/hello_world');
+                await page.goto(base + '/');
                 await page.getByRole('heading', {name:'Projects', exact:true}).getByRole('link').click();
                 await page.waitForURL('**/projects', { waitUntil: 'load' });
                 const projects = page.locator('main');
@@ -57,7 +96,7 @@ assert.ok(base, 'Set PLOSCA_BASE_URL');
                 await page.getByRole('navigation', {name:'Primary'}).getByRole('link', {name:'About', exact:true}).click();
                 await page.waitForURL('**/about', { waitUntil: 'load' });
                 assert.deepEqual(await titleStyle(), noteTitle, 'the transition from a project note to About must preserve title type and alignment');
-                for (const href of ['/projects/analytico', '/projects/typer', '/projects/xvid', '/projects/cloudio', '/projects/sparkdate', '/projects']) {
+                for (const href of ['/projects/analytico', '/projects/typer', '/projects/xvid', '/projects/tongue', '/projects/sparkdate', '/projects']) {
                     assert.ok(await page.locator(`#independent-work a[href="${href}"]`).count() >= 1, `About personal projects cards must link ${href}`);
                 }
                 assert.equal(await page.locator('#independent-work .about-project-card').count(), 5);

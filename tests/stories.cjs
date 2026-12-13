@@ -97,6 +97,10 @@ async function visit(browser, options, js) {
             assert((await page.locator(".viewer-scroll img").getAttribute("src")).endsWith("tongue-cassette.webp"));
             await hit(page.locator(".image-close"));
         }
+        const discussion = page.locator('.model-note');
+        assert(!await discussion.locator('a[data-preview-note]').isVisible());
+        await hit(discussion.locator('summary'));
+        assert(await discussion.locator('a[data-preview-note]').isVisible());
         await inspectNotes();
 
         await open("origami");

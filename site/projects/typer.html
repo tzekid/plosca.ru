@@ -4,18 +4,18 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>typer | Mircea Ilie Ploscaru</title>
-    <meta name="description" content="A typing test in Odin. How long it takes to see a letter on screen, and how the server checks the score by replaying the test." />
+    <meta name="description" content="Monkeytype felt slow on my laptop, so I wrote a clone in Odin and timed how long it took a keypress to show up on screen." />
     <link rel="canonical" href="https://plosca.ru/projects/typer" />
     <meta name="author" content="Mircea Ilie Ploscaru" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Mircea Ilie Ploscaru" />
     <meta property="og:title" content="typer — From keypress to screen | Mircea Ilie Ploscaru" />
-    <meta property="og:description" content="A typing test in Odin. How long it takes to see a letter on screen, and how the server checks the score by replaying the test." />
+    <meta property="og:description" content="Monkeytype felt slow on my laptop, so I wrote a clone in Odin and timed how long it took a keypress to show up on screen." />
     <meta property="og:url" content="https://plosca.ru/projects/typer" />
     <meta property="og:image" content="https://plosca.ru/projects/media/typer-hero.webp" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="typer — From keypress to screen | Mircea Ilie Ploscaru" />
-    <meta name="twitter:description" content="A typing test in Odin. How long it takes to see a letter on screen, and how the server checks the score by replaying the test." />
+    <meta name="twitter:description" content="Monkeytype felt slow on my laptop, so I wrote a clone in Odin and timed how long it took a keypress to show up on screen." />
     <meta name="twitter:image" content="https://plosca.ru/projects/media/typer-hero.webp" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -67,7 +67,7 @@
       <header class="essay-lead typing-hero">
         <div>
           <h1 class="page-heading">typer</h1>
-          <p class="opener">I wrote my own typing test because <a href="https://monkeytype.com/about" class="copy-accent" data-previewable data-preview-note="note-typer-monkeytype"
+          <p class="opener"><a href="https://monkeytype.com/about" class="copy-accent" data-previewable data-preview-note="note-typer-monkeytype"
           aria-describedby="note-typer-monkeytype-summary">Monkeytype</a><span id="note-typer-monkeytype" class="link-preview link-preview--note link-preview--source"
           role="group" aria-labelledby="note-typer-monkeytype-title" hidden>
           <span class="link-preview__surface">
@@ -75,8 +75,8 @@
             <span class="link-note__title"><a id="note-typer-monkeytype-title" href="https://monkeytype.com/about">Monkeytype</a></span>
             <span class="link-note__body" id="note-typer-monkeytype-summary">Monkeytype is a free, open-source typing test. You can practise with words or quotes in different languages and track your speed and accuracy over time.</span>
           </span>
-        </span> felt a bit sluggish on my laptop.</p>
-          <p>I kept the word lists and scoring rules. What I wanted to play around with was the delay between pressing a key and seeing the letter appear.</p>
+        </span> felt slow on my laptop, so I made a clone in Odin.</p>
+          <p>I kept the word lists and scoring rules. The typing engine and the English words come to 48.5 KB compressed. What I really wanted to know was how long it took for a letter to show up once I’d pressed the key.</p>
           <div class="project-actions">
             <a class="btn-primary" href="https://typer.plosca.ru" aria-label="Try typer at typer.plosca.ru">Try typer</a>
             <a href="https://github.com/tzekid/typer">View on GitHub ↗</a>
@@ -128,8 +128,8 @@
       </header>
 
       <section class="chapter" id="latency">
-        <h2>From keypress to screen</h2>
-        <p>I alternated between typer v1 and monkeytype.com on the same laptop. The difference was 4.6 milliseconds. When I slowed the CPU down in Chrome, it grew to 17.3 milliseconds.</p>
+        <h2>Was it any faster?</h2>
+        <p>On my laptop, yes. I alternated between typer v1 and monkeytype.com in Chrome. I got 10.7 ms for typer and 15.3 ms for Monkeytype. The difference was way more obvious when I slowed the CPU down 4×.</p>
         <figure class="latency exhibit wide">
           <fieldset class="switch"><legend>Chrome CPU speed</legend>
             <label><input type="radio" name="cpu" value="normal" checked /><span>Normal speed</span></label>
@@ -197,20 +197,20 @@
             <span class="link-note__title"><a id="note-typer-draw-title" href="https://github.com/tzekid/typer/blob/e10de3535ecf3c047ff75f5504777ad05c11c4b9/src/island/island.odin#L755-L825">Drawing the typing test</a></span>
             <span class="link-note__body" id="note-typer-draw-summary">The drawing code keeps a list of words affected by the last keystroke. It skips duplicates and paints each of those words once. A change of theme redraws the whole test.</span>
           </span>
-        </span>. The cursor is a separate element, so it can glide across the line without me having to redraw any text along the way.</p>
-        <p>I also keep the typing engine loaded when I go off to look at my results. When I come back for another go, it’s already there.</p>
+        </span>. The cursor moves independently. I don’t redraw anything on the canvas just to move it.</p>
+        <p>I keep the engine loaded while you look at your results so you don’t have to load it again for the next test.</p>
       </section>
 
       <section class="chapter" id="recorded-run">
-        <h2>Scoring the same test twice</h2>
-        <p>As soon as I finish a test I can see how I did, even if I’ve lost my internet connection. Once I’m back online, my server works out the score all over again.</p>
+        <h2>I don’t trust the browser with the leaderboard</h2>
+        <p>You can finish a test offline and see your score right away. If I took your browser’s word for it you could also just tell my server you typed 300 words a minute.</p>
         <p>I wrote the scoring code in <a href="https://odin-lang.org/" class="copy-accent" data-previewable data-preview-note="note-typer-odin"
           aria-describedby="note-typer-odin-summary">Odin</a><span id="note-typer-odin" class="link-preview link-preview--note link-preview--source"
           role="group" aria-labelledby="note-typer-odin-title" hidden>
           <span class="link-preview__surface">
             <span class="link-note__meta">odin-lang.org</span>
             <span class="link-note__title"><a id="note-typer-odin-title" href="https://odin-lang.org/">Odin</a></span>
-            <span class="link-note__body" id="note-typer-odin-summary">Odin is a general-purpose programming language with explicit control over memory. People use it to build games, graphics tools, web servers and other software.</span>
+            <span class="link-note__body" id="note-typer-odin-summary">Odin lets me compile the same typing engine for the browser and the server.</span>
           </span>
         </span> and compile it twice. One copy runs in the browser as <a href="https://webassembly.org/" class="copy-accent" data-previewable data-preview-note="note-typer-wasm"
           aria-describedby="note-typer-wasm-summary">WebAssembly</a><span id="note-typer-wasm" class="link-preview link-preview--note link-preview--source"
@@ -218,10 +218,10 @@
           <span class="link-preview__surface">
             <span class="link-note__meta">webassembly.org</span>
             <span class="link-note__title"><a id="note-typer-wasm-title" href="https://webassembly.org/">WebAssembly</a></span>
-            <span class="link-note__body" id="note-typer-wasm-summary">WebAssembly, or Wasm, is a portable format for running compiled programs. It lets browsers run code written in languages such as Odin, C and Rust alongside JavaScript.</span>
+            <span class="link-note__body" id="note-typer-wasm-summary">WebAssembly is the format I compile the Odin code to so it can run in a browser.</span>
           </span>
         </span>. The other is part of the server.</p>
-        <p>The browser sends the words I was supposed to type, the keys I pressed and when I pressed them. The server <a href="https://github.com/tzekid/typer/blob/e10de3535ecf3c047ff75f5504777ad05c11c4b9/src/engine/record.odin#L230-L253" class="copy-accent" data-previewable data-preview-note="note-typer-replay"
+        <p>When you’re online the browser sends the words, keystrokes and timings. The server <a href="https://github.com/tzekid/typer/blob/e10de3535ecf3c047ff75f5504777ad05c11c4b9/src/engine/record.odin#L230-L253" class="copy-accent" data-previewable data-preview-note="note-typer-replay"
           aria-describedby="note-typer-replay-summary">replays the test</a><span id="note-typer-replay" class="link-preview link-preview--note link-preview--source"
           role="group" aria-labelledby="note-typer-replay-title" hidden>
           <span class="link-preview__surface">
@@ -261,8 +261,8 @@
       </section>
 
       <section class="chapter">
-        <h2>After a few more tests</h2>
-        <p>Once I have a bit of history, I can see which letters I tend to mix up, which pairs slow me down and whether I make more mistakes towards the end of a test.</p>
+        <h2>Letters I keep getting wrong</h2>
+        <p>I wanted to know which letters I mixed up, which pairs slowed me down and whether I made more mistakes towards the end of a test.</p>
         <figure class="practice-map exhibit">
           <a class="image-inspect" href="/projects/media/typer-keys-light.webp" data-viewer-title="the practice report" aria-label="Enlarge the practice report" data-use-picture>
             <picture>
@@ -276,16 +276,16 @@
       </section>
 
       <section class="chapter" id="footprint">
-        <h2>Running it on my server</h2>
+        <h2>What it takes to run</h2>
         <p>I deploy one executable and keep the results in <a href="https://www.sqlite.org/about.html" class="copy-accent" data-previewable data-preview-note="note-typer-sqlite"
           aria-describedby="note-typer-sqlite-summary">SQLite</a><span id="note-typer-sqlite" class="link-preview link-preview--note link-preview--source"
           role="group" aria-labelledby="note-typer-sqlite-title" hidden>
           <span class="link-preview__surface">
             <span class="link-note__meta">sqlite.org</span>
             <span class="link-note__title"><a id="note-typer-sqlite-title" href="https://www.sqlite.org/about.html">SQLite</a></span>
-            <span class="link-note__body" id="note-typer-sqlite-summary">SQLite is a database engine that runs inside an application. It stores a whole database in a single file, so there’s no separate database server to install or manage.</span>
+            <span class="link-note__body" id="note-typer-sqlite-summary">SQLite runs inside the app, so there’s no separate database server to manage.</span>
           </span>
-        </span>. I bundled the English word list with the typing engine so the first test can start without another download. Other languages and quotes load as needed.</p>
+        </span>. The English test works with the initial download. Other languages and quotes load when you pick them.</p>
         <dl class="metrics typer-metrics">
           <div><dt>Linux executable</dt><dd>1.38 MB</dd></div>
           <div><dt>Memory in use</dt><dd>18.7 MB</dd></div>

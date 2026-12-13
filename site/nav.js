@@ -14,7 +14,7 @@
     label.remove();
     toggle.hidden = true;
     const mobile = window.matchMedia("(max-width: 864px)");
-    const background = [document.querySelector(".skip-to-content"), document.querySelector("main"), document.querySelector(".logo"), document.querySelector(".theme-toggle")];
+    const background = ".skip-to-content, main, .logo, .theme-toggle, .privacy-foot";
     const links = Array.from(navigation.querySelectorAll("a"));
     const currentLink = navigation.querySelector('[aria-current]');
     let keyboardInput = false;
@@ -28,7 +28,7 @@
 
     const sync = () => {
         const open = mobile.matches && toggle.checked;
-        background.forEach(element => { element.inert = open; });
+        document.querySelectorAll(background).forEach(element => { element.inert = open; });
         button.setAttribute("aria-expanded", String(open));
     };
 
@@ -43,7 +43,7 @@
         sync();
         if (keyboardInput) {
             const target = toggle.checked ? currentLink || links[0] : button;
-            target.focus({ preventScroll: true });
+            target.focus();
         } else {
             clearMenuFocus();
         }
@@ -61,7 +61,7 @@
             const controls = [button, ...links];
             const current = controls.indexOf(document.activeElement);
             const next = (current + (event.shiftKey ? -1 : 1) + controls.length) % controls.length;
-            controls[next].focus({ preventScroll: true });
+            controls[next].focus();
         }
     });
 

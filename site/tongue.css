@@ -1,17 +1,17 @@
 .tongue-story .lesson-phones {
-  --strip-paper: light-dark(#f8d870, #63502c);
+  --strip-paper: light-dark(#f8d870, #2e2922);
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .cafe-studies { --strip-paper: light-dark(#ede5ea, #3c323f); }
 
 .essay .intercom {
-  --color-panel: #fffcf2;
-  --color-ink-soft: #252745;
-  --color-brand: #2738a8;
-  --figure-paper: #efdfb9;
-  --figure-edge: #fff;
-  background: #fff5dd;
-  color: #242340;
+  --color-panel: light-dark(#fffcf2, #414567);
+  --color-ink-soft: light-dark(#252745, #e6e5f7);
+  --color-brand: light-dark(#2738a8, #ffe296);
+  --figure-paper: light-dark(#efdfb9, #151626);
+  --figure-edge: light-dark(#fff, #686d95);
+  background: light-dark(#fff5dd, #202238);
+  color: light-dark(#242340, #fff5dd);
   border-radius: 1rem;
   padding: clamp(.85rem, 3cqi, 1.6rem);
   font-family: var(--font-sans);
@@ -29,7 +29,7 @@
   padding: .8rem;
   margin-top: .75rem;
   color: #fffaf1;
-  background: #23233d;
+  background: light-dark(#23233d, #303253);
   border-radius: .8rem;
   text-decoration: none;
   font: 450 .95rem/1.46 var(--font-sans);
@@ -39,9 +39,9 @@
 .intercom:not(:has(.show-turkish input:checked)) [lang="tr"],
 .intercom:has(.show-turkish input:checked) [lang="en"] { display: none; }
 .show-turkish { display: flex; align-items: center; gap: .55rem; min-height: 44px; margin-top: .5rem; cursor: pointer; font-size: .94rem; }
-.show-turkish input { width: 1.2rem; height: 1.2rem; flex: none; margin: 0; color-scheme: light; accent-color: var(--color-brand); }
+.show-turkish input { width: 1.2rem; height: 1.2rem; flex: none; margin: 0; accent-color: var(--color-brand); }
 .line-audio.unavailable > span:last-child::after { display: block; content: "Couldn’t play audio. Try again."; }
-.replies .line-audio:first-child { color: #252544; background: #fffefa; border: 1px solid #e6d8b8; }
+.replies .line-audio:first-child { color: light-dark(#252544, #fff5dd); background: light-dark(#fffefa, #171827); border: 1px solid light-dark(#e6d8b8, #525571); }
 .listen-icon {
   display: grid;
   place-items: center;
@@ -75,3 +75,6 @@
   .intercom .line-audio { flex-direction: column; align-items: flex-start; gap: .3rem; }
   .intercom .switch span { padding-inline: .25rem; }
 }
+
+.model-note summary { cursor: pointer; color: var(--color-brand); padding-block: .6rem; }
+.model-note summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }

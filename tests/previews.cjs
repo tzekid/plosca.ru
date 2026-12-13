@@ -57,9 +57,9 @@ async function runDesktopJourneys(browser, engineName) {
             assert.equal(await page.locator('#connect a[href*="github"][data-previewable]').count(), 0, "GitHub must not have a hover preview");
             assert.equal(await page.locator('#link-preview[role="status"]').count(), 0, "/about preview mount must not use role=status");
 
-            // Homepage: Hello World excerpt only; Prose has no preview; no internal scroll, title follows the same link.
+            // Homepage: Hello World is the only Writing entry; no internal scroll, title follows the same link.
             await page.goto(baseURL + "/");
-            assert.equal(await page.locator('a[href="/prose"][data-previewable]').count(), 0, "Prose link must not have a hover preview");
+            assert.equal(await page.locator('.directory-writing a').count(), 1, "Only Hello World belongs under Writing");
             assert.equal(await page.locator('[role="status"]').count(), 0, "Homepage must not mount role=status");
             const hw = page.locator('a.writing-title[href="/hello_world"]');
             const hwNoteId = await hw.getAttribute("aria-describedby");
@@ -136,10 +136,10 @@ async function runDesktopJourneys(browser, engineName) {
             await page.goto(baseURL + "/hello_world");
             assert.equal(await page.locator('[role="status"]').count(), 0, "Essay must not use role=status");
             const citations = page.locator("article a[data-previewable]");
-            assert.equal(await citations.count(), 7, "Essay must wire all 7 citations");
+            assert.equal(await citations.count(), 6, "Keep previews on the six explanatory references");
 
-            const first = citations.nth(2); // K.I.S.S.
-            const second = citations.nth(3); // pandoc (same line, near left edge of paragraph)
+            const first = page.locator('a[data-preview-note="note-kiss"]'); // K.I.S.S.
+            const second = page.locator('a[data-preview-note="note-pandoc"]'); // pandoc (same line, near left edge of paragraph)
             const firstNote = page.locator(`#${await first.getAttribute("aria-describedby")}`);
             const secondNote = page.locator(`#${await second.getAttribute("aria-describedby")}`);
 
@@ -344,26 +344,26 @@ async function runDesktopJourneys(browser, engineName) {
     try {
         const page = await tight.newPage();
         await page.goto(baseURL + "/hello_world");
-        const buildOwn = page.locator('article a[data-preview-note="note-reinvent"]');
-        const note = page.locator("#note-reinvent");
-        await buildOwn.evaluate(el => {
+        const generatorLink = page.locator('article a[data-preview-note="note-staticgen"]');
+        const note = page.locator("#note-staticgen");
+        await generatorLink.evaluate(el => {
             const rect = el.getBoundingClientRect();
             window.scrollTo(0, window.scrollY + rect.top - 200);
         });
-        await buildOwn.hover();
+        await generatorLink.hover();
         await page.waitForTimeout(380);
         if (await note.isVisible()) {
-            await assertNoOverlap(page, buildOwn, note);
+            await assertNoOverlap(page, generatorLink, note);
         }
         // Enlarged text on short viewport: must either fit with zero overlap or cleanly suppress.
         await page.evaluate(() => { document.documentElement.style.fontSize = "150%"; });
         await page.mouse.move(10, 10);
         await page.waitForTimeout(200);
-        await buildOwn.evaluate(el => el.scrollIntoView({ block: "center" }));
-        await buildOwn.hover();
+        await generatorLink.evaluate(el => el.scrollIntoView({ block: "center" }));
+        await generatorLink.hover();
         await page.waitForTimeout(380);
         if (await note.isVisible()) {
-            await assertNoOverlap(page, buildOwn, note);
+            await assertNoOverlap(page, generatorLink, note);
         }
         console.log(`PASS ${engineName} 820x420 & 150% text zero-overlap invariant`);
     } finally {
@@ -502,13 +502,15 @@ async function runDesktopJourneys(browser, engineName) {
     await clockCtx.route("https://analytico.plosca.ru/**", route => route.abort());
     try {
         const page = await clockCtx.newPage();
-        await page.clock.install();
+        // Leave room for navigation before pausing; the browser clock can run ahead of Node.
+        const start = new Date("2026-01-01T12:00:00Z");
+        await page.clock.install({ time: start });
         await page.goto(baseURL + "/hello_world", { waitUntil: "networkidle" });
         const kiss = page.locator('a[data-preview-note="note-kiss"]');
         const kissNote = page.locator("#note-kiss");
         await kiss.scrollIntoViewIfNeeded();
         const box = await kiss.boundingBox();
-        await page.clock.pauseAt(Date.now());
+        await page.clock.pauseAt(new Date(start.getTime() + 60_000));
         await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
         await page.clock.runFor(300);
         assert.equal(await kissNote.isVisible(), true, "K.I.S.S. note must open after cold delay");
@@ -540,7 +542,7 @@ async function runDesktopJourneys(browser, engineName) {
         assert.equal(await note.isVisible(), false, "Touch pointer must not trigger hover notes");
         // A separate control reveals the source. It must not consume the
         // first tap on the link, change the scroll position or lose focus.
-        for (const [path, id] of [["/hello_world", "pandoc"], ["/projects/analytico", "analytico-plausible"], ["/", "typer"], ["/", "xvid"], ["/projects/analytico", "analytico-sqlite"]]) {
+        for (const [path, id] of [["/hello_world", "pandoc"], ["/projects/analytico", "analytico-plausible"], ["/", "typer"], ["/", "tongue"], ["/", "sparkdate"], ["/projects/analytico", "analytico-sqlite"]]) {
             await page.goto(baseURL + path);
             if (id === "typer") await page.getByRole("button", {name: "Switch to dark theme"}).tap();
             const original = page.locator(`a[data-preview-note="note-${id}"]`);
@@ -555,10 +557,11 @@ async function runDesktopJourneys(browser, engineName) {
             await sheet.waitFor();
             assert.equal(await sheet.locator(".link-note__title a").getAttribute("href"), await original.getAttribute("href"));
             assert(await sheet.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
-            if (id === "typer" || id === "xvid") {
+            if (id === "typer" || id === "tongue" || id === "sparkdate") {
                 const screenshot = sheet.locator("img");
                 await page.waitForFunction(img => img.complete && img.naturalWidth > 0, await screenshot.elementHandle());
-                assert((await screenshot.evaluate(el => el.currentSrc)).endsWith("-dark.webp"));
+                const asset = {typer: "typer-card-dark", tongue: "tongue-door", sparkdate: "sparkdate-card"}[id];
+                assert((await screenshot.evaluate(el => el.currentSrc)).endsWith(asset + ".webp"));
             }
             if (id === "pandoc" || id === "analytico-plausible") {
                 const pandoc = id === "pandoc";
@@ -569,9 +572,9 @@ async function runDesktopJourneys(browser, engineName) {
             await sheet.getByRole("button", { name: "Close preview" }).tap();
             assert(!await sheet.isVisible());
             assert(Math.abs(await page.evaluate(() => scrollY) - before) < 3);
-            if (id === "xvid") {
+            if (id === "tongue" || id === "sparkdate") {
                 await original.tap();
-                await page.waitForURL("**/projects/xvid");
+                await page.waitForURL(`**/projects/${id}`);
             }
         }
         await page.goto(baseURL + "/hello_world");

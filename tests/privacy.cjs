@@ -79,11 +79,13 @@ async function journey(browser, options, signal = "") {
         }), "A first visit keeps the job history and project links clear");
         assert.equal(await notice.locator("button[value]").count(), 2);
         for (const b of await notice.locator("button[value]").all()) {
+            await b.scrollIntoViewIfNeeded();
             const box = await b.boundingBox();
-            assert(box.height >= 44 && box.y + box.height <= options.viewport.height);
+            assert(box.height >= 44 && box.y >= 0 && box.y + box.height <= options.viewport.height);
         }
         await hit(notice.getByText("Details"));
         await dialog.waitFor();
+        assert.match(await dialog.innerText(), /how far down the page/);
         assert.match(await dialog.innerText(), /90 days/);
         assert.match(await dialog.innerText(), /map of where people click/);
         await hit(dialog.locator("summary"));

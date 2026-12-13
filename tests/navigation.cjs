@@ -229,6 +229,31 @@ const { webkit, devices } = require('playwright');
                 assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${pathname} must not scroll sideways at ${width}px`);
             }
         }
+        // The menu itself must scroll to follow focus even on a short landscape screen.
+        for (const height of [240, 160]) {
+            await page.setViewportSize({ width: 740, height });
+            await page.goto(baseURL + '/');
+            await page.evaluate(() => document.fonts.ready);
+            await page.locator('.nav-btn').focus();
+            await page.keyboard.press('Enter');
+            // Simulate the settings footer arriving after the menu has already opened.
+            await page.evaluate(() => {
+                window.analytico = { consent() {} };
+                document.querySelector('script[data-site]').dispatchEvent(new Event('load'));
+            });
+            const footer = page.locator('.privacy-foot');
+            assert.equal(await footer.evaluate(el => el.inert), true);
+            for (const href of ['/', '/projects', '/about', '/resume.pdf']) {
+                assert.equal(await page.evaluate(() => document.activeElement.getAttribute('href')), href);
+                assert.ok(await page.evaluate(() => {
+                    const rect = document.activeElement.getBoundingClientRect();
+                    return rect.top >= -1 && rect.bottom <= innerHeight + 1;
+                }), `${href} must be fully visible with ${height}px of height`);
+                await page.keyboard.press('Tab');
+            }
+            await page.keyboard.press('Escape');
+            assert.equal(await footer.evaluate(el => el.inert), false);
+        }
         await desktop.close();
 
         const reduced = await createContext({ viewport: { width: 402, height: 746 }, reducedMotion: 'reduce' });

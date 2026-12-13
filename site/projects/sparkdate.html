@@ -4,18 +4,18 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>SparkDate | Mircea Ilie Ploscaru</title>
-    <meta name="description" content="A web app for the speed-dating evenings we hosted in Frankfurt. Follow three rounds from one guest’s point of view." />
+    <meta name="description" content="I wrote SparkDate for a speed-dating business me and a friend used to run in Frankfurt. Guests bought tickets, found their tables and picked their matches." />
     <link rel="canonical" href="https://plosca.ru/projects/sparkdate" />
     <meta name="author" content="Mircea Ilie Ploscaru" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Mircea Ilie Ploscaru" />
-    <meta property="og:title" content="SparkDate — Speed dating in Frankfurt | Mircea Ilie Ploscaru" />
-    <meta property="og:description" content="A web app for the speed-dating evenings we hosted in Frankfurt. Follow three rounds from one guest’s point of view." />
+    <meta property="og:title" content="SparkDate — The app we used for our speed-dating nights | Mircea Ilie Ploscaru" />
+    <meta property="og:description" content="I wrote SparkDate for a speed-dating business me and a friend used to run in Frankfurt. Guests bought tickets, found their tables and picked their matches." />
     <meta property="og:url" content="https://plosca.ru/projects/sparkdate" />
     <meta property="og:image" content="https://plosca.ru/projects/media/sparkdate-home.webp" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="SparkDate — Speed dating in Frankfurt | Mircea Ilie Ploscaru" />
-    <meta name="twitter:description" content="A web app for the speed-dating evenings we hosted in Frankfurt. Follow three rounds from one guest’s point of view." />
+    <meta name="twitter:title" content="SparkDate — The app we used for our speed-dating nights | Mircea Ilie Ploscaru" />
+    <meta name="twitter:description" content="I wrote SparkDate for a speed-dating business me and a friend used to run in Frankfurt. Guests bought tickets, found their tables and picked their matches." />
     <meta name="twitter:image" content="https://plosca.ru/projects/media/sparkdate-home.webp" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -65,12 +65,12 @@
     <main id="main-content" class="project-page presentation essay spark-story" tabindex="-1">
       <header class="spark-intro">
         <h1 class="page-heading">SparkDate</h1>
-        <p class="opener">I wanted to learn how to run a business, so a partner and I hosted speed-dating evenings in Frankfurt.</p>
-        <p>I wrote the web app we used for tickets and seating. Guests used it to say, in private, who they’d like to see again.</p>
+        <p class="opener">I wanted to learn how to run a business. Me and a friend started organising speed-dating nights in Frankfurt.</p>
+        <p>I made SparkDate so people could sign up, pay for a ticket and find out who wanted to see them again. The business isn’t active any more.</p>
         <div class="project-actions">
-          <a class="btn-primary" href="https://sparkdate.love/">Visit SparkDate</a>
+          <a class="btn-primary" href="https://sparkdate.love/">SparkDate website</a>
           <a href="https://sparkdate.love/de/" lang="de">Auf Deutsch ↗</a>
-          <span class="spark-status">Waitlist open · No dates listed on 13 December 2026</span>
+          <span class="spark-status">Inactive</span>
         </div>
       </header>
 
@@ -92,9 +92,9 @@
       </figure>
 
       <section class="chapter" id="rounds">
-        <h2>At the tables</h2>
-        <p>Each conversation in the current format lasts seven minutes. Between rounds you check your next table on your phone and choose <strong>Spark</strong>, <strong>Maybe</strong> or <strong>No spark</strong> for the person you just met.</p>
-        <p>Ben starts at table one and meets Anna, Lea and Clara over the course of three rounds.</p>
+        <h2>Seven minutes per date</h2>
+        <p>Between dates you’d check your phone to see where to sit next and pick <strong>Spark</strong>, <strong>Maybe</strong> or <strong>No spark</strong> for the person you just met.</p>
+        <p>Here’s what that looked like for Ben.</p>
         <figure class="evening exhibit">
           <div class="rounds">
             <fieldset class="switch"><legend>Ben’s evening</legend>
@@ -136,21 +136,23 @@
           </div>
           <figcaption>A sample evening from Ben’s point of view. The names and choices are fictional.</figcaption>
         </figure>
-        <p>You can only choose someone you sat with that evening. SparkDate waits until the event is over before it shows any matches. If you both pick Spark, you’ll find each other in your accounts afterwards. One-sided choices stay private.</p>
+        <p>You could only pick people you’d sat with. If you both picked Spark, you’d show up in each other’s list of matches at the end of the night. Otherwise neither of you saw what the other picked.</p>
+        <p>Spark, Maybe and No spark all work with JavaScript off. They’re just HTML forms.</p>
       </section>
 
       <section class="chapter" id="tickets">
-        <h2>The last place</h2>
-        <p><a href="https://stripe.com/payments" class="copy-accent" data-previewable data-preview-note="note-spark-stripe"
-          aria-describedby="note-spark-stripe-summary">Stripe</a><span id="note-spark-stripe" class="link-preview link-preview--note link-preview--source"
-          role="group" aria-labelledby="note-spark-stripe-title" hidden>
+        <h2>Selling the last ticket</h2>
+        <p>Stripe handled the payments. Making sure we didn’t sell the last ticket twice was up to me.</p>
+        <p>I wrote the app in <a href="https://ziglang.org/" class="copy-accent" data-previewable data-preview-note="note-spark-zig"
+          aria-describedby="note-spark-zig-summary">Zig</a><span id="note-spark-zig" class="link-preview link-preview--note link-preview--source"
+          role="group" aria-labelledby="note-spark-zig-title" hidden>
           <span class="link-preview__surface">
-            <span class="link-note__meta">stripe.com</span>
-            <span class="link-note__title"><a id="note-spark-stripe-title" href="https://stripe.com/payments">Stripe Payments</a></span>
-            <span class="link-note__body" id="note-spark-stripe-summary">Stripe is a payment service that lets businesses accept cards, digital wallets and other payment methods on a website or in an app.</span>
+            <span class="link-note__meta">ziglang.org</span>
+            <span class="link-note__title"><a id="note-spark-zig-title" href="https://ziglang.org/">Zig</a></span>
+            <span class="link-note__body" id="note-spark-zig-summary">Zig gives me control over memory allocation and lets me use C libraries directly.</span>
           </span>
-        </span> handles payments when guests book. SparkDate keeps track of the places.</p>
-        <p>One of my tests tries to book the last place twice at exactly the same time. It runs each booking on a separate thread. Either person can get the ticket, but the other has to end up on the waiting list.</p>
+        </span>. The guest list, seating plan and everyone’s choices all fit in one local Turso database.</p>
+        <p>In my test there’s one place left. I start two threads and have them both try to book it at the same time. I don’t care who gets it as long as the other person ends up on the waiting list.</p>
         <p>I put the availability check and the registration in the same <a href="https://en.wikipedia.org/wiki/Database_transaction" class="copy-accent" data-previewable data-preview-note="note-spark-transaction"
           aria-describedby="note-spark-transaction-summary">database transaction</a><span id="note-spark-transaction" class="link-preview link-preview--note link-preview--source"
           role="group" aria-labelledby="note-spark-transaction-title" hidden>
@@ -169,20 +171,6 @@
             <tr><td>Booking confirmed</td><td>Added to the waiting list</td></tr>
           </tbody>
         </table>
-      </section>
-
-      <section class="chapter">
-        <h2>What runs on the server</h2>
-        <p>The current app is written in <a href="https://ziglang.org/" class="copy-accent" data-previewable data-preview-note="note-spark-zig"
-          aria-describedby="note-spark-zig-summary">Zig</a><span id="note-spark-zig" class="link-preview link-preview--note link-preview--source"
-          role="group" aria-labelledby="note-spark-zig-title" hidden>
-          <span class="link-preview__surface">
-            <span class="link-note__meta">ziglang.org</span>
-            <span class="link-note__title"><a id="note-spark-zig-title" href="https://ziglang.org/">Zig</a></span>
-            <span class="link-note__body" id="note-spark-zig-summary">Zig is a programming language for building software that needs close control over memory and performance. It can also compile C code and use existing C libraries.</span>
-          </span>
-        </span>. It stores the guest list, seating plan and private choices in a local Turso database.</p>
-        <p>The three choices after a date are ordinary HTML forms. They work even with JavaScript turned off.</p>
       </section>
       <footer class="project-footer">
         <a href="/projects"><span aria-hidden="true">←&nbsp;</span> All projects</a>

@@ -6,7 +6,7 @@
     <title>Cloudio | Mircea Ilie Ploscaru</title>
     <meta
       name="description"
-      content="A small control panel written in Zig for managing DNS, Caddy routes and containers on one VPS."
+      content="A control panel I wrote in Zig for my server. I could see exactly what I was about to change in Caddy before applying it."
     />
     <link rel="canonical" href="https://plosca.ru/projects/cloudio" />
     <meta name="author" content="Mircea Ilie Ploscaru" />
@@ -15,7 +15,7 @@
     <meta property="og:title" content="Cloudio | Mircea Ilie Ploscaru" />
     <meta
       property="og:description"
-      content="A small control panel written in Zig for managing DNS, Caddy routes and containers on one VPS."
+      content="A control panel I wrote in Zig for my server. I could see exactly what I was about to change in Caddy before applying it."
     />
     <meta property="og:url" content="https://plosca.ru/projects/cloudio" />
     <meta property="og:image" content="https://plosca.ru/projects/media/cloudio-routes-preview.webp" />
@@ -23,7 +23,7 @@
     <meta name="twitter:title" content="Cloudio | Mircea Ilie Ploscaru" />
     <meta
       name="twitter:description"
-      content="A small control panel written in Zig for managing DNS, Caddy routes and containers on one VPS."
+      content="A control panel I wrote in Zig for my server. I could see exactly what I was about to change in Caddy before applying it."
     />
     <meta name="twitter:image" content="https://plosca.ru/projects/media/cloudio-routes-preview.webp" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -75,38 +75,21 @@
       </header>
 
       <p>
-        I built Cloudio for my own <a href="https://en.wikipedia.org/wiki/Virtual_private_server" class="copy-accent" data-previewable data-preview-note="note-cloudio-vps"
-          aria-describedby="note-cloudio-vps-summary">VPS</a><span id="note-cloudio-vps" class="link-preview link-preview--note link-preview--source"
-          role="group" aria-labelledby="note-cloudio-vps-title" hidden>
-          <span class="link-preview__surface">
-            <span class="link-note__meta">Wikipedia</span>
-            <span class="link-note__title"><a id="note-cloudio-vps-title" href="https://en.wikipedia.org/wiki/Virtual_private_server">Virtual private server</a></span>
-            <span class="link-note__body" id="note-cloudio-vps-summary">A virtual private server, or VPS, is a computer you rent from a hosting company. It has its own operating system and shares the physical machine with other virtual servers.</span>
-          </span>
-        </span> because I wanted DNS, Caddy routes, local <a href="https://docs.docker.com/learn/content/what-is-a-container/" class="copy-accent" data-previewable data-preview-note="note-cloudio-docker"
-          aria-describedby="note-cloudio-docker-summary">Docker containers</a><span id="note-cloudio-docker" class="link-preview link-preview--note link-preview--source"
-          role="group" aria-labelledby="note-cloudio-docker-title" hidden>
-          <span class="link-preview__surface">
-            <span class="link-note__meta">Docker Docs</span>
-            <span class="link-note__title"><a id="note-cloudio-docker-title" href="https://docs.docker.com/learn/content/what-is-a-container/">Docker containers</a></span>
-            <span class="link-note__body" id="note-cloudio-docker-summary">A Docker container runs an application in isolation, with its own files and settings. Several containers can run on one server and use different versions of the same software.</span>
-          </span>
-        </span> and
-        services in one small interface instead of bouncing between dashboards and <a href="https://en.wikipedia.org/wiki/Secure_Shell" class="copy-accent" data-previewable data-preview-note="note-cloudio-ssh"
-          aria-describedby="note-cloudio-ssh-summary">SSH</a><span id="note-cloudio-ssh" class="link-preview link-preview--note link-preview--source"
-          role="group" aria-labelledby="note-cloudio-ssh-title" hidden>
-          <span class="link-preview__surface">
-            <span class="link-note__meta">Wikipedia</span>
-            <span class="link-note__title"><a id="note-cloudio-ssh-title" href="https://en.wikipedia.org/wiki/Secure_Shell">Secure Shell</a></span>
-            <span class="link-note__body" id="note-cloudio-ssh-summary">SSH is a way to log in to another computer over an encrypted connection. It’s commonly used to run commands on a remote server.</span>
-          </span>
-        </span> sessions. <a href="https://developer.mozilla.org/en-US/docs/Glossary/DNS" class="copy-accent" data-previewable data-preview-note="note-cloudio-dns"
+        A control panel I wrote in Zig for my server. I don’t use it regularly any more.
+      </p>
+      <p>
+        Say I moved an app from port <code>8081</code> to <code>8090</code>. I wanted to see exactly what
+        I was about to change in Caddy before I hit apply.
+      </p>
+
+      <p>
+        <a href="https://developer.mozilla.org/en-US/docs/Glossary/DNS" class="copy-accent" data-previewable data-preview-note="note-cloudio-dns"
           aria-describedby="note-cloudio-dns-summary">DNS</a><span id="note-cloudio-dns" class="link-preview link-preview--note link-preview--source"
           role="group" aria-labelledby="note-cloudio-dns-title" hidden>
           <span class="link-preview__surface">
             <span class="link-note__meta">MDN Web Docs</span>
             <span class="link-note__title"><a id="note-cloudio-dns-title" href="https://developer.mozilla.org/en-US/docs/Glossary/DNS">Domain Name System</a></span>
-            <span class="link-note__body" id="note-cloudio-dns-summary">DNS connects a domain name such as plosca.ru to information about it, including the IP addresses a browser can use to reach the site.</span>
+            <span class="link-note__body" id="note-cloudio-dns-summary">A browser uses DNS to look up the IP address for a name like plosca.ru.</span>
           </span>
         </span> tells
         me which machine a domain points to. <a href="https://caddyserver.com/" class="copy-accent" data-previewable data-preview-note="note-cloudio-caddy"
@@ -115,16 +98,11 @@
           <span class="link-preview__surface">
             <span class="link-note__meta">caddyserver.com</span>
             <span class="link-note__title"><a id="note-cloudio-caddy-title" href="https://caddyserver.com/">Caddy</a></span>
-            <span class="link-note__body" id="note-cloudio-caddy-summary">Caddy is an open-source web server. It can serve files, forward requests to other applications and automatically set up HTTPS for a domain.</span>
+            <span class="link-note__body" id="note-cloudio-caddy-summary">Caddy is the web server that forwards a request to the right app.</span>
           </span>
         </span> tells me which service on that machine gets the request.
         Cloudio puts both answers on the same screen.
       </p>
-      <p>
-        Say I move an app from port <code>8081</code> to <code>8090</code>. Before applying the change, I
-        can see the old port, the new one and the exact Caddy configuration Cloudio will write.
-      </p>
-
       <figure class="project-figure">
         <a
           class="image-inspect"
@@ -145,14 +123,18 @@
       </figure>
 
       <p>
-        Cloudio only owns one file that Caddy imports. If I edit that file by hand after Cloudio last read
-        it, Cloudio stops instead of overwriting my edit. After a reload, it checks what Caddy is actually
-        running, and if the check fails it puts the previous file back and reloads it.
+        I gave Cloudio one file of its own for Caddy to import. If I’ve edited that file by hand
+        since Cloudio last read it, it won’t overwrite my changes.
+      </p>
+      <p>
+        Even if Caddy says the reload went fine, I still want to know whether it’s actually sending
+        requests to <code>8090</code>. Cloudio reads the running configuration to check. If it doesn’t
+        match, Cloudio puts the old file back and reloads Caddy.
       </p>
 
       <footer class="project-footer">
-        <a href="https://github.com/tzekid/cloudio">Source code on GitHub</a>
-        <a href="/projects">All projects</a>
+        <a href="/projects"><span aria-hidden="true">←&nbsp;</span> All projects</a>
+        <a href="https://github.com/tzekid/cloudio">Source code on GitHub<span aria-hidden="true"> ↗</span></a>
       </footer>
       <a class="up-btn" href="#top">
         <span aria-hidden="true">&lt;{ ⇡ }&gt;</span>

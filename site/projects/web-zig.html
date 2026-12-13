@@ -4,19 +4,19 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>web.zig | Mircea Ilie Ploscaru</title>
-    <meta name="description" content="The little HTML writer I use in SparkDate. Edit an event title, then compare the HTML for a direct link and an in-page update." />
+    <meta name="description" content="I kept writing the same HTML helpers in Zig. I put them in web.zig. Try changing the event title and see the HTML it produces." />
     <meta name="robots" content="noindex" />
     <link rel="canonical" href="https://plosca.ru/projects/web-zig" />
     <meta name="author" content="Mircea Ilie Ploscaru" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Mircea Ilie Ploscaru" />
-    <meta property="og:title" content="web.zig — One address, two ways in | Mircea Ilie Ploscaru" />
-    <meta property="og:description" content="The little HTML writer I use in SparkDate. Edit an event title, then compare the HTML for a direct link and an in-page update." />
+    <meta property="og:title" content="web.zig — HTML escaping and htmx fragments | Mircea Ilie Ploscaru" />
+    <meta property="og:description" content="I kept writing the same HTML helpers in Zig. I put them in web.zig. Try changing the event title and see the HTML it produces." />
     <meta property="og:url" content="https://plosca.ru/projects/web-zig" />
     <meta property="og:image" content="https://plosca.ru/og-card.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="web.zig — One address, two ways in | Mircea Ilie Ploscaru" />
-    <meta name="twitter:description" content="The little HTML writer I use in SparkDate. Edit an event title, then compare the HTML for a direct link and an in-page update." />
+    <meta name="twitter:title" content="web.zig — HTML escaping and htmx fragments | Mircea Ilie Ploscaru" />
+    <meta name="twitter:description" content="I kept writing the same HTML helpers in Zig. I put them in web.zig. Try changing the event title and see the HTML it produces." />
     <meta name="twitter:image" content="https://plosca.ru/og-card.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -67,15 +67,15 @@
       <div class="library-lead">
         <header>
           <h1 class="page-heading">web.zig</h1>
-          <p class="opener">I kept writing the same code for my <a href="https://ziglang.org/" class="copy-accent" data-previewable data-preview-note="note-web-zig"
+          <p class="opener">I got tired of writing the same HTML helpers for every site I made in <a href="https://ziglang.org/" class="copy-accent" data-previewable data-preview-note="note-web-zig"
           aria-describedby="note-web-zig-summary">Zig</a><span id="note-web-zig" class="link-preview link-preview--note link-preview--source"
           role="group" aria-labelledby="note-web-zig-title" hidden>
           <span class="link-preview__surface">
             <span class="link-note__meta">ziglang.org</span>
             <span class="link-note__title"><a id="note-web-zig-title" href="https://ziglang.org/">Zig</a></span>
-            <span class="link-note__body" id="note-web-zig-summary">Zig is a programming language for building software that needs close control over memory and performance. It can also compile C code and use existing C libraries.</span>
+            <span class="link-note__body" id="note-web-zig-summary">Zig gives me control over memory allocation and lets me use C libraries directly.</span>
           </span>
-        </span> websites, so I put the parts I wanted to reuse in a handful of small libraries.</p>
+        </span>. So I put them in web.zig.</p>
           <p>In <a href="/projects/sparkdate" class="copy-accent" data-previewable data-preview-note="note-web-spark"
           aria-describedby="note-web-spark-summary">SparkDate</a><span id="note-web-spark" class="link-preview link-preview--note link-preview--source"
           role="group" aria-labelledby="note-web-spark-title" hidden>
@@ -84,7 +84,7 @@
             <span class="link-note__title"><a id="note-web-spark-title" href="/projects/sparkdate">SparkDate</a></span>
             <span class="link-note__body" id="note-web-spark-summary">A web app for in-person speed dating. It handles tickets, tells each guest where to sit for the next round and shows mutual matches after the event.</span>
           </span>
-        </span>, for example, I only use the <a href="https://github.com/tzekid/web.zig/blob/82b2fab09461e451a9048121e10c5d0fdad84acc/src/html.zig#L39-L73" class="copy-accent" data-previewable data-preview-note="note-web-text"
+        </span> I only use the <a href="https://github.com/tzekid/web.zig/blob/82b2fab09461e451a9048121e10c5d0fdad84acc/src/html.zig#L39-L73" class="copy-accent" data-previewable data-preview-note="note-web-text"
           aria-describedby="note-web-text-summary">HTML writer</a><span id="note-web-text" class="link-preview link-preview--note link-preview--source"
           role="group" aria-labelledby="note-web-text-title" hidden>
           <span class="link-preview__surface">
@@ -92,7 +92,7 @@
             <span class="link-note__title"><a id="note-web-text-title" href="https://github.com/tzekid/web.zig/blob/82b2fab09461e451a9048121e10c5d0fdad84acc/src/html.zig#L39-L73">Writing HTML in Zig</a></span>
             <span class="link-note__body" id="note-web-text-summary">The HTML writer turns a string into text a browser can display. It handles ordinary text, HTML attributes and web addresses separately.</span>
           </span>
-        </span>. It lets me put guest names and event titles on a page without having to worry about the odd ampersand or quotation mark.</p>
+        </span>. I write the tags myself and let it escape the guest names and event titles.</p>
           <div class="project-actions">
             <a href="https://github.com/tzekid/web.zig">Source code on GitHub</a>
           </div>
@@ -114,8 +114,8 @@
       </div>
 
       <section class="chapter">
-        <h2>Writing the title</h2>
-        <p>An ampersand has a special meaning in HTML. Whenever the event title contains one, the writer sends <code>&amp;amp;</code> so the browser displays a literal <code>&amp;</code>.</p>
+        <h2>Escaping HTML</h2>
+        <p>Try putting <code>&lt;b&gt;</code> in the title. You’ll see the tag, not bold text. Even the ampersand in <code>Dinner &amp; drinks</code> comes out as <code>&amp;amp;</code> in the HTML.</p>
         <div class="snippet" data-code-block>
           <div class="code-toolbar">
             <span class="code-language">Zig</span>
@@ -126,13 +126,13 @@
 <span class="tok-kw">try</span> html.<span class="tok-call">text</span>(w, title);
 <span class="tok-kw">try</span> w.<span class="tok-call">writeAll</span>(<span class="tok-string">"&lt;/h1&gt;&lt;/main&gt;"</span>);</code></pre>
         </div>
-        <p>I write the tags myself. Only the title goes through <code>html.text</code>. This way the person naming the event can type whatever they like without changing the markup around it.</p>
+        <p>Only the title goes through <code>html.text</code>. If I passed the whole thing through it you’d be reading the tags too.</p>
       </section>
 
       <section class="chapter">
-        <h2>Opening the invitation</h2>
-        <p>If I email you a link to the event, you should be able to open it and get the whole page in one go. If you’re already browsing the events, the menu is right there.</p>
-        <p>For this example I used another part of web.zig. It understands requests from <a href="https://htmx.org/" class="copy-accent" data-previewable data-preview-note="note-web-htmx"
+        <h2>Full page or just the event</h2>
+        <p>If you open a link I sent you, I have to send you the whole page. If you click an event on the site, you already have the menu.</p>
+        <p>For this demo I also used web.zig’s support for <a href="https://htmx.org/" class="copy-accent" data-previewable data-preview-note="note-web-htmx"
           aria-describedby="note-web-htmx-summary">htmx</a><span id="note-web-htmx" class="link-preview link-preview--note link-preview--source"
           role="group" aria-labelledby="note-web-htmx-title" hidden>
           <span class="link-preview__surface">
@@ -140,7 +140,7 @@
             <span class="link-note__title"><a id="note-web-htmx-title" href="https://htmx.org/">htmx</a></span>
             <span class="link-note__body" id="note-web-htmx-summary">htmx is a small JavaScript library that lets links, buttons and forms request HTML from a server and replace part of the current page with it.</span>
           </span>
-        </span>, so I can use the same function to send either the whole page or just the part that changes.</p>
+        </span>. The same function renders the whole page or just the <code>&lt;main&gt;</code> element.</p>
         <figure class="library-view response-view exhibit" data-analytico-block>
           <div class="library-demo">
             <fieldset class="switch"><legend>How the visitor arrived</legend>
@@ -204,9 +204,9 @@
       </section>
 
       <section class="chapter">
-        <h2>Caching both versions</h2>
-        <p>The address is the same in both cases. If the cache only checks the address, you might open the link I sent you and get a page with no menu.</p>
-        <p>In the htmx 4 beta I used here, the <code>HX-Request-Type</code> header distinguishes between the two requests. Listing it in <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Vary" class="copy-accent" data-previewable data-preview-note="note-web-vary"
+        <h2>One URL, two responses</h2>
+        <p>If the cache only looks at the URL, you could open the link I sent you and get just the event title. No menu.</p>
+        <p>The htmx 4 beta I used here sends <code>HX-Request-Type</code>. I list that header in <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Vary" class="copy-accent" data-previewable data-preview-note="note-web-vary"
           aria-describedby="note-web-vary-summary">Vary</a><span id="note-web-vary" class="link-preview link-preview--note link-preview--source"
           role="group" aria-labelledby="note-web-vary-title" hidden>
           <span class="link-preview__surface">
@@ -214,7 +214,7 @@
             <span class="link-note__title"><a id="note-web-vary-title" href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Vary">Vary</a></span>
             <span class="link-note__body" id="note-web-vary-summary">Vary is an HTTP response header. It tells a cache which parts of the original request have to match before it can reuse the saved response.</span>
           </span>
-        </span> tells the cache to keep the responses separate.</p>
+        </span> so the cache keeps the responses separate.</p>
         <p class="fine">I ran this example with Zig 0.18.0-dev.253+16d31ceed. The library documents its <a href="https://github.com/tzekid/web.zig/blob/82b2fab09461e451a9048121e10c5d0fdad84acc/docs/htmx.md" class="copy-accent" data-previewable data-preview-note="note-web-support"
           aria-describedby="note-web-support-summary">htmx support</a><span id="note-web-support" class="link-preview link-preview--note link-preview--source"
           role="group" aria-labelledby="note-web-support-title" hidden>

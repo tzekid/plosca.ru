@@ -10,9 +10,9 @@ const PROJECTS = [
     ['tongue', 'Tongue', 'Listen to a Romanian lesson', '#irina'],
     ['origami', 'Origami', 'Open Origami', 'https://origami.plosca.ru/'],
     ['typer', 'typer', 'Try typer at typer.plosca.ru', 'https://typer.plosca.ru'],
-    ['xvid', 'xvid', 'Open xvid', 'https://xvid.plosca.ru/'],
+    ['xvid', 'xvid', 'Open the web version', 'https://xvid.plosca.ru/'],
     ['cloudio', 'Cloudio', 'Source code on GitHub', 'https://github.com/tzekid/cloudio'],
-    ['sparkdate', 'SparkDate', 'Visit SparkDate', 'https://sparkdate.love/'],
+    ['sparkdate', 'SparkDate', 'SparkDate website', 'https://sparkdate.love/'],
 ];
 
 async function returnToTop(page, touch) {

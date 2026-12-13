@@ -4,18 +4,18 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>xvid | Mircea Ilie Ploscaru</title>
-    <meta name="description" content="How an iPhone share extension saves videos in three taps, and when the file goes through my server." />
+    <meta name="description" content="I made xvid to save videos from Twitter. I can close the share menu on my iPhone and keep scrolling while the video downloads." />
     <link rel="canonical" href="https://plosca.ru/projects/xvid" />
     <meta name="author" content="Mircea Ilie Ploscaru" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Mircea Ilie Ploscaru" />
     <meta property="og:title" content="xvid — From a tweet to Photos in three taps | Mircea Ilie Ploscaru" />
-    <meta property="og:description" content="How an iPhone share extension saves videos in three taps, and when the file goes through my server." />
+    <meta property="og:description" content="I made xvid to save videos from Twitter. I can close the share menu on my iPhone and keep scrolling while the video downloads." />
     <meta property="og:url" content="https://plosca.ru/projects/xvid" />
     <meta property="og:image" content="https://plosca.ru/projects/media/xvid-share-card.webp" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="xvid — From a tweet to Photos in three taps | Mircea Ilie Ploscaru" />
-    <meta name="twitter:description" content="How an iPhone share extension saves videos in three taps, and when the file goes through my server." />
+    <meta name="twitter:description" content="I made xvid to save videos from Twitter. I can close the share menu on my iPhone and keep scrolling while the video downloads." />
     <meta name="twitter:image" content="https://plosca.ru/projects/media/xvid-share-card.webp" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -66,10 +66,10 @@
       <header class="essay-lead">
         <div>
           <h1 class="page-heading">xvid</h1>
-          <p class="opener">I wanted the quickest way to save a video from Twitter (now X). On my iPhone it takes me three taps and I can carry on scrolling while the video downloads.</p>
-          <p>I originally built xvid as a website. These days I mostly use the little extension I wrote for the iPhone.</p>
+          <p class="opener">I wanted to save a video from Twitter without having to leave Twitter.</p>
+          <p>I’d already made a website for downloading videos so I took the code and wrote an iPhone share extension. Three taps and I can keep scrolling while the video saves to Photos.</p>
           <div class="project-actions">
-            <a href="https://xvid.plosca.ru/" class="btn-primary">Open xvid</a>
+            <a href="https://xvid.plosca.ru/" class="btn-primary">Open the web version</a>
             <a href="https://github.com/tzekid/xvid/blob/5082ef25792fbd47d4e4228232978de196b4916a/ios/README.md">Build for iPhone ↗</a>
           </div>
           <p class="fine">The web version is public. I use a development build on my iPhone.</p>
@@ -94,9 +94,8 @@
       </header>
 
       <section class="chapter">
-        <h2>The share extension</h2>
-        <p>Copying a link and pasting it into a browser only takes a few seconds. Still, I’d much rather tap Share, pick Xvid and have the original turn up in Photos.</p>
-        <p>What makes it feel instantaneous is that I can <a href="https://github.com/tzekid/xvid/blob/5082ef25792fbd47d4e4228232978de196b4916a/ios/Share/ShareViewController.swift#L8-L24" class="copy-accent" data-previewable data-preview-note="note-xvid-share"
+        <h2>On my phone</h2>
+        <p>I tap Share and pick Xvid. I can <a href="https://github.com/tzekid/xvid/blob/5082ef25792fbd47d4e4228232978de196b4916a/ios/Share/ShareViewController.swift#L8-L24" class="copy-accent" data-previewable data-preview-note="note-xvid-share"
           aria-describedby="note-xvid-share-summary">close the share menu</a><span id="note-xvid-share" class="link-preview link-preview--note link-preview--source"
           role="group" aria-labelledby="note-xvid-share-title" hidden>
           <span class="link-preview__surface">
@@ -104,13 +103,14 @@
             <span class="link-note__title"><a id="note-xvid-share-title" href="https://github.com/tzekid/xvid/blob/5082ef25792fbd47d4e4228232978de196b4916a/ios/Share/ShareViewController.swift#L8-L24">Handing the download to iOS</a></span>
             <span class="link-note__body" id="note-xvid-share-summary">The share extension is the part of xvid that appears inside another app’s Share menu. It dismisses the menu once iOS has accepted the download.</span>
           </span>
-        </span> as soon as the download starts. iOS takes care of the rest in the background. If something goes wrong, I can retry the download from the app.</p>
-        <p>I only get a picker when there’s a choice to make, like an Instagram post with several photos.</p>
+        </span> as soon as the download starts. iOS finishes it in the background. If it fails I can retry it from the app.</p>
+        <p>If I share an Instagram post with six photos, I get to pick which one to save.</p>
+        <p>I only ask for permission to add files to Photos. If you decline, the file stays in Downloads and you can use <strong>Export original</strong> to save it elsewhere.</p>
       </section>
 
       <section class="chapter">
-        <h2>Where the file goes</h2>
-        <p>I wanted the extension to work even if my server was down. The phone talks directly to X and Instagram. The website handles the two a little differently.</p>
+        <h2>Does it go through my server?</h2>
+        <p>On the phone, no. I wanted this to work even if my server was down. On the web it depends on where the post came from.</p>
         <div class="exhibit transfer" data-exhibit>
           <div class="transfer-inputs">
             <fieldset class="switch"><legend>Save with</legend>
@@ -144,8 +144,7 @@
         </div>
         <div class="web-form exhibit">
           <div>
-            <h3>The web version</h3>
-            <p>Paste a link and xvid saves the highest quality version it can find without re-encoding it. If you want a smaller file, turn on <strong>Choose resolution</strong> to see the available sizes.</p>
+            <p>On the website I paste the link and xvid saves the highest quality version it can find without re-encoding it. If you want a smaller file, turn on <strong>Choose resolution</strong> to see the available sizes.</p>
           </div>
           <figure>
             <a class="image-inspect" href="/projects/media/xvid-web-light.webp" aria-label="Enlarge the xvid web form" data-viewer-title="xvid on the web" data-use-picture>
@@ -159,8 +158,8 @@
       </section>
 
       <section class="chapter">
-        <h2>Finding the right file</h2>
-        <p>I wrote the code that <a href="https://github.com/tzekid/xvid/blob/5082ef25792fbd47d4e4228232978de196b4916a/src/native.zig#L14-L77" class="copy-accent" data-previewable data-preview-note="note-xvid-resolver"
+        <h2>Sharing the Zig code</h2>
+        <p>The code that <a href="https://github.com/tzekid/xvid/blob/5082ef25792fbd47d4e4228232978de196b4916a/src/native.zig#L14-L77" class="copy-accent" data-previewable data-preview-note="note-xvid-resolver"
           aria-describedby="note-xvid-resolver-summary">finds the files</a><span id="note-xvid-resolver" class="link-preview link-preview--note link-preview--source"
           role="group" aria-labelledby="note-xvid-resolver-title" hidden>
           <span class="link-preview__surface">
@@ -168,24 +167,24 @@
             <span class="link-note__title"><a id="note-xvid-resolver-title" href="https://github.com/tzekid/xvid/blob/5082ef25792fbd47d4e4228232978de196b4916a/src/native.zig#L14-L77">Media lookup in xvid</a></span>
             <span class="link-note__body" id="note-xvid-resolver-summary">This is the interface between the iPhone app and the code it shares with the website. Given a post, it returns either a request for more information, a list of files or an error.</span>
           </span>
-        </span> in <a href="https://ziglang.org/" class="copy-accent" data-previewable data-preview-note="note-xvid-zig"
+        </span> is written in <a href="https://ziglang.org/" class="copy-accent" data-previewable data-preview-note="note-xvid-zig"
           aria-describedby="note-xvid-zig-summary">Zig</a><span id="note-xvid-zig" class="link-preview link-preview--note link-preview--source"
           role="group" aria-labelledby="note-xvid-zig-title" hidden>
           <span class="link-preview__surface">
             <span class="link-note__meta">ziglang.org</span>
             <span class="link-note__title"><a id="note-xvid-zig-title" href="https://ziglang.org/">Zig</a></span>
-            <span class="link-note__body" id="note-xvid-zig-summary">Zig is a programming language for building software that needs close control over memory and performance. It can also compile C code and use existing C libraries.</span>
+            <span class="link-note__body" id="note-xvid-zig-summary">Zig gives me control over memory allocation and lets me use C libraries directly.</span>
           </span>
-        </span> so I could use it on both my server and my phone.</p>
+        </span> and runs on my iPhone and my server.</p>
         <p>On the iPhone I let <a href="https://www.swift.org/" class="copy-accent" data-previewable data-preview-note="note-xvid-swift"
           aria-describedby="note-xvid-swift-summary">Swift</a><span id="note-xvid-swift" class="link-preview link-preview--note link-preview--source"
           role="group" aria-labelledby="note-xvid-swift-title" hidden>
           <span class="link-preview__surface">
             <span class="link-note__meta">swift.org</span>
             <span class="link-note__title"><a id="note-xvid-swift-title" href="https://www.swift.org/">Swift</a></span>
-            <span class="link-note__body" id="note-xvid-swift-summary">Swift is an open-source programming language created at Apple. It’s widely used for iPhone and Mac apps and can also run on servers.</span>
+            <span class="link-note__body" id="note-xvid-swift-summary">I used Swift for the iPhone app and Zig for the code it shares with the website.</span>
           </span>
-        </span> handle the networking. Whenever Zig needs more information about a post, Swift makes a request with <a href="https://developer.apple.com/documentation/foundation/urlsession" class="copy-accent" data-previewable data-preview-note="note-xvid-session"
+        </span> handle the networking. It makes the request with <a href="https://developer.apple.com/documentation/foundation/urlsession" class="copy-accent" data-previewable data-preview-note="note-xvid-session"
           aria-describedby="note-xvid-session-summary">URLSession</a><span id="note-xvid-session" class="link-preview link-preview--note link-preview--source"
           role="group" aria-labelledby="note-xvid-session-title" hidden>
           <span class="link-preview__surface">
@@ -202,7 +201,7 @@
             <span class="link-note__body" id="note-xvid-transport-summary">The iPhone app sends each request, then gives the response to the shared code. It can also use a recorded response in a test without contacting X or Instagram.</span>
           </span>
         </span> to Zig.</p>
-        <p>That also means I can test the whole thing with a saved reply from X. The <a href="https://github.com/tzekid/xvid/blob/5082ef25792fbd47d4e4228232978de196b4916a/ios/Tests/ResolverTests.swift#L111-L134" class="copy-accent" data-previewable data-preview-note="note-xvid-test"
+        <p>For tests I can just give Zig a saved reply from X. The <a href="https://github.com/tzekid/xvid/blob/5082ef25792fbd47d4e4228232978de196b4916a/ios/Tests/ResolverTests.swift#L111-L134" class="copy-accent" data-previewable data-preview-note="note-xvid-test"
           aria-describedby="note-xvid-test-summary">test post</a><span id="note-xvid-test" class="link-preview link-preview--note link-preview--source"
           role="group" aria-labelledby="note-xvid-test-title" hidden>
           <span class="link-preview__surface">
@@ -212,7 +211,7 @@
             <span class="link-note__detail"><code>640 × 360<br><strong>1920 × 1080 &nbsp;✓</strong></code></span>
           </span>
         </span> offers two resolutions. The phone picks the higher one, checks the file and saves it to Photos.</p>
-        <p>The address of a video can expire even if the original post is still up. The phone will <a href="https://github.com/tzekid/xvid/blob/5082ef25792fbd47d4e4228232978de196b4916a/ios/Shared/Transfers.swift#L252-L268" class="copy-accent" data-previewable data-preview-note="note-xvid-refresh"
+        <p>The annoying part is that the link to the video can expire even though the tweet is still there. The phone will <a href="https://github.com/tzekid/xvid/blob/5082ef25792fbd47d4e4228232978de196b4916a/ios/Shared/Transfers.swift#L252-L268" class="copy-accent" data-previewable data-preview-note="note-xvid-refresh"
           aria-describedby="note-xvid-refresh-summary">look it up once more</a><span id="note-xvid-refresh" class="link-preview link-preview--note link-preview--source"
           role="group" aria-labelledby="note-xvid-refresh-title" hidden>
           <span class="link-preview__surface">
@@ -220,8 +219,7 @@
             <span class="link-note__title"><a id="note-xvid-refresh-title" href="https://github.com/tzekid/xvid/blob/5082ef25792fbd47d4e4228232978de196b4916a/ios/Shared/Transfers.swift#L252-L268">Retrying an expired download</a></span>
             <span class="link-note__body" id="note-xvid-refresh-summary">If the original download link has expired, xvid requests a new one for the same item. The app checks both the ID and the file type before retrying.</span>
           </span>
-        </span>. I check the ID and type of the original item so a change in the order of the photos doesn’t give me the wrong one.</p>
-        <p>I only ask for permission to add files to Photos. If you decline, the file stays in Downloads and you can use <strong>Export original</strong> to save it elsewhere.</p>
+        </span>. I match the ID and file type, not the position. If the third photo is now the fourth one, I still want the same photo.</p>
       </section>
       <footer class="project-footer">
         <a href="/projects">← All projects</a>

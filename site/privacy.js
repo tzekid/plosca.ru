@@ -55,11 +55,11 @@
             <header><h2 id="privacy-title">Site stats</h2>
                 <button type="button" class="privacy-close" aria-label="Close privacy settings">×</button></header>
             <div class="privacy-copy">
-                <p>I built <a href="/projects/analytico">Analytico</a> to see what gets read here and where people get stuck. It runs on my own server. No ads or marketing.</p>
+                <p>I built <a href="/projects/analytico">Analytico</a> to see which pages people visit and where they get stuck. It runs on my own server. No ads or marketing.</p>
                 <h3>Either way</h3>
-                <p>I count visits and see where people came from, how far they scroll and how quickly pages load. My server counts visitors afresh each day.</p>
+                <p>I count page views and see where visitors came from, how far down the page they scroll and how quickly pages load. My server counts visitors afresh each day.</p>
                 <h3>If you say yes</h3>
-                <p>I save an ID in this browser for up to 13 months to recognise return visits. I can play back clicks and scrolling. Your browser hides all text and anything you type before sending the recording. I keep recordings for up to 90 days.</p>
+                <p>I save an ID in this browser for up to 13 months to recognise return visits. I can replay the sequence of clicks and scrolling during a visit. Your browser hides all text and anything you type before sending the recording. I keep recordings for up to 90 days.</p>
                 <p>I can also see a map of where people click on each page.</p>
                 <details>
                     <summary>What does “Stop tracking” do?</summary>
@@ -92,9 +92,9 @@
         // The prompt belongs to the introduction. Let it scroll away with the
         // text so it never sits on top of a job, a diagram or a focused link.
         const title = document.querySelector("main h1");
-        const identity = title.closest(".home-identity");
-        if (identity) identity.append(notice);
-        else (title.closest(".library-lead") || title.closest("header") || title).after(notice);
+        (title.closest(".home-top, .library-lead") || title.closest("header") || title).after(notice);
+        // The tracker can finish loading while the mobile menu is open.
+        foot.inert = document.querySelector("main").inert;
         document.body.append(foot, dialog);
 
         for (const button of [settings, more]) button.onclick = () => {
