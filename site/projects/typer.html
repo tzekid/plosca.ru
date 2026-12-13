@@ -4,27 +4,18 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>typer | Mircea Ilie Ploscaru</title>
-    <meta
-      name="description"
-      content="A typing test written in Odin using Monkeytype’s scoring rules, word lists and quotes."
-    />
+    <meta name="description" content="A typing test in Odin. How long it takes to see a letter on screen, and how the server checks the score by replaying the test." />
     <link rel="canonical" href="https://plosca.ru/projects/typer" />
     <meta name="author" content="Mircea Ilie Ploscaru" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Mircea Ilie Ploscaru" />
-    <meta property="og:title" content="typer | Mircea Ilie Ploscaru" />
-    <meta
-      property="og:description"
-      content="A typing test written in Odin using Monkeytype’s scoring rules, word lists and quotes."
-    />
+    <meta property="og:title" content="typer — From keypress to screen | Mircea Ilie Ploscaru" />
+    <meta property="og:description" content="A typing test in Odin. How long it takes to see a letter on screen, and how the server checks the score by replaying the test." />
     <meta property="og:url" content="https://plosca.ru/projects/typer" />
     <meta property="og:image" content="https://plosca.ru/projects/media/typer-hero.webp" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="typer | Mircea Ilie Ploscaru" />
-    <meta
-      name="twitter:description"
-      content="A typing test written in Odin using Monkeytype’s scoring rules, word lists and quotes."
-    />
+    <meta name="twitter:title" content="typer — From keypress to screen | Mircea Ilie Ploscaru" />
+    <meta name="twitter:description" content="A typing test in Odin. How long it takes to see a letter on screen, and how the server checks the score by replaying the test." />
     <meta name="twitter:image" content="https://plosca.ru/projects/media/typer-hero.webp" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -35,10 +26,13 @@
     <link rel="preload" as="font" type="font/woff2" href="/6xKtdSZaM9iE8KbpRA_hK1QN.woff2" crossorigin />
     <script src="/theme.js"></script>
     <script defer src="/nav.js"></script>
-    <script defer src="/projects.js"></script>
     <link rel="stylesheet" href="/style.css" />
     <link rel="stylesheet" href="/projects.css" />
     <link rel="stylesheet" href="/gallery.css" />
+    <link rel="stylesheet" href="/stories.css" />
+    <script defer src="/preview.js"></script>
+    <script defer src="/projects.js"></script>
+    <script defer src="/typer-run.js"></script>
   </head>
   <body id="top">
     <a class="skip-to-content" href="#main-content">Skip to content</a>
@@ -69,14 +63,25 @@
         </ul>
       </div>
     </nav>
-    <main id="main-content" class="project-page presentation typer-story" tabindex="-1">
-      <header class="typing-hero">
+    <main id="main-content" class="project-page presentation essay typer-story" tabindex="-1">
+      <header class="essay-lead typing-hero">
         <div>
           <h1 class="page-heading">typer</h1>
-          <p class="lead">
-            I liked Monkeytype’s word lists and scoring, but it felt sluggish on my laptop. I built my own typing
-            test in Odin to see how quickly I could get a letter onto the screen.
-          </p>
+          <p class="opener">I wrote my own typing test because <a href="https://monkeytype.com/about" class="copy-accent" data-previewable data-preview-note="note-typer-monkeytype"
+          aria-describedby="note-typer-monkeytype-summary">Monkeytype</a><span id="note-typer-monkeytype" class="link-preview link-preview--note link-preview--source"
+          role="group" aria-labelledby="note-typer-monkeytype-title" hidden>
+          <span class="link-preview__surface">
+            <span class="link-note__meta">monkeytype.com</span>
+            <span class="link-note__title"><a id="note-typer-monkeytype-title" href="https://monkeytype.com/about">Monkeytype</a></span>
+            <span class="link-note__body" id="note-typer-monkeytype-summary">Monkeytype is a free, open-source typing test. You can practise with words or quotes in different languages and track your speed and accuracy over time.</span>
+          </span>
+        </span> felt a bit sluggish on my laptop.</p>
+          <p>I liked the word lists and the way Monkeytype scored my tests, so I kept both. The part I wanted to play around with was the delay between pressing a key and seeing the letter on the screen.</p>
+          <div class="project-actions">
+            <a class="btn-primary" href="https://typer.plosca.ru" aria-label="Try typer at typer.plosca.ru">Try typer</a>
+            <a href="https://github.com/tzekid/typer">View on GitHub ↗</a>
+          </div>
+          <p class="fine">No account needed.</p>
         </div>
         <figure>
           <a
@@ -111,7 +116,7 @@
               <img
                 src="/projects/media/typer-test-light.webp"
                 data-full="/projects/media/typer-hero.webp"
-                alt="An in-progress typer test with the timer, caret and a corrected word"
+                alt="An in-progress typer test with a mistyped word underlined and the cursor mid-word"
                 width="1401"
                 height="451"
                 loading="eager"
@@ -120,231 +125,148 @@
             </picture>
           </a>
         </figure>
-        <a class="try-typer" href="https://typer.plosca.ru">typer.plosca.ru <span aria-hidden="true">↗</span><span class="sr-only"> (take a typing test)</span></a>
       </header>
-      <section>
+
+      <section class="chapter" id="latency">
         <h2>From keypress to screen</h2>
-        <p>
-          I measured the time between a keypress and the first frame showing the letter. On my M1, the median was
-          10.7 ms in typer v1 and 15.3 ms on monkeytype.com. Slowing the CPU in Chrome made the gap easier to see.
-        </p>
-        <figure class="latency-chart">
-          <figcaption>Keypress to visible letter</figcaption>
-          <div class="chart-pairs">
-            <div class="latency-pair">
-              <h3>Normal CPU speed</h3>
-              <div class="chart-row">
-                <span>Monkeytype</span>
-                <svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true">
-                  <path class="track" d="M0 12 H300" />
-                  <path class="bar" d="M0 12 H153" />
-                  <path class="refresh" d="M167 0 V24" /></svg
-                ><span>15.3 ms</span>
-              </div>
-              <div class="chart-row">
-                <span>typer v1</span>
-                <svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true">
-                  <path class="track" d="M0 12 H300" />
-                  <path class="bar" d="M0 12 H107" />
-                  <path class="refresh" d="M167 0 V24" /></svg
-                ><span>10.7 ms</span>
-              </div>
+        <p>I alternated between typer v1 and monkeytype.com on the same laptop. The difference was 4.6 milliseconds. When I slowed the CPU down in Chrome, it grew to 17.3 milliseconds.</p>
+        <figure class="latency exhibit">
+          <fieldset class="switch"><legend>Chrome CPU speed</legend>
+            <label><input type="radio" name="cpu" value="normal" checked /><span>Normal speed</span></label>
+            <label><input type="radio" name="cpu" value="slow" /><span>4× slowdown</span></label>
+          </fieldset>
+          <div class="latency-data" aria-live="polite" aria-atomic="true">
+            <div class="latency-row own">
+              <span>typer v1</span>
+              <strong><span class="normal">10.7</span><span class="slow">10.3</span> ms</strong>
+              <svg viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true">
+                <path class="track" d="M0 9H300" />
+                <path class="normal" d="M0 9H107" />
+                <path class="slow" d="M0 9H103" />
+                <path class="refresh" d="M166.67 0V18" />
+              </svg>
             </div>
-            <div class="latency-pair">
-              <h3>4× CPU slowdown in Chrome</h3>
-              <div class="chart-row">
-                <span>Monkeytype</span>
-                <svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true">
-                  <path class="track" d="M0 12 H300" />
-                  <path class="bar" d="M0 12 H276" />
-                  <path class="refresh" d="M167 0 V24" /></svg
-                ><span>27.6 ms</span>
-              </div>
-              <div class="chart-row">
-                <span>typer v1</span>
-                <svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true">
-                  <path class="track" d="M0 12 H300" />
-                  <path class="bar" d="M0 12 H103" />
-                  <path class="refresh" d="M167 0 V24" /></svg
-                ><span>10.3 ms</span>
-              </div>
+            <div class="latency-row other">
+              <span>Monkeytype</span>
+              <strong><span class="normal">15.3</span><span class="slow">27.6</span> ms</strong>
+              <svg viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true">
+                <path class="track" d="M0 9H300" />
+                <path class="normal" d="M0 9H153" />
+                <path class="slow" d="M0 9H276" />
+                <path class="refresh" d="M166.67 0V18" />
+              </svg>
             </div>
+            <p class="fine">The dotted line marks 16.7 ms, the time between two screen refreshes at 60 Hz.</p>
           </div>
-          <p class="fine">One refresh at 60 Hz takes 16.7 ms (dotted line).</p>
+          <figcaption>Median time from a keypress to the first frame showing the letter. About 150 automated keystrokes per run on an Apple M1 with 16 GB of RAM, using headless Chrome 154 on 20 October 2026.</figcaption>
         </figure>
-        <p class="fine">
-          20 October 2026 · Apple M1, 16 GB · headless Chrome 154 · about 150 automated keystrokes per run. Lower
-          is faster.
-        </p>
+        <p>I draw the text on a canvas. Each time I press a key I only need to <a href="https://github.com/tzekid/typer/blob/e10de3535ecf3c047ff75f5504777ad05c11c4b9/src/island/island.odin#L755-L825" class="copy-accent" data-previewable data-preview-note="note-typer-draw"
+          aria-describedby="note-typer-draw-summary">redraw the words that changed</a><span id="note-typer-draw" class="link-preview link-preview--note link-preview--source"
+          role="group" aria-labelledby="note-typer-draw-title" hidden>
+          <span class="link-preview__surface">
+            <span class="link-note__meta">GitHub · island.odin</span>
+            <span class="link-note__title"><a id="note-typer-draw-title" href="https://github.com/tzekid/typer/blob/e10de3535ecf3c047ff75f5504777ad05c11c4b9/src/island/island.odin#L755-L825">Drawing the typing test</a></span>
+            <span class="link-note__body" id="note-typer-draw-summary">The drawing code keeps a list of words affected by the last keystroke. It skips duplicates and paints each of those words once. A change of theme redraws the whole test.</span>
+          </span>
+        </span>. The cursor is a separate element, so it can glide across the line without me having to redraw any text along the way.</p>
+        <p>I also keep the typing engine loaded when I go off to look at my results. When I come back for another go, it’s already there.</p>
       </section>
-      <section>
-        <h2 id="recorded-run">One run, scored twice</h2>
-        <p>
-          I compile the same Odin scoring engine for the browser and the server. In the browser it runs as
-          WebAssembly and draws the words that changed. When the test ends, it shows the result immediately.
-        </p>
-        <p>
-          The server gets the test setup, target words and timed keystrokes. It plays them back, calculates the
-          score itself and checks whether the run qualifies for the leaderboard.
-        </p>
-        <div class="scoring-grid">
-          <div class="correction">
-            <strong>First word: life</strong>
-            <div class="replay-preview">
-              <div class="replay-word" aria-hidden="true">l<em>z</em><span>fe</span></div>
-              <div class="key-strip" aria-hidden="true">
-                <kbd>l</kbd><kbd class="used">z</kbd><kbd><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true" focusable="false"><path d="M7 2h11v10H7L2 7z M9 5l4 4m0-4-4 4"/></svg></kbd><kbd>i</kbd><kbd>f</kbd><kbd>e</kbd>
-              </div>
+
+      <section class="chapter" id="recorded-run">
+        <h2>Scoring the same test twice</h2>
+        <p>As soon as I finish a test I can see how I did, even if I’ve lost my internet connection. Once I’m back online, my server works out the score all over again.</p>
+        <p>I wrote the scoring code in <a href="https://odin-lang.org/" class="copy-accent" data-previewable data-preview-note="note-typer-odin"
+          aria-describedby="note-typer-odin-summary">Odin</a><span id="note-typer-odin" class="link-preview link-preview--note link-preview--source"
+          role="group" aria-labelledby="note-typer-odin-title" hidden>
+          <span class="link-preview__surface">
+            <span class="link-note__meta">odin-lang.org</span>
+            <span class="link-note__title"><a id="note-typer-odin-title" href="https://odin-lang.org/">Odin</a></span>
+            <span class="link-note__body" id="note-typer-odin-summary">Odin is a general-purpose programming language with explicit control over memory. People use it to build games, graphics tools, web servers and other software.</span>
+          </span>
+        </span> and compile it twice. One copy runs in the browser as <a href="https://webassembly.org/" class="copy-accent" data-previewable data-preview-note="note-typer-wasm"
+          aria-describedby="note-typer-wasm-summary">WebAssembly</a><span id="note-typer-wasm" class="link-preview link-preview--note link-preview--source"
+          role="group" aria-labelledby="note-typer-wasm-title" hidden>
+          <span class="link-preview__surface">
+            <span class="link-note__meta">webassembly.org</span>
+            <span class="link-note__title"><a id="note-typer-wasm-title" href="https://webassembly.org/">WebAssembly</a></span>
+            <span class="link-note__body" id="note-typer-wasm-summary">WebAssembly, or Wasm, is a portable format for running compiled programs. It lets browsers run code written in languages such as Odin, C and Rust alongside JavaScript.</span>
+          </span>
+        </span>. The other is part of the server.</p>
+        <p>The browser sends the words I was supposed to type, the keys I pressed and when I pressed them. The server <a href="https://github.com/tzekid/typer/blob/e10de3535ecf3c047ff75f5504777ad05c11c4b9/src/engine/record.odin#L230-L253" class="copy-accent" data-previewable data-preview-note="note-typer-replay"
+          aria-describedby="note-typer-replay-summary">replays the test</a><span id="note-typer-replay" class="link-preview link-preview--note link-preview--source"
+          role="group" aria-labelledby="note-typer-replay-title" hidden>
+          <span class="link-preview__surface">
+            <span class="link-note__meta">GitHub · record.odin</span>
+            <span class="link-note__title"><a id="note-typer-replay-title" href="https://github.com/tzekid/typer/blob/e10de3535ecf3c047ff75f5504777ad05c11c4b9/src/engine/record.odin#L230-L253">Replaying a result</a></span>
+            <span class="link-note__body" id="note-typer-replay-summary">The server feeds the recorded inputs through the typing engine in order. It checks which edits the test allowed and whether it finished within the time limit.</span>
+          </span>
+        </span> and uses its own result for the leaderboard.</p>
+        <figure class="test-record exhibit">
+          <div class="run-player" hidden>
+            <div class="run-text" aria-hidden="true"><span></span><em></em><span></span></div>
+            <div class="run-controls">
+              <button type="button" class="run-play">Play</button>
+              <input aria-label="Keystroke in the recorded test" type="range" min="0" value="0" />
+              <span class="run-clock" aria-hidden="true">0.00 s</span>
             </div>
-            <details>
-              <summary>Replay the correction</summary>
-              <p>The first word was “life”. Step through the input that the Odin engine replayed on the server.</p>
-              <fieldset>
-                <legend class="sr-only">Replay step</legend>
-                <label><input type="radio" name="step" value="mistype" aria-describedby="mistype-description" checked /> Mistype</label>
-                <label><input type="radio" name="step" value="backspace" aria-describedby="backspace-description" /> Backspace</label>
-                <label><input type="radio" name="step" value="correct" aria-describedby="correct-description" /> Correct</label>
-                <div class="replay-state" data-step="mistype">
-                  <small>133 ms after the first letter</small>
-                  <div class="replay-word" aria-hidden="true">l<em>z</em><span>fe</span></div>
-                  <div class="key-strip" aria-hidden="true">
-                    <kbd>l</kbd><kbd class="used">z</kbd><kbd><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true" focusable="false"><path d="M7 2h11v10H7L2 7z M9 5l4 4m0-4-4 4"/></svg></kbd><kbd>i</kbd><kbd>f</kbd><kbd>e</kbd>
-                  </div>
-                  <p id="mistype-description">The second key was z. The word needs an i.</p>
-                </div>
-                <div class="replay-state" data-step="backspace">
-                  <small>258 ms after the first letter</small>
-                  <div class="replay-word" aria-hidden="true">l<span>ife</span></div>
-                  <div class="key-strip" aria-hidden="true">
-                    <kbd>l</kbd><kbd>z</kbd><kbd class="used"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true" focusable="false"><path d="M7 2h11v10H7L2 7z M9 5l4 4m0-4-4 4"/></svg></kbd><kbd>i</kbd><kbd>f</kbd><kbd>e</kbd>
-                  </div>
-                  <p id="backspace-description">Backspace removed the z. The correction stays in the saved run.</p>
-                </div>
-                <div class="replay-state" data-step="correct">
-                  <small>491 ms after the first letter</small>
-                  <div class="replay-word" aria-hidden="true">life<span></span></div>
-                  <div class="key-strip" aria-hidden="true">
-                    <kbd>l</kbd><kbd>z</kbd><kbd><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true" focusable="false"><path d="M7 2h11v10H7L2 7z M9 5l4 4m0-4-4 4"/></svg></kbd><kbd>i</kbd><kbd>f</kbd><kbd class="used">e</kbd>
-                  </div>
-                  <p id="correct-description">
-                    The next three letters were i, f and e. The word is correct. The earlier mistake still counts
-                    toward accuracy.
-                  </p>
-                </div>
-              </fieldset>
-              <p class="fine">Local 10-word demo · 104 WPM · 98% accuracy · 5.68 seconds</p>
-            </details>
           </div>
-          <figure>
-            <a
-              class="image-inspect"
-              href="/projects/media/typer-saved-light.webp"
-              data-viewer-title="saved typing result"
-              aria-label="Enlarge saved typing result"
-              data-use-picture
-            >
-              <picture>
-                <source
-                  data-dark
-                  media="(prefers-color-scheme: dark)"
-                  srcset="/projects/media/typer-saved-dark.webp"
-                  data-full="/projects/media/typer-saved-dark.webp"
-                />
-                <img
-                  src="/projects/media/typer-saved-light.webp"
-                  data-full="/projects/media/typer-saved-light.webp"
-                  alt="The ten-word test finished at 104 words per minute and 98% accuracy"
-                  width="2000"
-                  height="746"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </picture>
-            </a>
-          </figure>
-        </div>
-        <p class="fine">
-          In this automated ten-word test, the second letter was wrong and then corrected. All ten words ended up
-          correct. The server still counted the mistake. It saved 98% accuracy and 103.52 WPM (104 on screen).
-        </p>
+          <a class="image-inspect" href="/projects/media/typer-run-light.webp" data-viewer-title="the result of the ten-word test" aria-label="Enlarge the result of the ten-word test" data-use-picture>
+            <picture>
+              <source data-dark media="(prefers-color-scheme: dark)" srcset="/projects/media/typer-run-dark.webp" data-full="/projects/media/typer-run-dark.webp" />
+              <img src="/projects/media/typer-run-light.webp" data-full="/projects/media/typer-run-light.webp" alt="The server scored the test at 84 words per minute and 98% accuracy. The chart marks one error between one and two seconds." width="2000" height="672" loading="lazy" decoding="async" />
+            </picture>
+          </a>
+          <figcaption>An automated ten-word test on a local copy of typer. The browser and the server both got 84 words per minute and 98% accuracy.</figcaption>
+        </figure>
+        <p>The <a href="/projects/media/typer-run.tyr" download data-record>2,235-byte recording</a> contains 130 input events. It tells me the script typed an <em>i</em> in “hold” and deleted it 511 milliseconds later. That mistake is the red cross on the graph and counts towards <a href="https://github.com/tzekid/typer/blob/e10de3535ecf3c047ff75f5504777ad05c11c4b9/src/engine/stats.odin#L238-L254" class="copy-accent" data-previewable data-preview-note="note-typer-acc"
+          aria-describedby="note-typer-acc-summary">accuracy</a><span id="note-typer-acc" class="link-preview link-preview--note link-preview--source"
+          role="group" aria-labelledby="note-typer-acc-title" hidden>
+          <span class="link-preview__surface">
+            <span class="link-note__meta">GitHub · stats.odin</span>
+            <span class="link-note__title"><a id="note-typer-acc-title" href="https://github.com/tzekid/typer/blob/e10de3535ecf3c047ff75f5504777ad05c11c4b9/src/engine/stats.odin#L238-L254">How typer calculates accuracy</a></span>
+            <span class="link-note__body" id="note-typer-acc-summary">Accuracy is the share of characters that were right when they were typed. It includes spaces and corrected mistakes. Deleting a character doesn’t add another attempt.</span>
+          </span>
+        </span>.</p>
       </section>
-      <section>
-        <h2>What should I practice next?</h2>
-        <div class="practice-grid">
-          <div class="practice-copy">
-            <h3 class="desktop-copy">19 misses on m</h3>
-            <p>
-              <span class="desktop-copy">The demo typist missed m in 19 of 252 attempts.</span>
-              <span class="phone-copy">In this demo profile, m was missed 19 times in 252 attempts.</span>
-              Fixing a mistake with Backspace still leaves it on the map. I can see what to work on even when the
-              finished words look right.
-            </p>
-          </div>
-          <figure>
-            <a
-              class="image-inspect"
-              href="/projects/media/typer-keys-light.webp"
-              data-viewer-title="key accuracy map"
-              aria-label="Enlarge key accuracy map"
-              data-use-picture
-            >
-              <picture>
-                <source
-                  data-dark
-                  media="(prefers-color-scheme: dark)"
-                  srcset="/projects/media/typer-keymap-dark.webp"
-                  data-full="/projects/media/typer-keys-dark.webp"
-                />
-                <img
-                  src="/projects/media/typer-keymap-light.webp"
-                  data-full="/projects/media/typer-keys-light.webp"
-                  alt="The keyboard heatmap highlights the m key with 19 errors in 252 attempts"
-                  width="953"
-                  height="420"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </picture>
-            </a>
-            <figcaption>Key accuracy across the sample profile’s tests.</figcaption>
-          </figure>
-        </div>
+
+      <section class="chapter">
+        <h2>After a few more tests</h2>
+        <p>Once I have a bit of history, I can see which letters I tend to mix up, which pairs slow me down and whether I make more mistakes towards the end of a test.</p>
+        <figure class="practice-map exhibit">
+          <a class="image-inspect" href="/projects/media/typer-keys-light.webp" data-viewer-title="the practice report" aria-label="Enlarge the practice report" data-use-picture>
+            <picture>
+              <source data-dark media="(prefers-color-scheme: dark)" srcset="/projects/media/typer-keymap-dark.webp" data-full="/projects/media/typer-keys-dark.webp" />
+              <img src="/projects/media/typer-keymap-light.webp" data-full="/projects/media/typer-keys-light.webp" alt="The keyboard is shaded by error rate. The m key has 19 errors in 252 attempts." width="953" height="420" loading="lazy" decoding="async" />
+            </picture>
+          </a>
+          <figcaption>In this sample profile, <em>m</em> was missed 19 times in 252 attempts. Open the full report to see the words and letter pairs as well.</figcaption>
+        </figure>
+        <p>There’s no registration. When I finish my first test the server gives my browser a random name. I can change it and use a private link to take my history with me to another device.</p>
       </section>
-      <section>
-        <h2>What runs on my VPS</h2>
-        <p>
-          One native executable serves the site and saves test results in SQLite. Language and quote packs load as
-          needed. The first test uses the English word list included in the WebAssembly download.
-        </p>
+
+      <section class="chapter" id="footprint">
+        <h2>Running it on my server</h2>
+        <p>I deploy one executable and keep the results in <a href="https://www.sqlite.org/about.html" class="copy-accent" data-previewable data-preview-note="note-typer-sqlite"
+          aria-describedby="note-typer-sqlite-summary">SQLite</a><span id="note-typer-sqlite" class="link-preview link-preview--note link-preview--source"
+          role="group" aria-labelledby="note-typer-sqlite-title" hidden>
+          <span class="link-preview__surface">
+            <span class="link-note__meta">sqlite.org</span>
+            <span class="link-note__title"><a id="note-typer-sqlite-title" href="https://www.sqlite.org/about.html">SQLite</a></span>
+            <span class="link-note__body" id="note-typer-sqlite-summary">SQLite is a database engine that runs inside an application. It stores a whole database in a single file, so there’s no separate database server to install or manage.</span>
+          </span>
+        </span>. I bundled the English word list with the typing engine so the first test can start without another download. Other languages and quotes load as needed.</p>
         <dl class="metrics typer-metrics">
-          <div>
-            <dt>Linux executable</dt>
-            <dd>1.38 MB</dd>
-          </div>
-          <div>
-            <dt>Resident server memory</dt>
-            <dd>18.7 MB</dd>
-          </div>
-          <div>
-            <dt>Typing engine, Brotli download</dt>
-            <dd>48.5 KB</dd>
-          </div>
+          <div><dt>Linux executable</dt><dd>1.38 MB</dd></div>
+          <div><dt>Memory in use</dt><dd>18.7 MB</dd></div>
+          <div><dt>Typing engine and English words</dt><dd>48.5 KB</dd></div>
         </dl>
-        <p class="fine">
-          Measured 1 December 2026. RAM is a snapshot of the live process. The binary size excludes the SQLite
-          database and external packs.
-        </p>
+        <p class="fine">1 December 2026. Memory is a snapshot of the running process. The download uses Brotli compression. The database and the other language packs are separate.</p>
       </section>
       <footer class="project-footer presentation-footer">
-        <p>Odin · WebAssembly · HTML5 Canvas · SQLite · Brotli</p>
-        <p class="credit">
-          Word lists, quotes and scoring rules come from
-          <a href="https://github.com/monkeytypegame/monkeytype">Monkeytype</a>. Both projects use
-          <a href="https://github.com/tzekid/typer/blob/HEAD/LICENSE">GPL-3.0</a>.
-        </p>
+        <p class="credit">The word lists, quotes and scoring rules come from <a href="https://github.com/monkeytypegame/monkeytype">Monkeytype</a>. Both projects use the <a href="https://github.com/tzekid/typer/blob/e10de3535ecf3c047ff75f5504777ad05c11c4b9/LICENSE">GPL-3.0 licence</a>.</p>
         <div>
           <a href="/projects"><span aria-hidden="true">←&nbsp;</span> All projects</a>
-          <a href="https://github.com/tzekid/typer" aria-label="github.com/tzekid/typer (source code)">github.com/tzekid/typer</a>
+          <a href="https://typer.plosca.ru">Take a typing test ↗</a>
         </div>
       </footer>
       <a class="up-btn" href="#top">
@@ -359,7 +281,7 @@
       data-site="f180dfe3-2081-4cd5-b4b2-1999d5fae1b3"
       data-page-type="project"
       data-content-id="typer"
-      data-release="plosca-2026-12-01"
+      data-release="plosca-2026-12-13"
     ></script>
   </body>
 </html>

@@ -7,7 +7,7 @@ assert.ok(base, 'Set PLOSCA_BASE_URL');
 
 const PROJECTS = [
     ['analytico', 'Analytico', 'github.com/tzekid/analytico (source code and setup)', 'https://github.com/tzekid/analytico'],
-    ['typer', 'typer', 'typer.plosca.ru (take a typing test)', 'https://typer.plosca.ru'],
+    ['typer', 'typer', 'Try typer at typer.plosca.ru', 'https://typer.plosca.ru'],
     ['xvid', 'xvid', 'Open xvid', 'https://xvid.plosca.ru/'],
     ['cloudio', 'Cloudio', 'Source code on GitHub', 'https://github.com/tzekid/cloudio'],
     ['sparkdate', 'SparkDate', 'Visit SparkDate', 'https://sparkdate.love/'],
@@ -63,16 +63,23 @@ async function visitProjects(browser, options) {
             }
 
             if (slug === 'typer') {
-                const correction = page.locator('.correction');
-                await correction.getByText('Replay the correction', { exact: true }).click();
-                for (const [label, time, key] of [['Mistype', 133, 'z'], ['Backspace', 258, '⌫'], ['Correct', 491, 'e']]) {
-                    await correction.getByRole('radio', { name: label }).check();
-                    const stage = correction.locator('.replay-state:visible');
-                    assert.equal(await stage.locator('small').innerText(), time + ' ms after the first letter');
-                    const activeKey = stage.locator('kbd.used');
-                    if (key === '⌫') assert(await activeKey.locator('svg').isVisible());
-                    else assert.equal(await activeKey.innerText(), key);
+                const replay = page.locator('.run-player');
+                const slider = replay.getByRole('slider');
+                await slider.focus();
+                for (let i = 0; i < 6; i++) await slider.press('ArrowRight');
+                for (const [seconds, key, text, wrong] of [
+                    ['1.03', 'i, incorrect', 'want h', 'i'],
+                    ['1.54', 'Backspace', 'want h', ''],
+                    ['1.80', 'o', 'want ho', ''],
+                ]) {
+                    await slider.press('ArrowRight');
+                    assert.equal(await slider.getAttribute('aria-valuetext'), key + ', ' + seconds + ' seconds');
+                    assert.equal(await replay.locator('.run-text span').first().textContent(), text);
+                    assert.equal(await replay.locator('.run-text em').textContent(), wrong);
                 }
+                await slider.press('End');
+                assert.equal(await replay.locator('.run-clock').innerText(), '5.88 s');
+                assert.equal(await replay.locator('.run-text span').first().innerText(), 'want hold real be at they set it part man');
                 // Follow the selected theme even when it differs from the browser's preference.
                 await page.getByRole('button', { name: 'Switch to dark theme' }).click();
                 await page.locator('.typing-hero .image-inspect').click();
@@ -291,7 +298,7 @@ async function visitSlowReport(browser) {
         try {
             for (const options of [{ viewport: { width: 1440, height: 900 } }, devices['iPhone 13']]) {
                 await visitProjects(browser, options);
-                console.log('PASS', engine.name(), options.viewport.width, 'gallery, project links, report captures, theme and correction replay');
+                console.log('PASS', engine.name(), options.viewport.width, 'gallery, project links, report captures, theme and keystroke replay');
             }
 
             await visitSlowReport(browser);

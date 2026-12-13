@@ -85,6 +85,39 @@ async function visit(browser, options, js) {
         assert.equal(await sales.locator("strong").innerText(), "41");
         await choose("denominator", "start");
         if (js) await inspectNotes();
+
+        await open("typer");
+        for (const [setting, own, other] of [["normal", "10.7", "15.3"], ["slow", "10.3", "27.6"]]) {
+            await choose("cpu", setting);
+            const values = await page.locator(".latency-row strong").allInnerTexts();
+            assert.deepEqual(values, [own + " ms", other + " ms"]);
+        }
+        const player = page.locator(".run-player");
+        const result = page.locator(".test-record .image-inspect");
+        assert(await result.isVisible());
+        const download = page.locator("a[data-record]");
+        assert(await download.isVisible());
+        if (js) {
+            await hit(player.getByRole("button", {name: "Play", exact:true}));
+            const slider = player.getByRole("slider");
+            await page.waitForFunction(el => el.valueAsNumber > 2, await slider.elementHandle());
+            await hit(player.getByRole("button", {name:"Pause"}));
+            const position = await slider.inputValue();
+            await page.waitForTimeout(330);
+            assert.equal(await slider.inputValue(), position);
+            await hit(player.getByRole("button", {name:"Play", exact:true}));
+            await player.getByRole("button", {name:"Replay"}).waitFor();
+            assert.equal(await slider.inputValue(), "43");
+            assert.equal(await player.locator(".run-text span").last().innerText(), "");
+            await hit(result);
+            const screenshot = page.locator(".viewer-scroll img");
+            await screenshot.evaluate(el => el.decode());
+            assert((await screenshot.getAttribute("src")).endsWith("typer-run-" + options.colorScheme + ".webp"));
+            await hit(page.locator(".image-close"));
+            await inspectNotes();
+        } else {
+            assert(!await player.isVisible());
+        }
         assert.deepEqual(errors, []);
         console.log("PASS", browser.browserType().name(), options.viewport.width, js ? "with scripts" : "native controls");
     } finally { await context.close(); }
