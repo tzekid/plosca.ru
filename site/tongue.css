@@ -1,0 +1,77 @@
+.tongue-story .lesson-phones {
+  --strip-paper: light-dark(#f8d870, #63502c);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.cafe-studies { --strip-paper: light-dark(#ede5ea, #3c323f); }
+
+.essay .intercom {
+  --color-panel: #fffcf2;
+  --color-ink-soft: #252745;
+  --color-brand: #2738a8;
+  --figure-paper: #efdfb9;
+  --figure-edge: #fff;
+  background: #fff5dd;
+  color: #242340;
+  border-radius: 1rem;
+  padding: clamp(.85rem, 3cqi, 1.6rem);
+  font-family: var(--font-sans);
+}
+.intercom-top { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: .6rem; }
+.intercom-top img { grid-area: 1 / 2 / 3 / 3; width: clamp(3.6rem, 12cqi, 4.8rem); transform: rotate(6deg); }
+.intercom-top span:first-of-type { font: 400 1.55rem/1.3 var(--font-display); align-self: end; }
+.intercom-top span:last-child { align-self: start; font-size: .94rem; }
+.intercom .switch { margin: 1rem 0; }
+.intercom .switch label { flex: 1 1 7rem; }
+.intercom .line-audio {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .8rem;
+  margin-top: .75rem;
+  color: #fffaf1;
+  background: #23233d;
+  border-radius: .8rem;
+  text-decoration: none;
+  font: 450 .95rem/1.46 var(--font-sans);
+}
+.line-audio strong { display: block; font-size: 1.08rem; }
+.line-audio [lang]:not(strong) { opacity: .88; }
+.intercom:not(:has(.show-turkish input:checked)) [lang="tr"],
+.intercom:has(.show-turkish input:checked) [lang="en"] { display: none; }
+.show-turkish { display: flex; align-items: center; gap: .55rem; min-height: 44px; margin-top: .5rem; cursor: pointer; font-size: .94rem; }
+.show-turkish input { width: 1.2rem; height: 1.2rem; flex: none; margin: 0; color-scheme: light; accent-color: var(--color-brand); }
+.line-audio.unavailable > span:last-child::after { display: block; content: "Couldn’t play audio. Try again."; }
+.replies .line-audio:first-child { color: #252544; background: #fffefa; border: 1px solid #e6d8b8; }
+.listen-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  background: #ffcf39;
+  color: #22243f;
+  border-radius: 50%;
+}
+.listen-icon::before { content: ""; border: solid transparent; border-width: .47rem 0 .47rem .74rem; border-left-color: currentColor; margin-left: .18rem; }
+.line-audio[aria-pressed="true"] .listen-icon::before { border: 0; margin: 0; width: .86rem; height: .86rem; background: currentColor; }
+.line-audio:is(:hover, :focus-visible) .listen-icon { background: #ffb820; }
+.intercom:has([value="you"]:checked) .visit-five,
+.intercom:has([value="five"]:checked) .visit-friend { display: none; }
+
+.verb-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  gap: .75rem;
+  font: 450 .96rem/1.5 var(--font-sans);
+}
+.verb-pair > div { background: var(--figure-paper); border-radius: .75rem; padding: 1.15rem; }
+.verb-pair [lang] { display: block; font-size: 1.15rem; margin-top: .7rem; }
+.verb-pair b { color: var(--color-brand); }
+.verb-pair [lang] + span { color: var(--color-ink-muted); }
+@container essay (max-width: 16rem) {
+  .essay .lesson-phones { grid-template-columns: minmax(0, 1fr); }
+  .essay .intercom, .intercom .line-audio, .verb-pair > div { padding: .45rem; }
+  .intercom-top img { display: none; }
+  .intercom .line-audio { flex-direction: column; align-items: flex-start; gap: .3rem; }
+  .intercom .switch span { padding-inline: .25rem; }
+}

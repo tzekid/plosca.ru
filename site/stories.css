@@ -670,3 +670,27 @@ body:has(.presentation.essay) { --page-width: calc(57rem + var(--page-gutter) * 
   .seating li span:first-child { width: 100%; }
   .seating p { min-height: 0; }
 }
+
+/* Screenshots keep their natural aspect ratio and open at full size. */
+.essay .screen-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.55rem, 2cqi, 1.5rem);
+  border-radius: 1rem;
+  padding: clamp(.7rem, 3cqi, 1.8rem);
+  background: var(--strip-paper);
+}
+.screen-strip .image-inspect {
+  border-radius: 10% / 4.65%;
+  box-shadow: 0 1px 3px #31221714, 0 12px 26px -14px #23160659;
+}
+.screen-strip img { border-radius: inherit; }
+.screen-choice { display: none; }
+@container essay (max-width: 38rem) {
+  .screen-choice { display: flex; margin-bottom: .7rem; }
+  .screen-choice span { padding-inline: .35rem; font-size: .9rem; }
+  .essay .screen-choice + .screen-strip { grid-template-columns: minmax(0, 18rem); justify-content: center; }
+  .screen-choice:has([value="1"]:checked) + .screen-strip a:not(:first-child),
+  .screen-choice:has([value="2"]:checked) + .screen-strip a:not(:nth-child(2)),
+  .screen-choice:has([value="3"]:checked) + .screen-strip a:not(:last-child) { display: none; }
+}

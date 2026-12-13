@@ -7,6 +7,8 @@ assert.ok(base, 'Set PLOSCA_BASE_URL');
 
 const PROJECTS = [
     ['analytico', 'Analytico', 'github.com/tzekid/analytico (source code and setup)', 'https://github.com/tzekid/analytico'],
+    ['tongue', 'Tongue', 'Listen to a Romanian lesson', '#irina'],
+    ['origami', 'Origami', 'Open Origami', 'https://origami.plosca.ru/'],
     ['typer', 'typer', 'Try typer at typer.plosca.ru', 'https://typer.plosca.ru'],
     ['xvid', 'xvid', 'Open xvid', 'https://xvid.plosca.ru/'],
     ['cloudio', 'Cloudio', 'Source code on GitHub', 'https://github.com/tzekid/cloudio'],
@@ -51,6 +53,14 @@ async function visitProjects(browser, options) {
         await returnToTop(page, options.hasTouch);
         const listed = await page.locator('main .project-name').evaluateAll(links => links.map(a => a.pathname));
         assert.deepEqual(listed.sort(), PROJECTS.map(([slug]) => '/projects/' + slug).sort());
+        await page.evaluate(() => document.fonts.ready);
+        for (const card of await page.locator('.gallery-card:is(.tongue, .origami)').all()) {
+            const image = card.locator('.card-art img');
+            await image.evaluate(img => img.decode());
+            const art = await image.boundingBox();
+            const heading = await card.locator('h3').boundingBox();
+            assert(art.height > 0 && art.y + art.height <= heading.y, 'art stays above the project title');
+        }
         for (const [slug, title, linkName, expectedHref] of PROJECTS) {
             await page.locator(`main .project-name[href="/projects/${slug}"]`).click();
             await page.getByRole('heading', { name: title, exact: true, level: 1 }).waitFor();
@@ -339,7 +349,7 @@ async function visitSlowReport(browser) {
             const zoomed = await browser.newContext({ viewport: { width: 320, height: 568 }, reducedMotion: 'reduce' });
             await zoomed.route('https://analytico.plosca.ru/**', route => route.abort());
             const zoomedPage = await zoomed.newPage();
-            for (const pathname of ['/projects', '/about', '/projects/analytico', '/projects/typer', '/projects/xvid', '/projects/turso-zig', '/projects/web-zig', '/projects/cloudio']) {
+            for (const pathname of ['/projects', '/about', '/projects/analytico', '/projects/tongue', '/projects/origami', '/projects/typer', '/projects/xvid', '/projects/turso-zig', '/projects/web-zig', '/projects/cloudio']) {
                 await zoomedPage.goto(base + pathname, { waitUntil: 'networkidle' });
                 await zoomedPage.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
                 const overflow = await zoomedPage.evaluate(() => document.documentElement.scrollWidth - innerWidth);

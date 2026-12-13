@@ -54,6 +54,75 @@ async function visit(browser, options, js) {
     }
 
     try {
+        await open("tongue");
+        await hit(page.locator('.project-actions a[href="#irina"]'));
+        const scene = page.locator(".intercom");
+        const lessonAudio = scene.locator("audio");
+        if (js) await lessonAudio.evaluate(audio => { audio.muted = true; });
+        for (const [choice, clips, reply] of [
+            ["you", ["irina", "alex", "downstairs"], "Alex! Ești deja jos?"],
+            ["five", ["irina", "five", "three"], "Eu stau la trei. Ce scrie pe bilet?"],
+        ]) {
+            await choose("visitor", choice);
+            assert.deepEqual(await scene.locator(".line-audio:visible").evaluateAll(els => els.map(a => a.pathname)),
+                clips.map(name => "/projects/media/tongue-" + name + ".mp3"));
+            assert.equal(await scene.locator("strong:visible").last().innerText(), reply);
+            if (!js) continue;
+            assert(await lessonAudio.evaluate(audio => audio.paused));
+            const spoken = scene.locator(".line-audio:visible");
+            for (const [i, name] of clips.entries()) {
+                if (options.hasTouch) await hit(spoken.nth(i));
+                else await spoken.nth(i).press(i === 1 ? "Space" : "Enter");
+                await page.waitForFunction(file => {
+                    const audio = document.querySelector(".intercom audio");
+                    return audio.currentSrc.endsWith(file) && audio.currentTime > 0 && !audio.paused;
+                }, "tongue-" + name + ".mp3");
+                assert.equal(await scene.locator('[aria-pressed="true"]').count(), 1);
+            }
+        }
+        if (js) {
+            await hit(scene.locator('[aria-pressed="true"]'));
+            assert(await lessonAudio.evaluate(audio => audio.paused));
+        }
+        await hit(scene.getByRole("checkbox"));
+        assert.equal(await scene.locator('[lang="tr"]:visible').last().innerText(), "Ben üç numarada oturuyorum. Kâğıtta ne yazıyor?");
+        assert.equal(await scene.locator('[lang="en"]:visible').count(), 0);
+        await hit(scene.getByRole("checkbox"));
+        if (await page.locator(".screen-choice").isVisible()) {
+            await choose("cafe", "3");
+            assert((await page.locator(".cafe-studies .image-inspect:visible").boundingBox()).width > 235);
+        }
+        if (js) {
+            await hit(page.locator(".cafe-studies .image-inspect").last());
+            assert((await page.locator(".viewer-scroll img").getAttribute("src")).endsWith("tongue-cassette.webp"));
+            await hit(page.locator(".image-close"));
+        }
+        await inspectNotes();
+
+        await open("origami");
+        assert.equal(await page.locator(".paper-models a").count(), 4);
+        const foldSlider = page.locator(".fold-control input");
+        assert.equal(await foldSlider.isVisible(), js);
+        const tips = () => page.locator(".front-tip").evaluateAll(dots =>
+            dots.map(dot => [dot.cx.baseVal.value, dot.cy.baseVal.value].map(n => Math.round(n))));
+        assert.deepEqual(await tips(), [[196, 73], [238, 85]]);
+        if (await page.locator(".screen-choice").isVisible()) {
+            await choose("paper", "2");
+            assert((await page.locator(".paper-screens .image-inspect:visible").boundingBox()).width > 235);
+        }
+        if (js) {
+            await foldSlider.press("Home");
+            assert.deepEqual(await tips(), [[168, 22], [168, 22]]);
+            await foldSlider.press("End");
+            assert.deepEqual(await tips(), [[168, 168], [168, 168]]);
+            assert.equal(await page.locator('.front-flap[fill="#e3eddb"]').count(), 2);
+            assert.equal(await foldSlider.getAttribute("aria-valuetext"), "180 degrees down");
+            await hit(page.locator(".paper-screens .image-inspect").nth(1));
+            assert((await page.locator(".viewer-scroll img").getAttribute("src")).endsWith("origami-guide.webp"));
+            await hit(page.locator(".image-close"));
+        }
+        await inspectNotes();
+
         await open("xvid");
         for (const [platform, source, headline, server] of [
             ["phone", "x", "X → iPhone.", "Unused"],

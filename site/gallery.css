@@ -76,6 +76,9 @@ body:has(.presentation) { --page-width: 77.5rem; }
 }
 .card-art img { width: auto; max-width: 96%; max-height: 100%; object-fit: contain; }
 .card-art picture img { width: 96%; margin: auto; }
+.gallery-card:is(.tongue, .origami) .card-art { position: relative; min-height: 0; }
+.gallery-card:is(.tongue, .origami) .card-art img { position: absolute; inset: 0; width: 100%; max-width: 100%; height: 100%; object-fit: cover; }
+.tongue .card-art img { object-position: center 62%; }
 .sparkdate .card-art { background: light-dark(#f6dbe7, #382a32); }
 .sparkdate .card-art img { width: 100%; max-width: 100%; }
 .xvid .card-art { background: light-dark(#eae4f0, #302d37); }
