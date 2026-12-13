@@ -108,15 +108,20 @@ async function journey(browser, options, signal = "") {
         await hit(settings(second));
         assert.match(await second.locator(".privacy-status").innerText(), /allowed tracking/);
         withdrawing = true;
+        // Wait for this withdrawal to reach the collector. The other tab
+        // can still have outstanding images and background measurements.
+        const refused = second.waitForResponse(r => r.url().endsWith("/e") &&
+            r.request().postDataJSON().records.some(record => record.type === "consent" && record.state === "denied"));
         await hit(second.locator(".privacy-settings [value=denied]"));
+        const decision = await (await refused).json();
+        assert.equal(decision.upgrade, "never");
+        assert.equal(decision.drop_state, "denied");
         await page.bringToFront();
         await page.waitForFunction(() => document.querySelector(".privacy-status").textContent.includes("basic stats"));
         assert(!(await storage()).includes("visitor"));
         assert(!(await storage()).includes("session"));
         assert((await storage()).includes("withdrawn"), "Withdrawn ID kept separately for deletion requests");
         await second.close();
-        // Wait for the last permitted replay and the refusal to finish.
-        await page.waitForLoadState("networkidle");
         withdrawing = false;
         const start = calls.length;
         await visit(page, "/projects/typer");
