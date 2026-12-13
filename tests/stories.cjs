@@ -151,7 +151,9 @@ async function visit(browser, options, js) {
             await page.waitForFunction(el => el.innerText === "Copied", await button.elementHandle());
             assert.equal(await page.evaluate(() => window.savedCode), await container.locator("pre code:visible").textContent());
         }
+        // Preserve existing bookmarks for the two unlisted write-ups.
         await open("turso-zig");
+        assert.equal(await page.locator('meta[name="robots"]').getAttribute("content"), "noindex");
         for (const [step, current] of [["first", "Ada"], ["second", "Grace"], ["end", "None"]]) {
             await choose("row", step);
             assert.deepEqual(await page.locator(".query-output dd").allInnerTexts(), [current, step === "first" ? "Ada" : "Expired", "Ada"]);
@@ -164,6 +166,7 @@ async function visit(browser, options, js) {
         await inspectNotes();
 
         await open("web-zig");
+        assert.equal(await page.locator('meta[name="robots"]').getAttribute("content"), "noindex");
         await hit(page.locator(".response-view summary"));
         for (const [step, bytes] of [["direct", 279], ["inside", 41], ["direct", 279]]) {
             await choose("response", step);
@@ -212,6 +215,7 @@ async function visit(browser, options, js) {
         await inspectNotes();
 
         await open("sparkdate");
+        assert.equal(await page.locator('a[href="/projects/turso-zig"], a[href="/projects/web-zig"]').count(), 0);
         assert.equal(await page.locator(".spark-intro [lang=de]").getAttribute("href"), "https://sparkdate.love/de/");
         const pairs = new Set();
         for (const [round, table] of [["one", 1], ["two", 3], ["three", 2]]) {

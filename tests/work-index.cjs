@@ -46,20 +46,21 @@ assert.ok(base, 'Set PLOSCA_BASE_URL');
                 const indexTitle = await titleStyle();
                 assert.equal(indexTitle[0], await page.locator('.logo').evaluate(el => el.getBoundingClientRect().left), 'the gallery aligns with its navigation');
                 assert.match(indexTitle[1], /Quando/, 'gallery titles use the presentation typeface');
-                await projects.locator('a[href="/projects/turso-zig"]').click();
-                await page.waitForURL('**/projects/turso-zig', { waitUntil: 'load' });
+                await projects.locator('a[href="/projects/cloudio"]').click();
+                await page.waitForURL('**/projects/cloudio', { waitUntil: 'load' });
                 const noteTitle = await titleStyle();
                 assert.equal(noteTitle[3], indexTitle[3], 'gallery and project notes use the site title color');
-                assert.equal(await page.getByRole('link', {name:'Source and runnable examples on GitHub', exact:true}).getAttribute('href'), 'https://github.com/tzekid/turso.zig');
+                assert.equal(await page.getByRole('link', {name:'Source code on GitHub', exact:true}).getAttribute('href'), 'https://github.com/tzekid/cloudio');
                 if (options.isMobile) {
                     await page.getByRole('button', {name:'Toggle navigation'}).click();
                 }
                 await page.getByRole('navigation', {name:'Primary'}).getByRole('link', {name:'About', exact:true}).click();
                 await page.waitForURL('**/about', { waitUntil: 'load' });
                 assert.deepEqual(await titleStyle(), noteTitle, 'the transition from a project note to About must preserve title type and alignment');
-                for (const href of ['/projects/analytico', '/projects/typer', '/projects/xvid', '/projects/cloudio', '/projects/sparkdate', '/projects/turso-zig', '/projects']) {
+                for (const href of ['/projects/analytico', '/projects/typer', '/projects/xvid', '/projects/cloudio', '/projects/sparkdate', '/projects']) {
                     assert.ok(await page.locator(`#independent-work a[href="${href}"]`).count() >= 1, `About personal projects cards must link ${href}`);
                 }
+                assert.equal(await page.locator('#independent-work .about-project-card').count(), 5);
                 await page.getByRole('button', {name:'Expand all'}).click();
                 const periods = page.locator('.experience-timeline details');
                 const row = page.locator('#hpc-crm-data');

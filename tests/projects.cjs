@@ -11,8 +11,6 @@ const PROJECTS = [
     ['xvid', 'xvid', 'Open xvid', 'https://xvid.plosca.ru/'],
     ['cloudio', 'Cloudio', 'Source code on GitHub', 'https://github.com/tzekid/cloudio'],
     ['sparkdate', 'SparkDate', 'Visit SparkDate', 'https://sparkdate.love/'],
-    ['turso-zig', 'turso.zig', 'Source and runnable examples on GitHub', 'https://github.com/tzekid/turso.zig'],
-    ['web-zig', 'web.zig', 'Source code on GitHub', 'https://github.com/tzekid/web.zig'],
 ];
 
 async function returnToTop(page, touch) {
@@ -51,6 +49,8 @@ async function visitProjects(browser, options) {
         // Open Projects directory and walk every project note + return via All projects.
         await page.goto(base + '/projects');
         await returnToTop(page, options.hasTouch);
+        const listed = await page.locator('main .project-name').evaluateAll(links => links.map(a => a.pathname));
+        assert.deepEqual(listed.sort(), PROJECTS.map(([slug]) => '/projects/' + slug).sort());
         for (const [slug, title, linkName, expectedHref] of PROJECTS) {
             await page.locator(`main .project-name[href="/projects/${slug}"]`).click();
             await page.getByRole('heading', { name: title, exact: true, level: 1 }).waitFor();
