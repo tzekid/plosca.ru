@@ -1272,7 +1272,9 @@ article a[data-preview-note][href^="http"]::after { display: none; }
     border-radius: 50%;
     cursor: pointer;
   }
-  .note-toggle:active { background: var(--color-inline-code-bg); }
+  .note-pair .note-toggle { color: color-mix(in srgb, var(--color-ink-muted) 70%, var(--color-brand)); }
+  .note-pair .note-toggle svg { width: .96rem; height: .96rem; max-width: 20px; max-height: 20px; }
+  .note-toggle:active { background: var(--color-inline-code-bg); color: var(--color-brand); }
   .writing-copy .note-toggle { align-self: center; margin-inline-start: -.75rem; }
 }
 .note-sheet {
@@ -2896,4 +2898,7 @@ html:has(.privacy-settings[open]) { overflow: hidden; }
   border-radius: .4rem;
 }
 .link-note__sample img { display: block; width: 100%; margin: 0; }
+.link-note__sample picture { display: block; }
+.share-sample { aspect-ratio: 2.55; }
+.share-sample img { width: 126%; max-width: none; transform: translateY(-18.9%); }
 .link-preview[data-compact] .link-note__sample { display: none; }

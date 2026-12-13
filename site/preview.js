@@ -277,7 +277,10 @@
         const initialFocusRect = mode === "pointer" && lastPointer
             ? pickFocusRect(rects, "bottom", mode)
             : null;
-        const preferAbove = Boolean(
+        // Open away from the rest of the project list whenever space permits.
+        const project = anchor.closest(".software-card");
+        const firstRow = project && project.offsetTop === project.parentElement.firstElementChild.offsetTop;
+        const preferAbove = firstRow || Boolean(
             initialFocusRect && rects.length > 1 && initialFocusRect.bottom < uBottom - 2
         );
 
@@ -710,6 +713,16 @@
     // A real link still opens its destination in one tap. On touch screens
     // the adjacent information button offers the same note without leaving.
     const references = document.querySelectorAll("a[data-preview-note]");
+    if (document.querySelector(".link-note__sample source")) {
+        const matchTheme = () => {
+            const dark = document.documentElement.dataset.theme === "dark";
+            for (const source of document.querySelectorAll(".link-note__sample source")) {
+                source.media = dark ? "all" : "not all";
+            }
+        };
+        matchTheme();
+        new MutationObserver(matchTheme).observe(document.documentElement, { attributeFilter: ["data-theme"] });
+    }
     if (references.length) {
         const sheet = document.createElement("dialog");
         sheet.className = "note-sheet";

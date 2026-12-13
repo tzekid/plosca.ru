@@ -6,7 +6,7 @@
 
 ## The website
 
-With free time on my hands these holidays I’ve decided that it was about time to revamp my website. Learning to use an off the shelf [static site generator](https://www.staticgen.com/) looked daunting, so I’ve decided to [build my own](https://en.wikipedia.org/wiki/Reinventing_the_wheel)™.
+With free time on my hands these holidays I’ve decided that it was about time to revamp my website. Learning to use an off the shelf [static site generator](https://jamstack.org/generators/) looked daunting, so I’ve decided to [build my own](https://en.wikipedia.org/wiki/Reinventing_the_wheel)™.
 
 ### Goals
 
@@ -16,7 +16,7 @@ The main design choice for the website was: steal as much as possible from other
 
 ### Implementation
 
-After I looked at how others built their websites, I decided to follow [K.I.S.S.](https://en.wikipedia.org/wiki/KISS_principle) and mainly use [`pandoc`](https://pandoc.org/demos.html)’s markdown to html generation as a starting point. And it was awesome.
+After I looked at how others built their websites, I decided to follow [K.I.S.S.](https://en.wikipedia.org/wiki/KISS_principle) and mainly use [Pandoc](https://pandoc.org/)’s markdown to html generation as a starting point. And it was awesome.
 
 Pandoc will simply take in some text file and turn it into anything you could possibly want. It even has embedded syntax highlighting out of the box! That right there made me happy that I wouldn’t have to depend on an external JS library for that functionality.
 

@@ -91,6 +91,19 @@ async function runDesktopJourneys(browser, engineName) {
             await page.keyboard.press("Escape");
             await hwNote.waitFor({ state: "hidden" });
 
+            // On the top row, leave the neighbouring projects uncovered.
+            const typer = page.locator('[data-preview-note=note-typer]');
+            const testNote = page.locator('#note-typer');
+            await typer.evaluate(el => el.scrollIntoView({block: "center", behavior: "instant"}));
+            await typer.hover();
+            await testNote.waitFor({state: "visible"});
+            assert.equal((await assertNoOverlap(page, typer, testNote)).placement, "top");
+            const picture = testNote.locator("img");
+            await picture.evaluate(el => el.decode());
+            assert((await picture.evaluate(el => el.currentSrc)).endsWith("typer-card-" + colorScheme + ".webp"));
+            await page.keyboard.press("Escape");
+            await testNote.waitFor({state: "hidden"});
+
             // Essay Journey 1: bridge pause (>500ms), edge click, reading-column alignment, selection, warm switch, scroll dismissal.
             await page.goto(baseURL + "/hello_world");
             assert.equal(await page.locator('[role="status"]').count(), 0, "Essay must not use role=status");
@@ -499,8 +512,9 @@ async function runDesktopJourneys(browser, engineName) {
         assert.equal(await note.isVisible(), false, "Touch pointer must not trigger hover notes");
         // A separate control reveals the source. It must not consume the
         // first tap on the link, change the scroll position or lose focus.
-        for (const [path, id] of [["/hello_world", "pandoc"], ["/projects/analytico", "analytico-plausible"], ["/", "xvid"], ["/projects/analytico", "analytico-sqlite"]]) {
+        for (const [path, id] of [["/hello_world", "pandoc"], ["/projects/analytico", "analytico-plausible"], ["/", "typer"], ["/", "xvid"], ["/projects/analytico", "analytico-sqlite"]]) {
             await page.goto(baseURL + path);
+            if (id === "typer") await page.getByRole("button", {name: "Switch to dark theme"}).tap();
             const original = page.locator(`a[data-preview-note="note-${id}"]`);
             const toggle = page.locator(`a[data-preview-note="note-${id}"] ~ .note-toggle`);
             await original.evaluate(el => el.scrollIntoView({ block: "center" }));
@@ -513,6 +527,11 @@ async function runDesktopJourneys(browser, engineName) {
             await sheet.waitFor();
             assert.equal(await sheet.locator(".link-note__title a").getAttribute("href"), await original.getAttribute("href"));
             assert(await sheet.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+            if (id === "typer" || id === "xvid") {
+                const screenshot = sheet.locator("img");
+                await page.waitForFunction(img => img.complete && img.naturalWidth > 0, await screenshot.elementHandle());
+                assert((await screenshot.evaluate(el => el.currentSrc)).endsWith("-dark.webp"));
+            }
             if (id === "pandoc" || id === "analytico-plausible") {
                 const pandoc = id === "pandoc";
                 assert.equal(await original.getAttribute("href"), pandoc ? "https://pandoc.org/" : "https://plausible.io/");
