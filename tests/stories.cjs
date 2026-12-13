@@ -69,6 +69,11 @@ async function visit(browser, options, js) {
         if (js) {
             for (const name of ["saved", "share"]) {
                 const screen = page.locator(".capture-" + name);
+                await screen.locator("img").evaluate(img => img.scrollIntoView({block: "center", behavior: "instant"}));
+                assert(await screen.evaluate(frame => {
+                    const image = frame.querySelector("img");
+                    return frame.scrollTop === 0 && Math.abs(image.clientHeight - frame.clientHeight) <= 1;
+                }), name + " crop stays fixed when the image is brought into view");
                 await hit(screen);
                 const image = page.locator(".viewer-scroll img");
                 await image.evaluate(el => el.decode());

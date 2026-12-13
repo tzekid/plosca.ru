@@ -88,18 +88,23 @@ body:has(.presentation.essay) { --page-width: calc(57rem + var(--page-gutter) * 
   display: grid;
   gap: clamp(1rem, 2vw, 1.5rem);
 }
+/* Keep the image itself the size of the crop. Centring an oversized
+   image inside a scrollable mask would move the framing on focus. */
 .share-photos .image-inspect {
+  position: relative;
   display: block;
-  overflow: hidden;
+  overflow: clip;
   border-radius: 5% / 10%;
   width: 93%;
   border: 1px solid light-dark(#d5d1dc,#47414e);
   box-shadow: 0 3px 4px #18122608, 0 14px 28px -16px #21163561;
 }
+.share-photos picture { position: absolute; inset: 0; height: auto; }
+.share-photos img { height: 100%; object-fit: cover; }
 .capture-share { aspect-ratio: 1.72; }
-.capture-share img { transform: translateY(-8.6%); }
+.capture-share img { object-position: center 11.75%; }
 .capture-saved { aspect-ratio: 3.06; justify-self: end; }
-.capture-saved img { transform: translateY(-32.8%); }
+.capture-saved img { object-position: center 38.6%; }
 .transfer { padding: clamp(.85rem, 2.5vw, 1.45rem); border: 1px solid var(--figure-edge); border-radius: .75rem; }
 .transfer-inputs { display: flex; justify-content: space-between; gap: .6rem; flex-wrap: wrap; }
 .transfer :is(.for-web,.for-ig,.web-x,.web-ig,.phone-ig),

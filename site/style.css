@@ -2905,6 +2905,6 @@ html:has(.privacy-settings[open]) { overflow: hidden; }
 }
 .link-note__sample img { display: block; width: 100%; margin: 0; }
 .link-note__sample picture { display: block; }
-.share-sample { aspect-ratio: 2.55; }
+.share-sample { aspect-ratio: 2.55; overflow: clip; }
 .share-sample img { width: 126%; max-width: none; transform: translateY(-18.9%); }
 .link-preview[data-compact] .link-note__sample { display: none; }
