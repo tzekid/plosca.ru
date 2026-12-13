@@ -38,23 +38,32 @@
     };
 
     blocks.forEach((block) => {
-        const scroller = block.querySelector("pre.sourceCode");
-        const code = scroller?.querySelector("code.sourceCode");
+        const scroller = block.querySelector("pre");
         const button = block.querySelector(".code-copy");
         const status = block.querySelector(".code-copy-status");
-        if (!scroller || !code || !(button instanceof HTMLButtonElement) || !status) return;
+        if (!scroller || !(button instanceof HTMLButtonElement) || !status) return;
 
         button.hidden = false;
         button.addEventListener("click", async () => {
-            const source = code.textContent.replace(/\n$/, "");
+            // The response example has two views and an editable title.
+            // Copy only the code on screen, with the current title.
+            const code = Array.from(scroller.children).find(el => el.getClientRects().length);
+            if (!code) return;
+            const source = scroller.matches("pre.sourceCode") ? code.textContent.replace(/\n$/, "") : code.textContent;
             try {
                 await navigator.clipboard.writeText(source);
                 setCopyState(button, status, "Copied", "Code copied to the clipboard.");
             } catch (_) {
-                setCopyState(button, status, "Select", "Copy failed. Select the code manually.");
+                const range = document.createRange();
+                range.selectNodeContents(code);
+                const selection = window.getSelection();
+                selection.removeAllRanges();
+                selection.addRange(range);
+                setCopyState(button, status, "Selected", "Code selected. Use your device’s Copy command.");
             }
         });
 
+        if (!scroller.classList.contains("sourceCode")) return;
         let frame = null;
         const scheduleOverflowUpdate = () => {
             if (frame !== null) return;

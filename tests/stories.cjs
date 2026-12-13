@@ -21,7 +21,7 @@ async function visit(browser, options, js) {
     const fit = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
     const open = async slug => {
         await page.goto(base + "/projects/" + slug);
-        await page.evaluate(() => document.fonts.ready);
+        if (js) await page.evaluate(() => document.fonts.ready);
         assert(await fit(), slug + " fits screen");
         assert.equal(await page.locator("main h1").count(), 1);
     };
@@ -138,6 +138,19 @@ async function visit(browser, options, js) {
         } else {
             assert(!await player.isVisible());
         }
+        // Exercise the real controls without changing the computer’s clipboard.
+        if (js) await page.addInitScript(() => {
+            Object.defineProperty(navigator, "clipboard", {value: {
+                writeText: async text => { window.savedCode = text; }
+            }});
+        });
+        async function copySnippet(container) {
+            const button = container.locator(".code-copy");
+            if (!js) return assert(!await button.isVisible());
+            await hit(button);
+            await page.waitForFunction(el => el.innerText === "Copied", await button.elementHandle());
+            assert.equal(await page.evaluate(() => window.savedCode), await container.locator("pre code:visible").textContent());
+        }
         await open("turso-zig");
         for (const [step, current] of [["first", "Ada"], ["second", "Grace"], ["end", "None"]]) {
             await choose("row", step);
@@ -145,6 +158,7 @@ async function visit(browser, options, js) {
         }
         await hit(page.locator(".sample-source summary"));
         assert.match(await page.locator(".sample-source pre").innerText(), /first\.toOwned/);
+        await copySnippet(page.locator(".sample-source"));
         assert(await fit());
         await hit(page.locator(".sample-source summary"));
         await inspectNotes();
@@ -159,6 +173,7 @@ async function visit(browser, options, js) {
             assert.equal(html.includes("<nav>"), step === "direct");
             assert(await fit());
         }
+        await copySnippet(page.locator(".response-view"));
         const input = page.getByLabel("Event title", {exact: true});
         if (js) {
             // Ordered pairs from the actual web.zig renderer, including multibyte text.
@@ -181,6 +196,7 @@ async function visit(browser, options, js) {
                     assert.equal(await page.locator(".response-view [data-size]:visible").innerText(), String(Buffer.byteLength(body)));
                 }
             }
+            await copySnippet(page.locator(".response-view"));
             await input.fill("a".repeat(60));
             assert(await fit());
             await hit(page.getByRole("button", {name: "Reset", exact: true}));
@@ -217,7 +233,7 @@ async function visit(browser, options, js) {
         assert.equal(await page.locator(".seating .after > div strong").innerText(), "Clara");
         assert.equal(await page.locator(".seating li:visible").count(), 0);
         for (const [i, file] of ["home", "de"].entries()) {
-            if (options.hasTouch) await choose("site-view", i ? "phone" : "desktop");
+            if (await page.locator(".spark-sites .switch").isVisible()) await choose("site-view", i ? "phone" : "desktop");
             const opener = page.locator(".spark-sites .image-inspect").nth(i);
             assert(await opener.isVisible());
             assert((await opener.boundingBox()).width > 175);

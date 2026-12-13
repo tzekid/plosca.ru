@@ -30,6 +30,7 @@
     <link rel="stylesheet" href="/projects.css" />
     <link rel="stylesheet" href="/stories.css" />
     <script defer src="/preview.js"></script>
+    <script defer src="/code.js"></script>
   </head>
   <body id="top">
     <a class="skip-to-content" href="#main-content">Skip to content</a>
@@ -89,7 +90,7 @@
             <span class="link-note__title"><a id="note-turso-spark-title" href="/projects/sparkdate">SparkDate</a></span>
             <span class="link-note__body" id="note-turso-spark-summary">A web app for in-person speed dating. It handles tickets, tells each guest where to sit for the next round and shows mutual matches after the event.</span>
           </span>
-        </span>, the guest list, seating plan and private choices all live in a file on the same machine that serves the site.</p>
+        </span>, the guest list, seating plan and private choices live in one file. That’s one less service for me to set up, monitor and keep up to date.</p>
           <div class="project-actions">
             <a href="https://github.com/tzekid/turso.zig">Source and runnable examples on GitHub</a>
           </div>
@@ -129,16 +130,29 @@
             <span class="link-note__body" id="note-turso-life-summary">A borrowed value is a view into memory that belongs to something else. Here the query owns the text, and the view is valid only while the result is on that row.</span>
           </span>
         </span>. I can use it until I ask for the next row. If I want to keep it, I have to make a copy while it’s still there.</p>
-        <pre class="project-code" aria-label="Reading and copying the first name"><code><span class="tok-kw">const</span> first = (<span class="tok-kw">try</span> rows.<span class="tok-call">next</span>()).?;
+        <div class="snippet" data-code-block>
+          <div class="code-toolbar">
+            <span class="code-language">Zig</span>
+            <button class="code-copy" type="button" hidden>Copy</button>
+            <span class="code-copy-status sr-only" aria-live="polite"></span>
+          </div>
+          <pre class="project-code" aria-label="Reading and copying the first name"><code><span class="tok-kw">const</span> first = (<span class="tok-kw">try</span> rows.<span class="tok-call">next</span>()).?;
 <span class="tok-kw">const</span> name =
     <span class="tok-kw">try</span> first.<span class="tok-call">get</span>([]<span class="tok-kw">const</span> <span class="tok-kw">u8</span>, <span class="tok-string">0</span>);
 <span class="tok-kw">var</span> saved =
     <span class="tok-kw">try</span> first.<span class="tok-call">toOwned</span>(allocator, <span class="tok-string">0</span>);
 <span class="tok-kw">defer</span> saved.<span class="tok-call">deinit</span>(allocator);</code></pre>
+        </div>
         <p>The subtle bit is the last call to <code>next()</code>. Even if there’s no next row, I can’t use <code>name</code> after that call. I can still use <code>saved</code>.</p>
         <details class="sample-source">
           <summary>Full example in Zig</summary>
-          <pre class="project-code"><code><span class="tok-kw">const</span> std = <span class="tok-kw">@import</span>(<span class="tok-string">"std"</span>);
+          <div class="snippet" data-code-block>
+            <div class="code-toolbar">
+              <span class="code-language">Zig</span>
+              <button class="code-copy" type="button" hidden>Copy</button>
+              <span class="code-copy-status sr-only" aria-live="polite"></span>
+            </div>
+            <pre class="project-code"><code><span class="tok-kw">const</span> std = <span class="tok-kw">@import</span>(<span class="tok-string">"std"</span>);
 <span class="tok-kw">const</span> turso = <span class="tok-kw">@import</span>(<span class="tok-string">"turso"</span>);
 
 <span class="tok-kw">pub</span> <span class="tok-kw">fn</span> <span class="tok-call">main</span>() !<span class="tok-kw">void</span> {
@@ -163,6 +177,7 @@
     std.debug.<span class="tok-call">assert</span>(<span class="tok-kw">try</span> rows.<span class="tok-call">next</span>() == <span class="tok-kw">null</span>);
     std.debug.<span class="tok-call">print</span>(<span class="tok-string">"Done / saved: {s}\n"</span>, .{saved.text});
 }</code></pre>
+          </div>
           <p class="fine">I ran this in a fresh copy of the library, replacing <code>examples/basic.zig</code> and running <code>zig build example-basic</code>.</p>
         </details>
       </section>

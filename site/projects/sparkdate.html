@@ -150,8 +150,25 @@
             <span class="link-note__body" id="note-spark-stripe-summary">Stripe is a payment service that lets businesses accept cards, digital wallets and other payment methods on a website or in an app.</span>
           </span>
         </span> handles payments when guests book. SparkDate keeps track of the places.</p>
-        <p>One of my tests starts with two people trying to book the last place at exactly the same time. Either person can get it, but the test only passes if one booking is confirmed and the other person ends up on the waiting list.</p>
-        <p>I put the availability check and the registration in the same database transaction. The second request has to wait for the first to finish before it can count the remaining places.</p>
+        <p>One of my tests tries to book the last place twice at exactly the same time. It runs each booking on a separate thread. Either person can get the ticket, but the other has to end up on the waiting list.</p>
+        <p>I put the availability check and the registration in the same <a href="https://en.wikipedia.org/wiki/Database_transaction" class="copy-accent" data-previewable data-preview-note="note-spark-transaction"
+          aria-describedby="note-spark-transaction-summary">database transaction</a><span id="note-spark-transaction" class="link-preview link-preview--note link-preview--source"
+          role="group" aria-labelledby="note-spark-transaction-title" hidden>
+          <span class="link-preview__surface">
+            <span class="link-note__meta">Wikipedia</span>
+            <span class="link-note__title"><a id="note-spark-transaction-title" href="https://en.wikipedia.org/wiki/Database_transaction">Database transaction</a></span>
+            <span class="link-note__body" id="note-spark-transaction-summary">A transaction groups several database operations into one unit. If any part fails, the database can undo the changes instead of saving half a booking.</span>
+          </span>
+        </span>. The first request takes a write lock before counting places, so the second has to wait.</p>
+        <table class="seat-race">
+          <caption>One possible order of events in the test</caption>
+          <thead><tr><th scope="col">Request A</th><th scope="col">Request B</th></tr></thead>
+          <tbody>
+            <tr><td>Sees one place left.</td><td>Waits for the lock.</td></tr>
+            <tr><td>Saves the booking and releases the lock.</td><td>Gets the lock and counts again. No places left.</td></tr>
+            <tr><td>Booking confirmed</td><td>Added to the waiting list</td></tr>
+          </tbody>
+        </table>
       </section>
 
       <section class="chapter">

@@ -30,6 +30,7 @@
     <link rel="stylesheet" href="/projects.css" />
     <link rel="stylesheet" href="/stories.css" />
     <script defer src="/preview.js"></script>
+    <script defer src="/code.js"></script>
     <script defer src="/web-example.js"></script>
   </head>
   <body id="top">
@@ -113,10 +114,17 @@
 
       <section class="chapter">
         <h2>Writing the title</h2>
-        <p>In HTML, an ampersand can start a special sequence. To display the ampersand in “Dinner &amp; drinks”, the writer sends <code>&amp;amp;</code> to the browser.</p>
-        <pre class="project-code" aria-label="Writing an event title"><code><span class="tok-kw">try</span> w.<span class="tok-call">writeAll</span>(<span class="tok-string">"&lt;main&gt;&lt;h1&gt;"</span>);
+        <p>An ampersand has a special meaning in HTML. Whenever the event title contains one, the writer sends <code>&amp;amp;</code> so the browser displays a literal <code>&amp;</code>.</p>
+        <div class="snippet" data-code-block>
+          <div class="code-toolbar">
+            <span class="code-language">Zig</span>
+            <button class="code-copy" type="button" hidden>Copy</button>
+            <span class="code-copy-status sr-only" aria-live="polite"></span>
+          </div>
+          <pre class="project-code" aria-label="Writing an event title"><code><span class="tok-kw">try</span> w.<span class="tok-call">writeAll</span>(<span class="tok-string">"&lt;main&gt;&lt;h1&gt;"</span>);
 <span class="tok-kw">try</span> html.<span class="tok-call">text</span>(w, title);
 <span class="tok-kw">try</span> w.<span class="tok-call">writeAll</span>(<span class="tok-string">"&lt;/h1&gt;&lt;/main&gt;"</span>);</code></pre>
+        </div>
         <p>I write the tags myself. Only the title goes through <code>html.text</code>. This way the person naming the event can type whatever they like without changing the markup around it.</p>
       </section>
 
@@ -148,7 +156,13 @@
             </div>
             <details class="sample-source">
               <summary>See the HTML</summary>
-              <pre class="project-code"><code class="direct">&lt;!doctype html&gt;
+              <div class="snippet" data-code-block>
+                <div class="code-toolbar">
+                  <span class="code-language">HTML</span>
+                  <button class="code-copy" type="button" hidden>Copy</button>
+                  <span class="code-copy-status sr-only" aria-live="polite"></span>
+                </div>
+                <pre class="project-code"><code class="direct">&lt;!doctype html&gt;
 &lt;html lang="en"&gt;
 &lt;head&gt;
 &lt;meta charset="utf-8"&gt;
@@ -161,13 +175,20 @@
 &lt;/body&gt;
 &lt;/html&gt;
 </code><code class="inside">&lt;main&gt;&lt;h1&gt;<span data-escaped>Dinner &amp;amp; drinks</span>&lt;/h1&gt;&lt;/main&gt;</code></pre>
+              </div>
             </details>
           </div>
           <figcaption>Size of the HTML before compression, excluding HTTP headers.</figcaption>
         </figure>
         <details class="sample-source">
           <summary>The rendering function</summary>
-          <pre class="project-code"><code><span class="tok-kw">fn</span> <span class="tok-call">render</span>(w: *std.Io.Writer, title: []<span class="tok-kw">const</span> <span class="tok-kw">u8</span>, partial: <span class="tok-kw">bool</span>) !<span class="tok-kw">void</span> {
+          <div class="snippet" data-code-block>
+            <div class="code-toolbar">
+              <span class="code-language">Zig</span>
+              <button class="code-copy" type="button" hidden>Copy</button>
+              <span class="code-copy-status sr-only" aria-live="polite"></span>
+            </div>
+            <pre class="project-code"><code><span class="tok-kw">fn</span> <span class="tok-call">render</span>(w: *std.Io.Writer, title: []<span class="tok-kw">const</span> <span class="tok-kw">u8</span>, partial: <span class="tok-kw">bool</span>) !<span class="tok-kw">void</span> {
     <span class="tok-kw">if</span> (!partial) {
         <span class="tok-kw">try</span> html.<span class="tok-call">documentStart</span>(w, .{ .title = title });
         <span class="tok-kw">try</span> w.<span class="tok-call">writeAll</span>(<span class="tok-string">"&lt;nav&gt;&lt;a href=\"/events\"&gt;Events&lt;/a&gt;&lt;/nav&gt;\n"</span>);
@@ -177,6 +198,7 @@
     <span class="tok-kw">try</span> w.<span class="tok-call">writeAll</span>(<span class="tok-string">"&lt;/h1&gt;&lt;/main&gt;"</span>);
     <span class="tok-kw">if</span> (!partial) <span class="tok-kw">try</span> html.<span class="tok-call">documentEnd</span>(w);
 }</code></pre>
+          </div>
         </details>
       </section>
 
