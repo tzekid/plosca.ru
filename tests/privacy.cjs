@@ -70,6 +70,13 @@ async function journey(browser, options, signal = "") {
         }
 
         await notice.waitFor();
+        assert(await notice.evaluate(el => {
+            const box = el.getBoundingClientRect();
+            const work = document.querySelector(".directory-experience").getBoundingClientRect();
+            const projects = document.querySelector(".directory-projects").getBoundingClientRect();
+            const overlaps = r => box.left < r.right && box.right > r.left && box.top < r.bottom && box.bottom > r.top;
+            return !overlaps(work) && !overlaps(projects) && getComputedStyle(el).position === "static";
+        }), "A first visit keeps the job history and project links clear");
         assert.equal(await notice.locator("button[value]").count(), 2);
         for (const b of await notice.locator("button[value]").all()) {
             const box = await b.boundingBox();
@@ -78,6 +85,9 @@ async function journey(browser, options, signal = "") {
         await hit(notice.getByText("Details"));
         await dialog.waitFor();
         assert.match(await dialog.innerText(), /90 days/);
+        assert.match(await dialog.innerText(), /map of where people click/);
+        await hit(dialog.locator("summary"));
+        assert.match(await dialog.innerText(), /Earlier visits stay on the server/);
         await page.keyboard.press("Escape");
         assert(await notice.isVisible());
         await hit(notice.getByText("No, thanks"));
@@ -103,6 +113,7 @@ async function journey(browser, options, signal = "") {
         await page.waitForFunction(() => document.querySelector(".privacy-status").textContent.includes("basic stats"));
         assert(!(await storage()).includes("visitor"));
         assert(!(await storage()).includes("session"));
+        assert((await storage()).includes("withdrawn"), "Withdrawn ID kept separately for deletion requests");
         await second.close();
         // Wait for the last permitted replay and the refusal to finish.
         await page.waitForLoadState("networkidle");

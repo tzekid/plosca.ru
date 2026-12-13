@@ -218,7 +218,7 @@
             box.hidden = false;
         }
         const boxW = box.offsetWidth;
-        const bottom = document.querySelector(".privacy-notice:not([hidden])")?.getBoundingClientRect().top || window.innerHeight;
+        const bottom = window.innerHeight;
         const availBelow = bottom - margin - (uBottom + gap);
         const availAbove = (uTop - gap) - topInset;
         delete box.dataset.compact;
@@ -235,7 +235,7 @@
                 const mid = (focus.top + focus.bottom) / 2;
                 const sides = [col.left - boxW - 20, col.right + 20];
                 if (focus.left - col.left > col.right - focus.right) sides.reverse();
-                const obstacles = document.querySelectorAll("main figure, main .process-desktop, main table, main [data-exhibit], main .project-actions");
+                const obstacles = document.querySelectorAll("main figure, main .process-desktop, main table, main [data-exhibit], main .project-actions, main .privacy-notice");
                 for (const x of sides) {
                     if (x < margin || x + boxW > innerWidth - margin) continue;
                     let min = topInset;

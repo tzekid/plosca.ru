@@ -40,7 +40,7 @@
         notice.innerHTML = `
             <div>
                 <header>
-                    <h2 id="privacy-question">Can I track your visit?</h2>
+                    <strong id="privacy-question">Can I track your visit?</strong>
                     <button class="privacy-more" type="button" aria-haspopup="dialog">Details</button>
                 </header>
                 <p>I count page views either way. To spot problems, I’d also like to see when you come back and replay your clicks and scrolling. What you type stays hidden.</p>
@@ -60,6 +60,11 @@
                 <p>I count visits and see where people came from, how far they scroll and how quickly pages load. My server counts visitors afresh each day.</p>
                 <h3>If you say yes</h3>
                 <p>I save an ID in this browser for up to 13 months to recognise return visits. I can play back clicks and scrolling. Your browser hides all text and anything you type before sending the recording. I keep recordings for up to 90 days.</p>
+                <p>I can also see a map of where people click on each page.</p>
+                <details>
+                    <summary>What does “Stop tracking” do?</summary>
+                    <p>I go back to basic stats. I stop recording your visits and using your ID to recognise you. Your browser keeps the old ID only for deletion requests. Earlier visits stay on the server and recordings still expire within 90 days.</p>
+                </details>
                 <p>Your browser saves your choice. You can change it anytime under Privacy settings at the bottom of the page. Questions? <a href="mailto:mircea@plosca.ru">Email me</a>.</p>
             </div>
             <footer><p class="privacy-status"></p>${buttons}</footer>`;
@@ -82,18 +87,20 @@
             dialog.querySelector("[value=denied]").textContent = full ? "Stop tracking" : choice ? "Keep basic stats" : "No, thanks";
             dialog.querySelector("[value=granted]").textContent = full ? "Keep tracking" : "Allow tracking";
             dialog.querySelector(".privacy-actions").hidden = restricted;
-            if (choice) document.documentElement.style.removeProperty("--privacy-inset");
         }
         render();
-        document.querySelector(".nav").before(notice);
+        // The prompt belongs to the introduction. Let it scroll away with the
+        // text so it never sits on top of a job, a diagram or a focused link.
+        const title = document.querySelector("main h1");
+        const identity = title.closest(".home-identity");
+        if (identity) identity.append(notice);
+        else (title.closest(".library-lead") || title.closest("header") || title).after(notice);
         document.body.append(foot, dialog);
-        new ResizeObserver(() => {
-            if (notice.offsetHeight) document.documentElement.style.setProperty("--privacy-inset", notice.offsetHeight + 32 + "px");
-        }).observe(notice);
 
         for (const button of [settings, more]) button.onclick = () => {
             render();
             dialog.showModal();
+            dialog.querySelector("details").open = false;
             dialog.querySelector(".privacy-copy").scrollTop = 0;
         };
         dialog.querySelector(".privacy-close").onclick = () => dialog.close();
@@ -102,6 +109,12 @@
             const r = dialog.getBoundingClientRect();
             if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
         });
+        function focusAfterNotice() {
+            const next = Array.from(document.querySelectorAll("main a[href], main button, main summary, main input"))
+                .find(el => !notice.contains(el) && (notice.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) &&
+                    el.tabIndex >= 0 && !el.disabled && el.getClientRects().length);
+            (next || settings).focus();
+        }
         for (const container of [notice, dialog]) {
             container.querySelector(".privacy-actions").onclick = event => {
                 const value = event.target.value;
@@ -111,14 +124,13 @@
                 choice = value;
                 dialog.close();
                 render();
-                if (moveFocus) document.querySelector(".skip-to-content").focus({ preventScroll: true });
+                if (moveFocus) focusAfterNotice();
             };
         }
         document.addEventListener("keydown", event => {
             if (event.key === "Escape" && notice.contains(document.activeElement)) {
                 notice.hidden = true;
-                document.documentElement.style.removeProperty("--privacy-inset");
-                document.querySelector(".skip-to-content").focus({ preventScroll: true });
+                focusAfterNotice();
             }
         });
         window.addEventListener("storage", event => {
