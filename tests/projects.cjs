@@ -56,6 +56,10 @@ async function visitProjects(browser, options) {
             await page.getByRole('heading', { name: title, exact: true, level: 1 }).waitFor();
             const primary = page.getByRole('link', { name: linkName, exact: true }).first();
             assert.equal(await primary.getAttribute('href'), expectedHref);
+            // WebKit exposes the heading while render-blocking CSS is still
+            // pending. Measure a painted layout, not the raw image dimensions.
+            await page.waitForLoadState('load');
+            await page.evaluate(() => document.fonts.ready);
             assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${slug} must not overflow horizontally`);
 
             if (slug === 'analytico' || slug === 'typer') {

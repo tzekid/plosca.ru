@@ -87,10 +87,14 @@ assert.ok(baseURL, 'Set PLOSCA_BASE_URL to the site under test');
         await underline(name, 'underline');
         for (const selector of ['.directory-experience h2 a', '.directory-projects h2 a', '.software-title', '.writing-title']) {
             const link = page.locator(selector).first();
-            await underline(link, 'none');
+            const previewable = await link.getAttribute('data-preview-note');
+            await underline(link, previewable ? 'underline' : 'none');
+            if (previewable) assert.equal(await link.evaluate(el => getComputedStyle(el).textDecorationStyle), 'dotted');
             await link.hover();
             await underline(link, 'underline');
+            assert.equal(await link.evaluate(el => getComputedStyle(el).textDecorationStyle), 'solid');
             await page.mouse.move(0, 0);
+            if (previewable) assert.equal(await link.evaluate(el => getComputedStyle(el).textDecorationStyle), 'dotted');
         }
         await page.goto(baseURL + '/about');
         await underline(page.locator('.resume-entry a[download]'), 'underline');
