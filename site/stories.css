@@ -19,7 +19,6 @@ body:has(.presentation.essay) { --page-width: calc(57rem + var(--page-gutter) * 
 .essay .project-actions { margin-top: 1.45rem; gap: .45rem 1.25rem; }
 .essay .project-actions a { font-weight: 600; }
 .essay .project-actions .btn-primary { min-height: 46px; padding-inline: 1.15rem; }
-.essay .image-inspect.inline-image { display: inline; cursor: zoom-in; }
 .essay-lead { display: grid; align-items: center; gap: clamp(1.6rem, 4vw, 3.25rem); grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr); }
 .essay .chapter, .essay .project-footer { width: min(100%, var(--column)); margin-inline: auto; }
 .essay .chapter { margin-top: clamp(2.6rem, 5.2vw, 4.15rem); }
@@ -167,6 +166,18 @@ body:has(.presentation.essay) { --page-width: calc(57rem + var(--page-gutter) * 
   .switch label { flex-basis: 100%; }
 }
 
+.web-form { display: grid; align-items: center; grid-template-columns: 1fr 1fr; gap: 1.65rem; }
+.web-form h3 { font-size: 1.3rem; }
+.web-form .image-inspect, .masked-run .image-inspect {
+  border-radius: .55rem;
+  overflow: hidden;
+  border: 1px solid var(--figure-edge);
+}
+@container essay (max-width: 39rem) {
+  .web-form { grid-template-columns: 1fr; gap: 1rem; }
+  .web-form figure { width: min(100%, 23rem); justify-self: center; }
+}
+
 /* Analytico */
 @container essay (min-width: 46.01rem) {
   .atlas-hero { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 2rem; }
@@ -216,6 +227,38 @@ body:has(.presentation.essay) { --page-width: calc(57rem + var(--page-gutter) * 
 .shop-example:has([value=step]:checked) .step { display: inline; }
 .shop-example:has([value=step]:checked) li:nth-child(3) { --share: 31%; }
 .shop-example:has([value=step]:checked) li:nth-child(4) { --share: 31.1%; }
+.order-slip {
+  background: var(--figure-paper);
+  padding: clamp(.85rem, 3vw, 1.35rem);
+  border-radius: .55rem;
+}
+.order-slip figcaption, .order-slip dl > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .35rem 1rem;
+}
+.order-slip figcaption { margin: 0 0 .75rem; font-size: 1rem; color: var(--color-ink); font-weight: 650; }
+.order-slip figcaption span { font-weight: 500; }
+.order-slip dl { margin: 0; }
+.order-slip dl > div { padding-block: .7rem; border-top: 1px dashed var(--figure-edge); }
+.order-slip dt { font: 600 .99rem/1.45 var(--font-sans); }
+.order-slip dt span { display: block; color: var(--color-ink-muted); font-weight: 450; font-size: .91rem; }
+.order-slip dd { margin: 0; font: 500 1rem/1.45 var(--font-mono); color: var(--color-ink); }
+.order-slip dl > div:last-child { padding-bottom: 0; border-top-style: solid; }
+.order-slip dl > div:last-child dd { color: var(--good-ink); }
+.order-slip del { color: var(--color-ink-muted); margin-inline-end: .4rem; }
+@container essay (max-width: 35rem) {
+  .order-slip dl > div { flex-wrap: nowrap; gap: .5rem; }
+  .order-slip dt { flex: 1; }
+  .order-slip dd { width: 4.7rem; text-align: right; }
+  .order-slip del { display: block; margin-inline: 0; }
+}
+@container essay (max-width: 18rem) {
+  .order-slip dl > div { display: grid; }
+  .order-slip dd { text-align: left; }
+}
 .mode-list { border-block: 1px solid var(--hairline); }
 .mode-list .image-inspect {
   display: grid;
@@ -285,7 +328,7 @@ body:has(.presentation.essay) { --page-width: calc(57rem + var(--page-gutter) * 
 .latency figcaption { max-width: var(--column); margin: .85rem auto 0; }
 @container essay (min-width: 46.01rem) {
   .typing-hero { grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 2rem; }
-  .typer-story .typing-hero .image-inspect { padding-block: 2.2rem; }
+  .typer-story .typing-hero .image-inspect { padding: 1.6rem .5rem; }
 }
 @container essay (max-width: 46rem) {
   .latency-pair { display: block; margin-top: .6rem; }
@@ -335,6 +378,7 @@ body:has(.presentation.essay) { --page-width: calc(57rem + var(--page-gutter) * 
 .run-controls button:hover { border-color: var(--color-brand); }
 .run-controls :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 3px; }
 .run-track { position: relative; flex: 1; display: flex; }
+.run-track input:focus-visible { outline-offset: -3px; border-radius: 2rem; }
 .run-track::before {
   content: "";
   position: absolute;

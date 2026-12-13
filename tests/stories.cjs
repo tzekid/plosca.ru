@@ -75,6 +75,11 @@ async function visit(browser, options, js) {
                 assert((await image.getAttribute("src")).endsWith("xvid-" + name + (options.colorScheme === "dark" ? "-dark" : "") + ".webp"));
                 await hit(page.locator(".image-close"));
             }
+            await hit(page.locator(".web-form .image-inspect"));
+            const form = page.locator(".viewer-scroll img");
+            await form.evaluate(el => el.decode());
+            assert((await form.getAttribute("src")).endsWith("xvid-web-" + options.colorScheme + ".webp"));
+            await hit(page.locator(".image-close"));
             await inspectNotes();
         }
         await open("analytico");
@@ -84,7 +89,15 @@ async function visit(browser, options, js) {
         assert.match(await sales.innerText(), /31\.1%/);
         assert.equal(await sales.locator("strong").innerText(), "41");
         await choose("denominator", "start");
-        if (js) await inspectNotes();
+        assert.match(await page.locator(".order-slip dl").innerText(), /€79\.80\s*€39\.90/);
+        if (js) {
+            await hit(page.locator(".masked-run .image-inspect"));
+            const masked = page.locator(".viewer-scroll img");
+            await masked.evaluate(el => el.decode());
+            assert((await masked.getAttribute("src")).endsWith("analytico-replay.webp"));
+            await hit(page.locator(".image-close"));
+            await inspectNotes();
+        }
 
         await open("typer");
         const both = options.viewport.width > 800;

@@ -132,7 +132,15 @@
           </ol>
           <p class="fine">Sample visits from 8 September to 7 October 2026. Each step had to happen in the same visit.</p>
         </div>
-        <p>Even after I’d filtered out the baskets, I could still count the same purchase twice. The browser told me the customer had finished checking out, and the shop’s server confirmed the order separately.</p>
+        <p>Even after I’d filtered out the baskets, a purchase could show up twice in the customer’s history. The browser reported the sale when the customer checked out. A little later the shop confirmed the same payment.</p>
+        <figure class="order-slip exhibit" data-exhibit>
+          <figcaption>Sample order 42 <span>€35 planter + €4.90 delivery</span></figcaption>
+          <dl>
+            <div><dt>Browser <span>Customer came from the newsletter</span></dt><dd>€39.90</dd></div>
+            <div><dt>Shop <span>Payment confirmed</span></dt><dd>€39.90</dd></div>
+            <div><dt>Total in the report</dt><dd><del>€79.80</del> €39.90</dd></div>
+          </dl>
+        </figure>
         <p>I now match the two by <a href="https://github.com/tzekid/analytico/blob/99b8f13755e175c95aab6011e8b4979cc30e4132/src/web/customers.zig#L29-L50" class="copy-accent" data-previewable data-preview-note="note-analytico-order"
           aria-describedby="note-analytico-order-summary">order number</a><span id="note-analytico-order" class="link-preview link-preview--note link-preview--source"
           role="group" aria-labelledby="note-analytico-order-title" hidden>
@@ -140,9 +148,9 @@
             <span class="link-note__meta">GitHub · customers.zig</span>
             <span class="link-note__title"><a id="note-analytico-order-title" href="https://github.com/tzekid/analytico/blob/99b8f13755e175c95aab6011e8b4979cc30e4132/src/web/customers.zig#L29-L50">Matching purchases</a></span>
             <span class="link-note__body" id="note-analytico-order-summary">An order number links the price confirmed by the shop to the visit recorded by the browser.</span>
-            <span class="link-note__detail">Browser &nbsp; · &nbsp; Order 42, newsletter<br>Shop &nbsp; · &nbsp; Order 42, €35<br><strong>One order &nbsp; · &nbsp; €35 from the newsletter</strong></span>
+            <span class="link-note__detail">Browser &nbsp; · &nbsp; Order 42, newsletter<br>Shop &nbsp; · &nbsp; Order 42, €39.90<br><strong>One order &nbsp; · &nbsp; €39.90 from the newsletter</strong></span>
           </span>
-        </span>. I take the amount from the shop and can still credit the newsletter that brought the customer there in the first place.</p>
+        </span>. I use the amount the shop confirmed and keep the traffic source from the browser. Otherwise that newsletter would get no credit for the sale.</p>
       </section>
 
       <section class="chapter">
@@ -169,7 +177,13 @@
           </a>
         </div>
         <p>On this site I ask before remembering your browser or recording how you use a page. If you say no or leave the question unanswered, I stick to basic stats. You can change your mind under Privacy settings at the bottom of the page.</p>
-        <p>With permission, I can also play back clicks and scrolling. Your browser hides the text and anything you type before sending the recording. Here’s <a class="image-inspect inline-image" href="/projects/media/analytico-replay.webp" data-viewer-size="1280 729" data-viewer-title="A recorded visit · Demo shop" data-viewer-alt="Masked text beside the shop’s timeline of actions">what that looks like on the demo shop</a>.</p>
+        <p>With permission, I can also play back clicks and scrolling. Your browser hides the text and what you type before sending the recording.</p>
+        <figure class="masked-run exhibit">
+          <a class="image-inspect" href="/projects/media/analytico-replay.webp" data-viewer-title="A recorded visit · Demo shop" aria-label="Enlarge the masked recording">
+            <img src="/projects/media/analytico-replay.webp" alt="The replay shows the layout of a signup form. Asterisks cover the words and a timeline on the right lists actions." width="1280" height="729" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>A test visit to Field Notes. I can see the visitor open the newsletter form and subscribe. The recording doesn’t show the address they entered.</figcaption>
+        </figure>
       </section>
 
       <section class="chapter" id="architecture">
@@ -270,7 +284,7 @@
 
       <section class="chapter" id="performance">
         <h2>Memory and performance</h2>
-        <p>Analytico used 50.8 MB of RAM on my server on 1 December 2026 and 55.3 MB when I checked again on 12 December. Both are readings of the running process. The executable itself is 28.2 MB, with the data files stored separately.</p>
+        <p>Analytico used 50.8 MB of RAM on my server on 1 December 2026 and 55.3 MB when I checked again on 12 December. Both are readings of the running process. The executable is 28.2 MB. The databases are separate.</p>
         <p>My first version of the People report took over two minutes to prepare on the demo shop. I was asking the database to look up visits, revenue and errors over and over for each person. I changed the query to <a href="https://github.com/tzekid/analytico/commit/3d129a0985b835d3803fe54ea1563e2a421e0deb" class="copy-accent" data-previewable data-preview-note="note-analytico-people"
           aria-describedby="note-analytico-people-summary">work on the whole group</a><span id="note-analytico-people" class="link-preview link-preview--note link-preview--source"
           role="group" aria-labelledby="note-analytico-people-title" hidden>
