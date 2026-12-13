@@ -4,18 +4,18 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Analytico | Mircea Ilie Ploscaru</title>
-    <meta name="description" content="Self-hosted web analytics written in Zig and backed by SQLite." />
+    <meta name="description" content="I run Analytico on this site. A look at its reports, the bugs I found while testing them, and what it takes to run the whole thing on one server." />
     <link rel="canonical" href="https://plosca.ru/projects/analytico" />
     <meta name="author" content="Mircea Ilie Ploscaru" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Mircea Ilie Ploscaru" />
-    <meta property="og:title" content="Analytico | Mircea Ilie Ploscaru" />
-    <meta property="og:description" content="Self-hosted web analytics written in Zig and backed by SQLite." />
+    <meta property="og:title" content="Analytico — Building my own web analytics in Zig | Mircea Ilie Ploscaru" />
+    <meta property="og:description" content="I run Analytico on this site. A look at its reports, the bugs I found while testing them, and what it takes to run the whole thing on one server." />
     <meta property="og:url" content="https://plosca.ru/projects/analytico" />
     <meta property="og:image" content="https://plosca.ru/projects/media/analytico-overview.webp" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Analytico | Mircea Ilie Ploscaru" />
-    <meta name="twitter:description" content="Self-hosted web analytics written in Zig and backed by SQLite." />
+    <meta name="twitter:title" content="Analytico — Building my own web analytics in Zig | Mircea Ilie Ploscaru" />
+    <meta name="twitter:description" content="I run Analytico on this site. A look at its reports, the bugs I found while testing them, and what it takes to run the whole thing on one server." />
     <meta name="twitter:image" content="https://plosca.ru/projects/media/analytico-overview.webp" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -26,11 +26,12 @@
     <link rel="preload" as="font" type="font/woff2" href="/6xKtdSZaM9iE8KbpRA_hK1QN.woff2" crossorigin />
     <script src="/theme.js"></script>
     <script defer src="/nav.js"></script>
-    <script defer src="/projects.js"></script>
-    <script defer src="/preview.js"></script>
     <link rel="stylesheet" href="/style.css" />
     <link rel="stylesheet" href="/projects.css" />
     <link rel="stylesheet" href="/gallery.css" />
+    <link rel="stylesheet" href="/stories.css" />
+    <script defer src="/preview.js"></script>
+    <script defer src="/projects.js"></script>
   </head>
   <body id="top">
     <a class="skip-to-content" href="#main-content">Skip to content</a>
@@ -61,31 +62,24 @@
         </ul>
       </div>
     </nav>
-    <main id="main-content" class="project-page presentation atlas" tabindex="-1">
-      <header class="atlas-hero">
+    <main id="main-content" class="project-page presentation essay atlas" tabindex="-1">
+      <header class="essay-lead atlas-hero">
         <div>
           <h1 class="page-heading">Analytico</h1>
-          <p class="lead">A web analytics system in Zig.</p>
-          <p class="origin-story">
-            I got annoyed at
-            <a class="copy-accent" href="https://plausible.io/self-hosted-web-analytics"
-                data-previewable data-preview-note="note-analytico-plausible" aria-describedby="note-analytico-plausible-summary">Plausible</a><span id="note-analytico-plausible" class="link-preview link-preview--note link-preview--source" role="group"
-              aria-labelledby="note-analytico-plausible-title" hidden>
-              <span class="link-preview__surface">
-                <span class="link-note__meta">Plausible Analytics</span>
-                <span class="link-note__title"><a id="note-analytico-plausible-title" href="https://plausible.io/self-hosted-web-analytics">Plausible Community Edition</a></span>
-                <span class="link-note__body" id="note-analytico-plausible-summary">An open-source web analytics tool you can run on your own server.</span>
-                <span class="link-note__detail">
-                  <span class="link-note__detail-label">In the source</span>
-                  <span class="link-note__body">The comparison covers what Cloud manages for you and what you take on with Community Edition: backups, uptime, bot filtering and security updates.</span>
-                </span>
-              </span>
-            </span>
-            because it was using over 1 GB of RAM on my server so I wrote my own lightweight web analytics
-            in Zig that sips resources at 50 MB RAM and 0.1% CPU usage.
-          </p>
+          <p class="opener">I got annoyed at <a href="https://github.com/plausible/community-edition/blob/v3.0.1/compose.yml" class="copy-accent" data-previewable data-preview-note="note-analytico-plausible"
+          aria-describedby="note-analytico-plausible-summary">Plausible</a><span id="note-analytico-plausible" class="link-preview link-preview--note link-preview--source"
+          role="group" aria-labelledby="note-analytico-plausible-title" hidden>
+          <span class="link-preview__surface">
+            <span class="link-note__meta">Plausible · Community Edition</span>
+            <span class="link-note__title"><a id="note-analytico-plausible-title" href="https://github.com/plausible/community-edition/blob/v3.0.1/compose.yml">Running Plausible yourself</a></span>
+            <span class="link-note__body" id="note-analytico-plausible-summary">I ran Plausible on my own server. Its standard setup includes PostgreSQL and ClickHouse alongside the app.</span>
+            <span class="link-note__detail">The gigabyte was what I saw on my installation. Your numbers will depend on the setup and the traffic.</span>
+          </span>
+        </span> using over a gigabyte of RAM on my server, so I wrote my own web analytics tool in Zig.</p>
+          <p>I use it on this site to see how people find me, which projects they look at and whether anyone actually reads what I write.</p>
           <div class="project-actions">
             <a href="https://github.com/tzekid/analytico">View on GitHub<span aria-hidden="true">&nbsp;↗</span></a>
+            <a href="#performance">Performance</a>
           </div>
         </div>
         <figure id="product-tour">
@@ -107,437 +101,347 @@
               decoding="async"
             />
           </a>
+          <figcaption>The last 30 days of traffic for Field Notes, a demo shop.</figcaption>
         </figure>
       </header>
-      <div class="atlas-layout">
-        <aside class="system-notes">
-          <h2>System notes</h2>
-          <dl>
-            <div>
-              <dt>Runtime</dt>
-              <dd>Linux · Zig</dd>
-            </div>
-            <div>
-              <dt>Storage</dt>
-              <dd>SQLite · WAL</dd>
-            </div>
-            <div>
-              <dt>Apple client</dt>
-              <dd>SwiftUI · AnalyticoKit</dd>
-            </div>
-            <div>
-              <dt>Sign-in</dt>
-              <dd>WebAuthn · PKCE</dd>
-            </div>
-            <div>
-              <dt>Reporting</dt>
-              <dd>HTML · JSON · CLI</dd>
-            </div>
-          </dl>
-        </aside>
-        <div class="atlas-story">
-          <section>
-            <h2>Some performance metrics</h2>
-            <h3 class="metric-heading">On my VPS</h3>
-            <dl class="metrics">
-              <div>
-                <dt>RAM used</dt>
-                <dd>50.8 MB</dd>
-              </div>
-              <div>
-                <dt>Binary size</dt>
-                <dd>28.2 MB</dd>
-              </div>
-            </dl>
-            <dl class="metrics benchmark">
-              <div>
-                <dt>Preparing a report</dt>
-                <dd>29 ms</dd>
-              </div>
-              <div>
-                <dt>Simulated page views accepted per second</dt>
-                <dd>1,400–1,700</dd>
-              </div>
-            </dl>
-            <p class="fine">
-              Report tour and load test · 7 October 2026 · shared 8-vCPU Linux VM, ReleaseSafe build.
-            </p>
-          </section>
-          <section>
-            <h2 id="architecture">The tech question</h2>
-            <p>
-              Why not just use tech that’s fast by default? I like
-              <a class="copy-accent" href="https://ziglang.org/learn/overview/"
-                data-previewable data-preview-note="note-analytico-zig" aria-describedby="note-analytico-zig-summary">Zig</a><span id="note-analytico-zig" class="link-preview link-preview--note link-preview--source" role="group"
-                aria-labelledby="note-analytico-zig-title" hidden>
-                <span class="link-preview__surface">
-                  <span class="link-note__meta">Zig documentation</span>
-                  <span class="link-note__title"><a id="note-analytico-zig-title" href="https://ziglang.org/learn/overview/">Zig language overview</a></span>
-                  <span class="link-note__body" id="note-analytico-zig-summary">A systems language with explicit memory allocation and no garbage collector. Analytico uses it for the server and CLI.</span>
-                  <span class="link-note__detail">
-                    <span class="link-note__detail-label">In the source</span>
-                    <span class="link-note__body">The overview shows how Zig makes allocations and control flow explicit. It also compares Debug, ReleaseSafe, ReleaseFast and ReleaseSmall, with examples of how each handles runtime checks.</span>
-                  </span>
-                </span>
-              </span>
-              because of it's transparency and performance. The biggest hurdle was always the menial work
-              of building features from scratch, but now with recent LLMs all of that can be delegated away.
-            </p>
-            <p>
-              The collector, HTTP server, report queries and CLI are written in Zig. I kept it old school and
-              vendored
-              <a class="copy-accent" href="https://www.sqlite.org/about.html"
-                data-previewable data-preview-note="note-analytico-sqlite" aria-describedby="note-analytico-sqlite-summary">SQLite</a><span id="note-analytico-sqlite" class="link-preview link-preview--note link-preview--source" role="group"
-                aria-labelledby="note-analytico-sqlite-title" hidden>
-                <span class="link-preview__surface">
-                  <span class="link-note__meta">SQLite documentation</span>
-                  <span class="link-note__title"><a id="note-analytico-sqlite-title" href="https://www.sqlite.org/about.html">About SQLite</a></span>
-                  <span class="link-note__body" id="note-analytico-sqlite-summary">SQLite runs inside the application and keeps the database in a local file, so Analytico does not need a separate database server.</span>
-                  <span class="link-note__detail">
-                    <span class="link-note__detail-label">In the source</span>
-                    <span class="link-note__body">The project page covers transactions, public-domain licensing and the portable file format. You can move a database file between systems without an export step.</span>
-                  </span>
-                </span>
-              </span>
-              and the passkey libraries, and embedded the prebuilt web assets. In the end, I got one executable
-              and I get to keep the data in local SQLite files, which makes for easy deployments and fewer headaches.
-            </p>
-            <p>
-              Page views and confirmed orders go into the analytics database. Replay recordings are larger
-              and expire on their own schedule, so they have their own database.
-            </p>
-            <figure class="write-diagram">
-              <svg
-                class="process-desktop"
-                viewBox="0 0 982 306"
-                role="img"
-                aria-labelledby="process-title process-desc"
-              >
-                <title id="process-title">Write paths inside Analytico</title>
-                <desc id="process-desc">
-                  Browser visits and confirmed shop orders share one writer to analytico.db. Masked recordings use
-                  a separate writer to replays.db within the same Linux process.
-                </desc>
-                <rect class="process-box" x="234" y="12" width="492" height="280" />
-                <text class="process-name mono" x="252" y="45">analytico</text>
-                <text x="252" y="70">one Linux process</text>
-                <g class="traffic-path">
-                  <path d="M5 96 H356 L386 126 H748 M5 160 H352 L386 126" />
-                  <circle cx="5" cy="96" r="4" />
-                  <circle cx="5" cy="160" r="4" />
-                  <circle cx="386" cy="126" r="6" />
-                  <text class="lane-label" x="405" y="109">One writer</text>
-                  <path class="file-shape" d="M746 80 H962 L979 97 V173 H746 Z M962 80 V97 H979" />
-                  <text class="file-name mono" x="756" y="114">analytico.db</text>
-                </g>
-                <g class="recording-path">
-                  <path d="M5 245 H746" />
-                  <circle cx="5" cy="245" r="4" />
-                  <text class="lane-label" x="405" y="228">Replay writer</text>
-                  <path class="file-shape" d="M746 199 H962 L979 216 V292 H746 Z M962 199 V216 H979" />
-                  <text class="file-name mono" x="756" y="233">replays.db</text>
-                </g>
-                <g class="input-label">
-                  <text x="0" y="69">Browser visits</text>
-                  <text x="0" y="133">Shop backend</text>
-                  <text x="0" y="218">Masked recordings</text>
-                </g>
-                <g class="mono route">
-                  <text x="0" y="88">POST /e</text>
-                  <text x="0" y="152">POST /i</text>
-                  <text x="0" y="237">POST /r</text>
-                </g>
-                <g class="annotations">
-                  <text x="405" y="152">Batches commit together</text>
-                  <text x="405" y="272">Independent lock</text>
-                  <text x="756" y="141">Visits and daily totals</text>
-                  <text x="756" y="260">Replay chunks</text>
-                </g>
-              </svg>
-              <div class="process-mobile">
-                <strong>One Linux process</strong>
-                <div class="mobile-path traffic-path">
-                  <h3>Views + orders</h3>
-                  <div>
-                    <span>
-                      <code>/e &nbsp; /i</code>
-                      <svg class="connection" viewBox="0 0 165 26" preserveAspectRatio="none" aria-hidden="true">
-                        <path d="M5 22 H138 L151 9 H165" /><circle cx="5" cy="22" r="4" />
-                      </svg>
-                      <b>Group commit</b>
-                    </span>
-                    <span class="db-file"><code>analytico.db</code>Visits and daily totals</span>
-                  </div>
-                </div>
-                <div class="mobile-path recording-path">
-                  <h3>Masked replays</h3>
-                  <div>
-                    <span>
-                      <code>/r</code>
-                      <svg class="connection" viewBox="0 0 165 26" preserveAspectRatio="none" aria-hidden="true">
-                        <path d="M5 22 H138 L151 9 H165" /><circle cx="5" cy="22" r="4" />
-                      </svg>
-                      <b>Separate write lock</b>
-                    </span>
-                    <span class="db-file"><code>replays.db</code>Replay chunks</span>
-                  </div>
-                </div>
-              </div>
-              <figcaption>
-                On disk, both are SQLite databases. The report readers use separate connections from the writer.
-              </figcaption>
-            </figure>
-          </section>
-          <section>
-            <h2 id="cross-platform">The cross-platform question</h2>
-            <p>
-              How could I make this cross-platform? I didn’t need native apps, but it sounded like a fun
-              challenge. I wanted to have something native and performant alongside the web version, so I went
-              with
-              <a class="copy-accent" href="https://developer.apple.com/documentation/swiftui"
-                data-previewable data-preview-note="note-analytico-swiftui" aria-describedby="note-analytico-swiftui-summary">SwiftUI</a><span id="note-analytico-swiftui" class="link-preview link-preview--note link-preview--source" role="group"
-                aria-labelledby="note-analytico-swiftui-title" hidden>
-                <span class="link-preview__surface">
-                  <span class="link-note__meta">Apple Developer</span>
-                  <span class="link-note__title"><a id="note-analytico-swiftui-title" href="https://developer.apple.com/documentation/swiftui">SwiftUI</a></span>
-                  <span class="link-note__body" id="note-analytico-swiftui-summary">Apple’s framework for building native interfaces. Analytico uses it for both its Mac and iPhone apps.</span>
-                  <span class="link-note__detail">
-                    <span class="link-note__detail-label">In the source</span>
-                    <span class="link-note__body">Apple’s docs organize the framework around views and layout, state and data flow, navigation, and platform integration. Start with Views to see how reusable pieces compose into a screen.</span>
-                  </span>
-                </span>
-              </span>
-              for iOS and macOS, ending up supporting two frontends and a backend.
-            </p>
-            <p>
-              Thankfully I figured out that I can iterate in
-              <a class="copy-accent" href="https://www.sketch.com/"
-                data-previewable data-preview-note="note-analytico-sketch" aria-describedby="note-analytico-sketch-summary">Sketch</a><span id="note-analytico-sketch" class="link-preview link-preview--note link-preview--source" role="group"
-                aria-labelledby="note-analytico-sketch-title" hidden>
-                <span class="link-preview__surface">
-                  <span class="link-note__meta">Sketch</span>
-                  <span class="link-note__title"><a id="note-analytico-sketch-title" href="https://www.sketch.com/">Sketch for Mac</a></span>
-                  <span class="link-note__body" id="note-analytico-sketch-summary">A Mac app for designing and prototyping interfaces. The Analytico mockups started here.</span>
-                  <span class="link-note__detail">
-                    <span class="link-note__detail-label">In the source</span>
-                    <span class="link-note__body">The browser handoff lets developers inspect layers, check spacing, and export individual assets without editing the Sketch document.</span>
-                  </span>
-                </span>
-              </span>
-              and GPT can translate a design change into both frontends with very little babysitting needed from my side.
-            </p>
-            <div class="native-gallery">
-              <figure>
-                <a
-                  class="image-inspect"
-                  href="/projects/media/analytico-mac.webp"
-                  data-viewer-title="Mac app"
-                  aria-label="Enlarge Mac app"
-                >
-                  <img
-                    src="/projects/media/analytico-mac.webp"
-                    alt="Field Notes overview in the native Mac app"
-                    width="1400"
-                    height="900"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </a>
-              </figure>
-              <figure>
-                <a
-                  class="image-inspect"
-                  href="/projects/media/analytico-ios.webp"
-                  data-viewer-title="iPhone app"
-                  aria-label="Enlarge iPhone app"
-                >
-                  <img
-                    src="/projects/media/analytico-ios.webp"
-                    alt="The same Overview in the iPhone simulator"
-                    width="426"
-                    height="926"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </a>
-              </figure>
-            </div>
-            <p>
-              For the web version, I prefer
-              <a class="copy-accent" href="https://developer.mozilla.org/en-US/docs/Glossary/SSR"
-                data-previewable data-preview-note="note-analytico-ssr" aria-describedby="note-analytico-ssr-summary">server-side rendering</a><span id="note-analytico-ssr" class="link-preview link-preview--note link-preview--source" role="group"
-                aria-labelledby="note-analytico-ssr-title" hidden>
-                <span class="link-preview__surface">
-                  <span class="link-note__meta">MDN Web Docs</span>
-                  <span class="link-note__title"><a id="note-analytico-ssr-title" href="https://developer.mozilla.org/en-US/docs/Glossary/SSR">Server-side rendering</a></span>
-                  <span class="link-note__body" id="note-analytico-ssr-summary">The server assembles the report as HTML. The browser can display it without running JavaScript to build the page.</span>
-                  <span class="link-note__detail">
-                    <span class="link-note__detail-label">In the source</span>
-                    <span class="link-note__body">MDN contrasts HTML made on the server with HTML assembled by JavaScript in the browser. It also separates rendering on each request from generating static pages at build time.</span>
-                  </span>
-                </span>
-              </span>
-              where everything is computed on the server so the first frame / page the user sees is complete
-              and Javascript is only sprinkled in where necessary for interactivity — page sizes sit around
-              235&nbsp;KB and the experience ended up pretty snappy.
-            </p>
-            <p>
-              Both Apple apps use
-              <a class="copy-accent" href="https://github.com/tzekid/analytico/tree/master/clients/apple/Packages/AnalyticoKit"
-                data-previewable data-preview-note="note-analytico-analytico-kit" aria-describedby="note-analytico-analytico-kit-summary">AnalyticoKit</a><span id="note-analytico-analytico-kit" class="link-preview link-preview--note link-preview--source" role="group"
-                aria-labelledby="note-analytico-analytico-kit-title" hidden>
-                <span class="link-preview__surface">
-                  <span class="link-note__meta">Analytico source code</span>
-                  <span class="link-note__title"><a id="note-analytico-analytico-kit-title" href="https://github.com/tzekid/analytico/tree/master/clients/apple/Packages/AnalyticoKit">AnalyticoKit</a></span>
-                  <span class="link-note__body" id="note-analytico-analytico-kit-summary">The shared Swift package behind the Mac and iPhone clients. It handles API requests and turns report data into Swift types.</span>
-                  <span class="link-note__detail">
-                    <span class="link-note__detail-label">In the source</span>
-                    <span class="link-note__body"><code>Client.swift</code> contains the API client and report models. <code>Auth.swift</code> handles sign-in, while <code>Format.swift</code> contains shared display formatting.</span>
-                  </span>
-                </span>
-              </span>,
-              a shared Swift package that requests the same report and decodes the JSON into Swift values.
-            </p>
-            <table class="footprint" aria-label="Mac and iPhone executable sizes and demo RAM">
-              <thead>
-                <tr>
-                  <th scope="col">Client</th>
-                  <th scope="col">Executable</th>
-                  <th scope="col">Demo RAM</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Mac</th>
-                  <td>15.5 MB</td>
-                  <td>50.2 MB</td>
-                </tr>
-                <tr>
-                  <th scope="row">iPhone</th>
-                  <td>7.2 MB</td>
-                  <td>48.4 MB</td>
-                </tr>
-              </tbody>
-            </table>
-            <p>
-              The cool thing is, if I wanted Linux and Windows apps, I could reuse the web interface in a system
-              <a class="copy-accent" href="https://v2.tauri.app/reference/webview-versions/"
-                data-previewable data-preview-note="note-analytico-webview" aria-describedby="note-analytico-webview-summary">webview</a><span id="note-analytico-webview" class="link-preview link-preview--note link-preview--source" role="group"
-                aria-labelledby="note-analytico-webview-title" hidden>
-                <span class="link-preview__surface">
-                  <span class="link-note__meta">Tauri documentation</span>
-                  <span class="link-note__title"><a id="note-analytico-webview-title" href="https://v2.tauri.app/reference/webview-versions/">System webviews</a></span>
-                  <span class="link-note__body" id="note-analytico-webview-summary">A browser engine embedded inside an app window. Tauri uses WebView2 on Windows and WebKitGTK on Linux.</span>
-                  <span class="link-note__detail">
-                    <span class="link-note__detail-label">In the source</span>
-                    <span class="link-note__body">The platform guide lists the engines available on each OS. That matters if you reuse the same interface on Linux and Windows: the browser engine and supported web features can differ.</span>
-                  </span>
-                </span>
-              </span>
-              and write native bindings where I needed them.
-            </p>
-          </section>
-          <section>
-            <h2>Security</h2>
-            <div class="security-grid">
-              <div>
-                <p>
-                  This project got me hooked on
-                  <a class="copy-accent" href="https://fidoalliance.org/passkeys/"
-                    data-previewable data-preview-note="note-analytico-passkeys" aria-describedby="note-analytico-passkeys-summary">passkeys</a><span id="note-analytico-passkeys" class="link-preview link-preview--note link-preview--source" role="group"
-                    aria-labelledby="note-analytico-passkeys-title" hidden>
-                    <span class="link-preview__surface">
-                      <span class="link-note__meta">FIDO Alliance</span>
-                      <span class="link-note__title"><a id="note-analytico-passkeys-title" href="https://fidoalliance.org/passkeys/">Passkeys</a></span>
-                      <span class="link-note__body" id="note-analytico-passkeys-summary">A way to sign in without a password. You typically approve the sign-in with your face, fingerprint, or device PIN.</span>
-                      <span class="link-note__detail">
-                        <span class="link-note__detail-label">In the source</span>
-                        <span class="link-note__body">FIDO explains how passkeys replace shared secrets with public-key credentials. A passkey is tied to the site it was created for, which helps stop fake sign-in pages from using it.</span>
-                      </span>
-                    </span>
-                  </span>.
-                  I like how it can auto-prompt you for fingerprint or faceID and you don't have to worry
-                  about username / passwords or password managers. It’s very convenient.
-                </p>
-                <p class="security-note">
-                  WebAuthn lets the server verify a signed challenge. The Apple apps sign in through the system
-                  browser with OAuth and PKCE, then keep their tokens in Keychain. I can revoke a device’s access.
-                </p>
-              </div>
-              <figure>
-                <a
-                  class="image-inspect"
-                  href="/projects/media/analytico-signin-full.webp"
-                  data-viewer-size="1620 1140"
-                  data-viewer-title="passkey sign-in"
-                  aria-label="Enlarge passkey sign-in"
-                >
-                  <img
-                    src="/projects/media/analytico-signin.webp"
-                    alt="Analytico’s sign-in screen with the Sign in with passkey button"
-                    width="469"
-                    height="454"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </a>
-              </figure>
-            </div>
-          </section>
-          <section>
-            <h2>What does it actually do?</h2>
-            <p>
-              GPT originally snuck Lite mode into the architecture plan because it had taken GDPR and other
-              boring stuff into account, which in turn made me rethink and be more purposeful about the
-              features I was going to include.
-            </p>
-            <div class="mode-list">
-              <a
-                class="image-inspect"
-                href="/projects/media/analytico-lite.webp"
-                data-viewer-size="1280 853"
-                data-viewer-title="Lite · demo report"
-                data-viewer-alt="The Lite dashboard shows pages, sources and an overview of aggregate traffic."
-              >
-                <span class="mode-name">Lite<small>5.2 KB</small></span
-                ><strong>Which pages get read?</strong
-                ><span>Counts page views and traffic sources. It stores nothing in the visitor’s browser.</span>
-              </a>
-              <a
-                class="image-inspect"
-                href="/projects/media/analytico-funnel.webp"
-                data-viewer-size="1280 729"
-                data-viewer-title="Session · demo report"
-                data-viewer-alt="The Field Notes funnel shows how many demo visits made it from the shop to a purchase."
-              >
-                <span class="mode-name">Session<small>5.9 KB</small></span
-                ><strong>Where did people drop out?</strong
-                ><span
-                  >Adds paths and funnels. A random ID connects events in one tab and disappears when the tab
-                  closes.</span
-                >
-              </a>
-              <a
-                class="image-inspect"
-                href="/projects/media/analytico-heatmap.webp"
-                data-viewer-size="1280 853"
-                data-viewer-title="Full · demo report"
-                data-viewer-alt="A click heatmap overlays activity on a page of the Field Notes demo shop."
-              >
-                <span class="mode-name">Full<small>10.4 KB</small></span
-                ><strong>Who came back?</strong
-                ><span
-                  >Adds retention, heatmaps and masked replays. A persistent ID connects visits when the site’s
-                  consent policy allows it.</span
-                >
-              </a>
-            </div>
-          </section>
-        </div>
-      </div>
-      <footer class="project-footer presentation-footer">
-        <p>Zig · SQLite WAL · SwiftUI · WebAuthn · OAuth 2.1 + PKCE</p>
 
+      <section class="chapter">
+        <h2>Keeping track of a sale</h2>
+        <p>To test Analytico I used a little gardening site with a shop. I generated 88 days of visits, complete with newsletters, orders and refunds.</p>
+        <p>At one point the campaign report included the price of every planter somebody had put in their basket, even if they’d never bought it.</p>
+        <div class="shop-example exhibit" data-exhibit>
+          <div class="shop-heading">
+            <strong>Field Notes · Demo shop</strong>
+            <fieldset class="switch"><legend>Show percentages relative to</legend>
+            <label><input type="radio" name="denominator" value="start" checked /><span>All shop visits</span></label>
+            <label><input type="radio" name="denominator" value="step" /><span>Previous step</span></label>
+          </fieldset>
+          </div>
+          <ol class="shop-stages" aria-live="polite">
+            <li><span>Visited the shop</span><strong>5,231</strong><span>100%</span></li>
+            <li><span>Added to basket</span><strong>426</strong><span>8.1%</span></li>
+            <li><span>Started checkout</span><strong>132</strong><span><span class="start">2.5%</span><span class="step">31.0%</span></span></li>
+            <li><span>Placed an order</span><strong>41</strong><span><span class="start">0.8%</span><span class="step">31.1%</span></span></li>
+          </ol>
+          <p class="fine">Sample visits from 8 September to 7 October 2026. Each step had to happen in the same visit.</p>
+        </div>
+        <p>Even after I’d filtered out the baskets, I could still count the same purchase twice. The browser told me the customer had finished checking out, and the shop’s server confirmed the order separately.</p>
+        <p>I now match the two by <a href="https://github.com/tzekid/analytico/blob/99b8f13755e175c95aab6011e8b4979cc30e4132/src/web/customers.zig#L29-L50" class="copy-accent" data-previewable data-preview-note="note-analytico-order"
+          aria-describedby="note-analytico-order-summary">order number</a><span id="note-analytico-order" class="link-preview link-preview--note link-preview--source"
+          role="group" aria-labelledby="note-analytico-order-title" hidden>
+          <span class="link-preview__surface">
+            <span class="link-note__meta">Source · Revenue reports</span>
+            <span class="link-note__title"><a id="note-analytico-order-title" href="https://github.com/tzekid/analytico/blob/99b8f13755e175c95aab6011e8b4979cc30e4132/src/web/customers.zig#L29-L50">One purchase, two messages</a></span>
+            <span class="link-note__body" id="note-analytico-order-summary">The browser often knows which visit led to the purchase. The shop knows how much the customer paid. Analytico uses the order number to keep both pieces of information.</span>
+            <span class="link-note__detail">Browser &nbsp; · &nbsp; Order 42, newsletter<br>Shop &nbsp; · &nbsp; Order 42, €35<br><strong>One order &nbsp; · &nbsp; €35 from the newsletter</strong></span>
+          </span>
+        </span>. I take the amount from the shop and can still credit the newsletter that brought the customer there in the first place.</p>
+      </section>
+
+      <section class="chapter">
+        <h2>What I can see about a visit</h2>
+        <p>On a personal site like this, I’m mostly curious which articles get read. For the shop, it matters whether the person who added the planter to the basket was the same one who checked out. I ended up with three settings.</p>
+        <div class="mode-list exhibit wide" data-exhibit>
+          <a class="image-inspect" href="/projects/media/analytico-lite.webp" data-viewer-size="1280 853"
+            data-viewer-title="Lite · View overview" data-viewer-alt="In a second demo, the seed catalogue was the most popular page with 3,657 views. This mode needs no browser storage.">
+            <span class="mode-name">Lite</span>
+            <span><strong>Page views and sources</strong>In a second demo, the seed catalogue was the most popular page with 3,657 views. This mode needs no browser storage.</span>
+            <span class="report-open">View overview <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="image-inspect" href="/projects/media/analytico-funnel.webp" data-viewer-size="1280 729"
+            data-viewer-title="Session · View funnel" data-viewer-alt="Of the 426 visits in which someone added an item to the basket, 41 ended in a purchase. A temporary ID links the steps until the tab closes.">
+            <span class="mode-name">Session</span>
+            <span><strong>Steps in a visit</strong>Of the 426 visits in which someone added an item to the basket, 41 ended in a purchase. A temporary ID links the steps until the tab closes.</span>
+            <span class="report-open">View funnel <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="image-inspect" href="/projects/media/analytico-heatmap.webp" data-viewer-size="1280 853"
+            data-viewer-title="Full · View click map" data-viewer-alt="The shop can recognise a returning browser and show where people clicked, right on the page they were reading.">
+            <span class="mode-name">Full</span>
+            <span><strong>Return visits and clicks</strong>The shop can recognise a returning browser and show where people clicked, right on the page they were reading.</span>
+            <span class="report-open">View click map <span aria-hidden="true">↗</span></span>
+          </a>
+        </div>
+        <p>On this site I ask before remembering your browser or recording how you use a page. If you say no or leave the question unanswered, I stick to basic stats. You can change your mind under Privacy settings at the bottom of the page.</p>
+        <p>With permission, I can also play back clicks and scrolling. Your browser hides the text and anything you type before sending the recording. Here’s <a class="image-inspect inline-image" href="/projects/media/analytico-replay.webp" data-viewer-size="1280 729" data-viewer-title="A recorded visit · Demo shop" data-viewer-alt="Masked text beside the shop’s timeline of actions">what that looks like on the demo shop</a>.</p>
+      </section>
+
+      <section class="chapter" id="architecture">
+        <h2>One program, two databases</h2>
+        <p>I like <a href="https://ziglang.org/learn/overview/" class="copy-accent" data-previewable data-preview-note="note-analytico-zig"
+          aria-describedby="note-analytico-zig-summary">Zig</a><span id="note-analytico-zig" class="link-preview link-preview--note link-preview--source"
+          role="group" aria-labelledby="note-analytico-zig-title" hidden>
+          <span class="link-preview__surface">
+            <span class="link-note__meta">Zig · Language overview</span>
+            <span class="link-note__title"><a id="note-analytico-zig-title" href="https://ziglang.org/learn/overview/">Memory allocation in Zig</a></span>
+            <span class="link-note__body" id="note-analytico-zig-summary">Functions that need extra memory can take an allocator as an argument. For a web request I can keep temporary work together and release it in one go.</span>
+            <span class="link-note__detail">Analytico builds the collector, web server and command-line tools into the same executable.</span>
+          </span>
+        </span> for how much control I have over where the memory goes. I kept it old school and bundled the web assets, the sign-in libraries and <a href="https://www.sqlite.org/wal.html#concurrency" class="copy-accent" data-previewable data-preview-note="note-analytico-sqlite"
+          aria-describedby="note-analytico-sqlite-summary">SQLite</a><span id="note-analytico-sqlite" class="link-preview link-preview--note link-preview--source"
+          role="group" aria-labelledby="note-analytico-sqlite-title" hidden>
+          <span class="link-preview__surface">
+            <span class="link-note__meta">SQLite · Write-ahead logging</span>
+            <span class="link-note__title"><a id="note-analytico-sqlite-title" href="https://www.sqlite.org/wal.html#concurrency">Why use two files?</a></span>
+            <span class="link-note__body" id="note-analytico-sqlite-summary">Readers can keep reading while a change is being written. Within one database the writers still take turns.</span>
+            <span class="link-note__detail"><strong>Page views + orders</strong> &nbsp; · &nbsp; One writer<br><strong>Recordings</strong> &nbsp; · &nbsp; A separate writer</span>
+          </span>
+        </span> into a single executable. Deploying a new version is pretty straightforward.</p>
+        <p>Recordings are much larger than page views and I want to be able to throw them away sooner. With a separate database I can save an order while a recording is still being written.</p>
+        <figure class="write-diagram wide">
+          <svg
+            class="process-desktop"
+            viewBox="0 0 982 306"
+            role="img"
+            aria-labelledby="process-title process-desc"
+          >
+            <title id="process-title">Write paths inside Analytico</title>
+            <desc id="process-desc">
+              Browser visits and confirmed shop orders share one writer to analytico.db. Masked recordings use
+              a separate writer to replays.db within the same Linux process.
+            </desc>
+            <rect class="process-box" x="234" y="12" width="492" height="280" />
+            <text class="process-name mono" x="252" y="45">analytico</text>
+            <text x="252" y="70">one Linux process</text>
+            <g class="traffic-path">
+              <path d="M5 96 H356 L386 126 H748 M5 160 H352 L386 126" />
+              <circle cx="5" cy="96" r="4" />
+              <circle cx="5" cy="160" r="4" />
+              <circle cx="386" cy="126" r="6" />
+              <text class="lane-label" x="405" y="109">One writer</text>
+              <path class="file-shape" d="M746 80 H962 L979 97 V173 H746 Z M962 80 V97 H979" />
+              <text class="file-name mono" x="756" y="114">analytico.db</text>
+            </g>
+            <g class="recording-path">
+              <path d="M5 245 H746" />
+              <circle cx="5" cy="245" r="4" />
+              <text class="lane-label" x="405" y="228">Replay writer</text>
+              <path class="file-shape" d="M746 199 H962 L979 216 V292 H746 Z M962 199 V216 H979" />
+              <text class="file-name mono" x="756" y="233">replays.db</text>
+            </g>
+            <g class="input-label">
+              <text x="0" y="69">Browser visits</text>
+              <text x="0" y="133">Shop backend</text>
+              <text x="0" y="218">Masked recordings</text>
+            </g>
+            <g class="mono route">
+              <text x="0" y="88">POST /e</text>
+              <text x="0" y="152">POST /i</text>
+              <text x="0" y="237">POST /r</text>
+            </g>
+            <g class="annotations">
+              <text x="405" y="152">Batches commit together</text>
+              <text x="405" y="272">Independent lock</text>
+              <text x="756" y="141">Visits and daily totals</text>
+              <text x="756" y="260">Replay chunks</text>
+            </g>
+          </svg>
+          <div class="process-mobile">
+            <strong>One Linux process</strong>
+            <div class="mobile-path traffic-path">
+              <h3>Views + orders</h3>
+              <div>
+                <span>
+                  <code>/e &nbsp; /i</code>
+                  <svg class="connection" viewBox="0 0 165 26" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M5 22 H138 L151 9 H165" /><circle cx="5" cy="22" r="4" />
+                  </svg>
+                  <b>Group commit</b>
+                </span>
+                <span class="db-file"><code>analytico.db</code>Visits and daily totals</span>
+              </div>
+            </div>
+            <div class="mobile-path recording-path">
+              <h3>Masked replays</h3>
+              <div>
+                <span>
+                  <code>/r</code>
+                  <svg class="connection" viewBox="0 0 165 26" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M5 22 H138 L151 9 H165" /><circle cx="5" cy="22" r="4" />
+                  </svg>
+                  <b>Separate write lock</b>
+                </span>
+                <span class="db-file"><code>replays.db</code>Replay chunks</span>
+              </div>
+            </div>
+          </div>
+          <figcaption>
+            On disk, both are SQLite databases. The report readers use separate connections from the writer.
+          </figcaption>
+        </figure>
+        <p>I can back up the databases separately and keep the whole setup on one Linux machine. That also puts a limit on how far I can scale it.</p>
+      </section>
+
+      <section class="chapter" id="performance">
+        <h2>Memory and performance</h2>
+        <p>Analytico used 50.8 MB of RAM on my server on 1 December 2026 and 55.3 MB when I checked again on 12 December. Both are readings of the running process. The executable itself is 28.2 MB, with the data files stored separately.</p>
+        <p>My first version of the People report took over two minutes to prepare on the demo shop. I was asking the database to look up visits, revenue and errors over and over for each person. I changed the query to <a href="https://github.com/tzekid/analytico/commit/3d129a0985b835d3803fe54ea1563e2a421e0deb" class="copy-accent" data-previewable data-preview-note="note-analytico-people"
+          aria-describedby="note-analytico-people-summary">work on the whole group</a><span id="note-analytico-people" class="link-preview link-preview--note link-preview--source"
+          role="group" aria-labelledby="note-analytico-people-title" hidden>
+          <span class="link-preview__surface">
+            <span class="link-note__meta">Code change · 7 October 2026</span>
+            <span class="link-note__title"><a id="note-analytico-people-title" href="https://github.com/tzekid/analytico/commit/3d129a0985b835d3803fe54ea1563e2a421e0deb">The People query</a></span>
+            <span class="link-note__body" id="note-analytico-people-summary">The query picks the 2,000 most recently active people in the period, groups their devices and calculates each measure with an indexed join.</span>
+            <span class="link-note__detail"><strong>People report</strong> &nbsp; · &nbsp; Over 2 minutes to 904 ms</span>
+          </span>
+        </span>. It came down to just under a second.</p>
+        <table class="footprint benchmark" aria-label="Time spent on the server preparing demo reports">
+          <thead><tr><th scope="col">Report</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">People</th><td>Over 2 min</td><td>904 ms</td></tr>
+            <tr><th scope="row">Paths</th><td>10.2 s</td><td>955 ms</td></tr>
+            <tr><th scope="row">Live sessions</th><td>9.5 s</td><td>135 ms</td></tr>
+            <tr><th scope="row">Campaigns</th><td>1.2 s</td><td>208 ms</td></tr>
+          </tbody>
+        </table>
+        <p class="fine">Server time in the <a href="https://github.com/tzekid/analytico/blob/99b8f13755e175c95aab6011e8b4979cc30e4132/docs/TOUR.md#what-it-found">demo shop tests</a> at 66,000 page views a month. Shared Linux VM with eight virtual CPUs, ReleaseSafe build, 7 October 2026.</p>
+        <p>The median across the pages I tested was 29 ms on the server. With 2.5 million page views a month, the Campaigns report still took two seconds. To keep the reports quick, I use daily totals for older data, then add the latest visits since those totals were calculated.</p>
+        <p>In a separate <a href="https://github.com/tzekid/analytico/blob/99b8f13755e175c95aab6011e8b4979cc30e4132/tests/load.mjs#L52-L89" class="copy-accent" data-previewable data-preview-note="note-analytico-load"
+          aria-describedby="note-analytico-load-summary">load test</a><span id="note-analytico-load" class="link-preview link-preview--note link-preview--source"
+          role="group" aria-labelledby="note-analytico-load-title" hidden>
+          <span class="link-preview__surface">
+            <span class="link-note__meta">Test source · Local HTTP</span>
+            <span class="link-note__title"><a id="note-analytico-load-title" href="https://github.com/tzekid/analytico/blob/99b8f13755e175c95aab6011e8b4979cc30e4132/tests/load.mjs#L52-L89">What counts as one batch?</a></span>
+            <span class="link-note__body" id="note-analytico-load-summary">Each client sends a page view and its summary together, waits for the reply, then sends the next pair. The test starts with a fresh database on the same machine.</span>
+            <span class="link-note__detail">32 clients &nbsp; · &nbsp; 20 seconds<br>Median response time &nbsp; · &nbsp; 17–21 ms</span>
+          </span>
+        </span>, the same machine accepted between 1,400 and 1,700 batches a second.</p>
+      </section>
+
+      <section class="chapter">
+        <h2 id="cross-platform">On the web, Mac and iPhone</h2>
+        <p>I didn’t need native apps, but it sounded like a fun challenge. I use <a href="https://github.com/tzekid/analytico/tree/master/clients/apple" class="copy-accent" data-previewable data-preview-note="note-analytico-swiftui"
+          aria-describedby="note-analytico-swiftui-summary">SwiftUI</a><span id="note-analytico-swiftui" class="link-preview link-preview--note link-preview--source"
+          role="group" aria-labelledby="note-analytico-swiftui-title" hidden>
+          <span class="link-preview__surface">
+            <span class="link-note__meta">Apple apps · Source</span>
+            <span class="link-note__title"><a id="note-analytico-swiftui-title" href="https://github.com/tzekid/analytico/tree/master/clients/apple">One interface for Mac and iPhone</a></span>
+            <span class="link-note__body" id="note-analytico-swiftui-summary">The wide Mac window has room for a sidebar and all four totals in one row. On the phone, the same totals fit two to a row with navigation at the bottom.</span>
+            <span class="link-note__detail">The two screenshots show the same 30 days of demo traffic.</span>
+          </span>
+        </span> for both, and I work out the layout in <a href="https://www.sketch.com/" class="copy-accent" data-previewable data-preview-note="note-analytico-sketch"
+          aria-describedby="note-analytico-sketch-summary">Sketch</a><span id="note-analytico-sketch" class="link-preview link-preview--note link-preview--source"
+          role="group" aria-labelledby="note-analytico-sketch-title" hidden>
+          <span class="link-preview__surface">
+            <span class="link-note__meta">Design · Sketch</span>
+            <span class="link-note__title"><a id="note-analytico-sketch-title" href="https://www.sketch.com/">From a mockup to the apps</a></span>
+            <span class="link-note__body" id="note-analytico-sketch-summary">I iterate on the same report at desktop and phone sizes in Sketch.</span>
+            <span class="link-note__detail">On the phone, the graph uses fewer date labels so the plot can keep its full width.</span>
+          </span>
+        </span> before using GPT to help carry the changes over to the web and Apple apps.</p>
+        <div class="native-gallery wide">
+          <figure>
+            <a
+              class="image-inspect"
+              href="/projects/media/analytico-mac.webp"
+              data-viewer-title="Mac app"
+              aria-label="Enlarge Mac app"
+            >
+              <img
+                src="/projects/media/analytico-mac.webp"
+                alt="Field Notes overview in the native Mac app"
+                width="1400"
+                height="900"
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+          </figure>
+          <figure>
+            <a
+              class="image-inspect"
+              href="/projects/media/analytico-ios.webp"
+              data-viewer-title="iPhone app"
+              aria-label="Enlarge iPhone app"
+            >
+              <img
+                src="/projects/media/analytico-ios.webp"
+                alt="The same Overview in the iPhone simulator"
+                width="426"
+                height="926"
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+          </figure>
+        </div>
+        <p class="fine">The same month on Mac and iPhone. On the phone, the navigation moves below the report so I can reach it with my thumb.</p>
+        <p>I prefer <a href="https://developer.mozilla.org/en-US/docs/Glossary/SSR" class="copy-accent" data-previewable data-preview-note="note-analytico-ssr"
+          aria-describedby="note-analytico-ssr-summary">server-side rendering</a><span id="note-analytico-ssr" class="link-preview link-preview--note link-preview--source"
+          role="group" aria-labelledby="note-analytico-ssr-title" hidden>
+          <span class="link-preview__surface">
+            <span class="link-note__meta">Web · HTML</span>
+            <span class="link-note__title"><a id="note-analytico-ssr-title" href="https://developer.mozilla.org/en-US/docs/Glossary/SSR">The first page of a report</a></span>
+            <span class="link-note__body" id="note-analytico-ssr-summary">The server sends the figures and the chart in the HTML. The browser can show the report immediately, even with JavaScript off.</span>
+            <span class="link-note__detail">JavaScript adds things like the crosshair you move along the chart.</span>
+          </span>
+        </span> on the web. Both Apple apps use <a href="https://github.com/tzekid/analytico/tree/master/clients/apple/Packages/AnalyticoKit" class="copy-accent" data-previewable data-preview-note="note-analytico-analytico-kit"
+          aria-describedby="note-analytico-analytico-kit-summary">AnalyticoKit</a><span id="note-analytico-analytico-kit" class="link-preview link-preview--note link-preview--source"
+          role="group" aria-labelledby="note-analytico-analytico-kit-title" hidden>
+          <span class="link-preview__surface">
+            <span class="link-note__meta">Shared Swift package</span>
+            <span class="link-note__title"><a id="note-analytico-analytico-kit-title" href="https://github.com/tzekid/analytico/tree/master/clients/apple/Packages/AnalyticoKit">From the server to Swift</a></span>
+            <span class="link-note__body" id="note-analytico-analytico-kit-summary">The server calls the field <code>page_views</code>. Both apps use the same Swift code to turn that into today’s page count.</span>
+            <span class="link-note__detail"><code>case pageViews = "page_views"</code></span>
+          </span>
+        </span> to fetch and read the same reports as JSON.</p>
+        <table class="footprint" aria-label="Mac and iPhone executable sizes and demo RAM">
+          <thead>
+            <tr>
+              <th scope="col">Client</th>
+              <th scope="col">Executable</th>
+              <th scope="col">Demo RAM</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Mac</th>
+              <td>15.5 MB</td>
+              <td>50.2 MB</td>
+            </tr>
+            <tr>
+              <th scope="row">iPhone</th>
+              <td>7.2 MB</td>
+              <td>48.4 MB</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="fine">1 December 2026. Release executables, with the 30-day demo open on an M1 Mac. Memory is the median of five readings. The iPhone figure comes from the simulator.</p>
+        <div class="security-grid exhibit">
+          <div>
+            <h3>Signing in</h3>
+            <p>This project got me hooked on <a href="https://fidoalliance.org/passkeys/" class="copy-accent" data-previewable data-preview-note="note-analytico-passkeys"
+          aria-describedby="note-analytico-passkeys-summary">passkeys</a><span id="note-analytico-passkeys" class="link-preview link-preview--note link-preview--source"
+          role="group" aria-labelledby="note-analytico-passkeys-title" hidden>
+          <span class="link-preview__surface">
+            <span class="link-note__meta">FIDO Alliance · Passkeys</span>
+            <span class="link-note__title"><a id="note-analytico-passkeys-title" href="https://fidoalliance.org/passkeys/">What reaches the server</a></span>
+            <span class="link-note__body" id="note-analytico-passkeys-summary">Face ID or Touch ID approves the sign-in on your device. Analytico gets a signed response it can verify, without receiving your face or fingerprint.</span>
+            <span class="link-note__detail">You can also use a device PIN or a security key.</span>
+          </span>
+        </span>. I particularly like being able to sign in with Touch ID on my Mac or Face ID on my phone.</p>
+            <p>The apps use the system browser to sign in, store their tokens in Keychain and let me revoke access for an individual device.</p>
+          </div>
+        <figure>
+          <a
+            class="image-inspect"
+            href="/projects/media/analytico-signin-full.webp"
+            data-viewer-size="1620 1140"
+            data-viewer-title="passkey sign-in"
+            aria-label="Enlarge passkey sign-in"
+          >
+            <img
+              src="/projects/media/analytico-signin.webp"
+              alt="Analytico’s sign-in screen with the Sign in with passkey button"
+              width="469"
+              height="454"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+        </figure>
+        </div>
+      </section>
+      <footer class="project-footer presentation-footer">
         <div>
           <a href="/projects"><span aria-hidden="true">←&nbsp;</span> All projects</a>
           <a href="https://github.com/tzekid/analytico" aria-label="github.com/tzekid/analytico (source code and setup)"
@@ -557,7 +461,7 @@
       data-site="f180dfe3-2081-4cd5-b4b2-1999d5fae1b3"
       data-page-type="project"
       data-content-id="analytico"
-      data-release="plosca-2026-12-01"
+      data-release="plosca-2026-12-13"
     ></script>
   </body>
 </html>

@@ -129,18 +129,20 @@ async function visitProjects(browser, options) {
                     const prose = await page.locator('#cross-platform + p').boundingBox();
                     const gallery = await page.locator('.native-gallery').boundingBox();
                     assert.equal(prose.width, 640);
-                    assert.equal(gallery.width, 880);
+                    assert.equal(gallery.width, 912);
                     assert.equal(prose.x + prose.width / 2, gallery.x + gallery.width / 2);
                 }
                 for (const [label, href] of [
-                    ['Plausible', 'https://plausible.io/self-hosted-web-analytics'],
+                    ['Plausible', 'https://github.com/plausible/community-edition/blob/v3.0.1/compose.yml'],
+                    ['order number', 'https://github.com/tzekid/analytico/blob/99b8f13755e175c95aab6011e8b4979cc30e4132/src/web/customers.zig#L29-L50'],
+                    ['work on the whole group', 'https://github.com/tzekid/analytico/commit/3d129a0985b835d3803fe54ea1563e2a421e0deb'],
+                    ['load test', 'https://github.com/tzekid/analytico/blob/99b8f13755e175c95aab6011e8b4979cc30e4132/tests/load.mjs#L52-L89'],
                     ['Zig', 'https://ziglang.org/learn/overview/'],
-                    ['SQLite', 'https://www.sqlite.org/about.html'],
-                    ['SwiftUI', 'https://developer.apple.com/documentation/swiftui'],
+                    ['SQLite', 'https://www.sqlite.org/wal.html#concurrency'],
+                    ['SwiftUI', 'https://github.com/tzekid/analytico/tree/master/clients/apple'],
                     ['Sketch', 'https://www.sketch.com/'],
                     ['server-side rendering', 'https://developer.mozilla.org/en-US/docs/Glossary/SSR'],
                     ['AnalyticoKit', 'https://github.com/tzekid/analytico/tree/master/clients/apple/Packages/AnalyticoKit'],
-                    ['webview', 'https://v2.tauri.app/reference/webview-versions/'],
                     ['passkeys', 'https://fidoalliance.org/passkeys/'],
                 ]) {
                     const reference = page.locator('a.copy-accent').and(page.getByRole('link', { name: label, exact: true }));
@@ -153,7 +155,8 @@ async function visitProjects(browser, options) {
                     if (!options.hasTouch) {
                         await reference.hover();
                         await note.waitFor({ state: 'visible' });
-                        assert.ok(await note.getByText('In the source', { exact: true }).isVisible());
+                        assert.ok(await note.locator(".link-note__detail").isVisible(), label + " has a concrete example");
+                        assert.ok((await note.locator(".link-note__body").innerText()).length > 30);
                         await page.keyboard.press('Escape');
                         await note.waitFor({ state: 'hidden' });
                     }
@@ -312,7 +315,7 @@ async function visitSlowReport(browser) {
             const note = shortPage.locator('#note-analytico-sketch');
             await note.waitFor({ state: 'visible' });
             assert.equal(await note.getAttribute('data-compact'), 'true');
-            const detail = note.getByText('In the source', { exact: true });
+            const detail = note.locator('.link-note__detail');
             assert.equal(await detail.isVisible(), false);
             await shortPage.setViewportSize({ width: 390, height: 720 });
             await detail.waitFor({ state: 'visible' });
@@ -322,7 +325,7 @@ async function visitSlowReport(browser) {
             const zoomed = await browser.newContext({ viewport: { width: 320, height: 568 }, reducedMotion: 'reduce' });
             await zoomed.route('https://analytico.plosca.ru/**', route => route.abort());
             const zoomedPage = await zoomed.newPage();
-            for (const pathname of ['/projects', '/about', '/projects/analytico', '/projects/typer', '/projects/turso-zig', '/projects/web-zig', '/projects/cloudio']) {
+            for (const pathname of ['/projects', '/about', '/projects/analytico', '/projects/typer', '/projects/xvid', '/projects/turso-zig', '/projects/web-zig', '/projects/cloudio']) {
                 await zoomedPage.goto(base + pathname, { waitUntil: 'networkidle' });
                 await zoomedPage.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
                 const overflow = await zoomedPage.evaluate(() => document.documentElement.scrollWidth - innerWidth);

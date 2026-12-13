@@ -77,6 +77,14 @@ async function visit(browser, options, js) {
             }
             await inspectNotes();
         }
+        await open("analytico");
+        const sales = page.locator(".shop-stages li").last();
+        assert.match(await sales.innerText(), /0\.8%/);
+        await choose("denominator", "step");
+        assert.match(await sales.innerText(), /31\.1%/);
+        assert.equal(await sales.locator("strong").innerText(), "41");
+        await choose("denominator", "start");
+        if (js) await inspectNotes();
         assert.deepEqual(errors, []);
         console.log("PASS", browser.browserType().name(), options.viewport.width, js ? "with scripts" : "native controls");
     } finally { await context.close(); }

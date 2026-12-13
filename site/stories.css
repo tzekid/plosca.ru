@@ -166,3 +166,102 @@ body:has(.essay) { --page-width: calc(57rem + var(--page-gutter) * 2); }
   .route-map { display: none; }
   .switch label { flex-basis: 100%; }
 }
+
+/* Analytico */
+@container essay (min-width: 46.01rem) {
+  .atlas-hero { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 2rem; }
+}
+.atlas .chapter > .fine { margin-bottom: 1.4rem; }
+.essay .write-diagram { margin-bottom: 1.4rem; }
+.shop-example { padding: clamp(.85rem, 3vw, 1.55rem); background: var(--figure-paper); border-radius: .75rem; }
+.shop-heading {
+  display: flex;
+  gap: .75rem;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+.shop-heading .switch { background: light-dark(#ebe9e6, #1a1918); }
+.shop-heading .switch span { font-size: .92rem; }
+.shop-stages {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: .85rem;
+  margin-block: 1.35rem;
+  font-variant-numeric: tabular-nums;
+}
+.shop-stages li {
+  margin: 0;
+  display: grid;
+  align-items: baseline;
+  grid-template-columns: 1fr 4rem 4rem;
+  gap: .35rem 1rem;
+  font-weight: 500;
+}
+.shop-stages strong, .shop-stages li > span:last-of-type { text-align: right; }
+.shop-stages li > span:last-of-type { font: 500 .9rem var(--font-mono); color: var(--color-ink-soft); }
+.shop-stages li::after {
+  content: "";
+  grid-column: 1 / -1;
+  background: linear-gradient(to right, var(--color-brand) var(--share), var(--figure-edge) var(--share));
+  height: .48rem;
+  border-radius: 2px;
+}
+.shop-stages li:first-child { --share: 100%; }
+.shop-stages li:nth-child(2) { --share: 8.1%; }
+.shop-stages li:nth-child(3) { --share: 2.5%; }
+.shop-stages li:nth-child(4) { --share: .8%; }
+.shop-stages .step, .shop-example:has([value=step]:checked) .start { display: none; }
+.shop-example:has([value=step]:checked) .step { display: inline; }
+.shop-example:has([value=step]:checked) li:nth-child(3) { --share: 31%; }
+.shop-example:has([value=step]:checked) li:nth-child(4) { --share: 31.1%; }
+.mode-list { border-block: 1px solid var(--hairline); }
+.mode-list .image-inspect {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr) 8.2rem;
+  align-items: baseline;
+  gap: .35rem 1.25rem;
+  padding-block: 1.15rem;
+  text-decoration: none;
+  color: var(--color-ink-soft);
+  line-height: 1.55;
+}
+.mode-list strong { display: block; color: var(--color-ink); margin-bottom: .15rem; }
+.mode-list a + a { border-top: 1px solid var(--hairline); }
+.mode-list .mode-name { color: var(--color-brand); font: 400 1.18rem/1.35 var(--font-display); }
+.mode-list .report-open { text-align: right; font-weight: 650; color: var(--color-brand); text-decoration: underline; font-size: .94rem; }
+.mode-list a:hover strong { color: var(--color-brand); }
+.footprint { font-variant-numeric: tabular-nums; }
+.footprint :is(td, th):not(:first-child) { text-align: right; }
+.footprint th:first-child { padding-left: 0; }
+.benchmark td:last-child { color: var(--good-ink); }
+.benchmark + p { padding-top: .25rem; }
+.essay .security-grid { align-items: center; }
+@container essay (max-width: 40rem) {
+  .mode-list .image-inspect { grid-template-columns: minmax(0, 1fr) auto; }
+  .mode-list .image-inspect > span:nth-child(2) { grid-row: 2; grid-column: 1 / -1; }
+  .mode-list .report-open { grid-column: 2; grid-row: 1; }
+  .shop-heading .switch { width: 100%; }
+  .shop-stages li { gap: .35rem; font-size: .95rem; grid-template-columns: 1fr 3.2rem 3.5rem; }
+  .native-gallery figure:nth-child(2) { width: min(65%, 17rem); margin-inline: auto; }
+  .security-grid figure { max-width: 18rem; margin-inline: auto; }
+  .footprint :is(th,td) { font-size: .89rem; padding-inline: .2rem; }
+}
+@container essay (max-width: 29rem) {
+  .shop-stages li { grid-template-columns: 1fr max-content max-content; }
+  .shop-stages li > span:last-of-type { min-width: 3.5rem; font-size: .85rem; }
+  .footprint { table-layout: fixed; }
+  .footprint th:first-child { width: 38%; }
+}
+@container essay (max-width: 17rem) {
+  .shop-stages li > span:first-child { grid-column: 1 / -1; }
+  .shop-stages li strong { text-align: left; }
+  .shop-stages li > span:last-of-type { grid-column: 3; }
+  .mode-list .image-inspect { display: flex; flex-direction: column; }
+  .footprint th:first-child { width: 35%; }
+  .footprint :is(td,th) { font-size: .75rem; }
+  .process-mobile { padding-inline: .5rem; }
+  .mobile-path > div { grid-template-columns: 1fr; gap: .5rem; }
+  .mobile-path .connection { display: none; }
+}
