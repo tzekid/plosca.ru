@@ -101,7 +101,7 @@
             render();
             dialog.showModal();
             dialog.querySelector("details").open = false;
-            dialog.querySelector(".privacy-copy").scrollTop = 0;
+            dialog.scrollTop = dialog.querySelector(".privacy-copy").scrollTop = 0;
         };
         dialog.querySelector(".privacy-close").onclick = () => dialog.close();
         dialog.addEventListener("click", event => {

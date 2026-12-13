@@ -134,6 +134,17 @@ async function journey(browser, options, signal = "") {
             localStorage.setItem(prefix + "visitor", id + "." + Date.now());
             return id;
         });
+        await visit(page, "/hello_world");
+        await notice.waitFor();
+        await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
+        assert(await notice.evaluate(el =>
+            el.scrollWidth <= el.clientWidth + 1 &&
+            el.firstElementChild.clientWidth >= el.clientWidth * .4
+        ), "enlarged consent copy stays readable in a narrow article column");
+        await hit(notice.getByText("Details"));
+        assert(await dialog.locator(".privacy-copy").evaluate(el => el.clientHeight > 90));
+        await page.keyboard.press("Escape");
+        await page.evaluate(() => { document.documentElement.style.fontSize = ""; });
         await visit(page, "/projects/xvid");
         await notice.waitFor();
         expectBasic(start);

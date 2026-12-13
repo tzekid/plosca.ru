@@ -2769,7 +2769,8 @@ nav#TOC::before {
   padding: 1rem 1.25rem;
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  flex-wrap: wrap;
+  gap: .75rem 1.5rem;
   text-align: left;
   box-shadow: none;
   background: light-dark(#fcf8f6, #221f1e);
@@ -2805,10 +2806,11 @@ nav#TOC::before {
 .privacy-notice .privacy-more { min-height: 36px; margin-block: -.35rem; }
 .privacy-actions:not([hidden]) {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.25rem), 1fr));
   gap: .625rem;
 }
-.privacy-notice .privacy-actions { flex: 0 0 16rem; }
+.privacy-notice > div:first-child { flex: 10 1 18rem; min-width: 0; }
+.privacy-notice .privacy-actions { flex: 1 1 16rem; min-width: 0; }
 .privacy-actions button {
   min-height: 44px;
   padding: .5rem .3rem;
@@ -2824,6 +2826,8 @@ nav#TOC::before {
 .privacy-settings[open] {
   display: flex;
   flex-direction: column;
+  container: privacy / inline-size;
+  overflow: auto;
   width: min(30rem, 100% - 1.5rem);
   max-height: calc(100dvh - 2rem);
   padding: 0;
@@ -2879,9 +2883,11 @@ html:has(.privacy-settings[open]) { overflow: hidden; }
   .privacy-notice #privacy-question { font-size: 1rem; }
   .privacy-actions button { padding-inline: .25rem; }
 }
-@media (max-width: 17rem) {
-  .privacy-actions:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
-  .privacy-settings[open] { display: block; overflow: auto; }
+/* Let the entire dialog scroll if large text leaves too little room for
+   a separate reading area between the heading and actions. */
+@container privacy (max-width: 17rem) {
+  .privacy-settings .privacy-copy { flex: none; overflow: visible; }
+  .privacy-settings :is(header, .privacy-copy, footer) { padding-inline: .75rem; }
 }
 @media (max-height: 28rem) {
   .privacy-settings[open] { display: block; overflow: auto; }
