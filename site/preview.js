@@ -226,45 +226,50 @@
         // On wide article pages, use empty paper beside the paragraph.
         // Never put a note on top of a figure, a neighbouring column, or
         // the visitor's privacy controls. Leave pointer travel unobstructed.
-        if (box.classList.contains("link-preview--source")) {
-            const para = anchor.closest("p, li");
-            const col = para?.getBoundingClientRect();
-            const maxTop = bottom - margin - boxH;
-            if (col && maxTop >= topInset) {
+        if (box.classList.contains("link-preview--source") || anchor.closest(".article-with-summary")) {
+            const col = anchor.closest("p, li")?.getBoundingClientRect();
+            if (col && bottom - margin - boxH >= topInset) {
                 const focus = pickFocusRect(rects, "bottom", mode);
                 const mid = (focus.top + focus.bottom) / 2;
-                const sides = [col.left - boxW - 20, col.right + 20];
-                if (focus.left - col.left > col.right - focus.right) sides.reverse();
-                const obstacles = document.querySelectorAll("main figure, main .process-desktop, main table, main [data-exhibit], main .project-actions, main .privacy-notice");
-                for (const x of sides) {
-                    if (x < margin || x + boxW > innerWidth - margin) continue;
+                const nearLeft = focus.left - col.left <= col.right - focus.right;
+                const obstacles = document.querySelectorAll("main figure, main table, main [data-exhibit], main .project-actions, main .privacy-notice, main #TOC, main pre");
+                const sideGap = 16;
+                // A column at the edge of a two-column opener has less room.
+                // Keep a minimum readable measure before reverting to a pop-up.
+                const minimum = 14.5 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+                for (const left of [nearLeft, !nearLeft]) {
+                    const space = (left ? col.left : innerWidth - col.right) - sideGap - margin;
+                    const width = Math.min(boxW, Math.floor(space));
+                    if (width < minimum) continue;
+                    box.style.width = width + "px";
+                    const height = box.offsetHeight;
+                    const x = left ? col.left - width - sideGap : col.right + sideGap;
                     let min = topInset;
-                    let max = maxTop;
+                    let max = bottom - margin - height;
                     for (const el of obstacles) {
                         const r = el.getBoundingClientRect();
-                        if (!r.width || x >= r.right || x + boxW <= r.left) continue;
-                        if (r.top > mid) max = Math.min(max, r.top - boxH - margin);
+                        if (!r.width || x >= r.right || x + width <= r.left) continue;
+                        if (r.top > mid) max = Math.min(max, r.top - height - margin);
                         else min = Math.max(min, r.bottom + margin);
                     }
-                    if (min > max || min > mid || max + boxH < mid) continue;
+                    if (min > max || min > mid || max + height < mid) continue;
                     const y = Math.round(clamp(mid - 46, min, max));
-                    const left = x < col.left;
                     box.dataset.placement = left ? "left" : "right";
                     box.style.left = Math.round(x) + "px";
                     box.style.top = y + "px";
-                    box.style.setProperty("--caret-y", clamp(mid - y, 18, boxH - 18) + "px");
+                    box.style.setProperty("--caret-y", clamp(mid - y, 18, height - 18) + "px");
                     box.style.visibility = "";
                     activeCorridor = {
-                        left: left ? x + boxW - 6 : focus.right - 6,
+                        left: left ? x + width - 6 : focus.right - 6,
                         right: left ? focus.left + 6 : x + 6,
                         top: Math.min(focus.top, y + 12) - 6,
-                        bottom: Math.max(focus.bottom, y + boxH - 12) + 6,
+                        bottom: Math.max(focus.bottom, y + height - 12) + 6,
                     };
                     return true;
                 }
+                box.style.width = "";
             }
         }
-
 
         if (isNoteBox(box) && boxH > Math.max(availBelow, availAbove)) {
             // Keep the source summary readable when the expanded card cannot fit.

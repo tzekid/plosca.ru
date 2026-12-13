@@ -1233,6 +1233,13 @@ article a[href$=".pdf"]:not(.btn-primary, .btn-secondary, .btn-outline, [downloa
   padding: 0.06em 0.28em;
 }
 @media (hover: hover) and (pointer: fine) {
+  :root[data-js] .software-title[data-previewable] {
+    text-decoration: underline dotted var(--color-brand-border);
+    text-underline-offset: .22em;
+  }
+  :root[data-js] .software-title[data-previewable]:is(:hover, :focus-visible) {
+    text-decoration: underline;
+  }
   :root[data-js] main > article:not(.about-page) a[data-previewable] {
     text-decoration-line: underline;
     text-decoration-style: dotted;

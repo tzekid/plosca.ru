@@ -21,6 +21,7 @@ async function assertNoOverlap(page, anchor, card) {
             box: { left: box.left, right: box.right, top: box.top, bottom: box.bottom, width: box.width, height: box.height },
             surface: { left: surface.left, right: surface.right, top: surface.top, bottom: surface.bottom },
             caretX,
+            caretY: parseFloat(c.style.getPropertyValue("--caret-y")),
             viewport: { width: window.innerWidth, height: window.innerHeight },
             overlaps,
         };
@@ -29,7 +30,9 @@ async function assertNoOverlap(page, anchor, card) {
     assert.equal(geom.overlaps, false, `Preview must never overlap its trigger: ${JSON.stringify(geom)}`);
     assert.ok(geom.surface.left >= 0 && geom.surface.right <= geom.viewport.width, `Preview must stay within horizontal viewport: ${JSON.stringify(geom)}`);
     assert.ok(geom.surface.top >= 0 && geom.surface.bottom <= geom.viewport.height, `Preview must stay within vertical viewport: ${JSON.stringify(geom)}`);
-    assert.ok(geom.caretX >= 18 && geom.caretX <= geom.box.width - 18, `Caret must stay inside rounded corners: ${JSON.stringify(geom)}`);
+    const side = ["left", "right"].includes(geom.placement);
+    const caret = side ? geom.caretY : geom.caretX;
+    assert.ok(caret >= 18 && caret <= (side ? geom.box.height : geom.box.width) - 18, `Caret must stay inside rounded corners: ${JSON.stringify(geom)}`);
     return geom;
 }
 
@@ -103,6 +106,31 @@ async function runDesktopJourneys(browser, engineName) {
             assert((await picture.evaluate(el => el.currentSrc)).endsWith("typer-card-" + colorScheme + ".webp"));
             await page.keyboard.press("Escape");
             await testNote.waitFor({state: "hidden"});
+
+            // On a wide screen the actual definitions fit beside the copy.
+            for (const [path, id] of [["/hello_world", "pandoc"], ["/projects/analytico", "analytico-plausible"]]) {
+                await page.goto(baseURL + path);
+                await page.evaluate(() => document.fonts.ready);
+                const term = page.locator(`[data-preview-note=note-${id}]`);
+                const note = page.locator("#note-" + id);
+                await term.evaluate(el => el.scrollIntoView({block: "center", behavior: "instant"}));
+                await term.hover();
+                await note.waitFor({state: "visible"});
+                const geom = await assertNoOverlap(page, term, note);
+                assert(["left", "right"].includes(geom.placement), id + " fits in the margin");
+                const paragraph = await term.evaluate(el => el.closest("p").getBoundingClientRect().toJSON());
+                assert(geom.surface.right <= paragraph.left || geom.surface.left >= paragraph.right);
+                const rect = geom.rects[0];
+                const bridgeX = geom.placement === "left" ? paragraph.left - 7 : paragraph.right + 7;
+                await page.mouse.move(bridgeX, (rect.top + rect.bottom) / 2, {steps: 10});
+                await page.waitForTimeout(650);
+                assert(await note.isVisible(), "the margin note stays open during a pause");
+                await note.locator(".link-note__title a").hover();
+                await page.keyboard.press("Escape");
+                await note.waitFor({state: "hidden"});
+            }
+            // Smaller screens use the above/below placement in the reading column.
+            await page.setViewportSize({width:1024, height:900});
 
             // Essay Journey 1: bridge pause (>500ms), edge click, reading-column alignment, selection, warm switch, scroll dismissal.
             await page.goto(baseURL + "/hello_world");
